@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {JobQueue,digest,ROLE_KINDS,failureCategory,DOWNSTREAM,urgentJob} from './jobs.mjs';
 import {here,root,today,syncQueue,commitResult,currentInputs,validateClaims,registerCaptured} from './workflow.mjs';
-import {captureUrl,saveSnapshot,writeJsonAtomic,locateQuote,hash,validateSnapshot,publicUrl,capturedSet} from './evidence.mjs';
+import {captureUrl,saveSnapshot,writeJsonAtomic,locateQuote,hash,validateSnapshot,publicUrl,capturedSet,evidenceProblem} from './evidence.mjs';
 import {normUrl} from './monitor.mjs';
 import {sourceRevision} from './release.mjs';
 import {newCardsUnreviewed} from './external-review.mjs';
@@ -262,6 +262,21 @@ export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveS
   }
   if(queue)for(const previous of job.payload.bundle?.snapshots||[]){
     if(evidence.some(current=>current.url===previous.url&&current.textHash===previous.textHash))registerCaptured(queue,previous);
+  }
+  // A reviewer of a draft gets the draft's own capture of a page in place of its fresh capture when both hold the same text, so the IDs the
+  // draft cites (bindings and reviewCoverage) are the IDs the reviewer reads, and every quote is still checked against the same words.
+  // Until 30 November 2026 reviewers rejected drafts whose content they had found supported only because those IDs differed: a fresh capture
+  // of an unchanged page gets a new ID (the fetch time is part of it). A changed page, or a draft capture older than the seven days approval
+  // allows, keeps the fresh capture.
+  if(job.kind==='review-patch'){
+    const at=queue?queue.now():new Date().toISOString();
+    evidence.forEach((current,index)=>{
+      const same=(job.payload.draft?.snapshots||[]).find(previous=>previous.url===current.url&&previous.parser===current.parser&&
+        previous.textHash===current.textHash&&!evidenceProblem(previous,at,7));
+      if(!same)return;
+      if(queue)registerCaptured(queue,same);
+      evidence[index]=same;
+    });
   }
   return {...job,payload:{...job.payload,preparedEvidence:evidence,evidenceFailures:failures}};
 }
@@ -521,13 +536,27 @@ export const CONTRACT_DEFECTS={
   'review-checked-coverage':{error:/^Patch review omits full-card coverage approval$/,kinds:['review-patch']},
   // worker-prompt.mjs: the editor is now told to cite preparedEvidence; captureDraft drops the bundle IDs it cited, so they read as missing.
   'coverage-snapshot-ids':{error:/^Full review uses missing or stale evidence$/,kinds:['editorial','integrate']},
+  // Found on 30 November 2026. prepareEvidence: a reviewer rejected drafts whose content it found supported, because the draft cited the
+  // draft's own capture of a page while the reviewer held a fresh capture of the same text under another ID. The reviewer now gets the
+  // draft's capture. Such a row failed by the review's verdict, not by an error, so the rule reads the review artifact: a reject whose
+  // reason is about snapshot or evidence IDs.
+  'review-draft-snapshot-ids':{error:/^$/,kinds:['review-patch'],review:/snapshot ?IDs?|snapshotIds?|preparedEvidence|evidence references/i},
 };
+// The verdict and reason of the latest review of a job, from the queue's own artifact table.
+function latestReview(queue,id){
+  const row=queue.db.prepare("SELECT data FROM artifacts WHERE job_id=? AND role='verify' ORDER BY created_at DESC LIMIT 1").get(id);
+  return row?JSON.parse(row.data).result||null:null;
+}
 export function recoverDefectJob(queue,id,defect,note,{getInputs=currentInputs}={}){
   if(!note?.trim())throw Error('Defect recovery needs an investigation note');
   const rule=CONTRACT_DEFECTS[defect];if(!rule)throw Error('Unknown contract defect');
   return queue.transaction(()=>{
     const old=queue.get(id);
     if(!old||!['retry','attention'].includes(old.state)||!rule.kinds.includes(old.kind)||!rule.error.test(old.error||''))throw Error('Only a job that failed through this defect may be recovered');
+    if(rule.review){
+      const review=latestReview(queue,old.id);
+      if(old.state!=='attention'||review?.verdict!=='reject'||!rule.review.test(review.reason||''))throw Error('Only a job that failed through this defect may be recovered');
+    }
     // A failed review repeats the editor's work: the draft itself lacked what the corrected contract asks for.
     const editor=old.kind==='review-patch'?queue.get(old.payload.editorJobId):old;
     if(!editor||!['editorial','integrate'].includes(editor.kind))throw Error('The editor job of this review is missing');

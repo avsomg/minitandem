@@ -2,7 +2,7 @@
   "checked": "2026-09-28",
   "officialSource": "https://www.fr.ch/document/580206",
   "officialYear": 2026,
-  "catalogueCards": 295,
+  "catalogueCards": 291,
   "municipalities": 119,
   "districts": {
     "broye": {
@@ -23,7 +23,7 @@
     "sarine": {
       "municipalities": 25,
       "withMappedCard": 25,
-      "catalogCards": 78
+      "catalogCards": 77
     },
     "see": {
       "municipalities": 14,
@@ -33,7 +33,7 @@
     "sense": {
       "municipalities": 15,
       "withMappedCard": 15,
-      "catalogCards": 59
+      "catalogCards": 56
     },
     "veveyse": {
       "municipalities": 9,
@@ -43,19 +43,19 @@
   },
   "categoryPresence": {
     "books": {
-      "cards": 33,
+      "cards": 32,
       "municipalities": 18
     },
     "creative": {
-      "cards": 10,
-      "municipalities": 7
+      "cards": 8,
+      "municipalities": 6
     },
     "dining": {
       "cards": 26,
       "municipalities": 20
     },
     "events": {
-      "cards": 12,
+      "cards": 11,
       "municipalities": 6
     },
     "horses": {
@@ -1477,12 +1477,11 @@
         "memo-musik-entdecken-2027-03-16",
         "office-family-workshops",
         "mhnf-histoires-naturelles-du-mercredi",
-        "memo-valise-magique-2026-11-04",
         "memo-est-ce-que-ca-joue",
         "memo-saint-nicolas-family-day-2026-12-06"
       ],
       "categoryCounts": {
-        "books": 8,
+        "books": 7,
         "creative": 3,
         "dining": 1,
         "events": 1,
@@ -2383,12 +2382,11 @@
       "name": "Rechthalten",
       "region": "sense",
       "recordIds": [
-        "elki-rechthalten",
-        "herbstbasteln"
+        "elki-rechthalten"
       ],
       "categoryCounts": {
         "books": 0,
-        "creative": 1,
+        "creative": 0,
         "dining": 0,
         "events": 0,
         "horses": 0,
@@ -2762,16 +2760,6 @@
       "id": "conservatoire",
       "town": "Fribourg / Granges-Paccot",
       "region": "sarine"
-    },
-    {
-      "id": "rabel-giffers",
-      "town": "Giffers / Tentlingen",
-      "region": "sense"
-    },
-    {
-      "id": "candles-giffers",
-      "town": "Giffers / Tentlingen",
-      "region": "sense"
     }
   ]
 }

@@ -70,12 +70,16 @@ export function venueGroups(records,registry){
   return cardGroup;
 }
 
+// A candidate carries an address, or the card's own empty address copied as it is. The owner decided on 30 November 2026 that a search
+// which cannot establish a visitor address returns the card's address unchanged instead of no candidate (nine cards without a published
+// address had stopped there); any other address still needs the verifier's address review.
+const candidateAddress=(candidate,record)=>nonempty(candidate.address)||candidate.address===''&&!nonempty(record?.address);
 export function validateCandidate(candidate,record,groups){
   if(candidate?.schema!==1||candidate.id!==record?.id||
     !nonempty(candidate.revision)||
     !dateValue(candidate.collectedOn)||!dateValue(candidate.reviewAfter)||
     candidate.reviewAfter<=candidate.collectedOn||!https(candidate.identityUrl)||
-    !nonempty(candidate.name)||!nonempty(candidate.town)||!nonempty(candidate.address))
+    !nonempty(candidate.name)||!nonempty(candidate.town)||!candidateAddress(candidate,record))
     throw Error(`Invalid external candidate: ${candidate?.id}`);
   if(candidate.venueContextFrom){
     if(candidate.venueContextFrom===candidate.id||!groups.get(candidate.id)||
@@ -236,7 +240,7 @@ export function pipelineReport(records,receipts,receiptBaseline,registry,candida
       disputes.get(receipt.id):null;
     const decision=dispute&&decisions.get(receipt.id)?.candidateRevision===candidate?.revision?
       decisions.get(receipt.id):null;
-    const addressChanged=candidate.address!==record.address;
+    const addressChanged=(candidate.address??'')!==(record.address??'');
     const addressReview=receipt.addressReview;
     if(addressChanged&&(
       !ADDRESS_OUTCOMES.has(addressReview?.outcome)||!nonempty(addressReview.reason)||

@@ -206,6 +206,38 @@ test('a job that failed through a fixed controller defect gets one replacement o
   const ids=queue.enqueue({kind:'integrate',cardId:'sled',inputRevision:'draft-2',priority:700,payload:{card:sled,cardRevision:digest(sled)}});
   fail(ids,'Full review uses missing or stale evidence');
   assert.equal(recoverDefectJob(queue,ids.id,'coverage-snapshot-ids','The prompt now names preparedEvidence.',{getInputs}).kind,'integrate');
+  // The defect of 30 November 2026 is a review's verdict, not an error: it reads the review artifact, and only a reject about snapshot IDs qualifies.
+  const rejected=(reason,{state='attention',error=null}={})=>{
+    const editorJob=queue.enqueue({kind:'integrate',cardId:'sled',inputRevision:'draft-'+reason,priority:700,payload:{card:sled,cardRevision:digest(sled)}});
+    const job=queue.enqueue({kind:'review-patch',cardId:'sled',inputRevision:'review-'+reason,priority:770,payload:{editorJobId:editorJob.id}});
+    queue.db.prepare('UPDATE jobs SET state=?,attempt=1,error=? WHERE id=?').run(state,error,job.id);
+    queue.db.prepare('INSERT INTO artifacts VALUES (?,?,?,?,?)').run('artifact-'+reason,job.id,'verify',JSON.stringify({result:{verdict:'reject',reason}}),queue.now());
+    return job;
+  };
+  const wrongIds=rejected('The content is supported, but every reviewCoverage row cites the draft\'s own capture, not a preparedEvidence ID.');
+  assert.throws(()=>recoverDefectJob(queue,wrongIds.id,'coverage-snapshot-ids','Wrong defect.',{getInputs}),/this defect/);
+  assert.equal(recoverDefectJob(queue,wrongIds.id,'review-draft-snapshot-ids','The reviewer now gets the draft capture of an unchanged page.',{getInputs}).kind,'integrate');
+  assert.equal(queue.get(wrongIds.id).state,'superseded');
+  for(const job of [rejected('The age on the page is 3, not 2.'),rejected('The draft cites snapshot IDs of another job.',{state:'retry'}),
+    rejected('The snapshot IDs are wrong.',{error:'Review does not match draft'})])
+    assert.throws(()=>recoverDefectJob(queue,job.id,'review-draft-snapshot-ids','No.',{getInputs}),/this defect/);
+});
+test('a reviewer gets the draft capture of a page whose text is unchanged, and a fresh capture otherwise',async t=>{
+  const {queue}=leaseFixture(t),other='https://example.org/other',old='https://example.org/old';
+  const at=days=>new Date(Date.parse(queue.now())-days*86400000).toISOString();
+  const draftCopy=snapshot({url,fetchedAt:at(1),text:first.text});
+  const changedCopy=snapshot({url:other,fetchedAt:at(1),text:'Official source: the course moved to Tuesday this autumn.'});
+  const staleCopy=snapshot({url:old,fetchedAt:at(9),text:'Official source: the meeting place is the library hall.'});
+  const fresh={[url]:snapshot({url,fetchedAt:at(0),text:first.text}),[other]:snapshot({url:other,fetchedAt:at(0),text:'Official source: the course stays on Monday this autumn.'}),
+    [old]:snapshot({url:old,fetchedAt:at(0),text:staleCopy.text})};
+  const draft={bindings:[{source:url},{source:other},{source:old}],findings:[],snapshots:[draftCopy,changedCopy,staleCopy]};
+  const prepare=kind=>prepareEvidence({kind,payload:{card:{...card,sources:[]},draft}},{queue,sources:[],saveImpl:async()=>{},captureImpl:async u=>fresh[u]});
+  const review=await prepare('review-patch');
+  // Same text: the draft's capture, whose ID the draft cites. Changed text, or a draft capture older than seven days: the fresh capture.
+  assert.deepEqual(review.payload.preparedEvidence.map(e=>e.id),[draftCopy.id,fresh[other].id,fresh[old].id]);
+  assert.doesNotThrow(()=>assertCaptured(queue,{snapshots:[draftCopy]}));
+  // Nothing else changes: an editor still works on its own fresh captures.
+  assert.deepEqual((await prepare('integrate')).payload.preparedEvidence.map(e=>e.id),[fresh[url].id,fresh[other].id,fresh[old].id]);
 });
 test('capture resolves each quote in its own controller snapshot, including derived calendar evidence',async()=>{
   const bundle={project:'vmeste',cardId:card.id,claims:[claim('priceKind','free','admission is free'),claim('events',[{date:'2026-10-03',start:'09:30'}],'2026-10-03 starts at 09:30')]};

@@ -86,6 +86,16 @@ test('a refreshed candidate invalidates the previous dispute and decision',()=>{
     /Invalid external candidate/);
 });
 
+test('a card without an address keeps its empty address in the candidate; an empty address for a card that has one is invalid',()=>{
+  // Decision of 30 November 2026: a search that cannot establish a visitor address returns the card's own address unchanged.
+  const unaddressed=records.map(record=>({...record,address:''})),alone={schema:1,groups:[]};
+  const blank={...candidate,address:''};
+  assert.doesNotThrow(()=>validateCandidate(blank,unaddressed[0],venueGroups(unaddressed,alone)));
+  assert.deepEqual(pipelineReport(unaddressed,[],baseline,alone,new Map([['a',blank]]),new Map(),new Map(),'2026-09-29',new Map()).queues.verify,['a']);
+  assert.throws(()=>validateCandidate(blank,records[0],venueGroups(records,registry)),/Invalid external candidate/);
+  assert.throws(()=>validateCandidate({...blank,address:'   '},unaddressed[0],venueGroups(unaddressed,alone)),/Invalid external candidate/);
+});
+
 test('address wording needs a sourced equivalence assessment, not exact string equality',()=>{
   const variant={...candidate,address:'Main Street 1, Fribourg'};
   assert.throws(()=>report([receipt],new Map([['a',variant]])),/Unreviewed candidate address/);
