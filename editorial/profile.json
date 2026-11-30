@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:04:05.651Z",
+  "generatedAt": "2026-11-30T17:23:19.672Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
   "total": 325,
   "catalog": 291,
@@ -23,13 +23,14 @@
   },
   "storedStatus": {
     "active": 169,
-    "future": 13,
-    "check": 109
+    "future": 14,
+    "check": 108
   },
   "checkedDates": [
     "2026-09-27",
-    "2026-11-07",
+    "2026-11-30",
     "2026-11-21",
+    "2026-11-07",
     "2026-09-28",
     "2026-09-22",
     "2026-11-24",
@@ -45,14 +46,14 @@
     "2026-10-26"
   ],
   "unknownFields": {
-    "minAge": 212,
+    "minAge": 213,
     "parent": 108,
     "language": 269,
     "price": 186,
     "address": 2
   },
-  "sources": 511,
-  "explicitScheduleEnd": 85,
+  "sources": 512,
+  "explicitScheduleEnd": 86,
   "seeLocalities": [
     "Murten",
     "Kerzers",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:04:05.651Z",
+  "generatedAt": "2026-11-30T17:23:19.672Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -4906,6 +4906,20 @@
       ],
       "labels": [
         "Children's pool, season and tariff"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-945dc52cc3f6",
+      "url": "https://www.broc.ch/activites-et-tourisme/loisirs-et-sport/piscine-communale",
+      "recordIds": [
+        "broc-outdoor-pool"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Season"
       ],
       "monitoring": "not-configured"
     },

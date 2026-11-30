@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-11-25",
+  "reviewedOn": "2026-11-30",
   "rule": "Public catalogue contacts are organisation contacts only: the organisation's name, landline and role address (info@, secretariat@ ...). Never a mobile number, a private person's name or an e-mail address that carries a person's name; such a contact is left out and the source link leads families to it.",
   "digests": [
     "025d67400ac7b461766f549db890d0c40fd65562991bbbc0e7a0e59b3befe51b",
@@ -8,6 +8,7 @@
     "0294544f01eea50f4a152ed15022c4e1211d5aae30acb65b3922d3dc628a1d05",
     "05e29380e96b6fa7a29167832aa0894c683f952b4f18e088d95ad0eebe159f29",
     "076041ef76c1f0a9e325ed272f8b1bfa4884a745ef91c0a5e2eccaa5dc1e9636",
+    "078ada387890d6b2ef61d74a841a37cd462d5340c937ae27abe79fdf52d2dacb",
     "092c5114b029cb4da0a1ad72fbd356f080b0c00b357e2f4f01f78cc92c8e1b56",
     "09bd9efdb2ce8a468902330dda2cc84e70b222a50f19977b2fe033653bd4027d",
     "0a7452fcc680d09e7eedc52b695b6dc5a7f69a1c36404bf64e1c0e9900347f8d",
@@ -248,6 +249,7 @@
     "d1cdcab5f142e963c4d6b89225597cbcdb38ded2f79c4d2a90f594e29f687b16",
     "d25617b19dd77e3736d1ef757500065d5df43f5124ea19007b13a72ebfc03d3c",
     "d28dbc7ac33d68a6fca3ec578dd5ea1610c87a5abe91d2c73b565bc78a3f3945",
+    "d2fe44b735663b36719c9ffe9d051de2fff25b5b88d10d353ad78f1c74b76ac3",
     "d332c06a79a80e8367da9731c87bbe0018443a7478f6190b2b79043a247c42a8",
     "d3a5813350ef09454ed7e6680a3acb48a8199ec2c14b9fa3a972bd5af1da10a2",
     "d473501dac0910073d885e2de72c9cf7bd2ac507a1817ffda8fcaf69160a25dd",

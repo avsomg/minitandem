@@ -351,13 +351,13 @@
   },
   {
     "id": "lire-marly",
-    "address": "Route de Fribourg 15, Centre commercial La Jonction (1er étage), Marly",
+    "address": "Route de Fribourg 15, Centre commercial La Jonction (1er étage), 1723 Marly",
     "geo": {
       "label": "Route de Fribourg 15 1723 Marly",
       "lat": 46.78019714355469,
       "lon": 7.150331974029541,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Fribourg+15&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-10-31",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Fribourg+15+1723+Marly&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-11-30",
       "precision": "address"
     }
   },
@@ -963,13 +963,13 @@
   },
   {
     "id": "entrepot-mini-bulle",
-    "address": "Rue de l'Etang 25, 1630 Bulle",
+    "address": "Rue de l'Étang 25, 1630 Bulle",
     "geo": {
       "label": "Rue de l'Etang 25 1630 Bulle",
       "lat": 46.627044677734375,
       "lon": 7.0665974617004395,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27Etang+25+1630+Bulle&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27%C3%89tang+25+1630+Bulle&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-11-30",
       "precision": "address"
     }
   },

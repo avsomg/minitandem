@@ -104613,6 +104613,6858 @@
         "How long does one session last, and does it take place indoors or outdoors?"
       ]
     }
+  },
+  {
+    "jobId": "fa700e59-1c2f-4396-938e-3351df555ffd",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": 2,
+      "max": null,
+      "age": "From age 2 until the start of Kindergarten",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Days and times are not published",
+      "days": [],
+      "events": [],
+      "address": "Old school of Besencens, 1609 Besencens",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [],
+      "sources": [
+        {
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/",
+          "label": "Commune: age, place and contact"
+        }
+      ],
+      "notes": [
+        "The commune page does not say whether an adult may stay with the child or whether there is a settling-in period. Families can ask the organizer before registering.",
+        "Not to be confused with the separate crèche CARPATI in the centre of Saint-Martin."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "saint-martin-besencens-atelier",
+      "region": "veveyse",
+      "name": "Atelier-jeux Besencens · playgroup",
+      "category": "play",
+      "town": "Besencens",
+      "parentDetails": "The commune page does not say whether an adult may or must stay with the child, or whether there is a settling-in period.",
+      "intro": "The commune of Saint-Martin confirms an Atelier-jeux in the old school of Besencens for children from two years old until school age.",
+      "research": {
+        "date": "2026-11-21",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The commune of Saint-Martin confirms an Atelier-jeux in the old school of Besencens for children from two years old until school age.",
+            "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+          },
+          {
+            "field": "Age and adult participation",
+            "kind": "official",
+            "text": "The commune page lists the Atelier-jeux in the former school of Besencens for children from 2 years until kindergarten entry. It gives no rule on whether an adult may or must stay with the child.",
+            "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+          },
+          {
+            "field": "Location",
+            "kind": "official",
+            "text": "The commune page places the Atelier-jeux in the former school building in Besencens. It names no visitor entrance and does not say whether the activity takes place indoors.",
+            "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+          },
+          {
+            "field": "Age and location",
+            "kind": "official",
+            "text": "The commune page, re-read on 2026-11-07, says the Atelier-jeux is housed in the former school building in Besencens and accepts children from 2 years until they start kindergarten. It publishes no opening days, hours, price, session language or booking rule for this offer.",
+            "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+          },
+          {
+            "field": "Age and location",
+            "kind": "official",
+            "text": "The commune page, re-read on 2026-11-21, lists the Atelier-jeux in the former school building in Besencens and says it takes children from 2 years until they start kindergarten.",
+            "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+          }
+        ],
+        "remaining": [
+          "Price, hours, places, language and the possibility of gradual settling-in are not published.",
+          "May an adult stay with the child, and is there a settling-in period?",
+          "Is the activity held indoors?",
+          "Is advance registration required, and is the playgroup open this season?"
+        ]
+      },
+      "practical": {
+        "scenario": "course",
+        "indoor": {
+          "value": null,
+          "text": "The commune page names the former school building in Besencens as the home of the Atelier-jeux but does not say whether the activity itself is indoors.",
+          "source": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/",
+          "checked": "2026-10-31"
+        },
+        "warnings": [
+          "Price, hours, places, language and the possibility of gradual settling-in are not published."
+        ]
+      },
+      "addressPrecision": "area"
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The commune of Saint-Martin confirms an Atelier-jeux in the old school of Besencens for children from two years old until school age.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        },
+        {
+          "field": "Age and adult participation",
+          "kind": "official",
+          "text": "The commune page lists the Atelier-jeux in the former school of Besencens for children from 2 years until kindergarten entry. It gives no rule on whether an adult may or must stay with the child.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        },
+        {
+          "field": "Location",
+          "kind": "official",
+          "text": "The commune page places the Atelier-jeux in the former school building in Besencens. It names no visitor entrance and does not say whether the activity takes place indoors.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        },
+        {
+          "field": "Age and location",
+          "kind": "official",
+          "text": "The commune page, re-read on 2026-11-07, says the Atelier-jeux is housed in the former school building in Besencens and accepts children from 2 years until they start kindergarten. It publishes no opening days, hours, price, session language or booking rule for this offer.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        },
+        {
+          "field": "Age and location",
+          "kind": "official",
+          "text": "The commune page, re-read on 2026-11-21, lists the Atelier-jeux in the former school building in Besencens and says it takes children from 2 years until they start kindergarten.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        },
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The commune page, re-read on 2026-11-30, still lists the Atelier-jeux in the former school building in Besencens for children from 2 years until they start kindergarten. A road-closure notice on the same page concerns the cantonal road between Saint-Martin and Fiaugères and does not mention the Atelier-jeux. The page still publishes no opening days, hours, price, session language or booking rule for this offer.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        }
+      ],
+      "remaining": [
+        "Price, hours, places, language and the possibility of gradual settling-in are not published.",
+        "May an adult stay with the child, and is there a settling-in period?",
+        "Is the activity held indoors?",
+        "Is advance registration required, and is the playgroup open this season?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "saint-martin-besencens-atelier",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The commune page, re-read on 2026-11-30, still lists the Atelier-jeux in the former school building in Besencens for children from 2 years until they start kindergarten. A road-closure notice on the same page concerns the cantonal road between Saint-Martin and Fiaugères and does not mention the Atelier-jeux. The page still publishes no opening days, hours, price, session language or booking rule for this offer.",
+          "url": "https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "dcc1f622-5a1b-412b-9df1-1f18eed1058f",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "sellenhof-group",
+      "name": "Sellenhof · group riding lessons",
+      "category": "horses",
+      "town": "Plaffeien",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Weekly, Mon–Fri; exact lesson times are not published. Autumn 2026 season: 1 September to 20 December.",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "events": [],
+      "address": "Address to be confirmed",
+      "price": "CHF 560 / 14 lessons",
+      "priceKind": "course",
+      "amount": 560,
+      "contacts": [
+        {
+          "name": "Sellenhof",
+          "phone": "(+41) 026 419 33 33",
+          "email": "info@sellenhof.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sellenhof.ch/Reitangebote",
+          "label": "Official source"
+        },
+        {
+          "url": "https://sellenhof.ch/de/Reservationen",
+          "label": "Address"
+        }
+      ],
+      "notes": [
+        "Sellenhof: regular groups of 2–3 students, Monday to Friday, not only on Wednesdays. Participation requires registration per quarter. The open Wednesday children's afternoon is a separate offer that needs no registration.",
+        "CHF 40 per lesson, calculated from the course price; booking a single lesson at this price is not stated as an option.",
+        "Minimum age, lesson length, language and parent presence are not published. Admission of young children is not confirmed.",
+        "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas); a separate spring subscription (March–June) also costs CHF 560 for 14 lessons. No lessons during the Easter holidays, Ascension week or autumn holidays of canton Fribourg, nor in January–February and July–August."
+      ],
+      "checked": "2026-11-07",
+      "scheduleValidThrough": "2026-12-20",
+      "research": {
+        "date": "2026-11-07",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Payment",
+            "kind": "official",
+            "text": "The course is paid in full in the week it starts; absences at the student's initiative are not refunded. This is a booking for a course of 14 lessons, not drop-in attendance at CHF 40. The website does not specify age or parent presence.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas; autumn 2026 lessons run 1 September to 20 December). A separate spring subscription (March–June) also costs CHF 560 for 14 lessons. Registration is per quarter.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "Group lessons restart on 1 September and run to 20 December in the autumn 2026 season. Participation requires registration per quarter, and the autumn subscription of 14 lessons costs CHF 560.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "No group riding lessons are given during the winter pause (January–February) or in summer (July–August).",
+            "url": "https://sellenhof.ch/Reitangebote"
+          }
+        ],
+        "remaining": [
+          "Age, lesson length, the specific instructor and whether an adult may take part together with the child.",
+          "Are lessons cancelled by the farm refunded or made up? The terms only say that lessons the student does not attend are not refunded.",
+          "What are the exact lesson times and the length of one group lesson?",
+          "What is the visitor address for the group lessons, and in which language are they taught?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Registration per quarter via the contact form; the open Wednesday afternoon needs no registration",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "commitment": {
+          "value": true,
+          "text": "CHF 560 for the 14-lesson subscription, paid in full in the week it starts; lessons the student does not attend are not refunded",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "groupSize": {
+          "value": 3,
+          "text": "2–3 students per group; does not apply to the open Wednesday session",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "Missed lessons are not refunded (terms item 4).",
+          "text": "The subscription is paid as one total in the week it starts; lessons the student does not attend are not refunded.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2026-10-27",
+      "addressPrecision": "area",
+      "parentDetails": "Conditions for adult participation not published",
+      "intro": "Riding lessons in small groups, taught on the ground and in the saddle, so each rider progresses at their own level."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Payment",
+          "kind": "official",
+          "text": "The course is paid in full in the week it starts; absences at the student's initiative are not refunded. This is a booking for a course of 14 lessons, not drop-in attendance at CHF 40. The website does not specify age or parent presence.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas; autumn 2026 lessons run 1 September to 20 December). A separate spring subscription (March–June) also costs CHF 560 for 14 lessons. Registration is per quarter.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "Group lessons restart on 1 September and run to 20 December in the autumn 2026 season. Participation requires registration per quarter, and the autumn subscription of 14 lessons costs CHF 560.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The autumn 2026 notice says group lessons restart on 1 September and the winter pause begins on 20 December and lasts until the end of February 2027, with no riding lessons during that time. The terms also list no lessons in July and August.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Age, lesson length, the specific instructor and whether an adult may take part together with the child.",
+        "Are lessons cancelled by the farm refunded or made up? The terms only say that lessons the student does not attend are not refunded.",
+        "What are the exact lesson times and the length of one group lesson?",
+        "What is the visitor address for the group lessons, and in which language are they taught?",
+        "Is the one-time trial lesson (CHF 60) or a single lesson (CHF 80) available for group lessons?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "checked": "2026-11-30",
+        "contacts": [
+          {
+            "name": "Sellenhof",
+            "phone": "026 419 33 33",
+            "email": "info@sellenhof.ch"
+          }
+        ],
+        "notes": [
+          "Sellenhof: regular groups of 2–3 students, Monday to Friday, not only on Wednesdays. Participation requires registration per quarter. The open Wednesday children's afternoon is a separate offer that needs no registration.",
+          "CHF 40 per lesson, calculated from the course price; booking a single lesson at this price is not stated as an option.",
+          "Minimum age, lesson length, language and parent presence are not published. Admission of young children is not confirmed.",
+          "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas); a separate spring subscription (March to June) also costs CHF 560 for 14 lessons. No lessons during the Easter holidays, Ascension week or autumn holidays of canton Fribourg, during the winter pause (from 20 December until the end of February 2027) or in July and August."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "sellenhof-group",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The autumn 2026 notice says group lessons restart on 1 September and the winter pause begins on 20 December and lasts until the end of February 2027, with no riding lessons during that time. The terms also list no lessons in July and August.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Is the one-time trial lesson (CHF 60) or a single lesson (CHF 80) available for group lessons?"
+      ]
+    }
+  },
+  {
+    "jobId": "3164943f-f8fb-4873-872f-41d52684322e",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "sellenhof-group",
+      "name": "Sellenhof · group riding lessons",
+      "category": "horses",
+      "town": "Plaffeien",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Weekly, Mon–Fri; exact lesson times are not published. Autumn 2026 season: 1 September to 20 December.",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "events": [],
+      "address": "Address to be confirmed",
+      "price": "CHF 560 / 14 lessons",
+      "priceKind": "course",
+      "amount": 560,
+      "contacts": [
+        {
+          "name": "Sellenhof",
+          "phone": "026 419 33 33",
+          "email": "info@sellenhof.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sellenhof.ch/Reitangebote",
+          "label": "Official source"
+        },
+        {
+          "url": "https://sellenhof.ch/de/Reservationen",
+          "label": "Address"
+        }
+      ],
+      "notes": [
+        "Sellenhof: regular groups of 2–3 students, Monday to Friday, not only on Wednesdays. Participation requires registration per quarter. The open Wednesday children's afternoon is a separate offer that needs no registration.",
+        "CHF 40 per lesson, calculated from the course price; booking a single lesson at this price is not stated as an option.",
+        "Minimum age, lesson length, language and parent presence are not published. Admission of young children is not confirmed.",
+        "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas); a separate spring subscription (March to June) also costs CHF 560 for 14 lessons. No lessons during the Easter holidays, Ascension week or autumn holidays of canton Fribourg, during the winter pause (from 20 December until the end of February 2027) or in July and August."
+      ],
+      "checked": "2026-11-30",
+      "scheduleValidThrough": "2026-12-20",
+      "research": {
+        "date": "2026-11-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Payment",
+            "kind": "official",
+            "text": "The course is paid in full in the week it starts; absences at the student's initiative are not refunded. This is a booking for a course of 14 lessons, not drop-in attendance at CHF 40. The website does not specify age or parent presence.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas; autumn 2026 lessons run 1 September to 20 December). A separate spring subscription (March–June) also costs CHF 560 for 14 lessons. Registration is per quarter.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "Group lessons restart on 1 September and run to 20 December in the autumn 2026 season. Participation requires registration per quarter, and the autumn subscription of 14 lessons costs CHF 560.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The autumn 2026 notice says group lessons restart on 1 September and the winter pause begins on 20 December and lasts until the end of February 2027, with no riding lessons during that time. The terms also list no lessons in July and August.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          }
+        ],
+        "remaining": [
+          "Age, lesson length, the specific instructor and whether an adult may take part together with the child.",
+          "Are lessons cancelled by the farm refunded or made up? The terms only say that lessons the student does not attend are not refunded.",
+          "What are the exact lesson times and the length of one group lesson?",
+          "What is the visitor address for the group lessons, and in which language are they taught?",
+          "Is the one-time trial lesson (CHF 60) or a single lesson (CHF 80) available for group lessons?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Registration per quarter via the contact form; the open Wednesday afternoon needs no registration",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "commitment": {
+          "value": true,
+          "text": "CHF 560 for the 14-lesson subscription, paid in full in the week it starts; lessons the student does not attend are not refunded",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "groupSize": {
+          "value": 3,
+          "text": "2–3 students per group; does not apply to the open Wednesday session",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "Missed lessons are not refunded (terms item 4).",
+          "text": "The subscription is paid as one total in the week it starts; lessons the student does not attend are not refunded.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-07"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2026-10-27",
+      "addressPrecision": "area",
+      "parentDetails": "Conditions for adult participation not published",
+      "intro": "Riding lessons in small groups, taught on the ground and in the saddle, so each rider progresses at their own level."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Payment",
+          "kind": "official",
+          "text": "The course is paid in full in the week it starts; absences at the student's initiative are not refunded. This is a booking for a course of 14 lessons, not drop-in attendance at CHF 40. The website does not specify age or parent presence.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The CHF 560 course of 14 lessons is the autumn subscription (September to Christmas; autumn 2026 lessons run 1 September to 20 December). A separate spring subscription (March–June) also costs CHF 560 for 14 lessons. Registration is per quarter.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "Group lessons restart on 1 September and run to 20 December in the autumn 2026 season. Participation requires registration per quarter, and the autumn subscription of 14 lessons costs CHF 560.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The autumn 2026 notice says group lessons restart on 1 September and the winter pause begins on 20 December and lasts until the end of February 2027, with no riding lessons during that time. The terms also list no lessons in July and August.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The 2026 winter pause starts on 20 December and runs to the end of February 2027, with no riding lessons in that time. The autumn subscription of 14 group lessons costs CHF 560.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Age, lesson length, the specific instructor and whether an adult may take part together with the child.",
+        "Are lessons cancelled by the farm refunded or made up? The terms only say that lessons the student does not attend are not refunded.",
+        "What are the exact lesson times and the length of one group lesson?",
+        "What is the visitor address for the group lessons, and in which language are they taught?",
+        "Is the one-time trial lesson (CHF 60) or a single lesson (CHF 80) available for group lessons?",
+        "Age, lesson length, the specific instructor and whether a parent may stay and watch a group lesson are not published.",
+        "What are the exact lesson times and the visitor address for the group lessons, and in which language are they taught?",
+        "Is the one-time trial lesson (CHF 60) available for group lessons?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "checked": "2026-11-30",
+        "reviewAfter": "2027-03-01",
+        "parentDetails": "Adults may take part in the riding lessons only with their own horse."
+      },
+      "practicalPatch": {
+        "booking": {
+          "value": true,
+          "text": "Registration per quarter via the contact form",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-30"
+        },
+        "commitment": {
+          "value": true,
+          "text": "The subscription is paid in full as one total in the week it starts",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-30"
+        },
+        "groupSize": {
+          "value": 3,
+          "text": "2–3 students per group",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-30"
+        },
+        "costNote": {
+          "value": "Missed riding lessons are not refunded.",
+          "text": "The subscription is paid as one total in the week it starts; lessons the student does not attend are not refunded.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "sellenhof-group",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The 2026 winter pause starts on 20 December and runs to the end of February 2027, with no riding lessons in that time. The autumn subscription of 14 group lessons costs CHF 560.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Age, lesson length, the specific instructor and whether a parent may stay and watch a group lesson are not published.",
+        "What are the exact lesson times and the visitor address for the group lessons, and in which language are they taught?",
+        "Is the one-time trial lesson (CHF 60) available for group lessons?"
+      ]
+    }
+  },
+  {
+    "jobId": "3f756a9f-b919-49c5-bcee-69698ebca2b8",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "sellenhof-wednesday",
+      "name": "Sellenhof · open children's Wednesday",
+      "category": "horses",
+      "town": "Plaffeien",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Wednesday 14:00–17:00 · autumn 01.09–20.12.2026",
+      "days": [
+        3
+      ],
+      "events": [],
+      "address": "Sellenhof, Seeliweg 21, 1716 Plaffeien",
+      "price": "CHF 45 / visit; snack included",
+      "priceKind": "visit",
+      "amount": 45,
+      "contacts": [
+        {
+          "name": "Sellenhof",
+          "phone": "026 419 33 33",
+          "email": "info@sellenhof.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sellenhof.ch/Reitangebote",
+          "label": "Official source"
+        },
+        {
+          "url": "https://sellenhof.ch/team",
+          "label": "Team"
+        },
+        {
+          "url": "https://sellenhof.ch/de/Reservationen",
+          "label": "Address and parking"
+        }
+      ],
+      "notes": [
+        "Sellenhof: horse care, games and accompanied riding. Wednesday is open without prior registration.",
+        "The minimum age and whether a parent may stay for the whole session are not published. Admission of young children must be agreed in advance.",
+        "5 visits CHF 200; 10 visits CHF 380. Check whether it runs during school holidays.",
+        "Regular lessons take place on other weekdays; there are also birthdays and organised visits. A group for toddlers is not confirmed."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2026-12-20",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Team",
+            "kind": "official",
+            "text": "According to the Sellenhof team biographies, one team member is a primary school teacher with a master’s degree in special needs education (Heilpädagogik) and a Swiss vocational certificate in horse care (Pferdefachfrau EFZ); another holds the same certificate (Pferdefachmann EFZ) and completed training in 2022. It is not stated who leads the Wednesday session. These qualifications are described by the farm itself and have not been independently verified.",
+            "url": "https://sellenhof.ch/team"
+          },
+          {
+            "field": "Address and parking",
+            "kind": "official",
+            "text": "The farm's booking form gives the address Seeliweg 21, 1716 Plaffeien. The exact entrance and parking should be agreed when booking.",
+            "url": "https://sellenhof.ch/de/Reservationen"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The farm's riding page says the children's riding afternoon runs again from 1 September to 20 December 2026, on Wednesdays from 14:00 to 17:00.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          }
+        ],
+        "remaining": [
+          "Admission of young children, whether an adult may stay nearby, the specific leader, equipment and language. An open Wednesday does not equal a confirmed format for young children.",
+          "Minimum age, and whether a parent may stay nearby during the Wednesday afternoon, are not published. Families should ask the farm before bringing young children.",
+          "Does the Wednesday afternoon also pause during the Fribourg autumn holidays? The farm states the holiday pause only for riding lessons.",
+          "Which language is used, and is there a visitor toilet, changing table or parking? None of these is stated for this afternoon."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "On Wednesdays you can take part without registration; check the age and whether a parent may be present",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": false,
+          "text": "CHF 45 per visit; a multi-visit pass is optional, snack included",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-09-27"
+        },
+        "costNote": {
+          "value": "Passes are optional: 5 visits CHF 200, 10 visits CHF 380. A healthy snack (Zvieri) is included in the CHF 45 visit price.",
+          "text": "Passes are optional: 5 visits CHF 200, 10 visits CHF 380. A healthy snack (Zvieri) is included in the CHF 45 visit price.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-10-31"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2026-10-27",
+      "intro": "A Wednesday afternoon open to children with little horse experience: the children help with grooming and ride safe, led horses.",
+      "geo": {
+        "label": "Seeliweg 21 1716 Plaffeien",
+        "lat": 46.743980407714844,
+        "lon": 7.289436340332031,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Sellenhof+Seeliweg+21+1716+Plaffeien&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Team",
+          "kind": "official",
+          "text": "According to the Sellenhof team biographies, one team member is a primary school teacher with a master’s degree in special needs education (Heilpädagogik) and a Swiss vocational certificate in horse care (Pferdefachfrau EFZ); another holds the same certificate (Pferdefachmann EFZ) and completed training in 2022. It is not stated who leads the Wednesday session. These qualifications are described by the farm itself and have not been independently verified.",
+          "url": "https://sellenhof.ch/team"
+        },
+        {
+          "field": "Address and parking",
+          "kind": "official",
+          "text": "The farm's booking form gives the address Seeliweg 21, 1716 Plaffeien. The exact entrance and parking should be agreed when booking.",
+          "url": "https://sellenhof.ch/de/Reservationen"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The farm says the last children's riding afternoon of the year is on 9 December, with 16 December as the fallback date in very bad weather. The winter break starts on 20 December and lasts until the end of February 2027, with no children's riding afternoon in that period.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Practical",
+          "kind": "official",
+          "text": "The open children's riding afternoon runs on Wednesdays from 14:00 to 17:00 and is described as open to join at any time without registration.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Admission of young children, whether an adult may stay nearby, the specific leader, equipment and language. An open Wednesday does not equal a confirmed format for young children.",
+        "Minimum age, and whether a parent may stay nearby during the Wednesday afternoon, are not published. Families should ask the farm before bringing young children.",
+        "Does the Wednesday afternoon also pause during the Fribourg autumn holidays? The farm states the holiday pause only for riding lessons.",
+        "Which language is used, and is there a visitor toilet, changing table or parking? None of these is stated for this afternoon.",
+        "Is there a minimum or maximum age for the Wednesday afternoon, and may a parent stay nearby? Families should ask the farm before bringing young children.",
+        "Where do families meet for the last afternoon on 9 December, which the farm describes as held in the forest, and at what time?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "scheduleValidThrough": "2026-12-09",
+        "schedule": "Wednesday 14:00–17:00 · last afternoon 9 December 2026 (16 December if the weather is very bad) · winter break from 20 December 2026 to the end of February 2027"
+      },
+      "practicalPatch": {
+        "duration": {
+          "value": 180,
+          "text": "3 hours (Wednesday 14:00–17:00)",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "sellenhof-wednesday",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The farm says the last children's riding afternoon of the year is on 9 December, with 16 December as the fallback date in very bad weather. The winter break starts on 20 December and lasts until the end of February 2027, with no children's riding afternoon in that period.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Practical",
+          "kind": "official",
+          "text": "The open children's riding afternoon runs on Wednesdays from 14:00 to 17:00 and is described as open to join at any time without registration.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Is there a minimum or maximum age for the Wednesday afternoon, and may a parent stay nearby? Families should ask the farm before bringing young children.",
+        "Where do families meet for the last afternoon on 9 December, which the farm describes as held in the forest, and at what time?",
+        "Does the Wednesday afternoon also pause during the Fribourg autumn holidays? The farm states the holiday pause only for riding lessons.",
+        "Which language is used, and is there a visitor toilet, changing table or parking? None of these is stated for this afternoon."
+      ]
+    }
+  },
+  {
+    "jobId": "b455932e-e0ab-4c9d-97cf-c1dc843dbfaf",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "active",
+      "min": 0,
+      "max": null,
+      "age": "Children's rate for ages 0–16",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Mon 10:00–15:00; Tue 13:00–15:00; Wed 10:00–18:00; Thu 13:00–19:00; Fri 10:00–18:00; Sat 09:00–12:00; closed Sunday. School-holiday hours differ: see the library's annual calendar.",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "events": [],
+      "address": "Route d'Arruffens 17, 1680 Romont",
+      "price": "Child's annual card: free for residents of Glâne, otherwise CHF 15 / year; adult card CHF 30 or CHF 50, ask which applies",
+      "priceKind": "year",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Bibliothèque de la Glâne",
+          "phone": "026 651 91 79",
+          "email": "info@biblio-glane.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bibliotheque-glane.ch/fr/infos-pratiques",
+          "label": "Current hours, address, directions and rates"
+        }
+      ],
+      "notes": [
+        "School-holiday hours differ from the standard timetable. Special hours and unplanned changes are announced separately.",
+        "The campus of the CO secondary school is a pedestrian zone. Parking: Bicubic car park; bus 479 to Arruffens.",
+        "The rate applies to borrowing books for a year, not to entry to the premises. Ask about the conditions for a visit without a card."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "library-glane-romont",
+      "region": "glane",
+      "name": "Bibliothèque de la Glâne · children's books",
+      "category": "books",
+      "town": "Romont",
+      "parentDetails": "The child visits the library with an adult.",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Standard timetable",
+            "kind": "official",
+            "text": "The library publishes a standard timetable: Mon 10:00–15:00, Tue 13:00–15:00, Wed 10:00–18:00, Thu 13:00–19:00, Fri 10:00–18:00, Sat 09:00–12:00, closed Sunday. School-holiday hours are given in a downloadable 2026 annual calendar, and special hours or unplanned changes are announced separately.",
+            "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+          },
+          {
+            "field": "Occasional reader rate",
+            "kind": "official",
+            "text": "The library lists an occasional-reader rate of CHF 3 per borrowed book. The page does not say whether a visit without borrowing needs a card.",
+            "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+          }
+        ],
+        "remaining": [
+          "What are the conditions for a visit without a library card?",
+          "Can an adult stay with a child in the children's books area, and are there any conditions?",
+          "What are the library's opening hours during the autumn school holidays?"
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": true,
+          "text": "Indoor library",
+          "source": "https://bibliotheque-glane.ch/fr/infos-pratiques",
+          "checked": "2026-09-28"
+        },
+        "parking": {
+          "value": true,
+          "text": "Bicubic car park, pedestrian campus",
+          "source": "https://bibliotheque-glane.ch/fr/infos-pratiques",
+          "checked": "2026-09-28"
+        },
+        "warnings": [
+          "School-holiday hours differ from the standard timetable; check the library's annual calendar and announcements for special hours and unplanned changes"
+        ],
+        "gallery": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+      },
+      "intro": "A joint visit for children's books; a card is needed for borrowing."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Standard timetable",
+          "kind": "official",
+          "text": "The library publishes a standard timetable: Mon 10:00–15:00, Tue 13:00–15:00, Wed 10:00–18:00, Thu 13:00–19:00, Fri 10:00–18:00, Sat 09:00–12:00, closed Sunday. School-holiday hours are given in a downloadable 2026 annual calendar, and special hours or unplanned changes are announced separately.",
+          "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+        },
+        {
+          "field": "Occasional reader rate",
+          "kind": "official",
+          "text": "The library lists an occasional-reader rate of CHF 3 per borrowed book. The page does not say whether a visit without borrowing needs a card.",
+          "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+        },
+        {
+          "field": "Children's membership tariff",
+          "kind": "official",
+          "text": "The library's children's membership (0 to 16 years) is free for subscribers from the Glâne region and CHF 15 for external subscribers. The page states that the memberships are valid for one year. It does not say whether a membership is needed just to visit without borrowing.",
+          "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+        }
+      ],
+      "remaining": [
+        "What are the conditions for a visit without a library card?",
+        "Can an adult stay with a child in the children's books area, and are there any conditions?",
+        "What are the library's opening hours during the autumn school holidays?",
+        "Is there a minimum or maximum age for visiting the children's books area?",
+        "Is the children's books area indoors, and are there a toilet, changing table or stroller-accessible entrance for visitors?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "min": null
+      },
+      "practicalPatch": {
+        "costNote": {
+          "value": "Occasional reader rate: CHF 3.- per borrowed book, for both Glâne and external subscribers. Annual membership tariffs are listed separately.",
+          "text": "Occasional reader rate: CHF 3.- per borrowed book, for both Glâne and external subscribers. Annual membership tariffs are listed separately. The page does not say whether a visit without borrowing is charged.",
+          "source": "https://bibliotheque-glane.ch/fr/infos-pratiques",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "library-glane-romont",
+      "findings": [
+        {
+          "field": "Children's membership tariff",
+          "kind": "official",
+          "text": "The library's children's membership (0 to 16 years) is free for subscribers from the Glâne region and CHF 15 for external subscribers. The page states that the memberships are valid for one year. It does not say whether a membership is needed just to visit without borrowing.",
+          "url": "https://bibliotheque-glane.ch/fr/infos-pratiques"
+        }
+      ],
+      "remaining": [
+        "What are the conditions for a visit without a library card?",
+        "Can an adult stay with a child in the children's books area, and are there any conditions?",
+        "What are the library's opening hours during the autumn school holidays?",
+        "Is there a minimum or maximum age for visiting the children's books area?",
+        "Is the children's books area indoors, and are there a toilet, changing table or stroller-accessible entrance for visitors?"
+      ]
+    }
+  },
+  {
+    "jobId": "37c95ced-90f3-41b2-af66-d4b5d6b3f8f2",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "sellenhof-private",
+      "name": "Sellenhof · individual introduction and lesson",
+      "category": "horses",
+      "town": "Plaffeien",
+      "route": "local",
+      "format": "individual",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "By appointment (Termin nach Vereinbarung); no fixed weekly hours are published for individual lessons.",
+      "days": [],
+      "events": [],
+      "address": "Address to be confirmed",
+      "price": "CHF 80.- per individual lesson (Einzellektion), arranged by appointment",
+      "priceKind": "visit",
+      "amount": 80,
+      "contacts": [
+        {
+          "name": "",
+          "phone": "(+41) 026 419 33 33",
+          "email": "info@sellenhof.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sellenhof.ch/Reitangebote",
+          "label": "Official source"
+        },
+        {
+          "url": "https://sellenhof.ch/team",
+          "label": "Instructor"
+        },
+        {
+          "url": "https://sellenhof.ch/de/Reservationen",
+          "label": "Address"
+        }
+      ],
+      "notes": [
+        "Riding lessons do not take place during the winter break (January–February) or in summer (July–August)."
+      ],
+      "checked": "2026-11-21",
+      "research": {
+        "date": "2026-11-21",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Instructor",
+            "kind": "official",
+            "text": "To request an individual introduction, ask the farm about a lesson with one of its instructors. The farm states that one instructor has pedagogical training and is a Pferdefachfrau EFZ (Swiss vocational certificate in horse care). This does not mean that she is available or that she takes young children.",
+            "url": "https://sellenhof.ch/team"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The farm's booking form gives the address Seeliweg 21, 1716 Plaffeien.",
+            "url": "https://sellenhof.ch/de/Reservationen"
+          },
+          {
+            "field": "Individual lesson",
+            "kind": "official",
+            "text": "The official riding page lists an individual lesson at CHF 80 by appointment and a one-time trial lesson at CHF 60. Adults ride only with their own horse. Registration is through the contact form.",
+            "url": "https://sellenhof.ch/Reitangebote"
+          }
+        ],
+        "remaining": [
+          "Length of the trial lesson, admission of young children, the role of the parent and the language. The farm also has a separate therapeutic-pedagogical offer; the price of the regular individual lesson does not automatically apply to it.",
+          "Which age do families need to be to book an individual lesson or the trial lesson?",
+          "May a parent stay with the child during the lesson, and in which language is it taught?",
+          "How long is an individual lesson, and where exactly do families go for it?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Register through the contact form.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-21"
+        },
+        "trial": {
+          "value": true,
+          "text": "One-time paid trial lesson, CHF 60.-.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-21"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Individual lesson billed per lesson at CHF 80.-; no block or subscription is stated for it.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-21"
+        },
+        "costNote": {
+          "value": "Individual lesson billed per lesson at CHF 80.-; no all-in family price is stated.",
+          "text": "Individual lesson billed per lesson at CHF 80.-; no all-in family price is stated. The one-time trial lesson is CHF 60.-.",
+          "source": "https://sellenhof.ch/Reitangebote",
+          "checked": "2026-11-21"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2026-12-21",
+      "parentDetails": "Adults take part in riding only with their own horse; the page does not say whether a parent may stay with a child during a lesson.",
+      "addressPrecision": "area",
+      "intro": "Riding instruction combines ground work with work in the saddle."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Instructor",
+          "kind": "official",
+          "text": "To request an individual introduction, ask the farm about a lesson with one of its instructors. The farm states that one instructor has pedagogical training and is a Pferdefachfrau EFZ (Swiss vocational certificate in horse care). This does not mean that she is available or that she takes young children.",
+          "url": "https://sellenhof.ch/team"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The farm's booking form gives the address Seeliweg 21, 1716 Plaffeien.",
+          "url": "https://sellenhof.ch/de/Reservationen"
+        },
+        {
+          "field": "Individual lesson",
+          "kind": "official",
+          "text": "The official riding page lists an individual lesson at CHF 80 by appointment and a one-time trial lesson at CHF 60. Adults ride only with their own horse. Registration is through the contact form.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        },
+        {
+          "field": "Winter break",
+          "kind": "official",
+          "text": "The farm's riding page announces a winter break from 20 December 2026 to the end of February 2027, with no riding lessons in that period. Individual lessons are still listed by appointment, CHF 80 each. The page does not say separately whether individual lessons are included in the break, so families should ask when booking.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Length of the trial lesson, admission of young children, the role of the parent and the language. The farm also has a separate therapeutic-pedagogical offer; the price of the regular individual lesson does not automatically apply to it.",
+        "Which age do families need to be to book an individual lesson or the trial lesson?",
+        "May a parent stay with the child during the lesson, and in which language is it taught?",
+        "How long is an individual lesson, and where exactly do families go for it?",
+        "Does the winter break from 20 December also apply to individual lessons and the trial lesson?",
+        "Does the summer break (July–August) mentioned on the riding page apply to individual lessons?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "notes": [
+          "Riding break published from 20 December 2026 to the end of February 2027; the page states that no riding lessons take place in that period.",
+          "The riding page also states that no riding lessons take place in summer (July–August)."
+        ],
+        "contacts": [
+          {
+            "name": "Sellenhof",
+            "phone": "(+41) 026 419 33 33",
+            "email": "info@sellenhof.ch"
+          }
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "sellenhof-private",
+      "findings": [
+        {
+          "field": "Winter break",
+          "kind": "official",
+          "text": "The farm's riding page announces a winter break from 20 December 2026 to the end of February 2027, with no riding lessons in that period. Individual lessons are still listed by appointment, CHF 80 each. The page does not say separately whether individual lessons are included in the break, so families should ask when booking.",
+          "url": "https://sellenhof.ch/Reitangebote"
+        }
+      ],
+      "remaining": [
+        "Does the winter break from 20 December also apply to individual lessons and the trial lesson?",
+        "Does the summer break (July–August) mentioned on the riding page apply to individual lessons?"
+      ]
+    }
+  },
+  {
+    "jobId": "1761ee84-8e9d-4b70-823a-021478588ad6",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "memo-library",
+      "name": "MEMO · library",
+      "category": "books",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "self",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Family visit",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Tue, Thu, Fri 14:00–18:00 · Wed 10:00–18:00 · Sat 10:00–16:00. Closed 16–21.11.2026, 08.12 and 24.12.2026–05.01.2027",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "events": [],
+      "address": "Rue de l’Hôpital 2, 1700 Fribourg",
+      "price": "Visiting is free; borrowing to take home: children's membership CHF 10 / year, adult from another commune CHF 40 / year",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "MEMO",
+          "phone": "026 351 71 44",
+          "email": "memo@ville-fr.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ville-fribourg.ch/memo",
+          "label": "Official source"
+        }
+      ],
+      "notes": [
+        "Closed Monday 16 to Saturday 21 November 2026.",
+        "Closed for the year-end break from 24 December 2026 to 5 January 2027."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2026-12-23",
+      "research": {
+        "date": "2026-11-07",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "MEMO is closed 16–21 November 2026 inclusive.",
+            "url": "https://www.ville-fribourg.ch/memo"
+          },
+          {
+            "field": "With a toddler",
+            "kind": "official",
+            "text": "Services at MEMO are free even without a subscription card. A room is arranged for the youngest children, a cushion and a comfortable space are available for breastfeeding, and a changing table is in the first-floor toilets. Tea and coffee are pay-what-you-want, suggested CHF 1.",
+            "url": "https://www.ville-fribourg.ch/memo"
+          },
+          {
+            "field": "Borrowing",
+            "kind": "official",
+            "text": "Annual subscription for young people up to 16 is CHF 10; for adults who do not live in Fribourg it is CHF 40. Loans: up to 15 documents for 28 days, including up to 4 games and 2 Tonies. Games are returned directly to MEMO3, not through the return box at the entrance.",
+            "url": "https://www.ville-fribourg.ch/memo"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "MEMO is closed for the year-end break from 24 December 2026 to 5 January 2027.",
+            "url": "https://www.ville-fribourg.ch/memo"
+          }
+        ],
+        "remaining": [
+          "Pushchair access to the required area and to the changing table is to be checked. Visiting is free of charge, and staff do not supervise children.",
+          "What is MEMO3 and where in the building is it, for returning games? The official page names it but does not describe it."
+        ]
+      },
+      "practical": {
+        "indoor": {
+          "value": true,
+          "text": "Library with a play room for toddlers",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-09-27"
+        },
+        "changing": {
+          "value": true,
+          "text": "Changing table in the first-floor toilets",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-10-31"
+        },
+        "toilet": {
+          "value": true,
+          "text": "Toilets on the first floor",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-10-31"
+        },
+        "feeding": {
+          "value": true,
+          "text": "Breastfeeding area and a special cushion",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-09-27"
+        },
+        "playArea": {
+          "value": true,
+          "text": "Separately equipped room for the youngest children",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-09-27"
+        },
+        "costNote": {
+          "value": null,
+          "text": "Visiting and on-site services are free without a membership. Borrowing books and games to take home requires a membership. Coffee is available for a voluntary contribution.",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-09-27"
+        }
+      },
+      "region": "sarine",
+      "reviewAfter": "2026-12-26",
+      "intro": "MEMO is a bilingual cultural institution that combines a library and a toy library.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Rue de l'Hôpital 2 1700 Fribourg",
+        "lat": 46.805633544921875,
+        "lon": 7.154872894287109,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "With a toddler",
+          "kind": "official",
+          "text": "Services at MEMO are free even without a subscription card. A room is arranged for the youngest children, a cushion and a comfortable space are available for breastfeeding, and a changing table is in the first-floor toilets. Tea and coffee are pay-what-you-want, suggested CHF 1.",
+          "url": "https://www.ville-fribourg.ch/memo"
+        },
+        {
+          "field": "Borrowing",
+          "kind": "official",
+          "text": "Annual subscription for young people up to 16 is CHF 10; for adults who do not live in Fribourg it is CHF 40. Loans: up to 15 documents for 28 days, including up to 4 games and 2 Tonies. Games are returned directly to MEMO3, not through the return box at the entrance.",
+          "url": "https://www.ville-fribourg.ch/memo"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "MEMO is open Tuesday and Thursday–Friday 14:00–18:00, Wednesday 10:00–18:00 and Saturday 10:00–16:00, and closed Monday and Sunday. It is closed on 8 December 2026 and for the year-end break from 24 December 2026 to 4 January 2027.",
+          "url": "https://www.ville-fribourg.ch/memo"
+        }
+      ],
+      "remaining": [
+        "Pushchair access to the required area and to the changing table is to be checked. Visiting is free of charge, and staff do not supervise children.",
+        "What is MEMO3 and where in the building is it, for returning games? The official page names it but does not describe it."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "schedule": "Tue, Thu, Fri 14:00–18:00 · Wed 10:00–18:00 · Sat 10:00–16:00. Closed Mon and Sun. Closed 08.12.2026 and 24.12.2026–04.01.2027.",
+        "notes": [
+          "Closed for the year-end break from 24 December 2026 to 4 January 2027.",
+          "Closed on 8 December 2026."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "memo-library",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "MEMO is open Tuesday and Thursday–Friday 14:00–18:00, Wednesday 10:00–18:00 and Saturday 10:00–16:00, and closed Monday and Sunday. It is closed on 8 December 2026 and for the year-end break from 24 December 2026 to 4 January 2027.",
+          "url": "https://www.ville-fribourg.ch/memo"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "91cedc10-b3ea-4367-b567-a7f77865a43a",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "aef-centre",
+      "name": "Café AEF · Fribourg Centre",
+      "category": "play",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Every Thursday morning, 9:00–11:00, at Restaurant Coop (level 4), Fribourg Centre",
+      "days": [
+        4
+      ],
+      "events": [
+        {
+          "date": "2026-11-05",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-12",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-19",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-26",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-03",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-10",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à Fribourg Centre",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+        }
+      ],
+      "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Association pour l’Éducation Familiale",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/754/1790838000000",
+          "label": "AEF programme and published dates"
+        },
+        {
+          "url": "https://www.educationfamiliale.ch/fr/agenda",
+          "label": "AEF calendar"
+        },
+        {
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+          "label": "Additional check: Autumn series"
+        },
+        {
+          "url": "https://fribourg-centre.com/le-centre/services/",
+          "label": "Additional check: practical.playArea"
+        },
+        {
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/",
+          "label": "Additional check: schedule"
+        }
+      ],
+      "notes": [
+        "A meeting for adults and children together. The price, the age limit and the language of the individual leader are not stated. A French-language listing does not guarantee German.",
+        "Coop restaurant on the 4th floor.",
+        "Only the dates from the published AEF programme have been entered in the calendar."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-17",
+      "reviewAfter": "2026-10-09",
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The official AEF calendar currently lists seven upcoming Parent-Child Café sessions at Fribourg Centre, from 5 November to 17 December 2026, each 09:00–11:00 in the Coop restaurant (4th floor), Av. de la Gare 10, Fribourg. None is marked as cancelled.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "practical.playArea",
+            "kind": "official",
+            "text": "The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1.",
+            "url": "https://fribourg-centre.com/le-centre/services/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The Fribourg Centre page says the parent-child café takes place every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4. The organizer's calendar currently lists dated sessions from 5 November to 17 December 2026; earlier sessions have passed and nothing after 17 December is published.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The Fribourg Centre page describes the parent-child café as a weekly meeting every Thursday morning from 09:00 to 11:00, where the children play together while the adults talk and exchange information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "research.findings",
+            "kind": "official",
+            "text": "On 3 November 2026 the Fribourg Centre page for the parent-child café still describes a meeting in the Coop restaurant on level 4, with the children playing together while adults talk and exchange information, every Thursday morning from 09:00 to 11:00. The page links to the Education Familiale agenda. It gives no age range, price or registration information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 20 November 2026 the Fribourg Centre page still lists the parent-child café every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4 of Fribourg Centre. The page gives no end date or list of dated sessions.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          }
+        ],
+        "remaining": [
+          "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+          "What age is the meeting intended for?",
+          "How much does participation cost?",
+          "Is advance registration required?",
+          "In what language is the meeting held, and is German available?",
+          "Must an adult stay with the child throughout the meeting?",
+          "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
+          "Are there sessions after 17 December 2026?",
+          "Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?",
+          "Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "duration": {
+          "value": 120,
+          "text": "Each session runs 09:00–11:00 (about 2 hours).",
+          "source": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/",
+          "checked": "2026-10-31"
+        },
+        "parking": {
+          "value": true,
+          "text": "Paid public underground car park at Fribourg Centre (first hour CHF 1.50).",
+          "source": "https://fribourg-centre.com/le-centre/services/",
+          "checked": "2026-10-31"
+        },
+        "toilet": {
+          "value": true,
+          "text": "Visitor toilets are available on levels 2 and -1 of the centre.",
+          "source": "https://fribourg-centre.com/le-centre/services/",
+          "checked": "2026-10-31"
+        },
+        "playArea": {
+          "value": true,
+          "text": "A children's corner is in the Coop restaurant on level 4, where the café is held.",
+          "source": "https://fribourg-centre.com/le-centre/services/",
+          "checked": "2026-10-31"
+        }
+      },
+      "region": "sarine",
+      "addressPrecision": "exact",
+      "parentDetails": "Parent-child café: the adult attends together with the child, and the organiser describes practising education with the children together during the session. Whether the adult must stay for the whole session is not published.",
+      "intro": "While the children play together, adults hold discussions and exchange information at a weekly Thursday-morning café at Restaurant Coop, level 4 of Fribourg Centre."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "The official AEF calendar currently lists seven upcoming Parent-Child Café sessions at Fribourg Centre, from 5 November to 17 December 2026, each 09:00–11:00 in the Coop restaurant (4th floor), Av. de la Gare 10, Fribourg. None is marked as cancelled.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "practical.playArea",
+          "kind": "official",
+          "text": "The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1.",
+          "url": "https://fribourg-centre.com/le-centre/services/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The Fribourg Centre page says the parent-child café takes place every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4. The organizer's calendar currently lists dated sessions from 5 November to 17 December 2026; earlier sessions have passed and nothing after 17 December is published.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The Fribourg Centre page describes the parent-child café as a weekly meeting every Thursday morning from 09:00 to 11:00, where the children play together while the adults talk and exchange information.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        },
+        {
+          "field": "research.findings",
+          "kind": "official",
+          "text": "On 3 November 2026 the Fribourg Centre page for the parent-child café still describes a meeting in the Coop restaurant on level 4, with the children playing together while adults talk and exchange information, every Thursday morning from 09:00 to 11:00. The page links to the Education Familiale agenda. It gives no age range, price or registration information.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 20 November 2026 the Fribourg Centre page still lists the parent-child café every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4 of Fribourg Centre. The page gives no end date or list of dated sessions.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 30 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4 of Fribourg Centre, every Thursday morning from 09:00 to 11:00. The page gives no list of dated sessions.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        }
+      ],
+      "remaining": [
+        "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+        "What age is the meeting intended for?",
+        "How much does participation cost?",
+        "Is advance registration required?",
+        "In what language is the meeting held, and is German available?",
+        "Must an adult stay with the child throughout the meeting?",
+        "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
+        "Are there sessions after 17 December 2026?",
+        "Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?",
+        "Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "aef-centre",
+      "findings": [
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 30 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4 of Fribourg Centre, every Thursday morning from 09:00 to 11:00. The page gives no list of dated sessions.",
+          "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "b0df833d-340b-4339-b3a7-a3bb51b6f93c",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "verslimorgen-duedingen",
+      "name": "Verslimorgen · library Düdingen",
+      "category": "books",
+      "town": "Düdingen",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": 3,
+      "age": "Children up to 3 years, with an accompanying person",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Thursday 3 December 2026 (start and end time not published)",
+      "days": [
+        4
+      ],
+      "events": [
+        {
+          "date": "2026-12-03",
+          "start": "",
+          "end": "",
+          "title": "Verslimorgen",
+          "address": "Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen"
+        }
+      ],
+      "address": "Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Schul- und Gemeindebibliothek",
+          "phone": "026 493 18 48",
+          "email": "bibliothek-duedingen@sensemail.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nepourlire.ch/de/agenda?page=25",
+          "label": "Buchstart register: Düdingen"
+        },
+        {
+          "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "label": "Library listing: times and dates"
+        }
+      ],
+      "notes": [
+        "The child comes with an accompanying person. Whether the adult has to take part in the session is not stated.",
+        "The language of the session is not stated."
+      ],
+      "checked": "2026-09-27",
+      "reviewAfter": "2026-09-30",
+      "scheduleValidThrough": "2026-12-03",
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates and admission",
+            "kind": "official",
+            "text": "The Buchstart register currently lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free, for children up to 3 years with an accompanying person. The register gives no start or end time.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "On 20 November 2026 the Buchstart register lists only one date for the Düdingen Verslimorgen: Thursday 3 December 2026. No start or end time is published there, so earlier times and the 5 November session are not confirmed.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          }
+        ],
+        "remaining": [
+          "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "From what age can children attend?",
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "Which start and end times apply on 5 November and 3 December 2026?",
+          "Which start and end times apply on 3 December 2026?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "commitment": {
+          "value": false,
+          "text": "No course or subscription purchase; admission is free.",
+          "source": "https://www.nepourlire.ch/de/agenda?page=25",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "Admission is free (Eintritt frei) for the listed date.",
+          "text": "Admission is free (Eintritt frei) for the listed date.",
+          "source": "https://www.nepourlire.ch/de/agenda?page=25",
+          "checked": "2026-11-07"
+        }
+      },
+      "region": "sense",
+      "parentDetails": "Listed for children up to 3 years with an accompanying person. The listing does not say whether the adult joins in actively or only watches.",
+      "addressPrecision": "exact",
+      "intro": "A Bookstart session for children up to 3 years old, held with an accompanying adult at the Schul- und Gemeindebibliothek in Düdingen."
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Dates and admission",
+          "kind": "official",
+          "text": "The Buchstart register currently lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free, for children up to 3 years with an accompanying person. The register gives no start or end time.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "On 20 November 2026 the Buchstart register lists only one date for the Düdingen Verslimorgen: Thursday 3 December 2026. No start or end time is published there, so earlier times and the 5 November session are not confirmed.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Dates and admission",
+          "kind": "official",
+          "text": "On 30 November 2026 the Buchstart register still lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free. No start or end time is published in the register entry.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        }
+      ],
+      "remaining": [
+        "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+        "In what language is the session held?",
+        "Does the adult need to take part in the session?",
+        "From what age can children attend?",
+        "Is advance registration needed?",
+        "Is it possible to observe from the side first, without taking part?",
+        "Which start and end times apply on 3 December 2026?",
+        "Ask the library whether advance registration is needed."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "verslimorgen-duedingen",
+      "findings": [
+        {
+          "field": "Dates and admission",
+          "kind": "official",
+          "text": "On 30 November 2026 the Buchstart register still lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free. No start or end time is published in the register entry.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        }
+      ],
+      "remaining": [
+        "Ask the library whether advance registration is needed.",
+        "In what language is the session held?",
+        "Which start and end times apply on 3 December 2026?"
+      ]
+    }
+  },
+  {
+    "jobId": "a4caed6e-5e41-498d-aad2-20c76adb40b3",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "aef-schonberg",
+      "name": "Café AEF · Schönberg",
+      "category": "play",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age to be confirmed",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "09:00 to 11:00 on the listed session dates, 4 November to 16 December 2026",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2026-11-04",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-11",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-18",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-25",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-02",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-09",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+          "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland"
+        }
+      ],
+      "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Association pour l’Éducation Familiale",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/758/1790751600000",
+          "label": "AEF programme and published dates"
+        },
+        {
+          "url": "https://www.educationfamiliale.ch/fr/agenda",
+          "label": "AEF calendar"
+        },
+        {
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+          "label": "Additional check: Autumn series"
+        }
+      ],
+      "notes": [
+        "Adults and children attend together. The price, the age limit and the language of the individual leader are not stated. A French-language card does not guarantee German.",
+        "A place in the group has not been checked.",
+        "Only the dates from the published AEF programme have been entered in the calendar."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-16",
+      "reviewAfter": "2026-10-09",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Adult participation",
+            "kind": "official",
+            "text": "The session includes joint participation of adults and children.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Autumn series",
+            "kind": "official",
+            "text": "The official AEF calendar lists the parent-child café at the Schönberg community centre multipurpose room (Route Mon-Repos 9, Fribourg), 09:00–11:00, on individually listed dates from 4 November to 16 December 2026.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Information flyer",
+            "kind": "official",
+            "text": "Each calendar entry for this café refers to an information flyer published by the organisation.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "The price, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint session, not childcare without a parent.",
+          "What age is the session intended for?",
+          "How much does it cost to take part?",
+          "Is advance registration required?",
+          "In what language is the session held?",
+          "Must an adult accompany each child?",
+          "Must an adult stay for the whole session, or may they leave?",
+          "Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed."
+        ]
+      },
+      "practical": {
+        "scenario": "event"
+      },
+      "region": "sarine",
+      "parentDetails": "Parent-child café: adults meet over coffee and a snack and practise education with the children present. The calendar does not say whether a parent must stay for the whole session or may leave.",
+      "addressPrecision": "exact",
+      "intro": "A café-and-snack get-together for adults to exchange on parenting topics, held at the Schönberg community centre in Fribourg.",
+      "geo": {
+        "label": "Route Mon-Repos 9 1700 Fribourg",
+        "lat": 46.8084831237793,
+        "lon": 7.1737518310546875,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rte+Mon-Repos+9+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Adult participation",
+          "kind": "official",
+          "text": "The session includes joint participation of adults and children.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Autumn series",
+          "kind": "official",
+          "text": "The official AEF calendar lists the parent-child café at the Schönberg community centre multipurpose room (Route Mon-Repos 9, Fribourg), 09:00–11:00, on individually listed dates from 4 November to 16 December 2026.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Information flyer",
+          "kind": "official",
+          "text": "Each calendar entry for this café refers to an information flyer published by the organisation.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Upcoming sessions",
+          "kind": "official",
+          "text": "The official AEF calendar still lists the parent-child café at the Schönberg community centre for Wednesday 2 December 2026 (09:00–11:00 local time) at Rte Mon-Repos 9, Fribourg.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        }
+      ],
+      "remaining": [
+        "The price, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint session, not childcare without a parent.",
+        "What age is the session intended for?",
+        "How much does it cost to take part?",
+        "Is advance registration required?",
+        "In what language is the session held?",
+        "Must an adult accompany each child?",
+        "Must an adult stay for the whole session, or may they leave?",
+        "Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "intro": "A parent–child café at the Schönberg community centre in Fribourg: a coffee and snack for exchanges between adults on education."
+      },
+      "practicalPatch": {},
+      "cardId": "aef-schonberg",
+      "findings": [
+        {
+          "field": "Upcoming sessions",
+          "kind": "official",
+          "text": "The official AEF calendar still lists the parent-child café at the Schönberg community centre for Wednesday 2 December 2026 (09:00–11:00 local time) at Rte Mon-Repos 9, Fribourg.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "faacbec5-961b-4538-ad58-d832a3e078b3",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "active",
+      "min": 0,
+      "max": 6,
+      "age": "0–6 years; the zone is reserved for this age range",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Venue opening hours: Mon–Fri 09:00–22:00, Sat–Sun 09:00–20:00 (2026). Until the end of October the mini area closes at 19:30.",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "events": [],
+      "address": "Rue de l'Etang 25, 1630 Bulle",
+      "price": "Entry ages 1–6: CHF 10.00. Under 1 year: CHF 5.00, but free if accompanied by an adult and a child over 1 year. Accompanying adult entry: CHF 5.00. Zone Mini annual subscription: CHF 249.00 for one child and one accompanying adult. KAPLA access is included in these prices.",
+      "priceKind": "visit",
+      "amount": 10,
+      "contacts": [
+        {
+          "name": "L'Entrepôt - Escalade & Loisirs",
+          "phone": "+41 (0)26 913 72 12",
+          "email": "info@lentrepot.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fribourg.ch/fr/la-gruyere/activites-interieures/lentrepot-bloc-trampo-bar-et-restaurant/",
+          "label": "Tourism page: mini area, address, opening hours"
+        },
+        {
+          "url": "https://lentrepot.ch/activites/zone-mini/",
+          "label": "Additional check: Price"
+        },
+        {
+          "url": "https://lentrepot.ch/infos-pratiques/",
+          "label": "Additional check: Hours"
+        }
+      ],
+      "notes": [
+        "Non-slip socks are required for children for safety; they can be bought on site for CHF 3.00.",
+        "Shoes are not allowed in the play area, even for adults. Food is not allowed in the play area.",
+        "Until the end of October the mini area closes at 19:30.",
+        "There are no time slots or time limit, but leaving the building counts as a final exit."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "entrepot-mini-bulle",
+      "region": "gruyere",
+      "name": "L’Entrepôt · mini area 0–6",
+      "category": "movement",
+      "town": "Bulle",
+      "parentDetails": "Children stay under the supervision of their accompanying adult. An accompanying adult entry (CHF 5.00) is listed. The page does not say whether the adult must take part in the play.",
+      "research": {
+        "date": "2026-11-24",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Mini area",
+            "kind": "official",
+            "text": "The regional tourism website describes a separate area for ages 0–6 with a trampoline, a play area and a ball pit.",
+            "url": "https://fribourg.ch/fr/la-gruyere/activites-interieures/lentrepot-bloc-trampo-bar-et-restaurant/"
+          },
+          {
+            "field": "Price",
+            "kind": "official",
+            "text": "Entry for ages 1–6 is CHF 10.00 and an accompanying adult pays CHF 5.00. Under-1 entry is CHF 5.00 but free when accompanied by an adult and a child over 1 year. An annual subscription costs CHF 249.00 for one child and one accompanying adult.",
+            "url": "https://lentrepot.ch/activites/zone-mini/"
+          },
+          {
+            "field": "Age and supervision",
+            "kind": "official",
+            "text": "The Zone Mini is reserved for ages 0–6 only, and children stay under the supervision of their accompanying adult.",
+            "url": "https://lentrepot.ch/activites/zone-mini/"
+          },
+          {
+            "field": "Hours",
+            "kind": "official",
+            "text": "The venue is open Mon–Fri 09:00–22:00 and Sat–Sun 09:00–20:00; until the end of October the Zone Mini closes at 19:30.",
+            "url": "https://lentrepot.ch/infos-pratiques/"
+          }
+        ],
+        "remaining": [
+          "Is advance booking required for the mini area?",
+          "Are there a baby changing table, a visitor toilet and a breastfeeding space near the mini area?",
+          "Is the entrance to the mini area stroller-accessible?",
+          "Are the mini area's hours after October the same as the venue's general hours?"
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": true,
+          "text": "Separate mini area in an indoor centre",
+          "source": "https://fribourg.ch/fr/la-gruyere/activites-interieures/lentrepot-bloc-trampo-bar-et-restaurant/",
+          "checked": "2026-09-28"
+        },
+        "playArea": {
+          "value": true,
+          "text": "Trampoline, play area and ball pit for ages 0–6",
+          "source": "https://fribourg.ch/fr/la-gruyere/activites-interieures/lentrepot-bloc-trampo-bar-et-restaurant/",
+          "checked": "2026-09-28"
+        },
+        "warnings": [
+          "Non-slip socks are required for children (CHF 3.00 on site); shoes are not allowed in the play area, even for adults."
+        ],
+        "parking": {
+          "value": true,
+          "text": "Parking in front of the centre; whether it is free is not stated",
+          "source": "https://lentrepot.ch/infos-pratiques/",
+          "checked": "2026-11-24"
+        },
+        "leave": {
+          "value": true,
+          "text": "No time slots or time limit; stay as long as you like. Leaving the building counts as a final exit.",
+          "source": "https://lentrepot.ch/activites/zone-mini/",
+          "checked": "2026-11-24"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Single entry available; annual subscription is optional",
+          "source": "https://lentrepot.ch/activites/zone-mini/",
+          "checked": "2026-11-24"
+        }
+      },
+      "intro": "Indoor movement area for young children aged 0–6.",
+      "scheduleValidThrough": "2026-12-31",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Rue de l'Etang 25 1630 Bulle",
+        "lat": 46.627044677734375,
+        "lon": 7.0665974617004395,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27Etang+25+1630+Bulle&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Mini area",
+          "kind": "official",
+          "text": "The regional tourism website describes a separate area for ages 0–6 with a trampoline, a play area and a ball pit.",
+          "url": "https://fribourg.ch/fr/la-gruyere/activites-interieures/lentrepot-bloc-trampo-bar-et-restaurant/"
+        },
+        {
+          "field": "Price",
+          "kind": "official",
+          "text": "Entry for ages 1–6 is CHF 10.00 and an accompanying adult pays CHF 5.00. Under-1 entry is CHF 5.00 but free when accompanied by an adult and a child over 1 year. An annual subscription costs CHF 249.00 for one child and one accompanying adult.",
+          "url": "https://lentrepot.ch/activites/zone-mini/"
+        },
+        {
+          "field": "Age and supervision",
+          "kind": "official",
+          "text": "The Zone Mini is reserved for ages 0–6 only, and children stay under the supervision of their accompanying adult.",
+          "url": "https://lentrepot.ch/activites/zone-mini/"
+        },
+        {
+          "field": "Hours",
+          "kind": "official",
+          "text": "The venue is open Mon–Fri 09:00–22:00 and Sat–Sun 09:00–20:00; until the end of October the Zone Mini closes at 19:30.",
+          "url": "https://lentrepot.ch/infos-pratiques/"
+        },
+        {
+          "field": "Hours",
+          "kind": "official",
+          "text": "The centre's published hours are Monday to Friday 09:00–22:00 and Saturday and Sunday 09:00–20:00. The Zone Mini is listed among the spaces that close at 19:30 until the end of October; no separate Zone Mini hours are published after that.",
+          "url": "https://lentrepot.ch/infos-pratiques/"
+        }
+      ],
+      "remaining": [
+        "Is advance booking required for the mini area?",
+        "Are there a baby changing table, a visitor toilet and a breastfeeding space near the mini area?",
+        "Is the entrance to the mini area stroller-accessible?",
+        "Are the mini area's hours after October the same as the venue's general hours?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "schedule": "Mon–Fri 09:00–22:00; Sat–Sun 09:00–20:00 (centre opening hours). Until the end of October the Zone Mini closes at 19:30; no separate Zone Mini hours are published for after October.",
+        "address": "Rue de l'Étang 25, 1630 Bulle",
+        "contacts": [
+          {
+            "name": "L'Entrepôt SA",
+            "phone": "+41 26 913 72 12",
+            "email": "info@lentrepot.ch"
+          }
+        ],
+        "notes": [
+          "Non-slip socks are mandatory for children for safety reasons; they can be bought on site for CHF 3.",
+          "Shoes are not allowed in the play area, even for adults. Food is not allowed in the play area.",
+          "There are no time slots and no time limit, but leaving the building counts as a final exit.",
+          "Changing rooms and showers are freely accessible at the centre; the published pages do not say whether there is a baby changing table."
+        ],
+        "checked": "2026-11-30"
+      },
+      "practicalPatch": {
+        "indoor": {
+          "value": true,
+          "text": "Indoor play area in the Zone Mini",
+          "source": "https://lentrepot.ch/activites/zone-mini/",
+          "checked": "2026-11-30"
+        },
+        "playArea": {
+          "value": true,
+          "text": "Indoor play area with a slide, for ages 0–6",
+          "source": "https://lentrepot.ch/activites/zone-mini/",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "entrepot-mini-bulle",
+      "findings": [
+        {
+          "field": "Hours",
+          "kind": "official",
+          "text": "The centre's published hours are Monday to Friday 09:00–22:00 and Saturday and Sunday 09:00–20:00. The Zone Mini is listed among the spaces that close at 19:30 until the end of October; no separate Zone Mini hours are published after that.",
+          "url": "https://lentrepot.ch/infos-pratiques/"
+        }
+      ],
+      "remaining": [
+        "Are the mini area's hours after October the same as the venue's general hours?",
+        "Is advance booking required for the mini area?",
+        "Are there a baby changing table, a visitor toilet and a breastfeeding space near the mini area?",
+        "Is the entrance to the mini area stroller-accessible?"
+      ]
+    }
+  },
+  {
+    "jobId": "a91429cf-e4f6-4186-8be1-5f03134e5f35",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "aef-mpe",
+      "name": "Café AEF · MPE",
+      "category": "play",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Check the age",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Listed sessions run from 09:00 to 11:00 on the individual dates published in the organiser's calendar; no weekly pattern is stated.",
+      "days": [],
+      "events": [
+        {
+          "date": "2026-10-27",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-03",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-10",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-17",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-24",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-01",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        }
+      ],
+      "address": "Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Association pour l’Éducation Familiale",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/755/1790665200000",
+          "label": "AEF programme and published dates"
+        },
+        {
+          "url": "https://www.educationfamiliale.ch/fr/agenda",
+          "label": "AEF calendar"
+        },
+        {
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+          "label": "Additional check: Autumn series"
+        },
+        {
+          "url": "https://maison-petite-enfance.ch/",
+          "label": "Additional check: venue"
+        }
+      ],
+      "notes": [
+        "A meeting for adults and children together. The price, the age limit and the language of the individual facilitator are not stated. A French-language card does not guarantee German.",
+        "A place in the group has not been checked.",
+        "Only the dates from the published AEF programme have been added to the calendar."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-15",
+      "reviewAfter": "2026-10-09",
+      "research": {
+        "date": "2026-11-06",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "At the meeting, adults discuss parenting over coffee and try interacting with the children here and now.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Autumn series",
+            "kind": "official",
+            "text": "The organiser's calendar lists this café at the Maison de la Petite Enfance in Fribourg on 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026, each from 09:00 to 11:00. The description presents a coffee and snack with exchanges between adults on the theme of education.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "As of 23 October 2026 the organiser's calendar lists seven upcoming sessions of this café, all from 09:00 to 11:00: 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026. No session is listed for 8 December.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "status",
+            "kind": "official",
+            "text": "The organiser's calendar, read on 31 October 2026, lists a session of the Parents-Children café at the Maison de la Petite Enfance in Fribourg on 3 November 2026.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "venue",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance, which hosts this café, describes its own open-access format for children aged 0 to 4 completed, accompanied by an adult. This is the venue's general offer; the café's own age range is not stated there.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "venue",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance in Fribourg, which hosts this café, publishes its own general open-access hours for its play space: Monday, Tuesday, Thursday and Friday 14:00–18:00, Wednesday 08:30–11:30, without appointment. These are the venue's general hours, not the café's session times.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "address",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance, the venue that hosts this café, publishes its visitor address as Route des Arsenaux 23A, 1700 Fribourg.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "contacts",
+            "kind": "official",
+            "text": "The association that publishes the calendar lists its public contact details: telephone 026 321 48 70 and the address contact@educationfamiliale.ch. The calendar page itself shows no event details, so families can ask there about the café.",
+            "url": "https://www.educationfamiliale.ch/fr/agenda"
+          }
+        ],
+        "remaining": [
+          "The cost, age limits, registration and a German-speaking facilitator are not stated in the calendar. This is a joint meeting, not childcare without a parent.",
+          "What age is the meeting intended for?",
+          "How much does it cost to take part?",
+          "Is advance registration needed?",
+          "In which languages is the meeting held?",
+          "Must an adult be present?",
+          "Are places available on the chosen date?",
+          "What age is the café intended for?",
+          "In which language is the café held?",
+          "Is there a session on 8 December 2026?",
+          "Do adults stay with the children throughout the session?",
+          "Must an adult stay with the child throughout the session?",
+          "Is there a session after 15 December 2026?",
+          "Is the café still scheduled on the dates currently listed, and is there a session after 15 December 2026?"
+        ]
+      },
+      "practical": {
+        "scenario": "event"
+      },
+      "region": "sarine",
+      "parentDetails": "Parent-child café: an adult comes with the child. Conditions for the adult's active participation are not published.",
+      "intro": "A café and snack where participants exchange on the theme of education.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route des Arsenaux 23a 1700 Fribourg",
+        "lat": 46.79762268066406,
+        "lon": 7.151127338409424,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+Arsenaux+23A+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-13",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "parentDetails",
+          "kind": "official",
+          "text": "At the meeting, adults discuss parenting over coffee and try interacting with the children here and now.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Autumn series",
+          "kind": "official",
+          "text": "The organiser's calendar lists this café at the Maison de la Petite Enfance in Fribourg on 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026, each from 09:00 to 11:00. The description presents a coffee and snack with exchanges between adults on the theme of education.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "As of 23 October 2026 the organiser's calendar lists seven upcoming sessions of this café, all from 09:00 to 11:00: 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026. No session is listed for 8 December.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The organiser's calendar, read on 31 October 2026, lists a session of the Parents-Children café at the Maison de la Petite Enfance in Fribourg on 3 November 2026.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "venue",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance, which hosts this café, describes its own open-access format for children aged 0 to 4 completed, accompanied by an adult. This is the venue's general offer; the café's own age range is not stated there.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "venue",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance in Fribourg, which hosts this café, publishes its own general open-access hours for its play space: Monday, Tuesday, Thursday and Friday 14:00–18:00, Wednesday 08:30–11:30, without appointment. These are the venue's general hours, not the café's session times.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "address",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance, the venue that hosts this café, publishes its visitor address as Route des Arsenaux 23A, 1700 Fribourg.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "contacts",
+          "kind": "official",
+          "text": "The association that publishes the calendar lists its public contact details: telephone 026 321 48 70 and the address contact@educationfamiliale.ch. The calendar page itself shows no event details, so families can ask there about the café.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        },
+        {
+          "field": "sources",
+          "kind": "official",
+          "text": "The organiser's agenda page presents its calendar of events across the canton, with details of each event opening on click. The café's dates and times should be confirmed there before a visit.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        }
+      ],
+      "remaining": [
+        "The cost, age limits, registration and a German-speaking facilitator are not stated in the calendar. This is a joint meeting, not childcare without a parent.",
+        "What age is the meeting intended for?",
+        "How much does it cost to take part?",
+        "Is advance registration needed?",
+        "In which languages is the meeting held?",
+        "Must an adult be present?",
+        "Are places available on the chosen date?",
+        "What age is the café intended for?",
+        "In which language is the café held?",
+        "Is there a session on 8 December 2026?",
+        "Do adults stay with the children throughout the session?",
+        "Must an adult stay with the child throughout the session?",
+        "Is there a session after 15 December 2026?",
+        "Is the café still scheduled on the dates currently listed, and is there a session after 15 December 2026?",
+        "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "aef-mpe",
+      "findings": [
+        {
+          "field": "sources",
+          "kind": "official",
+          "text": "The organiser's agenda page presents its calendar of events across the canton, with details of each event opening on click. The café's dates and times should be confirmed there before a visit.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        }
+      ],
+      "remaining": [
+        "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
+      ]
+    }
+  },
+  {
+    "jobId": "4720a9e1-6473-4e7a-840b-be0424cefd4c",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "aef-mpe",
+      "name": "Café AEF · MPE",
+      "category": "play",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Check the age",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Listed sessions run from 09:00 to 11:00 on the individual dates published in the organiser's calendar; no weekly pattern is stated.",
+      "days": [],
+      "events": [
+        {
+          "date": "2026-10-27",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-03",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-10",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-17",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-11-24",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-01",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+          "address": "Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland"
+        }
+      ],
+      "address": "Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Association pour l’Éducation Familiale",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/755/1790665200000",
+          "label": "AEF programme and published dates"
+        },
+        {
+          "url": "https://www.educationfamiliale.ch/fr/agenda",
+          "label": "AEF calendar"
+        },
+        {
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+          "label": "Additional check: Autumn series"
+        },
+        {
+          "url": "https://maison-petite-enfance.ch/",
+          "label": "Additional check: venue"
+        }
+      ],
+      "notes": [
+        "A meeting for adults and children together. The price, the age limit and the language of the individual facilitator are not stated. A French-language card does not guarantee German.",
+        "A place in the group has not been checked.",
+        "Only the dates from the published AEF programme have been added to the calendar."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-15",
+      "reviewAfter": "2026-10-09",
+      "research": {
+        "date": "2026-11-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "At the meeting, adults discuss parenting over coffee and try interacting with the children here and now.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Autumn series",
+            "kind": "official",
+            "text": "The organiser's calendar lists this café at the Maison de la Petite Enfance in Fribourg on 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026, each from 09:00 to 11:00. The description presents a coffee and snack with exchanges between adults on the theme of education.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "As of 23 October 2026 the organiser's calendar lists seven upcoming sessions of this café, all from 09:00 to 11:00: 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026. No session is listed for 8 December.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "status",
+            "kind": "official",
+            "text": "The organiser's calendar, read on 31 October 2026, lists a session of the Parents-Children café at the Maison de la Petite Enfance in Fribourg on 3 November 2026.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "venue",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance, which hosts this café, describes its own open-access format for children aged 0 to 4 completed, accompanied by an adult. This is the venue's general offer; the café's own age range is not stated there.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "venue",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance in Fribourg, which hosts this café, publishes its own general open-access hours for its play space: Monday, Tuesday, Thursday and Friday 14:00–18:00, Wednesday 08:30–11:30, without appointment. These are the venue's general hours, not the café's session times.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "address",
+            "kind": "official",
+            "text": "The Maison de la Petite Enfance, the venue that hosts this café, publishes its visitor address as Route des Arsenaux 23A, 1700 Fribourg.",
+            "url": "https://maison-petite-enfance.ch/"
+          },
+          {
+            "field": "contacts",
+            "kind": "official",
+            "text": "The association that publishes the calendar lists its public contact details: telephone 026 321 48 70 and the address contact@educationfamiliale.ch. The calendar page itself shows no event details, so families can ask there about the café.",
+            "url": "https://www.educationfamiliale.ch/fr/agenda"
+          },
+          {
+            "field": "sources",
+            "kind": "official",
+            "text": "The organiser's agenda page presents its calendar of events across the canton, with details of each event opening on click. The café's dates and times should be confirmed there before a visit.",
+            "url": "https://www.educationfamiliale.ch/fr/agenda"
+          }
+        ],
+        "remaining": [
+          "The cost, age limits, registration and a German-speaking facilitator are not stated in the calendar. This is a joint meeting, not childcare without a parent.",
+          "What age is the meeting intended for?",
+          "How much does it cost to take part?",
+          "Is advance registration needed?",
+          "In which languages is the meeting held?",
+          "Must an adult be present?",
+          "Are places available on the chosen date?",
+          "What age is the café intended for?",
+          "In which language is the café held?",
+          "Is there a session on 8 December 2026?",
+          "Do adults stay with the children throughout the session?",
+          "Must an adult stay with the child throughout the session?",
+          "Is there a session after 15 December 2026?",
+          "Is the café still scheduled on the dates currently listed, and is there a session after 15 December 2026?",
+          "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
+        ]
+      },
+      "practical": {
+        "scenario": "event"
+      },
+      "region": "sarine",
+      "parentDetails": "Parent-child café: an adult comes with the child. Conditions for the adult's active participation are not published.",
+      "intro": "A café and snack where participants exchange on the theme of education.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route des Arsenaux 23a 1700 Fribourg",
+        "lat": 46.79762268066406,
+        "lon": 7.151127338409424,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+Arsenaux+23A+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-13",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "parentDetails",
+          "kind": "official",
+          "text": "At the meeting, adults discuss parenting over coffee and try interacting with the children here and now.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Autumn series",
+          "kind": "official",
+          "text": "The organiser's calendar lists this café at the Maison de la Petite Enfance in Fribourg on 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026, each from 09:00 to 11:00. The description presents a coffee and snack with exchanges between adults on the theme of education.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "As of 23 October 2026 the organiser's calendar lists seven upcoming sessions of this café, all from 09:00 to 11:00: 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026. No session is listed for 8 December.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The organiser's calendar, read on 31 October 2026, lists a session of the Parents-Children café at the Maison de la Petite Enfance in Fribourg on 3 November 2026.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "venue",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance, which hosts this café, describes its own open-access format for children aged 0 to 4 completed, accompanied by an adult. This is the venue's general offer; the café's own age range is not stated there.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "venue",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance in Fribourg, which hosts this café, publishes its own general open-access hours for its play space: Monday, Tuesday, Thursday and Friday 14:00–18:00, Wednesday 08:30–11:30, without appointment. These are the venue's general hours, not the café's session times.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "address",
+          "kind": "official",
+          "text": "The Maison de la Petite Enfance, the venue that hosts this café, publishes its visitor address as Route des Arsenaux 23A, 1700 Fribourg.",
+          "url": "https://maison-petite-enfance.ch/"
+        },
+        {
+          "field": "contacts",
+          "kind": "official",
+          "text": "The association that publishes the calendar lists its public contact details: telephone 026 321 48 70 and the address contact@educationfamiliale.ch. The calendar page itself shows no event details, so families can ask there about the café.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        },
+        {
+          "field": "sources",
+          "kind": "official",
+          "text": "The organiser's agenda page presents its calendar of events across the canton, with details of each event opening on click. The café's dates and times should be confirmed there before a visit.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        },
+        {
+          "field": "sources",
+          "kind": "official",
+          "text": "The organiser's agenda page describes a calendar of events across the canton that can be shown as a list or as a monthly calendar, with the details of each event opening on click. The individual café entries are not part of the page text that could be read, so the café's current dates should be confirmed with the organiser.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        }
+      ],
+      "remaining": [
+        "The cost, age limits, registration and a German-speaking facilitator are not stated in the calendar. This is a joint meeting, not childcare without a parent.",
+        "What age is the meeting intended for?",
+        "How much does it cost to take part?",
+        "Is advance registration needed?",
+        "In which languages is the meeting held?",
+        "Must an adult be present?",
+        "Are places available on the chosen date?",
+        "What age is the café intended for?",
+        "In which language is the café held?",
+        "Is there a session on 8 December 2026?",
+        "Do adults stay with the children throughout the session?",
+        "Must an adult stay with the child throughout the session?",
+        "Is there a session after 15 December 2026?",
+        "Is the café still scheduled on the dates currently listed, and is there a session after 15 December 2026?",
+        "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?",
+        "Is the café still held on the dates currently listed, and is there a session after 15 December 2026?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "aef-mpe",
+      "findings": [
+        {
+          "field": "sources",
+          "kind": "official",
+          "text": "The organiser's agenda page describes a calendar of events across the canton that can be shown as a list or as a monthly calendar, with the details of each event opening on click. The individual café entries are not part of the page text that could be read, so the café's current dates should be confirmed with the organiser.",
+          "url": "https://www.educationfamiliale.ch/fr/agenda"
+        }
+      ],
+      "remaining": [
+        "Is the café still held on the dates currently listed, and is there a session after 15 December 2026?",
+        "What age is the café intended for?",
+        "How much does it cost to take part?",
+        "Is advance registration needed?",
+        "In which language is the café held?",
+        "Must an adult stay with the child throughout the session?"
+      ]
+    }
+  },
+  {
+    "jobId": "c81b490b-4bcd-44a0-a451-39ea0cb0610b",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Age not published",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "1st and 3rd Wed 15–18; Fri 15:30–18; 2nd Sat 09–11",
+      "days": [
+        3,
+        5,
+        6
+      ],
+      "events": [],
+      "address": "Ecole du Lussy, Chemin de Crey-Derrey 1, 1618 Châtel-St-Denis",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Ludothèque La Trottinette",
+          "phone": "021 948 84 35",
+          "email": "info@ludo-chatel.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "label": "Opening hours, on-site play, prices and availability"
+        },
+        {
+          "url": "https://ludo-latrottinette.ch/",
+          "label": "Calendar and events"
+        }
+      ],
+      "notes": [
+        "More than 1500 games, to play on site or to borrow. Loans last four weeks, with up to four games at a time.",
+        "Closed during school holidays. The premises are stated to be wheelchair accessible, without steps.",
+        "Write to info@ludo-chatel.ch; do not use contact@mysite.com, which also appears on their website."
+      ],
+      "checked": "2026-11-25",
+      "reviewAfter": "2026-10-28",
+      "id": "ludo-trottinette-chatel",
+      "region": "veveyse",
+      "name": "La Trottinette · on-site play",
+      "category": "books",
+      "town": "Châtel-St-Denis",
+      "parentDetails": "Conditions for adult participation not published",
+      "research": {
+        "date": "2026-11-25",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "On-site play and loans",
+            "kind": "official",
+            "text": "On-site play is available. A family membership costs CHF 40/year or CHF 25/half-year. Listed times: first and third Wednesday, Friday and second Saturday.",
+            "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+          },
+          {
+            "field": "Opening hours and membership",
+            "kind": "official",
+            "text": "Regular opening hours are the first and third Wednesday of the month 15:00–18:00, Fridays 15:30–18:00 and, new from September 2026, the second Saturday of the month 09:00–11:00. The venue is closed during school holidays. Family membership for borrowing costs CHF 40 for one year or CHF 25 for six months.",
+            "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+          }
+        ],
+        "remaining": [
+          "Check whether a membership is needed for on-site play and the rules on admitting young children to individual games.",
+          "Is there an age range for on-site play, and may adults stay with their children?",
+          "Does on-site play cost anything, and is a membership needed to play on site?",
+          "Is booking needed for on-site play (it is only recommended for workshops)?",
+          "Is the play space indoors?"
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": null,
+          "text": "Not published",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-11-25"
+        },
+        "playArea": {
+          "value": true,
+          "text": "On-site play is available",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-09-28"
+        },
+        "access": {
+          "value": true,
+          "text": "Step-free entrance, accessible space",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-09-28"
+        },
+        "booking": {
+          "value": null,
+          "text": "Check the terms for on-site play without a membership",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-09-28"
+        },
+        "warnings": [
+          "Closed during school holidays"
+        ],
+        "gallery": "https://ludo-latrottinette.ch/infos-pratiques/"
+      },
+      "intro": "A game library for playing on site and borrowing games to take home.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Chemin de Crey-Derrey 1 1618 Châtel-St-Denis",
+        "lat": 46.536197662353516,
+        "lon": 6.897556781768799,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Ecole+du+Lussy+Chemin+de+Crey-Derrey+1+1618+Ch%C3%A2tel-St-Denis&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "On-site play and loans",
+          "kind": "official",
+          "text": "On-site play is available. A family membership costs CHF 40/year or CHF 25/half-year. Listed times: first and third Wednesday, Friday and second Saturday.",
+          "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+        },
+        {
+          "field": "Opening hours and membership",
+          "kind": "official",
+          "text": "Regular opening hours are the first and third Wednesday of the month 15:00–18:00, Fridays 15:30–18:00 and, new from September 2026, the second Saturday of the month 09:00–11:00. The venue is closed during school holidays. Family membership for borrowing costs CHF 40 for one year or CHF 25 for six months.",
+          "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+        },
+        {
+          "field": "Opening hours",
+          "kind": "official",
+          "text": "The library is open on the 1st and 3rd Wednesday of the month 15:00–18:00, on Fridays 15:30–18:00 and, new from September 2026, on the 2nd Saturday of the month 09:00–11:00. It is closed during school holidays.",
+          "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+        }
+      ],
+      "remaining": [
+        "Check whether a membership is needed for on-site play and the rules on admitting young children to individual games.",
+        "Is there an age range for on-site play, and may adults stay with their children?",
+        "Does on-site play cost anything, and is a membership needed to play on site?",
+        "Is booking needed for on-site play (it is only recommended for workshops)?",
+        "Is the play space indoors?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "checked": "2026-11-30",
+        "reviewAfter": "2027-02-28",
+        "schedule": "1st and 3rd Wed 15–18; Fri 15:30–18; 2nd Sat 09–11; closed during school holidays"
+      },
+      "practicalPatch": {
+        "access": {
+          "value": true,
+          "text": "Step-free entrance, accessible space",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-11-30"
+        },
+        "playArea": {
+          "value": true,
+          "text": "On-site play is available",
+          "source": "https://ludo-latrottinette.ch/infos-pratiques/",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "ludo-trottinette-chatel",
+      "findings": [
+        {
+          "field": "Opening hours",
+          "kind": "official",
+          "text": "The library is open on the 1st and 3rd Wednesday of the month 15:00–18:00, on Fridays 15:30–18:00 and, new from September 2026, on the 2nd Saturday of the month 09:00–11:00. It is closed during school holidays.",
+          "url": "https://ludo-latrottinette.ch/infos-pratiques/"
+        }
+      ],
+      "remaining": [
+        "Check whether a membership is needed for on-site play and the rules on admitting young children to individual games.",
+        "Is there an age range for on-site play, and may adults stay with their children?",
+        "Does on-site play cost anything, and is a membership needed to play on site?",
+        "Is booking needed for on-site play (it is only recommended for workshops)?",
+        "Is the play space indoors?"
+      ]
+    }
+  },
+  {
+    "jobId": "d7ad7589-8c27-46ad-b5d1-1ac861d6b134",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Age limits are not published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Nature walk; if the water level is high, check access.",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "events": [],
+      "address": "Départ Rue, 1673 Rue",
+      "price": "Price is not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Office du Tourisme de Romont et sa région",
+          "phone": "+41 26 651 90 55",
+          "email": "info@romontregion.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/",
+          "label": "Route to the waterfall and access safety"
+        }
+      ],
+      "notes": [
+        "The falls are closed to the public until further notice for safety works. Access is prohibited until further notice.",
+        "Vehicles are not allowed. Access to the falls is on foot or by bike from the town of Rue.",
+        "There is no access from the left bank (cliffs)."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "chavannettes-rue",
+      "region": "glane",
+      "name": "Chutes de Chavannettes · short walk",
+      "category": "nature",
+      "town": "Rue",
+      "intro": "Waterfalls in the Glâne district near the medieval town of Rue, reached on foot or by bike from Rue; currently closed to the public until further notice for safety works.",
+      "research": {
+        "date": "2026-11-24",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "A tourist route leads from Rue to the Broye waterfall; about 20 minutes' walk for the descent is stated.",
+            "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+          },
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The tourist office route page states that the falls are closed to the public until further notice because of safety works, and that access is prohibited until further notice. No reopening date is given.",
+            "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+          },
+          {
+            "field": "Route details",
+            "kind": "official",
+            "text": "The tourist office route page lists the walk as a family hike rated fairly easy, about 1 km long and about 20 minutes, with a descent of about 80 m.",
+            "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+          }
+        ],
+        "remaining": [
+          "Suitability for pushchairs is not confirmed; the safety of the approach to the water depends on conditions.",
+          "When will the falls reopen to the public after the safety works?",
+          "What are the access hours, the exact start point address and is the route suitable for pushchairs? The official page does not say.",
+          "Is there an entry fee, and may children go with an adult? The official page does not say."
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": null,
+          "text": "The route page does not state whether the activity is indoors or outdoors.",
+          "source": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/",
+          "checked": "2026-11-24"
+        },
+        "warnings": [
+          "Suitability for pushchairs is not confirmed; the safety of the approach to the water depends on conditions."
+        ]
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "A tourist route leads from Rue to the Broye waterfall; about 20 minutes' walk for the descent is stated.",
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+        },
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The tourist office route page states that the falls are closed to the public until further notice because of safety works, and that access is prohibited until further notice. No reopening date is given.",
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+        },
+        {
+          "field": "Route details",
+          "kind": "official",
+          "text": "The tourist office route page lists the walk as a family hike rated fairly easy, about 1 km long and about 20 minutes, with a descent of about 80 m.",
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+        },
+        {
+          "field": "Access",
+          "kind": "official",
+          "text": "The tourist office route page, rechecked on 2026-11-30, says vehicles are not allowed at the falls; visitors must come on foot or by bike from the town of Rue. It publishes no opening days or hours.",
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+        }
+      ],
+      "remaining": [
+        "Suitability for pushchairs is not confirmed; the safety of the approach to the water depends on conditions.",
+        "When will the falls reopen to the public after the safety works?",
+        "What are the access hours, the exact start point address and is the route suitable for pushchairs? The official page does not say.",
+        "Is there an entry fee, and may children go with an adult? The official page does not say."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "days": []
+      },
+      "practicalPatch": {},
+      "cardId": "chavannettes-rue",
+      "findings": [
+        {
+          "field": "Access",
+          "kind": "official",
+          "text": "The tourist office route page, rechecked on 2026-11-30, says vehicles are not allowed at the falls; visitors must come on foot or by bike from the town of Rue. It publishes no opening days or hours.",
+          "url": "https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "059f5b44-ab02-481d-8302-94e6380cbb18",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Age limits are not published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "The 2026 season ended on 14 September; check the next summer season.",
+      "days": [],
+      "events": [],
+      "address": "Route des Marches 4, 1636 Broc",
+      "price": "According to the published tariff: adult CHF 7, free up to 5 years; confirm for the new season.",
+      "priceKind": "visit",
+      "amount": 7,
+      "contacts": [
+        {
+          "name": "Piscine communale de Broc",
+          "phone": "026 921 17 36",
+          "email": "commune@broc.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fribourg.ch/fr/la-gruyere/piscines/piscine-communale-de-broc/",
+          "label": "Children's pool, season and tariff"
+        }
+      ],
+      "notes": [
+        "The pool was closed on 28 September.",
+        "The large slide and diving boards do not mean young children may use them; the children's pool requires adult supervision."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "broc-outdoor-pool",
+      "region": "gruyere",
+      "name": "Piscine de Broc · children's pool",
+      "category": "water",
+      "town": "Broc",
+      "intro": "Summer outdoor pool with a children's pool; the current season has ended.",
+      "research": {
+        "date": "2026-09-28",
+        "outcome": "unresolved",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "Summer outdoor pool with a separate shallow children's pool; opening published until 14 September 2026.",
+            "url": "https://fribourg.ch/fr/la-gruyere/piscines/piscine-communale-de-broc/"
+          }
+        ],
+        "remaining": [
+          "The next season and current tariffs still need to be checked."
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": false,
+          "text": "Summer outdoor pool with a separate shallow children's pool; opening published until 14 September 2026.",
+          "source": "https://fribourg.ch/fr/la-gruyere/piscines/piscine-communale-de-broc/",
+          "checked": "2026-09-28"
+        },
+        "warnings": [
+          "The next season and current tariffs still need to be checked."
+        ]
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Season",
+          "kind": "official",
+          "text": "The commune's pool page says the 2026 season is over and reopening is planned for 23 May 2027. The regional tourism page lists the 2027 season as 14 June to 14 September, open every day.",
+          "url": "https://www.broc.ch/activites-et-tourisme/loisirs-et-sport/piscine-communale"
+        }
+      ],
+      "remaining": [
+        "The next season and current tariffs still need to be checked.",
+        "When does the 2027 season start (23 May or 14 June) and what are the daily opening hours?",
+        "What are the 2027 single-entry prices? The commune page and the regional tourism page list different amounts.",
+        "Is an adult required to accompany children in the children's pool, and is there a published age limit?",
+        "Do visitors need to register in advance?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "future",
+        "scheduleValidThrough": "2027-09-14",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "addressPrecision": "exact",
+        "contacts": [
+          {
+            "name": "Piscine communale de Broc",
+            "phone": "+41 26 921 17 36",
+            "email": "commune@broc.ch"
+          }
+        ],
+        "intro": "Outdoor pool complex in Broc with several basins, a 33-metre main pool, a large slide, two diving boards and a children's paddling pool designed for the youngest visitors.",
+        "notes": [
+          "The 2026 season is over. The commune plans to reopen on 23 May 2027, while a regional tourism page lists daily opening from 14 June to 14 September 2027, so the start date and hours are not confirmed.",
+          "Published adult single-entry prices differ between the commune page (CHF 8) and the regional tourism page (CHF 7), so confirm the tariff before visiting."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "broc-outdoor-pool",
+      "findings": [
+        {
+          "field": "Season",
+          "kind": "official",
+          "text": "The commune's pool page says the 2026 season is over and reopening is planned for 23 May 2027. The regional tourism page lists the 2027 season as 14 June to 14 September, open every day.",
+          "url": "https://www.broc.ch/activites-et-tourisme/loisirs-et-sport/piscine-communale"
+        }
+      ],
+      "remaining": [
+        "When does the 2027 season start (23 May or 14 June) and what are the daily opening hours?",
+        "What are the 2027 single-entry prices? The commune page and the regional tourism page list different amounts.",
+        "Is an adult required to accompany children in the children's pool, and is there a published age limit?",
+        "Do visitors need to register in advance?"
+      ]
+    }
+  },
+  {
+    "jobId": "624d0267-07dd-4e35-8197-7344cd69d33a",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 0,
+      "max": 4,
+      "age": "0–4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Upcoming sessions: Thu 10 Dec 2026, Fri 8 Jan 2027, Thu 4 Feb 2027 and Tue 2 Mar 2027, 09:30 to 11:00.",
+      "days": [
+        2,
+        4,
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-12-10",
+          "start": "09:30",
+          "end": "11:00",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-01-08",
+          "start": "09:30",
+          "end": "11:00",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-02-04",
+          "start": "09:30",
+          "end": "11:00",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-03-02",
+          "start": "09:30",
+          "end": "11:00",
+          "title": "",
+          "address": ""
+        }
+      ],
+      "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Bibliothèque publique, Estavayer-le-Lac",
+          "phone": "026 / 663 95 08",
+          "email": ""
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://estabiblio.ch/nepourlire",
+          "label": "Library: age, dates and booking form"
+        },
+        {
+          "url": "https://estabiblio.ch/",
+          "label": "Library: address and telephone"
+        },
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/779/1791185400000",
+          "label": "AEF: programme and times"
+        }
+      ],
+      "notes": [
+        "Four sessions are published: Thursday 10 December 2026, Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30–11:00.",
+        "The library publishes age 0–4 for toddlers and their parents; it does not describe how actively the adult takes part.",
+        "Booking is through the form on the library page, where a date is chosen."
+      ],
+      "checked": "2026-11-01",
+      "reviewAfter": "2026-10-09",
+      "id": "ne-pour-lire-estavayer",
+      "region": "broye",
+      "name": "Né pour lire · Estavayer library",
+      "category": "books",
+      "town": "Estavayer-le-Lac",
+      "parentDetails": "Parents attend with their toddler. The workshop aims to encourage parents and grandparents to tell stories and read books together with the child.",
+      "scheduleValidThrough": "2027-03-02",
+      "intro": "A discovery workshop for toddlers aged 0 to 4 and their parents, from the Né pour lire programme, aimed at encouraging talking, storytelling and sharing books together.",
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": true,
+          "text": "The library website has a booking form with a choice of date.",
+          "source": "https://estabiblio.ch/nepourlire",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Not published",
+          "source": "https://estabiblio.ch/nepourlire",
+          "checked": "2026-11-01"
+        },
+        "duration": {
+          "value": 90,
+          "text": "One session runs from 9:30 to 11:00, about 90 minutes.",
+          "source": "https://estabiblio.ch/nepourlire",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "The workshop fee is not published. The library's Né pour lire membership benefit is free for children aged 0 to 1; this is not a fee for the workshop itself.",
+          "text": "The workshop fee is not published. The library's Né pour lire membership benefit is free for children aged 0 to 1; this is not a fee for the workshop itself.",
+          "source": "https://estabiblio.ch/nepourlire",
+          "checked": "2026-11-07"
+        }
+      },
+      "research": {
+        "date": "2026-11-21",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Address and contact",
+            "kind": "official",
+            "text": "The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08.",
+            "url": "https://estabiblio.ch/"
+          },
+          {
+            "field": "Programme aim",
+            "kind": "official",
+            "text": "The Né pour lire workshops aim to encourage parents and grandparents to talk with their young children, tell them stories and discover books with them.",
+            "url": "https://estabiblio.ch/nepourlire"
+          },
+          {
+            "field": "Session length and cost",
+            "kind": "official",
+            "text": "The library page gives the session hours as 9:30 to 11:00 (90 minutes). It publishes no workshop fee; the only free offer it mentions is the Né pour lire library membership for children aged 0 to 1, which is not a workshop fee.",
+            "url": "https://estabiblio.ch/nepourlire"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The library page lists four upcoming meetings: Thursday 10 December 2026, Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30 to 11:00.",
+            "url": "https://estabiblio.ch/nepourlire"
+          }
+        ],
+        "remaining": [
+          "Check availability of places, cost and language of the specific session.",
+          "Is the workshop free or paid?",
+          "In which language is the session held?",
+          "Does the workshop take place indoors, and which weekdays will future sessions fall on?",
+          "Does the adult join in the activity, only watch, or may they leave during the session?",
+          "Does the workshop take place indoors?",
+          "Where exactly in the library does the workshop take place, and is it indoors?",
+          "Is there a changing table, toilet or breastfeeding space for visitors?",
+          "Where exactly does the workshop take place?"
+        ]
+      },
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route de la Chapelle 33 1470 Estavayer-le-Lac",
+        "lat": 46.848121643066406,
+        "lon": 6.853948593139648,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+la+Chapelle+33+1470+Estavayer-le-Lac&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Address and contact",
+          "kind": "official",
+          "text": "The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08.",
+          "url": "https://estabiblio.ch/"
+        },
+        {
+          "field": "Programme aim",
+          "kind": "official",
+          "text": "The Né pour lire workshops aim to encourage parents and grandparents to talk with their young children, tell them stories and discover books with them.",
+          "url": "https://estabiblio.ch/nepourlire"
+        },
+        {
+          "field": "Session length and cost",
+          "kind": "official",
+          "text": "The library page gives the session hours as 9:30 to 11:00 (90 minutes). It publishes no workshop fee; the only free offer it mentions is the Né pour lire library membership for children aged 0 to 1, which is not a workshop fee.",
+          "url": "https://estabiblio.ch/nepourlire"
+        },
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The library page lists four upcoming meetings: Thursday 10 December 2026, Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30 to 11:00.",
+          "url": "https://estabiblio.ch/nepourlire"
+        },
+        {
+          "field": "Registration form",
+          "kind": "official",
+          "text": "The workshop page has a sign-up form where one of the four listed dates is chosen. It asks families to give the first name and age of the participants.",
+          "url": "https://estabiblio.ch/nepourlire"
+        }
+      ],
+      "remaining": [
+        "Check availability of places, cost and language of the specific session.",
+        "Is the workshop free or paid?",
+        "In which language is the session held?",
+        "Does the workshop take place indoors, and which weekdays will future sessions fall on?",
+        "Does the adult join in the activity, only watch, or may they leave during the session?",
+        "Does the workshop take place indoors?",
+        "Where exactly in the library does the workshop take place, and is it indoors?",
+        "Is there a changing table, toilet or breastfeeding space for visitors?",
+        "Where exactly does the workshop take place?",
+        "Does the workshop take place indoors, and where exactly in the library is it held?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "booking": {
+          "value": true,
+          "text": "The library website has a sign-up form where a workshop date is chosen.",
+          "source": "https://estabiblio.ch/nepourlire",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "ne-pour-lire-estavayer",
+      "findings": [
+        {
+          "field": "Registration form",
+          "kind": "official",
+          "text": "The workshop page has a sign-up form where one of the four listed dates is chosen. It asks families to give the first name and age of the participants.",
+          "url": "https://estabiblio.ch/nepourlire"
+        }
+      ],
+      "remaining": [
+        "Is the workshop free or paid?",
+        "In which language is the session held?",
+        "Does the workshop take place indoors, and where exactly in the library is it held?",
+        "Does the adult join in the activity, only watch, or may they leave during the session?",
+        "Is there a changing table, toilet or breastfeeding space for visitors?"
+      ]
+    }
+  },
+  {
+    "jobId": "69e4e0c9-835c-40e9-8254-85df7d52ca25",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "town": "Fribourg",
+      "route": "fribourg",
+      "region": "sarine",
+      "format": "event",
+      "status": "active",
+      "min": 0,
+      "max": 5,
+      "age": "0–5 years",
+      "parent": "yes",
+      "languages": [],
+      "days": [
+        2
+      ],
+      "price": "Free, no registration",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Office familial · ateliers découvertes",
+          "email": "atelierdecouverte@officefamilial.ch",
+          "phone": ""
+        }
+      ],
+      "sources": [
+        {
+          "label": "Autumn 2026 programme: age, venues, dates and conditions",
+          "url": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf"
+        },
+        {
+          "label": "Official announcements",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        }
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-04",
+      "scheduleValidThrough": "2026-12-01",
+      "notes": [
+        "The programme is explicitly described as parents-enfants. The language of each session is not stated. Confirmation of available places has not been received."
+      ],
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Joint format",
+            "kind": "official",
+            "text": "The autumn programme describes the workshops as sessions for parents with children aged 0–5.",
+            "url": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf"
+          },
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The programme states that it is free and no prior registration is needed.",
+            "url": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf"
+          },
+          {
+            "field": "Winter workshop on the official news page",
+            "kind": "official",
+            "text": "The Office familial news page lists a free winter workshop, \"RITUELS ET PETITES HISTOIRES DU SOIR\", on Tuesday 1 December 2026, 9:30–10:30, at Avenue de la Gare 14, Fribourg, without registration.",
+            "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+          },
+          {
+            "field": "17 November workshop",
+            "kind": "official",
+            "text": "The Office familial news page, checked on 31 October 2026, lists a third free autumn workshop, \"Le petit enfant à la découverte de son corps\", on Tuesday 17 November, 9:30–10:30, at Avenue de la Gare 14, Fribourg, without registration. The page prints no year for this date, so it is not added to the dated sessions.",
+            "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+          },
+          {
+            "field": "Winter workshop on the official news page",
+            "kind": "official",
+            "text": "On 3 November 2026 the Office familial news page still lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, described as free and without registration.",
+            "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+          },
+          {
+            "field": "Winter workshop on the official news page",
+            "kind": "official",
+            "text": "The Office familial news page, re-read on 7 November 2026, lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, without registration.",
+            "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+          },
+          {
+            "field": "15 December workshop on the official news page",
+            "kind": "official",
+            "text": "On 20 November 2026 the Office familial news page lists a further free winter workshop, \"Jeux pour favoriser la perception de soi\", on Tuesday 15 December, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, without registration. The page prints no year for this date, so it is not added to the dated sessions.",
+            "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+          }
+        ],
+        "remaining": [
+          "The language of the session, conditions for families from another commune, the lift and the possibility of leaving early.",
+          "What is the age range of each workshop, and may or must a parent stay with the child?",
+          "In which language are the sessions held?",
+          "Is there a lift to the 3rd floor, and can pushchairs be brought in?",
+          "Can families leave a session early?",
+          "Is the 17 November workshop \"Le petit enfant à la découverte de son corps\" on 17 November 2026? The news page prints no year.",
+          "Is the 15 December workshop \"Jeux pour favoriser la perception de soi\" on 15 December 2026? The news page prints no year.",
+          "The autumn 2026 programme PDF could not be read, so the age range, adult role, language and access for each workshop remain unconfirmed."
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": false,
+          "text": "Free, no prior registration",
+          "source": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf",
+          "checked": "2026-09-28"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Individual sessions, no need to buy a course",
+          "source": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Sessions take place indoors at the Office familial",
+          "source": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf",
+          "checked": "2026-09-28"
+        },
+        "duration": {
+          "value": 60,
+          "text": "One hour",
+          "source": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf",
+          "checked": "2026-09-28"
+        },
+        "access": {
+          "value": null,
+          "text": "3rd floor; check whether there is a lift and whether pushchair access is possible",
+          "source": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf",
+          "checked": "2026-09-28"
+        }
+      },
+      "id": "office-family-workshops",
+      "name": "Office familial · family workshops",
+      "category": "creative",
+      "address": "Avenue de la Gare 14, 1700 Fribourg",
+      "schedule": "Tuesday 1 December 2026, 9:30–10:30",
+      "intro": "Free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" at the Office familial premises, Avenue de la Gare 14, Fribourg, on Tuesday 1 December 2026, 9:30–10:30, without registration.",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "start": "09:30",
+          "end": "10:30",
+          "title": "RITUELS ET PETITES HISTOIRES DU SOIR",
+          "address": "Avenue de la Gare 14, Fribourg"
+        }
+      ],
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Avenue de la Gare 14 1700 Fribourg",
+        "lat": 46.8033447265625,
+        "lon": 7.153006553649902,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Avenue+de+la+Gare+14+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Joint format",
+          "kind": "official",
+          "text": "The autumn programme describes the workshops as sessions for parents with children aged 0–5.",
+          "url": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf"
+        },
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The programme states that it is free and no prior registration is needed.",
+          "url": "https://www.officefamilial.ch/assets/uploads/files/30244-programme-automne-2026.pdf"
+        },
+        {
+          "field": "Winter workshop on the official news page",
+          "kind": "official",
+          "text": "The Office familial news page lists a free winter workshop, \"RITUELS ET PETITES HISTOIRES DU SOIR\", on Tuesday 1 December 2026, 9:30–10:30, at Avenue de la Gare 14, Fribourg, without registration.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        },
+        {
+          "field": "17 November workshop",
+          "kind": "official",
+          "text": "The Office familial news page, checked on 31 October 2026, lists a third free autumn workshop, \"Le petit enfant à la découverte de son corps\", on Tuesday 17 November, 9:30–10:30, at Avenue de la Gare 14, Fribourg, without registration. The page prints no year for this date, so it is not added to the dated sessions.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        },
+        {
+          "field": "Winter workshop on the official news page",
+          "kind": "official",
+          "text": "On 3 November 2026 the Office familial news page still lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, described as free and without registration.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        },
+        {
+          "field": "Winter workshop on the official news page",
+          "kind": "official",
+          "text": "The Office familial news page, re-read on 7 November 2026, lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, without registration.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        },
+        {
+          "field": "15 December workshop on the official news page",
+          "kind": "official",
+          "text": "On 20 November 2026 the Office familial news page lists a further free winter workshop, \"Jeux pour favoriser la perception de soi\", on Tuesday 15 December, 9:30–10:30, at the organiser's premises at Avenue de la Gare 14, Fribourg, without registration. The page prints no year for this date, so it is not added to the dated sessions.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        },
+        {
+          "field": "Winter workshops on the official news page",
+          "kind": "official",
+          "text": "On 30 November 2026 the Office familial news page lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, without registration. It also lists \"Jeux pour favoriser la perception de soi\" on Tuesday 15 December, 9:30–10:30, free and without registration, at Avenue de la Gare 14, Fribourg. The page prints no year for the 15 December date.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        }
+      ],
+      "remaining": [
+        "The language of the session, conditions for families from another commune, the lift and the possibility of leaving early.",
+        "What is the age range of each workshop, and may or must a parent stay with the child?",
+        "In which language are the sessions held?",
+        "Is there a lift to the 3rd floor, and can pushchairs be brought in?",
+        "Can families leave a session early?",
+        "Is the 17 November workshop \"Le petit enfant à la découverte de son corps\" on 17 November 2026? The news page prints no year.",
+        "Is the 15 December workshop \"Jeux pour favoriser la perception de soi\" on 15 December 2026? The news page prints no year.",
+        "The autumn 2026 programme PDF could not be read, so the age range, adult role, language and access for each workshop remain unconfirmed.",
+        "The autumn programme PDF could not be opened in this check, so age range, adult role, language and access for each workshop remain unconfirmed."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "office-family-workshops",
+      "findings": [
+        {
+          "field": "Winter workshops on the official news page",
+          "kind": "official",
+          "text": "On 30 November 2026 the Office familial news page lists the free winter workshop \"RITUELS ET PETITES HISTOIRES DU SOIR\" on Tuesday 1 December 2026, 9:30–10:30, without registration. It also lists \"Jeux pour favoriser la perception de soi\" on Tuesday 15 December, 9:30–10:30, free and without registration, at Avenue de la Gare 14, Fribourg. The page prints no year for the 15 December date.",
+          "url": "https://www.officefamilial.ch/fr/office-familial-fribourg/actualites"
+        }
+      ],
+      "remaining": [
+        "Is the 15 December workshop \"Jeux pour favoriser la perception de soi\" on 15 December 2026? The news page prints no year.",
+        "What is the age range of each workshop, and may or must a parent stay with the child?",
+        "In which language are the sessions held?",
+        "Is there a lift to the 3rd floor, and can pushchairs be brought in?",
+        "Can families leave a session early?",
+        "The autumn programme PDF could not be opened in this check, so age range, adult role, language and access for each workshop remain unconfirmed."
+      ]
+    }
+  },
+  {
+    "jobId": "14b5fefd-5ecb-45c6-8b50-5d170e01bbab",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "aef-villars",
+      "name": "Café parents-enfants · Villars-Vert",
+      "category": "play",
+      "town": "Villars-sur-Glâne",
+      "route": "detour",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Age for the Friday café is not specified",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Fri 09:00–11:00 · published dates until 18.12.2026",
+      "days": [
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-10-02",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-09",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-30",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-06",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-13",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-20",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-27",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-04",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ],
+      "address": "Route de Villars-Vert 26, 1752 Villars-sur-Glâne",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/782/1790924400000",
+          "label": "AEF: autumn meetings and address"
+        },
+        {
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/",
+          "label": "Commune: format with a parent and address"
+        }
+      ],
+      "notes": [
+        "A play meeting for a child with an adult, and a conversation between parents and a member of staff from Éducation Familiale.",
+        "The price, registration, language and any separate age limits for the Friday meeting are not specified in the current programme. Not to be confused with the separate free Tilou group on Mondays in the same premises.",
+        "Only the dates published by AEF are listed here; school holidays are excluded."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-18",
+      "reviewAfter": "2026-10-09",
+      "practical": {
+        "scenario": "event",
+        "indoor": {
+          "value": true,
+          "text": "The meeting takes place indoors at Le Milieu.",
+          "source": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/",
+          "checked": "2026-09-28"
+        }
+      },
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Published meetings",
+            "kind": "official",
+            "text": "The AEF calendar lists Friday meetings from 09:00 to 11:00 at Le Milieu until 18 December 2026. There is a break in October.",
+            "url": "https://tockify.com/educationfamiliale/detail/782/1790924400000"
+          },
+          {
+            "field": "Venue and format",
+            "kind": "official",
+            "text": "The commune describes the AEF Friday café as children playing with adults and a conversation with a member of staff from Éducation Familiale at Route de Villars-Vert 26.",
+            "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+          },
+          {
+            "field": "Venue and format",
+            "kind": "official",
+            "text": "The commune page describes the Friday café as a space for play between children and their parents or accompanying adults, with a member of staff from Éducation Familiale present, at the Le Milieu activity centre, Route de Villars-Vert 26.",
+            "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+          },
+          {
+            "field": "Published dates",
+            "kind": "official",
+            "text": "The commune page lists the Friday café as every Friday 9:00–11:00 from 8 September to 22 December, except 20 and 27 October and 8 December, without stating a year. The 2026 dates are therefore not confirmed by this page.",
+            "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+          },
+          {
+            "field": "Venue address",
+            "kind": "official",
+            "text": "The commune page gives the location of the Friday café as the Le Milieu activity centre, Route de Villars-Vert 26.",
+            "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+          },
+          {
+            "field": "Venue and format",
+            "kind": "official",
+            "text": "The commune page describes the Friday café as a play space for children and their parents or accompanying adults, with an Éducation Familiale staff member present, and as a chance to share questions about children’s upbringing over a coffee and snack.",
+            "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+          }
+        ],
+        "remaining": [
+          "For the Friday café, the age limits, cost, registration and language need to be checked separately; the conditions of the Monday Tilou group do not necessarily apply.",
+          "Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year and excludes 20 and 27 October.",
+          "Does the café take place indoors? The commune page names the centre but does not say.",
+          "Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year."
+        ]
+      },
+      "region": "sarine",
+      "parentDetails": "Parents or accompanying adults attend with their children and share play time with them, in the presence of an Éducation Familiale staff member. Whether attendance is mandatory is not published.",
+      "addressPrecision": "exact",
+      "intro": "A café for play between children and their parents or accompanying adults, held in the presence of an Éducation Familiale staff member. Questions about children’s upbringing can be shared over coffee and a snack.",
+      "geo": {
+        "label": "Route de Villars-Vert 26 1752 Villars-sur-Glâne",
+        "lat": 46.800052642822266,
+        "lon": 7.128391742706299,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+26+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Published meetings",
+          "kind": "official",
+          "text": "The AEF calendar lists Friday meetings from 09:00 to 11:00 at Le Milieu until 18 December 2026. There is a break in October.",
+          "url": "https://tockify.com/educationfamiliale/detail/782/1790924400000"
+        },
+        {
+          "field": "Venue and format",
+          "kind": "official",
+          "text": "The commune describes the AEF Friday café as children playing with adults and a conversation with a member of staff from Éducation Familiale at Route de Villars-Vert 26.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        },
+        {
+          "field": "Venue and format",
+          "kind": "official",
+          "text": "The commune page describes the Friday café as a space for play between children and their parents or accompanying adults, with a member of staff from Éducation Familiale present, at the Le Milieu activity centre, Route de Villars-Vert 26.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        },
+        {
+          "field": "Published dates",
+          "kind": "official",
+          "text": "The commune page lists the Friday café as every Friday 9:00–11:00 from 8 September to 22 December, except 20 and 27 October and 8 December, without stating a year. The 2026 dates are therefore not confirmed by this page.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        },
+        {
+          "field": "Venue address",
+          "kind": "official",
+          "text": "The commune page gives the location of the Friday café as the Le Milieu activity centre, Route de Villars-Vert 26.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        },
+        {
+          "field": "Venue and format",
+          "kind": "official",
+          "text": "The commune page describes the Friday café as a play space for children and their parents or accompanying adults, with an Éducation Familiale staff member present, and as a chance to share questions about children’s upbringing over a coffee and snack.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        },
+        {
+          "field": "Published dates",
+          "kind": "official",
+          "text": "The commune page prints the Friday café as every Friday 9:00–11:00, 8 September to 22 December (except 20 and 27 October and 8 December), with no year. Other entries on the same page carry dates from 2023 and 2024, so the page may not describe the 2026 season and does not confirm the 2026 dates listed on this card.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        }
+      ],
+      "remaining": [
+        "For the Friday café, the age limits, cost, registration and language need to be checked separately; the conditions of the Monday Tilou group do not necessarily apply.",
+        "Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year and excludes 20 and 27 October.",
+        "Does the café take place indoors? The commune page names the centre but does not say.",
+        "Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year.",
+        "Is the Friday café running on the dates currently listed for autumn 2026? The commune page prints its dates without a year, so please confirm with Éducation Familiale.",
+        "For the Friday café, the age limits, cost, registration, language and whether it is indoors are not published on the commune page; they need checking separately."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "aef-villars",
+      "findings": [
+        {
+          "field": "Published dates",
+          "kind": "official",
+          "text": "The commune page prints the Friday café as every Friday 9:00–11:00, 8 September to 22 December (except 20 and 27 October and 8 December), with no year. Other entries on the same page carry dates from 2023 and 2024, so the page may not describe the 2026 season and does not confirm the 2026 dates listed on this card.",
+          "url": "https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/"
+        }
+      ],
+      "remaining": [
+        "Is the Friday café running on the dates currently listed for autumn 2026? The commune page prints its dates without a year, so please confirm with Éducation Familiale.",
+        "For the Friday café, the age limits, cost, registration, language and whether it is indoors are not published on the commune page; they need checking separately."
+      ]
+    }
+  },
+  {
+    "jobId": "14fe66db-4fe0-4972-9345-74c8dc788ca8",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "swim-tentlingen",
+      "name": "Heim Linde · swimming with a parent",
+      "category": "water",
+      "town": "Tentlingen",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": 1.5,
+      "max": 3,
+      "age": "18–36 months",
+      "parent": "yes",
+      "languages": [
+        "DE/FR"
+      ],
+      "schedule": "Friday 17:30–18:00 · 28.08–18.12.2026",
+      "days": [
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-08-28",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-09-04",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-09-11",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-09-18",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-09-25",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-10-02",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-10-09",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-10-30",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-11-06",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-11-13",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-11-20",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-11-27",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-04",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "17:30",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "17:30",
+          "end": "18:00"
+        }
+      ],
+      "address": "Stersmühlestrasse 1, 1734 Tentlingen",
+      "price": "CHF 375 / 15 sessions of 30 minutes",
+      "priceKind": "course",
+      "amount": 375,
+      "contacts": [
+        {
+          "name": "Schwimmschule Düdingen, Freiburg und Umgebung GmbH",
+          "phone": "+41 26 424 34 04",
+          "email": "office@schwimmschule.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://portal.schwimmschule.ch/events/detail?tx_eddaylight_readobjects%5Bid%5D=8529&tx_eddaylight_readobjects%5BsecurityHash%5D=dbd870a8c142b4ae3f5b0bafd92f2575&cHash=ae09f1ef2ae4006daac973ce0b21ff22",
+          "label": "Friday group: dates and price"
+        },
+        {
+          "url": "https://www.schwimmschule.ch/index.php/de/kurse",
+          "label": "Age and swimming formats"
+        },
+        {
+          "url": "https://www.schwimmschule.ch/index.php/de/q-a",
+          "label": "Parents and course languages"
+        },
+        {
+          "url": "https://www.schwimmschule.ch/index.php/de/agb",
+          "label": "Payment for late joining"
+        },
+        {
+          "url": "https://www.schwimmschule.ch/index.php/de/schwimmbaeder",
+          "label": "Pool addresses"
+        }
+      ],
+      "notes": [
+        "Soft-Baby-Swimming 18–36 months, course 264 04-01-5-04. Suitable for young children by the published age; this is a session with a parent, not a separate children's group.",
+        "The course price works out at CHF 25 per session. When joining a course that has already started, the school charges proportionally; agree the amount and a trial session with the school.",
+        "Instructors speak German and French; groups are not divided by language. Ask for communication in German; standard German (Hochdeutsch) is not guaranteed.",
+        "The leaflet describes groups of up to 6 children and a permanent instructor, with possible substitutes. A second parent takes part by arrangement.",
+        "Age is determined at the start of the course. The course has 15 published dates; there are no sessions on 16 and 23 October.",
+        "The morning groups for 18–36 months on Thursday and Friday, 10:45–11:15, were full when last checked."
+      ],
+      "checked": "2026-09-27",
+      "parentDetails": "A parent or another accompanying adult is in the water with the child.",
+      "reviewAfter": "2026-10-04",
+      "scheduleValidThrough": "2026-12-18",
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Method and preparation",
+            "kind": "official",
+            "text": "Soft-Baby-Swimming is described as getting used to water with constant physical contact with an adult, without work on \"survival reflexes\". This is the school's description of its method, not a promise of results.",
+            "url": "https://www.schwimmschule.ch/index.php/de/kurse"
+          },
+          {
+            "field": "Instructors",
+            "kind": "official",
+            "text": "The school states that all instructors hold valid SLRG certificates: levels plus, pro or expert. The level and name of the instructor of this particular group are not published. Changing rooms are small; a second parent is in the water only by arrangement.",
+            "url": "https://www.schwimmschule.ch/index.php/de/q-a"
+          },
+          {
+            "field": "Places",
+            "kind": "official",
+            "text": "On 27 September the booking portal showed 2 places in the Friday 17:30 group; this is a snapshot, not a booking. Age is counted at the first session of the cycle.",
+            "url": "https://portal.schwimmschule.ch/events/detail?tx_eddaylight_readobjects%5Bid%5D=8529&tx_eddaylight_readobjects%5BsecurityHash%5D=dbd870a8c142b4ae3f5b0bafd92f2575&cHash=ae09f1ef2ae4006daac973ce0b21ff22"
+          },
+          {
+            "field": "Age",
+            "kind": "official",
+            "text": "The school's course overview publishes Soft-Baby-Swimming for ages 3–36 months. The 18–36 month range shown for this Friday group was not found on any readable school page, so the exact group's age range is still to be confirmed.",
+            "url": "https://www.schwimmschule.ch/index.php/de/kurse"
+          }
+        ],
+        "remaining": [
+          "Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.",
+          "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 20 November 2026."
+        ]
+      },
+      "practical": {
+        "indoor": {
+          "value": true,
+          "text": "Indoor pool",
+          "source": "https://www.schwimmschule.ch/index.php/de/schwimmbaeder",
+          "checked": "2026-09-27"
+        },
+        "booking": {
+          "value": true,
+          "text": "Course booking",
+          "source": "https://www.schwimmschule.ch/index.php/de/agb",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": true,
+          "text": "Booking commits you to payment. Late joining is paid proportionally; missed sessions are not compensated",
+          "source": "https://www.schwimmschule.ch/index.php/de/agb",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 30,
+          "text": "30 minutes",
+          "source": "https://www.schwimmschule.ch/index.php/de/kurse",
+          "checked": "2026-09-27"
+        },
+        "costNote": {
+          "value": null,
+          "text": "The course price works out at CHF 25 per session; this is not a single-session ticket. Before booking, agree the trial session, the price for the rest of the course and entry for a second adult",
+          "source": "https://www.schwimmschule.ch/index.php/de/agb",
+          "checked": "2026-09-27"
+        },
+        "leader": {
+          "value": null,
+          "text": "According to the school's FAQ, all instructors hold a valid SLRG certificate; the instructor of this particular group is not named",
+          "source": "https://www.schwimmschule.ch/index.php/de/q-a",
+          "checked": "2026-09-27"
+        },
+        "standardGerman": {
+          "value": null,
+          "text": "The school does not divide groups into German and French; standard German (Hochdeutsch) is not separately promised",
+          "source": "https://www.schwimmschule.ch/index.php/de/q-a",
+          "checked": "2026-09-27"
+        }
+      },
+      "intro": "Getting used to water, movement and games in contact with an adult.",
+      "region": "sense",
+      "geo": {
+        "label": "Stersmühlestrasse 1 1734 Tentlingen",
+        "lat": 46.76841354370117,
+        "lon": 7.196097373962402,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Stersm%C3%BChlestrasse+1+1734+Tentlingen&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Method and preparation",
+          "kind": "official",
+          "text": "Soft-Baby-Swimming is described as getting used to water with constant physical contact with an adult, without work on \"survival reflexes\". This is the school's description of its method, not a promise of results.",
+          "url": "https://www.schwimmschule.ch/index.php/de/kurse"
+        },
+        {
+          "field": "Instructors",
+          "kind": "official",
+          "text": "The school states that all instructors hold valid SLRG certificates: levels plus, pro or expert. The level and name of the instructor of this particular group are not published. Changing rooms are small; a second parent is in the water only by arrangement.",
+          "url": "https://www.schwimmschule.ch/index.php/de/q-a"
+        },
+        {
+          "field": "Places",
+          "kind": "official",
+          "text": "On 27 September the booking portal showed 2 places in the Friday 17:30 group; this is a snapshot, not a booking. Age is counted at the first session of the cycle.",
+          "url": "https://portal.schwimmschule.ch/events/detail?tx_eddaylight_readobjects%5Bid%5D=8529&tx_eddaylight_readobjects%5BsecurityHash%5D=dbd870a8c142b4ae3f5b0bafd92f2575&cHash=ae09f1ef2ae4006daac973ce0b21ff22"
+        },
+        {
+          "field": "Age",
+          "kind": "official",
+          "text": "The school's course overview publishes Soft-Baby-Swimming for ages 3–36 months. The 18–36 month range shown for this Friday group was not found on any readable school page, so the exact group's age range is still to be confirmed.",
+          "url": "https://www.schwimmschule.ch/index.php/de/kurse"
+        },
+        {
+          "field": "Venue address",
+          "kind": "official",
+          "text": "The school's pool list gives the Heim Linde pool in Tentlingen at Stersmühlestrasse 1, 1734 Tentlingen. The list does not say which courses run there, so it does not confirm the Friday group, its visitor entrance, or whether the pool is indoor.",
+          "url": "https://www.schwimmschule.ch/index.php/de/schwimmbaeder"
+        }
+      ],
+      "remaining": [
+        "Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.",
+        "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 20 November 2026.",
+        "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 30 November 2026.",
+        "Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "swim-tentlingen",
+      "findings": [
+        {
+          "field": "Venue address",
+          "kind": "official",
+          "text": "The school's pool list gives the Heim Linde pool in Tentlingen at Stersmühlestrasse 1, 1734 Tentlingen. The list does not say which courses run there, so it does not confirm the Friday group, its visitor entrance, or whether the pool is indoor.",
+          "url": "https://www.schwimmschule.ch/index.php/de/schwimmbaeder"
+        }
+      ],
+      "remaining": [
+        "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 30 November 2026.",
+        "Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read."
+      ]
+    }
+  },
+  {
+    "jobId": "d8d1a89a-c6f9-4ba9-b07f-7651d5d2eba0",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "event",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Family concert; no numerical age given",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "12 December 2026 · 16:00–17:00",
+      "days": [
+        6
+      ],
+      "events": [
+        {
+          "date": "2026-12-12",
+          "start": "16:00",
+          "end": "17:00",
+          "title": "Familienkonzert mit Christof Fankhauser",
+          "address": "in der Kirche, 3210 Kerzers"
+        }
+      ],
+      "address": "in der Kirche, 3210 Kerzers",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Sekretariat Kerzers",
+          "phone": "031 755 55 50",
+          "email": ""
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=Familien&sucheTyp=veranstaltungen&sucheZeitFenster=365&sucheZielgruppe=Familien",
+          "label": "Organiser's poster: family concert, date and start time"
+        },
+        {
+          "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758",
+          "label": "Organiser: concert 12.12.2026, 16:00–17:00, Kerzers church"
+        },
+        {
+          "url": "https://www.kerzers.ch/leben-kerzers/kirche",
+          "label": "Municipal directory: contacts of the parish"
+        }
+      ],
+      "notes": [
+        "The organiser's event page names the church in Kerzers but gives no street address, so the exact entrance is not confirmed."
+      ],
+      "checked": "2026-10-02",
+      "reviewAfter": "2026-12-09",
+      "id": "familienkonzert-kerzers-2026",
+      "name": "Familienkonzert · Christof Fankhauser",
+      "category": "events",
+      "town": "Kerzers",
+      "parentDetails": "The concert is intended for families to attend together.",
+      "scheduleValidThrough": "2026-12-12",
+      "research": {
+        "date": "2026-11-03",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Programme and venue",
+            "kind": "official",
+            "text": "The concert takes place on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. Religion classes 1H to 6H and the KUW children take part; this is not an audience age range.",
+            "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+          },
+          {
+            "field": "Programme and venue",
+            "kind": "official",
+            "text": "As of 3 November 2026 the parish's event page still lists the family concert on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. No cancellation notice appears, and the page gives no admission price, age range, language or registration information.",
+            "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+          }
+        ],
+        "remaining": [
+          "Tickets or donation collection, language, age recommendation for the audience and whether it is possible to step out with a child.",
+          "Is there an entrance fee or a donation collection?",
+          "Which language is used, and is there an age recommendation for the audience?",
+          "Is registration needed, and can families step out with a child during the concert?",
+          "What is the street address of the church entrance?"
+        ]
+      },
+      "addressPrecision": "area",
+      "intro": "Family concert in the Reformed church in Kerzers on Saturday 12 December 2026, 16:00–17:00, performed with the participation of religion classes 1H to 6H and the KUW children.",
+      "practical": {
+        "duration": {
+          "value": 60,
+          "text": "60 minutes (16:00–17:00)",
+          "source": "https://www.refkirche-kerzers.ch/veranstaltung/57758",
+          "checked": "2026-10-31"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Held in the church building",
+          "source": "https://www.refkirche-kerzers.ch/veranstaltung/57758",
+          "checked": "2026-10-31"
+        }
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Programme and venue",
+          "kind": "official",
+          "text": "The concert takes place on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. Religion classes 1H to 6H and the KUW children take part; this is not an audience age range.",
+          "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+        },
+        {
+          "field": "Programme and venue",
+          "kind": "official",
+          "text": "As of 3 November 2026 the parish's event page still lists the family concert on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. No cancellation notice appears, and the page gives no admission price, age range, language or registration information.",
+          "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+        },
+        {
+          "field": "Programme and venue",
+          "kind": "official",
+          "text": "As of 30 November 2026 the parish's event page still lists the family concert on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. It shows no cancellation notice and still gives no admission price, age range, language or registration information.",
+          "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+        }
+      ],
+      "remaining": [
+        "Tickets or donation collection, language, age recommendation for the audience and whether it is possible to step out with a child.",
+        "Is there an entrance fee or a donation collection?",
+        "Which language is used, and is there an age recommendation for the audience?",
+        "Is registration needed, and can families step out with a child during the concert?",
+        "What is the street address of the church entrance?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "familienkonzert-kerzers-2026",
+      "findings": [
+        {
+          "field": "Programme and venue",
+          "kind": "official",
+          "text": "As of 30 November 2026 the parish's event page still lists the family concert on Saturday 12 December 2026, 16:00–17:00, in the church in Kerzers. It shows no cancellation notice and still gives no admission price, age range, language or registration information.",
+          "url": "https://www.refkirche-kerzers.ch/veranstaltung/57758"
+        }
+      ],
+      "remaining": [
+        "Is there an entrance fee or a donation collection?",
+        "Which language is used, and is there an age recommendation for the audience?",
+        "Is registration needed, and can families step out with a child during the concert?",
+        "What is the street address of the church entrance?"
+      ]
+    }
+  },
+  {
+    "jobId": "0be976c8-f167-4036-92f9-b0d2a7f0f54f",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "memo-grands-signes-2026-11-10",
+      "name": "MEMO · Atelier Grands Signes",
+      "category": "play",
+      "town": "Fribourg",
+      "region": "sarine",
+      "route": "fribourg",
+      "format": "event",
+      "status": "active",
+      "min": 2,
+      "max": 6,
+      "age": "2–6 years",
+      "parent": "yes",
+      "parentDetails": "The programme describes a session for a child together with an adult.",
+      "languages": [
+        "FR"
+      ],
+      "address": "Rue de l’Hôpital 2, Fribourg",
+      "schedule": "10 November 2026 · 10:00–10:45",
+      "days": [
+        2
+      ],
+      "events": [
+        {
+          "date": "2026-11-10",
+          "start": "10:00",
+          "end": "10:45"
+        }
+      ],
+      "scheduleValidThrough": "2026-11-10",
+      "price": "Free; booking opens on 22 October 2026",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "MEMO",
+          "phone": "026 351 71 44",
+          "email": "memo@ville-fr.ch"
+        }
+      ],
+      "sources": [
+        {
+          "label": "MEMO programme November 2026 – March 2027",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        },
+        {
+          "label": "PDF with the exact date and age",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        }
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-11-10",
+      "intro": "The story of the gorilla Koko, songs and games with signs of French Sign Language, together with an adult.",
+      "notes": [
+        "Spoken French and French Sign Language (LSF).",
+        "The programme marks booking as compulsory. Booking opens on 22 October 2026 at 16:00; availability of places is not yet known."
+      ],
+      "research": {
+        "date": "2026-09-28",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Date and age",
+            "kind": "official",
+            "text": "The seasonal programme gives 10 November 2026, 10:00–10:45, 2–6 years and booking.",
+            "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+          },
+          {
+            "field": "Leaders and language",
+            "kind": "official",
+            "text": "Two leaders are named. Spoken French and French Sign Language (LSF).",
+            "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+          },
+          {
+            "field": "Price and booking start",
+            "kind": "official",
+            "text": "The city states that all events of the season are free. Booking opens on 22 October 2026 at 16:00.",
+            "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+          }
+        ],
+        "remaining": [
+          "Is booking open for this date and is there a free place?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Booking through MEMO from 22 October 2026, 16:00",
+          "source": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Session at MEMO",
+          "source": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf",
+          "checked": "2026-09-28"
+        },
+        "duration": {
+          "value": 45,
+          "text": "10:00–10:45",
+          "source": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf",
+          "checked": "2026-09-28"
+        }
+      },
+      "geo": {
+        "label": "Rue de l'Hôpital 2 1700 Fribourg",
+        "lat": 46.805633544921875,
+        "lon": 7.154872894287109,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Date and age",
+          "kind": "official",
+          "text": "The seasonal programme gives 10 November 2026, 10:00–10:45, 2–6 years and booking.",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        },
+        {
+          "field": "Leaders and language",
+          "kind": "official",
+          "text": "Two leaders are named. Spoken French and French Sign Language (LSF).",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        },
+        {
+          "field": "Price and booking start",
+          "kind": "official",
+          "text": "The city states that all events of the season are free. Booking opens on 22 October 2026 at 16:00.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        },
+        {
+          "field": "Price and contact",
+          "kind": "official",
+          "text": "The city's MEMO programme page for November 2026 to March 2027 states that all its animations are free. It gives 026 351 71 44 for questions. The page does not name this atelier, so its date, age and booking rules could not be re-checked on the page.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": [
+        "Is booking open for this date and is there a free place?",
+        "Did the session of 10 November 2026 take place as listed, and is another date planned?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "memo-grands-signes-2026-11-10",
+      "findings": [
+        {
+          "field": "Price and contact",
+          "kind": "official",
+          "text": "The city's MEMO programme page for November 2026 to March 2027 states that all its animations are free. It gives 026 351 71 44 for questions. The page does not name this atelier, so its date, age and booking rules could not be re-checked on the page.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": [
+        "Is booking open for this date and is there a free place?",
+        "Did the session of 10 November 2026 take place as listed, and is another date planned?"
+      ]
+    }
+  },
+  {
+    "jobId": "c9d3d67b-ae2f-4ef9-b463-5b51a4455749",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "lire-marly",
+      "name": "Né pour lire · Bibliothèque de Marly",
+      "category": "books",
+      "town": "Marly",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Toddlers with an adult; no age range is published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Every 2nd Friday of the month, 09:30–10:30, from September 2026 (Marly regional library).",
+      "days": [
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-10-09",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2026-11-13",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-01-08",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-03-12",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-05-14",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-06-11",
+          "start": "09:30",
+          "end": "10:30"
+        }
+      ],
+      "address": "Route de Fribourg 15, Centre commercial La Jonction (1er étage), Marly",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Bibliothèque régionale de Marly",
+          "phone": "026 435 50 95",
+          "email": "biblio@marly.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nepourlire.ch/de/agenda?page=25",
+          "label": "Né pour lire register: Marly"
+        },
+        {
+          "url": "https://www.marly.ch/fileadmin/Version_RS_interactive.pdf",
+          "label": "Marly 2026 directory"
+        },
+        {
+          "url": "https://www.marly.ch/brm/ne-pour-lire",
+          "label": "Additional check: Address"
+        }
+      ],
+      "notes": [
+        "Open to everyone, whether or not they are library members.",
+        "The library is on the first floor of the La Jonction shopping centre.",
+        "The register lists no sessions in February or April."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2027-06-11",
+      "reviewAfter": "2026-12-01",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15.",
+            "url": "https://www.marly.ch/brm/ne-pour-lire"
+          },
+          {
+            "field": "Programme",
+            "kind": "official",
+            "text": "The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language.",
+            "url": "https://www.marly.ch/brm/ne-pour-lire"
+          }
+        ],
+        "remaining": [
+          "The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.",
+          "What ages is the session meant for? No age range is published.",
+          "Is registration required, and is there a charge? Neither is published.",
+          "In which language is the session held?",
+          "Does the adult take part in the activity, or may they step away? The listing does not say."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "duration": {
+          "value": 60,
+          "text": "One session lasts 60 minutes (09:30–10:30).",
+          "source": "https://www.nepourlire.ch/de/agenda?page=25",
+          "checked": "2026-10-30"
+        }
+      },
+      "region": "sarine",
+      "addressPrecision": "exact",
+      "parentDetails": "Toddlers come with a parent, grandparent or day-mother. The listing does not say whether the adult joins in the activity or may leave the child.",
+      "intro": "A monthly meeting at the Marly library for toddlers with a parent, grandparent or day-mother. Open to everyone, whether or not they are library members.",
+      "geo": {
+        "label": "Route de Fribourg 15 1723 Marly",
+        "lat": 46.78019714355469,
+        "lon": 7.150331974029541,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Fribourg+15&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        },
+        {
+          "field": "Programme",
+          "kind": "official",
+          "text": "The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        }
+      ],
+      "remaining": [
+        "The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.",
+        "What ages is the session meant for? No age range is published.",
+        "Is registration required, and is there a charge? Neither is published.",
+        "In which language is the session held?",
+        "Does the adult take part in the activity, or may they step away? The listing does not say."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "address": "Route de Fribourg 15, Centre commercial La Jonction (1er étage), 1723 Marly"
+      },
+      "practicalPatch": {
+        "duration": {
+          "value": 60,
+          "text": "One session lasts 60 minutes (09:30–10:30).",
+          "source": "https://www.marly.ch/brm/ne-pour-lire",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "lire-marly",
+      "findings": [
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "54361aa0-24d8-4f01-aa40-834847fe4abd",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Families with babies and toddlers (no numeric age range published)",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Wednesdays 09:00-11:00, except during school holidays",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2026-11-11",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Familien-Café / Singe mit de Chliine",
+          "address": ""
+        },
+        {
+          "date": "2026-11-18",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Familien-Café / Gschichte Chischte",
+          "address": ""
+        },
+        {
+          "date": "2026-11-25",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Familien-Café / Singe mit de Chliine",
+          "address": ""
+        },
+        {
+          "date": "2026-12-02",
+          "start": "",
+          "end": "",
+          "title": "Familien-Café / Singe mit de Chliine",
+          "address": ""
+        },
+        {
+          "date": "2026-12-09",
+          "start": "",
+          "end": "",
+          "title": "Familien-Café / Singe mit de Chliine",
+          "address": ""
+        }
+      ],
+      "address": "Deutsche Kirchgasse 20, 3280 Murten",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Kirchgemeinde Murten Sekretariat",
+          "phone": "026 672 37 00",
+          "email": "sekretariat@kirche-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kirche-murten.ch/krabbelgruppe",
+          "label": "Family meetings: programme and dates"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "label": "Meeting on 30 September: address and time"
+        }
+      ],
+      "notes": [
+        "Meetings alternate between Murten and Meyriez; this listing covers the Murten meetings.",
+        "The singing session runs 10:00-10:45 in Murten.",
+        "The story session runs 10:00-10:30 in Murten.",
+        "Small snacks are offered for children and adults.",
+        "An optional WhatsApp group shares regular news about upcoming family events."
+      ],
+      "checked": "2026-11-01",
+      "reviewAfter": "2026-12-10",
+      "id": "family-cafe-murten",
+      "name": "Familien-Café · games, songs and stories",
+      "category": "play",
+      "town": "Murten",
+      "parentDetails": "Families attend together with their children. Whether adults join in actively or only watch is not published.",
+      "scheduleValidThrough": "2026-12-09",
+      "research": {
+        "date": "2026-11-03",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The church's event listing shows the Murten Familien-Café on Wednesday 11 November (Singe mit de Chliine), 18 November (Gschichte Chischte) and 25 November 2026 (Singe mit de Chliine), each 09:00–11:00.",
+            "url": "https://www.kirche-murten.ch/veranstaltung/12101"
+          }
+        ],
+        "remaining": [
+          "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+          "Is there a charge for the café or the snacks?",
+          "In which language are the sessions held?",
+          "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+          "At what time do the meetings on 2 and 9 December start and end?",
+          "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "Open meeting: the organiser invites people simply to come along",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-03"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Café with a play room",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-09-27"
+        },
+        "leader": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Drop-in visits; no course or purchase is mentioned",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        },
+        "duration": {
+          "value": 120,
+          "text": "The café is open 09:00–11:00",
+          "source": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "checked": "2026-11-01"
+        },
+        "playArea": {
+          "value": true,
+          "text": "The café has a play room",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-03"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "A family café for families with babies and toddlers, held on Wednesdays except during school holidays, alternating between Murten and Meyriez.",
+      "geo": {
+        "label": "Deutsche Kirchgasse 20 3280 Murten",
+        "lat": 46.92812728881836,
+        "lon": 7.118785381317139,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Deutsche+Kirchgasse+20+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The church's event listing shows the Murten Familien-Café on Wednesday 2 December and Wednesday 9 December 2026 (Singe mit de Chliine), each 09:00–11:00. The 16 December 2026 meeting listed after these is a Krabbeltreff in Meyriez.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101"
+        }
+      ],
+      "remaining": [
+        "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+        "Is there a charge for the café or the snacks?",
+        "In which language are the sessions held?",
+        "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+        "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "How long does one session last? The 09:00–11:00 span is the café's opening time."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "events": [
+          {
+            "date": "2026-12-02",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café / Singe mit de Chliine",
+            "address": ""
+          },
+          {
+            "date": "2026-12-09",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café / Singe mit de Chliine",
+            "address": ""
+          }
+        ]
+      },
+      "practicalPatch": {
+        "duration": {
+          "value": null,
+          "text": "Length of one session not published; the café is open 09:00–11:00",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "family-cafe-murten",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The church's event listing shows the Murten Familien-Café on Wednesday 2 December and Wednesday 9 December 2026 (Singe mit de Chliine), each 09:00–11:00. The 16 December 2026 meeting listed after these is a Krabbeltreff in Meyriez.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101"
+        }
+      ],
+      "remaining": [
+        "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "How long does one session last? The 09:00–11:00 span is the café's opening time."
+      ]
+    }
+  },
+  {
+    "jobId": "c7b6ae4a-62ea-49f0-9c9c-7655867c8ce7",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "minimove-jura",
+      "name": "MiniMove Fribourg Jura",
+      "category": "movement",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Preschool children",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Sunday 09:00–11:30 · 01.11.2026–21.03.2027",
+      "days": [
+        7
+      ],
+      "events": [
+        {
+          "date": "2026-11-01",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-11-08",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-11-15",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-11-22",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-11-29",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-12-06",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-01-10",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-01-24",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-02-07",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-02-14",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-02-21",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-02-28",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-03-07",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-03-14",
+          "start": "09:00",
+          "end": "11:30"
+        },
+        {
+          "date": "2027-03-21",
+          "start": "09:00",
+          "end": "11:30"
+        }
+      ],
+      "address": "DOSF, Avenue Général-Guisan 61a, Fribourg",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Fondation IdéeSport",
+          "phone": "062 286 01 55",
+          "email": "romandie@ideesport.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "label": "Official source"
+        },
+        {
+          "url": "https://www.ville-fribourg.ch/agenda/minimove-jura",
+          "label": "City calendar 2026/27"
+        }
+      ],
+      "notes": [
+        "No registration. Check exceptions in the seasonal calendar separately. Ask about the team's language. The open hall may be noisy."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2027-03-21",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "What to bring",
+            "kind": "official",
+            "text": "Indoor sports shoes. Participation is free, with no registration, together with an adult close to the child; a snack is provided. Two project leaders and a coordinator are named.",
+            "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+          },
+          {
+            "field": "Filming",
+            "kind": "official",
+            "text": "The organiser warns that photos and video are taken for its own communication. The possibility of taking part without being filmed should be discussed on arrival.",
+            "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+          },
+          {
+            "field": "Snack",
+            "kind": "official",
+            "text": "The city calendar describes sports halls open on Sundays for play and movement, with a healthy snack offered at the meeting space.",
+            "url": "https://www.ville-fribourg.ch/agenda/minimove-jura"
+          }
+        ],
+        "remaining": [
+          "The team's language, the number of participants and the possibility of quieter play are not guaranteed.",
+          "Which language is used in the sessions? Families may want to ask the organiser.",
+          "Are there parking, a visitor toilet, a changing table, stroller access or a breastfeeding space at the hall? Not stated by the organiser.",
+          "Is there a maximum group size, and can families watch a first visit or arrive and leave flexibly? Not stated by the organiser."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "Free and no registration",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Separate free sessions",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "checked": "2026-09-27"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Sports hall; bring indoor sports shoes",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "checked": "2026-09-27"
+        },
+        "leader": {
+          "value": "Two project leaders",
+          "text": "Two project leaders are named; this does not guarantee who will be present at each session",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 150,
+          "text": "Each session runs from 09:00 to 11:30",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura",
+          "checked": "2026-10-31"
+        }
+      },
+      "region": "sarine",
+      "reviewAfter": "2026-12-26",
+      "addressPrecision": "exact",
+      "parentDetails": "An adult reference person is part of the published audience with the children; conditions for the adult's active participation are not published"
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "What to bring",
+          "kind": "official",
+          "text": "Indoor sports shoes. Participation is free, with no registration, together with an adult close to the child; a snack is provided. Two project leaders and a coordinator are named.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+        },
+        {
+          "field": "Filming",
+          "kind": "official",
+          "text": "The organiser warns that photos and video are taken for its own communication. The possibility of taking part without being filmed should be discussed on arrival.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+        },
+        {
+          "field": "Snack",
+          "kind": "official",
+          "text": "The city calendar describes sports halls open on Sundays for play and movement, with a healthy snack offered at the meeting space.",
+          "url": "https://www.ville-fribourg.ch/agenda/minimove-jura"
+        },
+        {
+          "field": "Calendar",
+          "kind": "official",
+          "text": "The organiser's calendar lists Sunday sessions from 6 December 2026 to 21 March 2027, 09:00–11:30. Some dates have a themed event or a guest organisation.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+        }
+      ],
+      "remaining": [
+        "The team's language, the number of participants and the possibility of quieter play are not guaranteed.",
+        "Which language is used in the sessions? Families may want to ask the organiser.",
+        "Are there parking, a visitor toilet, a changing table, stroller access or a breastfeeding space at the hall? Not stated by the organiser.",
+        "Is there a maximum group size, and can families watch a first visit or arrive and leave flexibly? Not stated by the organiser.",
+        "The city calendar still lists Sundays in November 2026, while the organiser's calendar starts on 6 December 2026. Will the city calendar be updated to match the organiser's calendar?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "age": "Preschool-age children (âge préscolaire) with one reference adult; no numeric age range published",
+        "parentDetails": "Designed for preschool-age children together with one reference adult. The official pages do not state whether the adult joins in the activity, only watches, or may leave.",
+        "schedule": "Sunday 09:00–11:30 · 06.12.2026–21.03.2027",
+        "address": "Deutschsprachige Orientierungsschule Freiburg (Halles de gym), Av. du Général-Guisan 61a, 1700 Fribourg, Suisse",
+        "intro": "Sports halls open on Sundays for playing, having fun, moving and meeting others, with a healthy snack offered in the meeting space.",
+        "notes": [
+          "Bring indoor shoes.",
+          "Photos and videos are taken in the hall for the programme's communication."
+        ],
+        "events": [
+          {
+            "date": "2026-12-06",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event on movement",
+            "address": ""
+          },
+          {
+            "date": "2026-12-13",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Guest: l'Education familiale",
+            "address": ""
+          },
+          {
+            "date": "2027-01-10",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-01-17",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Guest: Pedibus Fribourg",
+            "address": ""
+          },
+          {
+            "date": "2027-01-24",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event on relaxation",
+            "address": ""
+          },
+          {
+            "date": "2027-01-31",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-07",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-14",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-21",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-28",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-03-07",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event on resilience",
+            "address": ""
+          },
+          {
+            "date": "2027-03-14",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Guest: Psychomotricité Fribourg",
+            "address": ""
+          },
+          {
+            "date": "2027-03-21",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          }
+        ]
+      },
+      "practicalPatch": {
+        "costNote": {
+          "value": "Free entry (Entrée gratuite).",
+          "text": "Free entry.",
+          "source": "https://www.ville-fribourg.ch/agenda/minimove-jura",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "minimove-jura",
+      "findings": [
+        {
+          "field": "Calendar",
+          "kind": "official",
+          "text": "The organiser's calendar lists Sunday sessions from 6 December 2026 to 21 March 2027, 09:00–11:30. Some dates have a themed event or a guest organisation.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura"
+        }
+      ],
+      "remaining": [
+        "The city calendar still lists Sundays in November 2026, while the organiser's calendar starts on 6 December 2026. Will the city calendar be updated to match the organiser's calendar?"
+      ]
+    }
+  },
+  {
+    "jobId": "1dbf14b4-a97a-4599-98fd-0d32281704b5",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "cafe-marly",
+      "name": "Café parents-enfants Marly",
+      "category": "play",
+      "town": "Marly",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "No child age range is published; open to all parents or anyone concerned with a child's upbringing",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Wednesday 09:00–11:00",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2026-09-30",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-07",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-14",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-21",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-10-28",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-04",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-11",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-18",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-25",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-02",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-09",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ],
+      "address": "Maison de quartier, Route des Écoles 32, 1723 Marly",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Marly pour tous",
+          "phone": "026 435 50 80",
+          "email": "marlypourtous@marly.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale",
+          "label": "Official source"
+        },
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/756/1790751600000",
+          "label": "AEF calendar: Café Parents-Enfants à Marly"
+        }
+      ],
+      "notes": [
+        "No registration. Play together, with an early childhood specialist taking part.",
+        "Dates are published in the calendar of the AEF (Association pour l’Éducation Familiale). Check for changes before you travel, especially during school holidays."
+      ],
+      "checked": "2026-09-28",
+      "scheduleValidThrough": "2026-12-16",
+      "reviewAfter": "2026-10-09",
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The municipality confirms a free café without registration on Wednesdays 09:00–11:00, with shared play and an early childhood specialist present. Unlike the separate Espace des familles, the café description is addressed to all parents and accompanying adults, without restriction to residents of Marly.",
+            "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+          },
+          {
+            "field": "Age",
+            "kind": "official",
+            "text": "The municipal page addresses the café to all parents or anyone concerned with a child's upbringing and publishes no age range for the children. The 0–4 range on the same page belongs to the separate Friday family space.",
+            "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+          },
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "The municipality runs the parent-child café every Wednesday from 09:00 to 11:00 at the Maison de quartier together with the Association Education familiale, with an early-childhood professional present. The offer is free, needs no registration and is addressed to all parents or anyone concerned with a child's upbringing. The page gives no end date or school-holiday arrangement.",
+            "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+          },
+          {
+            "field": "Cost and audience",
+            "kind": "official",
+            "text": "The municipal page states that the parent-child café is free and needs no registration, and that it is open to all parents or anyone concerned with a child's upbringing.",
+            "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+          }
+        ],
+        "remaining": [
+          "Whether it takes place during school holidays, and whether a German-speaking staff member is present at a chosen session, is not confirmed.",
+          "What age range of children is the café meant for? The official page publishes none.",
+          "In which language is the café held? The official page does not say.",
+          "Is the café held indoors in the Maison de quartier? The official page only names the venue.",
+          "The individual dates and the end of the published schedule could not be confirmed, because the calendar page was unavailable. Check with Marly pour tous before you travel.",
+          "Are individual dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.",
+          "Do the café sessions take place during school holidays, and until what date is the schedule published? The calendar page could not be opened, so check with Marly pour tous before you travel."
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": null,
+          "text": "Held at the Maison de quartier; the official page does not say whether the activity is indoors",
+          "source": "https://www.marly.ch/social-et-sante/cohesion-sociale",
+          "checked": "2026-10-31"
+        },
+        "booking": {
+          "value": false,
+          "text": "No registration",
+          "source": "https://www.marly.ch/social-et-sante/cohesion-sociale",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Free meeting",
+          "source": "https://www.marly.ch/social-et-sante/cohesion-sociale",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 120,
+          "text": "One session runs 09:00–11:00",
+          "source": "https://www.marly.ch/social-et-sante/cohesion-sociale",
+          "checked": "2026-11-07"
+        }
+      },
+      "intro": "A free weekly parent-child café at the Maison de quartier in Marly, offered on Wednesdays from 9:00 to 11:00. Parents and children spend time together in a space for play and exchange, with an early childhood professional present.",
+      "region": "sarine",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route des Ecoles 32 1723 Marly",
+        "lat": 46.782806396484375,
+        "lon": 7.146188735961914,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+%C3%89coles+32+1723+Marly&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-11-20",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The municipality confirms a free café without registration on Wednesdays 09:00–11:00, with shared play and an early childhood specialist present. Unlike the separate Espace des familles, the café description is addressed to all parents and accompanying adults, without restriction to residents of Marly.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        },
+        {
+          "field": "Age",
+          "kind": "official",
+          "text": "The municipal page addresses the café to all parents or anyone concerned with a child's upbringing and publishes no age range for the children. The 0–4 range on the same page belongs to the separate Friday family space.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        },
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "The municipality runs the parent-child café every Wednesday from 09:00 to 11:00 at the Maison de quartier together with the Association Education familiale, with an early-childhood professional present. The offer is free, needs no registration and is addressed to all parents or anyone concerned with a child's upbringing. The page gives no end date or school-holiday arrangement.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        },
+        {
+          "field": "Cost and audience",
+          "kind": "official",
+          "text": "The municipal page states that the parent-child café is free and needs no registration, and that it is open to all parents or anyone concerned with a child's upbringing.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        },
+        {
+          "field": "Schedule, venue and cost",
+          "kind": "official",
+          "text": "The municipality of Marly, in collaboration with the Association Education familiale, offers the parent-child café every Wednesday from 9:00 to 11:00 at the Maison de quartier, with an early-childhood professional present. The offer is free and needs no registration. The building's published address is Rte des Ecoles 32, 1723 Marly.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        }
+      ],
+      "remaining": [
+        "Whether it takes place during school holidays, and whether a German-speaking staff member is present at a chosen session, is not confirmed.",
+        "What age range of children is the café meant for? The official page publishes none.",
+        "In which language is the café held? The official page does not say.",
+        "Is the café held indoors in the Maison de quartier? The official page only names the venue.",
+        "The individual dates and the end of the published schedule could not be confirmed, because the calendar page was unavailable. Check with Marly pour tous before you travel.",
+        "Are individual dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.",
+        "Do the café sessions take place during school holidays, and until what date is the schedule published? The calendar page could not be opened, so check with Marly pour tous before you travel.",
+        "Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "cafe-marly",
+      "findings": [
+        {
+          "field": "Schedule, venue and cost",
+          "kind": "official",
+          "text": "The municipality of Marly, in collaboration with the Association Education familiale, offers the parent-child café every Wednesday from 9:00 to 11:00 at the Maison de quartier, with an early-childhood professional present. The offer is free and needs no registration. The building's published address is Rte des Ecoles 32, 1723 Marly.",
+          "url": "https://www.marly.ch/social-et-sante/cohesion-sociale"
+        }
+      ],
+      "remaining": [
+        "Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.",
+        "What age range of children is the café meant for? The official page publishes none.",
+        "In which language is the café held? The official page does not say."
+      ]
+    }
+  },
+  {
+    "jobId": "b0a4dd66-fbca-48c1-8652-7b6c80b11a3a",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "minimove-schonberg",
+      "name": "MiniMove Schönberg",
+      "category": "movement",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": 0,
+      "max": null,
+      "age": "From birth to the end of kindergarten (preschool age), with an adult reference person",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Sundays, 09:00–11:30, on the listed dates from 22 November 2026 to 21 March 2027",
+      "days": [
+        7
+      ],
+      "events": [
+        {
+          "date": "2026-11-22",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2026-11-29",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2026-12-06",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-01-10",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-01-24",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-02-07",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-02-14",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-02-21",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-02-28",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-03-07",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-03-14",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        },
+        {
+          "date": "2027-03-21",
+          "start": "09:00",
+          "end": "11:30",
+          "title": "MiniMove Schoenberg",
+          "address": "Turnhalle der Grundschule Schönberg, Route de la Heitera 17"
+        }
+      ],
+      "address": "Hall of the Schönberg primary school, Route de la Heitera 17, Fribourg",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Stiftung IdéeSport",
+          "phone": "062 286 01 00",
+          "email": "info@ideesport.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "label": "City calendar 2026/27"
+        },
+        {
+          "url": "https://www.ville-fribourg.ch/agenda/minimove-schoenberg",
+          "label": "City events listing"
+        },
+        {
+          "url": "https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg",
+          "label": "Additional check: Age"
+        }
+      ],
+      "notes": [
+        "Open sports hall for preschool children with an accompanying adult; no registration. A free healthy snack is offered in the meeting area.",
+        "Sessions are listed from 22 November 2026 to 21 March 2027; none are listed between 13 December 2026 and 10 January 2027. The session language is not published: ask the organisers."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2027-03-21",
+      "reviewAfter": "2026-10-25",
+      "research": {
+        "date": "2026-11-20",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The city calendar lists the sessions in the gym hall of the Schönberg primary school, with free entry and no advance registration required.",
+            "url": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0"
+          },
+          {
+            "field": "Age",
+            "kind": "official",
+            "text": "The organizer publishes the offer for children from age 0.",
+            "url": "https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg"
+          },
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "Entry is free, no advance registration is required, and a free healthy snack is offered in the meeting area of the Sunday sports hall.",
+            "url": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0"
+          }
+        ],
+        "remaining": [
+          "The German text of the listing does not guarantee a German-speaking leader. Ask whether quiet participation is possible and what the photography rules are.",
+          "Which language is spoken in the sessions? The city page only lists the flyer's information languages.",
+          "Does the adult join in the activities or mainly watch?",
+          "Does the flyer linked from the city page state the session language or any further conditions? It could not be read.",
+          "Does the information flyer linked from the city page state the session language or any further conditions? It could not be read."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "No advance registration is required.",
+          "source": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "checked": "2026-10-30"
+        },
+        "duration": {
+          "value": 150,
+          "text": "One session runs from 9:00 to 11:30, about 150 minutes.",
+          "source": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "checked": "2026-10-30"
+        },
+        "costNote": {
+          "value": "Free entry; no other tariff is published on the city pages",
+          "text": "Free entry; no other tariff is published on the city pages",
+          "source": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "checked": "2026-10-30"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Entry is free; no course or block purchase is listed.",
+          "source": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "checked": "2026-11-07"
+        },
+        "indoor": {
+          "value": true,
+          "text": "The sessions take place in sports halls (indoors).",
+          "source": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0",
+          "checked": "2026-11-20"
+        }
+      },
+      "region": "sarine",
+      "parentDetails": "The offer is for children together with one adult reference person. The pages do not say whether that adult takes part actively or only watches.",
+      "intro": "Sports halls open on Sundays for play, fun, movement and meeting, for preschool-age children with an adult reference person.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route de la Heitera 17 1700 Fribourg",
+        "lat": 46.81013488769531,
+        "lon": 7.174888610839844,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+la+Heitera+17&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The city calendar lists the sessions in the gym hall of the Schönberg primary school, with free entry and no advance registration required.",
+          "url": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0"
+        },
+        {
+          "field": "Age",
+          "kind": "official",
+          "text": "The organizer publishes the offer for children from age 0.",
+          "url": "https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg"
+        },
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "Entry is free, no advance registration is required, and a free healthy snack is offered in the meeting area of the Sunday sports hall.",
+          "url": "https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The organizer's event table lists Sunday sessions from 9:00 to 11:30 from 6 December 2026 to 21 March 2027. Some dates carry a theme (movement on 6 December, resilience on 24 January, family accompaniment on 7 February, relaxation on 7 March).",
+          "url": "https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg"
+        }
+      ],
+      "remaining": [
+        "The German text of the listing does not guarantee a German-speaking leader. Ask whether quiet participation is possible and what the photography rules are.",
+        "Which language is spoken in the sessions? The city page only lists the flyer's information languages.",
+        "Does the adult join in the activities or mainly watch?",
+        "Does the flyer linked from the city page state the session language or any further conditions? It could not be read.",
+        "Does the information flyer linked from the city page state the session language or any further conditions? It could not be read."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "schedule": "Sundays, 9:00 to 11:30, on the listed dates from 6 December 2026 to 21 March 2027",
+        "events": [
+          {
+            "date": "2026-12-06",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event: movement",
+            "address": ""
+          },
+          {
+            "date": "2026-12-13",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-01-10",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-01-17",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-01-24",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event: resilience",
+            "address": ""
+          },
+          {
+            "date": "2027-01-31",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-07",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Family accompaniment",
+            "address": ""
+          },
+          {
+            "date": "2027-02-14",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-21",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-02-28",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-03-07",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "Special event: relaxation",
+            "address": ""
+          },
+          {
+            "date": "2027-03-14",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2027-03-21",
+            "start": "09:00",
+            "end": "11:30",
+            "title": "",
+            "address": ""
+          }
+        ],
+        "notes": [
+          "Open sports hall for preschool children with an adult reference person; no registration. A free healthy snack is offered in the meeting area.",
+          "Sessions are listed from 6 December 2026 to 21 March 2027; none are listed between 13 December 2026 and 10 January 2027. The session language is not published: ask the organisers."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "minimove-schonberg",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The organizer's event table lists Sunday sessions from 9:00 to 11:30 from 6 December 2026 to 21 March 2027. Some dates carry a theme (movement on 6 December, resilience on 24 January, family accompaniment on 7 February, relaxation on 7 March).",
+          "url": "https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "d8eabb4e-2859-4902-a014-4aa28602835c",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "region": "sense",
+      "route": "fribourg",
+      "format": "event",
+      "status": "active",
+      "min": 3,
+      "max": 99,
+      "age": "Ages 3–99, as published by the organiser",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Once a month on Saturdays on the listed dates from 12 December 2026 to 19 June 2027. The organiser publishes 10:00 to 11:15 under the 2026 heading (12 December 2026); the times of the 2027 sessions other than Pyjama-Yoga are not restated. Two Pyjama-Yoga sessions are at other times (16:00 to 17:00 on 20 February 2027; 16:30 to 17:30 on 22 May 2027). Dates for the second half of 2027 are to follow.",
+      "days": [
+        6
+      ],
+      "events": [
+        {
+          "date": "2026-12-12",
+          "start": "10:00",
+          "end": "11:15",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "",
+          "end": "",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "16:00",
+          "end": "17:00",
+          "title": "Pyjama-Yoga",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "",
+          "end": "",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-04-24",
+          "start": "",
+          "end": "",
+          "title": "",
+          "address": ""
+        },
+        {
+          "date": "2027-05-22",
+          "start": "16:30",
+          "end": "17:30",
+          "title": "Pyjama-Yoga",
+          "address": ""
+        },
+        {
+          "date": "2027-06-19",
+          "start": "",
+          "end": "",
+          "title": "",
+          "address": ""
+        }
+      ],
+      "address": "Warpelstrasse 9, 3186 Düdingen",
+      "price": "CHF 25 per adult; CHF 10 per child; CHF 5 for each further child of a family; snack included.",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [],
+      "sources": [
+        {
+          "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/",
+          "label": "Organiser: age, dates, address, price and registration"
+        },
+        {
+          "url": "https://www.suniai-yoga.ch/stundenplan-und-preise/",
+          "label": "Organiser: monthly frequency and cancellation terms"
+        }
+      ],
+      "notes": [
+        "Comfortable clothing; the practice is traditionally barefoot (non-slip socks if you prefer not to be barefoot).",
+        "No prior yoga experience needed.",
+        "Registration is required so that a place can be reserved.",
+        "Each adult may bring one child; a sibling needs an additional adult.",
+        "Sessions take place at Warpelstrasse 9, 3186 Düdingen.",
+        "Cancellation up to 2 weeks before the course is credited. Later cancellations are charged and not refunded, unless someone takes over the place."
+      ],
+      "checked": "2026-11-06",
+      "reviewAfter": "2027-02-06",
+      "id": "suniai-family-yoga",
+      "name": "Familien-Yoga · Suniai",
+      "category": "movement",
+      "town": "Düdingen",
+      "parentDetails": "The adult attends together with the child and practises together with them.",
+      "scheduleValidThrough": "2027-06-19",
+      "research": {
+        "date": "2026-11-21",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Age, accompaniment and price",
+            "kind": "official",
+            "text": "Published as suitable for ages 3 to 99, with one child per adult (siblings bring an additional adult). CHF 25 per adult, CHF 10 per child, CHF 5 for each further child of a family, small snack included. The page does not state the price unit.",
+            "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+          },
+          {
+            "field": "Cancellation terms",
+            "kind": "official",
+            "text": "For family yoga, cancellation up to 2 weeks before the session is credited. After that the course cost is charged and not refunded, unless someone takes over the place.",
+            "url": "https://www.suniai-yoga.ch/stundenplan-und-preise/"
+          },
+          {
+            "field": "Session dates",
+            "kind": "official",
+            "text": "The organiser now lists the first family yoga session on Saturday 12 December 2026, followed by Saturdays from 16 January to 19 June 2027. The time 10:00–11:15 appears under the 2026 heading, so it is confirmed only for 12 December 2026. Of the 2027 sessions, only the two Pyjama-Yoga sessions (20 February, 16:00–17:00; 22 May, 16:30–17:30) show their own times. Dates for the second half of 2027 are to follow.",
+            "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+          }
+        ],
+        "remaining": [
+          "Availability of places and the language of each session.",
+          "Is a course purchase required, or can a single visit be booked? What is the price unit?",
+          "Is the session indoors, and are parking, stroller access and a toilet available at the venue?",
+          "In which language is the session taught?",
+          "Is a course purchase required, or can a single visit be booked? What period does the listed price cover?",
+          "Which language is the session taught in?",
+          "Is there a public organisation contact for questions?",
+          "What period or unit does the listed price cover, and can a single visit be booked without buying a course?",
+          "Is the room indoors, and are parking, stroller access and a toilet available at the venue?",
+          "Do the 2027 sessions other than the two Pyjama-Yoga sessions also run 10:00–11:15? The organiser states that time only under the 2026 heading."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": true,
+          "text": "Advance registration is required",
+          "source": "https://www.suniai-yoga.ch/eltern-kind-yoga/",
+          "checked": "2026-11-06"
+        },
+        "duration": {
+          "value": 75,
+          "text": "Regular sessions 10:00–11:15 (75 minutes); the two Pyjama-Yoga sessions run one hour",
+          "source": "https://www.suniai-yoga.ch/eltern-kind-yoga/",
+          "checked": "2026-11-06"
+        },
+        "indoor": {
+          "value": null,
+          "text": "The room at the venue is not described for this session",
+          "source": "https://www.suniai-yoga.ch/eltern-kind-yoga/",
+          "checked": "2026-10-26"
+        },
+        "commitment": {
+          "value": null,
+          "text": "The organiser does not state whether a course purchase is required or single visits can be booked",
+          "source": "https://www.suniai-yoga.ch/stundenplan-und-preise/",
+          "checked": "2026-10-26"
+        },
+        "costNote": {
+          "value": "Cancellation up to 2 weeks before the course is credited.",
+          "text": "Cancellation up to 2 weeks before the course is credited.",
+          "source": "https://www.suniai-yoga.ch/stundenplan-und-preise/",
+          "checked": "2026-11-06"
+        }
+      },
+      "intro": "Monthly Saturday family yoga in Düdingen with stories, movement, games and relaxation; dates are listed up to 19 June 2027.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Warpelstrasse 9 3186 Düdingen",
+        "lat": 46.86082077026367,
+        "lon": 7.202414035797119,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Warpelstrasse+9+3186+D%C3%BCdingen&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-26",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Age, accompaniment and price",
+          "kind": "official",
+          "text": "Published as suitable for ages 3 to 99, with one child per adult (siblings bring an additional adult). CHF 25 per adult, CHF 10 per child, CHF 5 for each further child of a family, small snack included. The page does not state the price unit.",
+          "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+        },
+        {
+          "field": "Cancellation terms",
+          "kind": "official",
+          "text": "For family yoga, cancellation up to 2 weeks before the session is credited. After that the course cost is charged and not refunded, unless someone takes over the place.",
+          "url": "https://www.suniai-yoga.ch/stundenplan-und-preise/"
+        },
+        {
+          "field": "Session dates",
+          "kind": "official",
+          "text": "The organiser now lists the first family yoga session on Saturday 12 December 2026, followed by Saturdays from 16 January to 19 June 2027. The time 10:00–11:15 appears under the 2026 heading, so it is confirmed only for 12 December 2026. Of the 2027 sessions, only the two Pyjama-Yoga sessions (20 February, 16:00–17:00; 22 May, 16:30–17:30) show their own times. Dates for the second half of 2027 are to follow.",
+          "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+        },
+        {
+          "field": "Session dates and times",
+          "kind": "official",
+          "text": "The organiser's page, captured on 30 November 2026, lists three Saturday sessions with published times, all at Warpelstrasse 9, 3186 Düdingen: 12 December 2026 (10:00–11:15), 20 February 2027 (Pyjama-Yoga, 16:00–17:00) and 22 May 2027 (Pyjama-Yoga, 16:30–17:30). The other 2027 dates (16 January, 20 March, 24 April, 19 June) are listed without a time, and dates for the second half of 2027 are still to follow.",
+          "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+        }
+      ],
+      "remaining": [
+        "Availability of places and the language of each session.",
+        "Is a course purchase required, or can a single visit be booked? What is the price unit?",
+        "Is the session indoors, and are parking, stroller access and a toilet available at the venue?",
+        "In which language is the session taught?",
+        "Is a course purchase required, or can a single visit be booked? What period does the listed price cover?",
+        "Which language is the session taught in?",
+        "Is there a public organisation contact for questions?",
+        "What period or unit does the listed price cover, and can a single visit be booked without buying a course?",
+        "Is the room indoors, and are parking, stroller access and a toilet available at the venue?",
+        "Do the 2027 sessions other than the two Pyjama-Yoga sessions also run 10:00–11:15? The organiser states that time only under the 2026 heading."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "events": [
+          {
+            "date": "2026-12-12",
+            "start": "10:00",
+            "end": "11:15",
+            "title": "Familien-Yoga",
+            "address": "Warpelstrasse 9, 3186 Düdingen"
+          },
+          {
+            "date": "2027-02-20",
+            "start": "16:00",
+            "end": "17:00",
+            "title": "Pyjama-Yoga",
+            "address": "Warpelstrasse 9, 3186 Düdingen"
+          },
+          {
+            "date": "2027-05-22",
+            "start": "16:30",
+            "end": "17:30",
+            "title": "Pyjama-Yoga",
+            "address": "Warpelstrasse 9, 3186 Düdingen"
+          }
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "suniai-family-yoga",
+      "findings": [
+        {
+          "field": "Session dates and times",
+          "kind": "official",
+          "text": "The organiser's page, captured on 30 November 2026, lists three Saturday sessions with published times, all at Warpelstrasse 9, 3186 Düdingen: 12 December 2026 (10:00–11:15), 20 February 2027 (Pyjama-Yoga, 16:00–17:00) and 22 May 2027 (Pyjama-Yoga, 16:30–17:30). The other 2027 dates (16 January, 20 March, 24 April, 19 June) are listed without a time, and dates for the second half of 2027 are still to follow.",
+          "url": "https://www.suniai-yoga.ch/eltern-kind-yoga/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "9a790b22-a82b-4eaf-8998-1cc68705c6bb",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "id": "museum",
+      "name": "Musée d’histoire naturelle · family workshops",
+      "category": "nature",
+      "town": "Fribourg",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Recommended for ages 3–7; younger and older children are admitted",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturdays, 9:30–10:30 or 10:45–11:45 (arrive on time at the museum reception); programme September 2026 – February 2027",
+      "days": [
+        6
+      ],
+      "events": [
+        {
+          "date": "2026-09-12",
+          "start": "",
+          "end": "",
+          "title": "Brico-Baleine",
+          "address": ""
+        },
+        {
+          "date": "2026-10-03",
+          "start": "",
+          "end": "",
+          "title": "C'est quoi grandir ?",
+          "address": ""
+        },
+        {
+          "date": "2026-11-07",
+          "start": "",
+          "end": "",
+          "title": "Poils et mamelles",
+          "address": ""
+        },
+        {
+          "date": "2026-12-12",
+          "start": "",
+          "end": "",
+          "title": "Boules de feu",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "",
+          "end": "",
+          "title": "Lièvre ou lapin ?",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "",
+          "end": "",
+          "title": "À qui est ce cri ?",
+          "address": ""
+        }
+      ],
+      "address": "Chemin du Musée 6, 1700 Fribourg",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Musée d’histoire naturelle de Fribourg",
+          "phone": "+41 26 305 89 00",
+          "email": "museumfribourg@fr.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "label": "Official source"
+        }
+      ],
+      "notes": [
+        "Each workshop date offers two one-hour sessions; the programme does not say which slot applies to which date. Booking is required by phone. Check the language of the specific session."
+      ],
+      "checked": "2026-09-27",
+      "ageException": true,
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "For young children",
+            "kind": "official",
+            "text": "Ages 3–7 are recommended, but younger and older children are expressly allowed. The activities are run by museum mediators together with AEF specialists. Free of charge, booking on 026 305 89 00; meet at reception exactly at the start of the chosen session.",
+            "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+          },
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The September 2026 – February 2027 programme lists six Saturday workshops: 12 Sept, 3 Oct, 7 Nov, 12 Dec 2026, 23 Jan and 27 Feb 2027. Each day has two one-hour slots (9:30–10:30 or 10:45–11:45) and the page does not say which slot applies to which date.",
+            "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+          },
+          {
+            "field": "Next workshop",
+            "kind": "official",
+            "text": "The next listed workshop is 'Poils et mamelles' on 7 November 2026, about getting to know mammals. Each Saturday session starts at 9:30 or 10:45 at the museum reception, and families are asked to arrive on time.",
+            "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+          }
+        ],
+        "remaining": [
+          "Available places, language and the possibility of leaving early: to be discussed when booking.",
+          "Which time slot (9:30 or 10:45) is offered on each workshop date, and what language is the session held in? Families should ask when booking.",
+          "Is there parking, a changing table, a toilet or a stroller-accessible route for the workshop? The page does not say.",
+          "Which of the two start times (9:30 or 10:45) applies on 7 November 2026? Families should ask when booking."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "indoor": {
+          "value": true,
+          "text": "Meeting at the museum",
+          "source": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "checked": "2026-09-27"
+        },
+        "booking": {
+          "value": true,
+          "text": "Booking by telephone on 026 305 89 00",
+          "source": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Separate free sessions",
+          "source": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 60,
+          "text": "One session, 60 minutes",
+          "source": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "checked": "2026-09-27"
+        },
+        "costNote": {
+          "value": "Listed as free ('Gratuit'); the page lists no other costs for the workshop.",
+          "text": "Listed as free; the page lists no other costs for the workshop.",
+          "source": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
+          "checked": "2026-10-30"
+        }
+      },
+      "intro": "Saturday-morning workshops where parents and children explore natural sciences through games, experiments and explanations, run by museum mediators and staff of the Association pour l'Éducation Familiale.",
+      "region": "sarine",
+      "reviewAfter": "2026-12-26",
+      "scheduleValidThrough": "2027-02-27",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Chemin du Musée 6 1700 Fribourg",
+        "lat": 46.793087005615234,
+        "lon": 7.157187461853027,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+du+Mus%C3%A9e+6+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "For young children",
+          "kind": "official",
+          "text": "Ages 3–7 are recommended, but younger and older children are expressly allowed. The activities are run by museum mediators together with AEF specialists. Free of charge, booking on 026 305 89 00; meet at reception exactly at the start of the chosen session.",
+          "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+        },
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "The September 2026 – February 2027 programme lists six Saturday workshops: 12 Sept, 3 Oct, 7 Nov, 12 Dec 2026, 23 Jan and 27 Feb 2027. Each day has two one-hour slots (9:30–10:30 or 10:45–11:45) and the page does not say which slot applies to which date.",
+          "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+        },
+        {
+          "field": "Next workshop",
+          "kind": "official",
+          "text": "As of 30 November 2026 the next listed workshop is 'Boules de feu' on 12 December 2026, with activities about meteorites. Two more follow, on 23 January and 27 February 2027. Each session starts at 9:30 or 10:45, and the page does not say which start time applies on which date.",
+          "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+        }
+      ],
+      "remaining": [
+        "Available places, language and the possibility of leaving early: to be discussed when booking.",
+        "Which time slot (9:30 or 10:45) is offered on each workshop date, and what language is the session held in? Families should ask when booking.",
+        "Is there parking, a changing table, a toilet or a stroller-accessible route for the workshop? The page does not say."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "museum",
+      "findings": [
+        {
+          "field": "Next workshop",
+          "kind": "official",
+          "text": "As of 30 November 2026 the next listed workshop is 'Boules de feu' on 12 December 2026, with activities about meteorites. Two more follow, on 23 January and 27 February 2027. Each session starts at 9:30 or 10:45, and the page does not say which start time applies on which date.",
+          "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "f2e9a10b-55e4-4100-a69a-664981d7dd30",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 0,
+      "max": 4,
+      "age": "Children aged 0 to 4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Mondays, 09:00 to 11:00 (Monday mornings)",
+      "days": [
+        1
+      ],
+      "events": [
+        {
+          "date": "2026-11-02",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-11-09",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-11-16",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-11-23",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-11-30",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-12-05",
+          "start": "08:00",
+          "end": "",
+          "title": "Chlouser Krabbelgruppe",
+          "address": ""
+        },
+        {
+          "date": "2026-12-07",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        },
+        {
+          "date": "2026-12-14",
+          "start": "09:00",
+          "end": "",
+          "title": "Krabbelgruppe Kerzers",
+          "address": ""
+        }
+      ],
+      "address": "Kirchgässli 2, 3210 Kerzers",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Sekretariat Kerzers",
+          "phone": "031 755 55 50",
+          "email": ""
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers",
+          "label": "Age, adult participation and registration"
+        },
+        {
+          "url": "https://www.kerzers.ch/leben-kerzers/vereine",
+          "label": "Municipal directory: address and conditions"
+        },
+        {
+          "url": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen",
+          "label": "Published dates for September–December 2026"
+        }
+      ],
+      "notes": [
+        "No group meets during the Kerzers summer and Christmas school holidays.",
+        "Short-notice changes are announced via a WhatsApp chat.",
+        "A separate Chlouser Krabbelgruppe takes place on Saturday 5 December 2026 at 08:00 in the hall of the church house.",
+        "A family support team member is present once a month to answer parenting questions. This is informal and the exchange within the group is central.",
+        "Registration is requested with the co-leaders, whose contact details are on the organiser's page; the page does not say whether registration is required.",
+        "Parents or grandparents get to know each other during shared play and snack time."
+      ],
+      "checked": "2026-10-30",
+      "reviewAfter": "2026-12-07",
+      "id": "krabbel-kerzers",
+      "name": "Krabbelgruppe Kerzers",
+      "category": "play",
+      "town": "Kerzers",
+      "parentDetails": "Parents or grandparents are present during the group's play and snack time. Whether they must stay is not published; active participation conditions are not stated.",
+      "scheduleValidThrough": "2026-12-14",
+      "research": {
+        "date": "2026-10-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Support",
+            "kind": "official",
+            "text": "Once a month a member of the family support team is present in the group as a contact for parenting questions. The organiser describes this as an informal offer with the exchange within the group at its centre. The exact dates are on a separate family-support agenda (Education familiale), which has not been checked here.",
+            "url": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The church agenda lists the group on Mondays at 09:00 from 2 November to 14 December 2026, plus a separate session on Saturday 5 December at 08:00 in the hall of the church house. No end times are listed.",
+            "url": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen"
+          },
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The organiser's page says children aged 0 to 4 can play together, and that parents or grandparents get to know each other during shared play and snack time, so adults are present. Whether an adult must stay is not published. No group is held during the Kerzers summer and Christmas school holidays.",
+            "url": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers"
+          }
+        ],
+        "remaining": [
+          "Confirm the cost and the room number at the first contact.",
+          "On which dates does the monthly family-support visit take place?",
+          "Which room in the church house does the group use, and is it accessible with a pushchair?",
+          "What does it cost, and in which language is the group run?",
+          "Is registration required, or only welcome?",
+          "Does an adult stay with the child for the whole session?",
+          "Which entrance of the church house do families use for the group?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "leader": {
+          "value": "Co-leaders of the Krabbelgruppe",
+          "text": "Co-leaders of the Krabbelgruppe",
+          "source": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers",
+          "checked": "2026-10-31"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Held inside the church house (Kirchgemeindehaus).",
+          "source": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen",
+          "checked": "2026-10-31"
+        }
+      },
+      "intro": "Playgroup in Kerzers for children aged 0 to 4, where they can play together and make friends.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Kirchgässli 2 3210 Kerzers",
+        "lat": 46.97609329223633,
+        "lon": 7.196778297424316,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Kirchg%C3%A4ssli+2+3210+Kerzers&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Support",
+          "kind": "official",
+          "text": "Once a month a member of the family support team is present in the group as a contact for parenting questions. The organiser describes this as an informal offer with the exchange within the group at its centre. The exact dates are on a separate family-support agenda (Education familiale), which has not been checked here.",
+          "url": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers"
+        },
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The organiser's page says children aged 0 to 4 can play together, and that parents or grandparents get to know each other during shared play and snack time, so adults are present. Whether an adult must stay is not published. No group is held during the Kerzers summer and Christmas school holidays.",
+          "url": "https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The organiser's agenda lists the group on Mondays at 09:00 in the parish hall, and the dated list on the group page runs to 1 March 2027. The separate Chlouser Krabbelgruppe on Saturday 5 December 2026 is a different offer. No end times are listed per session.",
+          "url": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen"
+        }
+      ],
+      "remaining": [
+        "Confirm the cost and the room number at the first contact.",
+        "On which dates does the monthly family-support visit take place?",
+        "Which room in the church house does the group use, and is it accessible with a pushchair?",
+        "What does it cost, and in which language is the group run?",
+        "Is registration required, or only welcome?",
+        "Does an adult stay with the child for the whole session?",
+        "Which entrance of the church house do families use for the group?",
+        "Is the group held indoors for the whole session?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "events": [
+          {
+            "date": "2026-11-30",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2026-12-14",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-01-04",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-01-11",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-01-18",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-01-25",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-02-01",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-02-08",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-02-15",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-02-22",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          },
+          {
+            "date": "2027-03-01",
+            "start": "09:00",
+            "end": "",
+            "title": "Krabbelgruppe Kerzers",
+            "address": ""
+          }
+        ],
+        "scheduleValidThrough": "2027-03-01"
+      },
+      "practicalPatch": {
+        "indoor": {
+          "value": null,
+          "text": "The sessions are listed as taking place in the parish hall (Kirchgemeindehaus); the organiser does not explicitly say the activity is indoors.",
+          "source": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen",
+          "checked": "2026-11-30"
+        }
+      },
+      "cardId": "krabbel-kerzers",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The organiser's agenda lists the group on Mondays at 09:00 in the parish hall, and the dated list on the group page runs to 1 March 2027. The separate Chlouser Krabbelgruppe on Saturday 5 December 2026 is a different offer. No end times are listed per session.",
+          "url": "https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen"
+        }
+      ],
+      "remaining": [
+        "Confirm the cost and the room number at the first contact.",
+        "On which dates does the monthly family-support visit take place?",
+        "Which room in the church house does the group use, and is it accessible with a pushchair?",
+        "What does it cost, and in which language is the group run?",
+        "Is registration required, or only welcome?",
+        "Does an adult stay with the child for the whole session?",
+        "Which entrance of the church house do families use for the group?",
+        "Is the group held indoors for the whole session?"
+      ]
+    }
   }
 ];
 })();

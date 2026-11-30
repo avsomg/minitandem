@@ -501,8 +501,8 @@ test('deep review covers active cards and preserves receipts for ended events',(
   assert.equal(Object.values(counts).reduce((sum,count)=>sum+count,0),main.length);
   // A new full review turns an enriched card into a rechecked one; the full reviews approved on 3 and 7 November 2026 resolved twelve unresolved cards,
   // the approved update of 21 November 2026 resolved maison-petits-villarlod, the full reviews of 24 November 2026 chez-betty-massonnens
-  // and vaulruz-football-play, and that of 25 November 2026 entrepot-mini-bulle.
-  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=21);
+  // and vaulruz-football-play, that of 25 November 2026 entrepot-mini-bulle, and that of 30 November 2026 broc-outdoor-pool.
+  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=20);
   // memo-rat-mission-2026-09-30 and herbstbasteln were closed by approved updates on 26 October and 3 November 2026, once their only
   // date (30 September) had passed; memo-valise-magique-2026-11-04 and rabel-giffers by those of 21 November 2026, once their only
   // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November).
@@ -555,8 +555,8 @@ test('canton follow-up preserves uncertainty and filters across every district',
   const followup=records.filter(a=>a.research?.findings.some(f=>FOLLOWUP_FIELDS.includes(f.field)));
   // 105 since 1 November 2026: approved updates replaced follow-up findings with newer ones, arconciel-arche-play among them.
   // 103 since the full reviews of lion-or-siviriez and leflon-bouloz-playground (7 and 8 November 2026) replaced theirs; 102 since the
-  // full review of jeuss-animal-park (25 November 2026).
-  assert.equal(followup.length,102);
+  // full review of jeuss-animal-park (25 November 2026); 101 since that of broc-outdoor-pool (30 November 2026).
+  assert.equal(followup.length,101);
   assert.deepEqual([...new Set(followup.map(a=>a.region))].sort(),['broye','glane','gruyere','sarine','see','sense','veveyse']);
   for(const a of followup){
     assert.ok(a.address&&a.sources.length&&a.notes.length,a.id); // a card may have no contact since 14 October 2026, and one note since 31 October
@@ -572,10 +572,14 @@ test('canton follow-up preserves uncertainty and filters across every district',
   }
   // clos-cerfs-gruyeres was active after the full review of 3 November 2026 and is check again since the approved update of 21 November 2026:
   // the castle's page names the playground but gives no hours or dates. None of these cards publishes fixed days.
-  for(const id of ['fun4all-sevaz-kids','broc-outdoor-pool','clos-cerfs-gruyeres','paccots-recreation','seeweid-play','grengspitz-beaches']){
+  for(const id of ['fun4all-sevaz-kids','clos-cerfs-gruyeres','paccots-recreation','seeweid-play','grengspitz-beaches']){
     assert.equal(byId.get(id).status,'check',id);
     assert.deepEqual(Array.from(byId.get(id).days),[],id);
   }
+  // broc-outdoor-pool is future since the full review of 30 November 2026: the commune plans to reopen in 2027 and the regional tourism page
+  // lists daily opening for the 2027 season.
+  assert.equal(byId.get('broc-outdoor-pool').status,'future');
+  assert.deepEqual(Array.from(byId.get('broc-outdoor-pool').days),[1,2,3,4,5,6,7]);
   assert.equal(byId.get('jeuss-animal-park').priceKind,'free');
   assert.equal(byId.get('font-beach').priceKind,'unknown');
   for(const id of ['bruenisried-forest-playgroup','saint-martin-besencens-atelier','st-silvester-spielgruppe'])assert.equal(byId.get(id).parent,'unknown',id);
@@ -610,8 +614,9 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.ok(ids(list()).includes('suniai-family-yoga'));
   for(const id of ['familybloom-yoga','kibim-murten','baby-bade-murten','gym-parents-misery'])assert.ok(!ids(list()).includes(id),id);
   // Seven since the approved update of 21 November 2026: the organiser lists 12 December 2026 and the Saturdays to 19 June 2027, two Pyjama-Yoga
-  // sessions among them; the 7 November session has passed.
-  assert.equal(byId.get('suniai-family-yoga').events.length,7);
+  // sessions among them; the 7 November session has passed. Three since the approved update of 30 November 2026: only the sessions with
+  // a published time remain (12 December 2026 and the two Pyjama-Yoga sessions on 20 February and 22 May 2027).
+  assert.equal(byId.get('suniai-family-yoga').events.length,3);
   assert.equal(byId.get('jeux-apav-vully-2026').events[0].start,'');
   assert.equal(byId.get('familybloom-yoga').amount,null);
   for(const id of ['stimm-family','baby-bade-murten','gym-parents-misery'])assert.equal(byId.get(id).min,null,`${id}: historical age must remain unconfirmed`);

@@ -35,6 +35,11 @@ test('a practical fact without its checked date is refused with the field and th
   const {checked,...undated}=fact;
   assert.throws(()=>validateDraft({...draft,practicalPatch:{costNote:undated}},card),/Invalid practical patch: costNote: checked needs a YYYY-MM-DD date/);
   assert.throws(()=>validateDraft({...draft,practicalPatch:{nonsense:fact}},card),/Invalid practical patch: nonsense: not a practical field/);
+  // library-veveyse-chatel, 30 November 2026: a practical fact without its source failed as a bare Invalid URL.
+  const {source,...unsourced}=fact;
+  for(const bad of [unsourced,{...fact,source:'not a link'},{...fact,source:'http://example.org/course'}])
+    assert.throws(()=>validateDraft({...draft,practicalPatch:{indoor:bad}},card),/Invalid practical patch: indoor: source is not an https link/);
+  assert.throws(()=>validateDraft({...draft,findings:[{...draft.findings[0],url:undefined}]},card),/Invalid patch evidence/);
 });
 test('a draft whose public text contains Cyrillic is rejected, and source quotes are exempt',()=>{
   const russian='\u043f\u0440\u0438\u0432\u0435'; // a Russian word, written as escapes

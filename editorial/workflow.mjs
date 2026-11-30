@@ -23,6 +23,8 @@ const EXACT_FIELDS=new Set(['min','max','ageUpperUncertainFrom','parent','langua
 const read=(file,fallback=null)=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):fallback;
 const safeId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]*$/.test(id);
 const date=validDate;
+// A missing or malformed link is reported with its field, not as the bare TypeError of new URL (13 editor drafts in November 2026).
+const https=value=>{try{return new URL(value).protocol==='https:';}catch{return false;}};
 
 export function currentInputs(){
   const catalog=loadCatalog(),records=catalog.ACTIVITIES,{receipts}=readExternalReviewInputs(),inputs=readPipelineInputs();
@@ -351,13 +353,13 @@ export function validateDraft(draft,card,{historical=false}={}){
     !Array.isArray(updated.events)||updated.events.some(e=>!date(e.date)||e.start&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.start)||
       e.end&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.end)||e.start&&e.end&&e.end<=e.start))throw Error('Invalid patched card');
   for(const finding of draft.findings){
-    if(!finding.field||!finding.text||!['official','visitor','historical','inference'].includes(finding.kind)||new URL(finding.url).protocol!=='https:')throw Error('Invalid patch evidence');
+    if(!finding.field||!finding.text||!['official','visitor','historical','inference'].includes(finding.kind)||!https(finding.url))throw Error('Invalid patch evidence');
   }
   if(draft.practicalPatch){
     const allowed=new Set(PRACTICAL_FIELDS);
     for(const [key,fact] of Object.entries(draft.practicalPatch)){
       // The message names the field and what is missing: an editor twice left out checked (swim-tentlingen, 18 and 19 October 2026).
-      const problem=!allowed.has(key)?'not a practical field':!fact?.text?'no text':new URL(fact.source).protocol!=='https:'?'source is not https':
+      const problem=!allowed.has(key)?'not a practical field':!fact?.text?'no text':!https(fact.source)?'source is not an https link':
         !date(fact.checked)?'checked needs a YYYY-MM-DD date':fact.checked>today()?'checked is in the future':!Object.hasOwn(fact,'value')?'no value':null;
       if(problem)throw Error(`Invalid practical patch: ${key}: ${problem}`);
       if(!historical)validateFieldValue('practical.'+key,fact.value);
@@ -377,7 +379,7 @@ export function validateDraft(draft,card,{historical=false}={}){
   const findingHashes=new Set((card.research?.findings||[]).map(digest));
   if(draft.supersededFindings?.some(hash=>!findingHashes.has(hash)))throw Error('Unknown superseded finding');
   for(const resolved of draft.resolvedQuestions||[]){
-    if(!card.research?.remaining.includes(resolved.question)||!resolved.reason||new URL(resolved.source).protocol!=='https:')throw Error('Invalid resolved question');
+    if(!card.research?.remaining.includes(resolved.question)||!resolved.reason||!https(resolved.source))throw Error('Invalid resolved question');
   }
   return draft;
 }
@@ -490,7 +492,7 @@ export function commitResult(queue,{jobId,token,role,result},{getInputs=currentI
         if(result.dispute.candidateRevision!==job.input_revision)throw Error('Wrong fact dispute revision');
         next('adjudicate-facts',{bundle:job.payload.bundle,dispute:result.dispute,arbitrations:1},job.priority+60);
       }else if(result.researchLeads?.length&&(job.payload.reworkCount||0)<2){
-        for(const lead of result.researchLeads)if(new URL(lead.source).protocol!=='https:'||!lead.note?.trim())throw Error('Invalid research lead');
+        for(const lead of result.researchLeads)if(!https(lead.source)||!lead.note?.trim())throw Error('Invalid research lead');
         next('facts',{researchLeads:result.researchLeads,...(job.payload.followedLeads?.length&&{followedLeads:job.payload.followedLeads}),
           reviewLimitations:result.reviewLimitations||[],reworkCount:(job.payload.reworkCount||0)+1,pilot:true},job.priority+60);
       }else if(approved.length)next('integrate',{approved,bundle:job.payload.bundle,verdicts:result.verdicts,
