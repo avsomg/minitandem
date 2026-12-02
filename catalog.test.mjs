@@ -839,12 +839,13 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   assert.ok(cafe.includes(V.esc(t('fact.schedule'))));
   const intro=V.esc(byId.get('alice-marly').intro);
   assert.ok(cafe.includes(intro));
-  assert.ok(cafe.indexOf(intro)<cafe.indexOf(V.esc(t('card.toConfirm'))));
-  assert.ok(cafe.indexOf(V.esc(t('card.toConfirm')))<cafe.indexOf(V.esc(t('card.contacts'))));
-  assert.equal(open(cafe,V.esc(t('card.toConfirm'))),0,'the questions are not inside a disclosure');
+  assert.ok(cafe.indexOf(intro)<cafe.indexOf(V.esc(t('card.askTitle'))));
+  assert.ok(cafe.indexOf(V.esc(t('card.askTitle')))<cafe.indexOf(V.esc(t('card.contacts'))));
+  assert.equal(open(cafe,V.esc(t('card.askTitle'))),0,'the questions are not inside a disclosure');
   assert.ok(cafe.includes('data-action="copy-questions"'));
-  // The unknown age is said once as a warning and once as a note for the chosen age, not repeated.
-  assert.equal(count(cafe,V.esc(t('warning.ageNotPublished'))),1);
+  // The unknown age is named once in the sentence of what to ask (December 2026: no separate warning) and once as a note for the chosen age.
+  assert.equal(count(cafe,V.esc(t('warning.ageNotPublished'))),0);
+  assert.equal(count(cafe,'class="verdict ask"'),1);
   assert.equal(count(cafe,V.esc(t('fit.unknown',{age:AGE}))),1);
   const course=V.detail(byId.get('swim-tentlingen'));
   assert.ok(course.includes(V.esc(t('fact.courseHint'))),'a course price is labelled as a course price');
@@ -859,7 +860,7 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   const club=V.detail(byId.get('elki-plaffeien'));
   assert.ok(club.includes(V.esc(t('practical.trial'))));
   assert.ok(club.includes(V.esc(t('card.practical'))));
-  assert.ok(club.includes(V.esc(t('parent.yes.long'))));
+  assert.ok(club.includes(V.esc(t('tile.adult.yes'))));
 });
 
 test('question copying uses public questions only, never personal notes, age or family details',()=>{
@@ -868,7 +869,7 @@ test('question copying uses public questions only, never personal notes, age or 
   store.personal.notes[a.id]='PRIVATE NOTE';
   const html=V.detail(a);
   assert.ok(a.research.remaining.length);
-  const heading=V.esc(t('card.toConfirm'));
+  const heading=V.esc(t('card.askTitle'));
   const section=html.slice(html.indexOf(heading),html.indexOf('</section>',html.indexOf(heading)));
   for(const q of a.research.remaining)assert.ok(section.includes(V.esc(q)));
   assert.ok(section.includes('data-action="copy-questions"'));

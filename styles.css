@@ -624,3 +624,33 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
 .cc-app-name { padding-left: 0; font-size: 16px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
 .cc-app-status { font-size: 14px; font-weight: 600; }
 .cc-overdue { color: #b91c1c; font-weight: 600; }
+
+/* Phone row and card page, December 2026: the row prints what is known and names the rest once; the card answers on its first screen. */
+.r-marks { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.r-mark { min-width: 0; padding: 1px 8px; border-radius: 7px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; background: #fff3e2; color: #7a4300; }
+.r-mark.ok { background: #e6f3ea; color: #135c2c; }
+@media (max-width: 1199px) {
+  .r-l3 { flex-wrap: wrap; row-gap: 5px; }
+  .r-age:not(.known), .r-price:not(.own), .r-when.is-unknown, .list .r-status.is-plain { display: none; }
+  .r-marks { flex-basis: 100%; }
+  .r-price.own { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+@media (min-width: 1200px) { .r-marks { display: none; } }
+@media (max-width: 699px) {
+  .intro { padding-block: 12px 2px; }
+  .intro h1 { font-size: 15px; letter-spacing: 0; line-height: 1.35; color: var(--d); }
+  .intro .lead { display: none; }
+}
+.verdict { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; background: #fff7ed; color: #7c2d12; }
+.verdict.ok { background: #e6f3ea; color: #135c2c; }
+.verdict + .verdict { margin-top: 6px; }
+.tiles { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.tile { padding: 10px 12px; border-radius: 14px; background: var(--surface); min-width: 0; }
+.tile dt { margin: 0; font-size: 12.5px; color: var(--d); }
+.tile dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.tile dd .sub, .tile dd .fitnote { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--d); }
+.tile dd .np { font-weight: 400; }
+.d-second + .d-report + .facts, .facts:empty { margin-top: 8px; }
+.facts:empty { display: none; }
+details.how { margin-top: 20px; border-top: 1px solid var(--r); }
+details.how > summary { font-weight: 600; text-decoration: none; min-height: 52px; }

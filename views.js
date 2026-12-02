@@ -126,6 +126,12 @@
       const ageMark = F.bounds(a) ? fitMark(a) : fits ? ICON.tick(14) : '';
       // The table's "Next date" column needs no "Next:" before each date; the phone line keeps it.
       const more = when === null && !next && moreHours(a);
+      // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
+      const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
+      const ask = [F.bounds(a) || fits ? '' : 'age', F.noPrice(a) ? 'price' : '', noSchedule ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
+      const booking = a.practical?.booking?.value;
+      const marks = (booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
+        (ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '');
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>`
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
@@ -133,7 +139,7 @@
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
         `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(placeLine(a))}</span></span>` +
         `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || fits ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
-        `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}">${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span></span></a></li>`;
+        `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
     // time its schedule gives for the matching weekday when the text says it plainly (scheduleSlot), else its whole schedule.
@@ -315,22 +321,37 @@
       const key = text => C.norm(text).replace(/\s+/g, ' ').trim();
       const take = text => { if (!text) return false; const k = key(text); if (seen.has(k)) return false; seen.add(k); return true; };
       take(a.intro); take(a.parentDetails);
-      const warnings = P.warnings(a, C.today()).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+      // What is not published is one sentence with the way out (ask), booking is one line; the other warnings stay a list.
+      const all = P.warnings(a, C.today()), has = code => all.some(w => w.code === code);
+      const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
+      const unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k])), booking = a.practical?.booking?.value;
+      const verdict = (booking === true ? `<p class="verdict ask"><b>${esc(t('verdict.book'))}</b></p>` : booking === false ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
+        (unknown.length ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
+      const warnings = all.filter(w => !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+      const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
+      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : F.first(a.schedule).split(' · ')[0];
+      const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);
+      // A tile keeps the organiser's own words; a placeholder ("Price not published") is set quieter, never replaced.
+      const quiet = (text, on) => on ? `<span class="np"${en}>${esc(text)}</span>` : cardText(text), sub = text => `<span class="sub"${en}>${esc(text)}</span>`;
+      const tile = (label, value, sub = '') => `<div class="tile"><dt>${esc(label)}</dt><dd>${value}${sub}</dd></div>`;
+      const tiles = `<dl class="tiles">` + tile(t('fact.age'), ageKnown ? esc(ageShown) : quiet(ageShown, F.ageShort(a) === t('age.notPublished')), (a.age !== ageShown ? sub(a.age) : '') + ageFitNote(a)) +
+        tile(t('tile.when'), upcoming.length ? esc(whenShort) : quiet(whenShort, noSchedule)) +
+        tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(t('fact.courseHint'))}</span>` : '') +
+        tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
       const langs = F.langText(a), variedAddress = a.events.some(e => e.address && e.address !== a.address);
-      const facts = fr(t('fact.age'), cardText(a.age) + (F.bounds(a) ? `<span class="sub">${esc(t('fact.publishedLimits', {value: F.ageShort(a)}))}</span>` : '') + ageFitNote(a)) +
-        fr(t('fact.parent'), a.parentDetails ? cardText(a.parentDetails) : esc(F.parentLong(a))) + fr(t('fact.schedule'), cardText(a.schedule)) +
-        fr(t('fact.price'), cardText(a.price) + (a.priceKind === 'course' ? `<span class="sub">${esc(t('fact.courseHint'))}</span>` : '')) +
+      // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).
+      const facts = (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') + (upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
+        (a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
         fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : (a.address ? cardText(a.address) : np(a.address)) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
-        fr(t('fact.languages'), langs ? esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '') : `<span class="np">${esc(t('common.notStated'))}</span>`) +
+        (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
         fr(t('fact.format'), esc(t('format.' + a.format)));
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
-        `<p class="d-kicker">${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))} · ${esc(t('card.canton'))}</p>` +
+        `<p class="d-kicker">${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        `<p class="d-status" id="detail-data-status"><i class="dot ${statusClass[status]}" aria-hidden="true"></i>${esc(t('status.' + status + '.long'))}</p>${checkedLine(a)}` +
-        (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        verdict + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
-        `<dl class="facts">${facts}</dl><!--second-->`;
+        tiles + `<!--second--><dl class="facts">${facts}</dl>`;
       if (a.events.length) out += section(t('dates.title'), dateRows(a));
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);
       const notes = a.notes.filter(take);
@@ -351,16 +372,19 @@
         const key = fieldLabel(englishFindings.length === findings.length ? englishFindings[i]?.field : f.field);
         return key ? {...f, field: t(key), label: true} : f;
       }).filter(f => take(f.text));
-      if (found.length) out += section(t('card.checkedTitle'), `<div class="found"${en}>${found.map(f => `<div>${f.field ? `<span class="ff"${f.label && en ? ` lang="${esc(uiLang)}"` : ''}>${esc(f.field)}</span>` : ''}<p>${esc(f.text)}</p></div>`).join('')}</div><p class="hint">${esc(t('card.checkedOn', {date: F.dateLabel(a.research.date)}))}</p>`);
+      const checkedHtml = !found.length ? '' : section(t('card.checkedTitle'), `<div class="found"${en}>${found.map(f => `<div>${f.field ? `<span class="ff"${f.label && en ? ` lang="${esc(uiLang)}"` : ''}>${esc(f.field)}</span>` : ''}<p>${esc(f.text)}</p></div>`).join('')}</div><p class="hint">${esc(t('card.checkedOn', {date: F.dateLabel(a.research.date)}))}</p>`);
       const rem = (a.research?.remaining || []).filter(take);
-      if (rem.length) out += section(t('card.toConfirm'), bullets(rem, en) + `<button type="button" class="linkbtn" data-action="copy-questions">${ICON.copy(16)} ${esc(t('card.copyQuestions'))}</button>`);
+      const askTo = a.contacts.find(c => c.email)?.email;
+      if (rem.length) out += section(t('card.askTitle'), bullets(rem, en) + `<div class="rowbtns">${askTo ? `<a class="ghost" href="mailto:${esc(askTo)}?subject=${encodeURIComponent(t('card.askSubject', {name: a.name}))}&amp;body=${encodeURIComponent(rem.map(q => '– ' + q).join('\n'))}">${ICON.mail(18)}${esc(t('card.askMail'))}</a>` : ''}<button type="button" class="linkbtn" data-action="copy-questions">${ICON.copy(16)} ${esc(t('card.copyQuestions'))}</button></div>`);
       out += visitPlans(a) + notesBox(a);
       const contacts = a.contacts.map(c => `<div class="contact">${c.name ? `<strong${en}>${esc(c.name)}</strong>` : ''}${c.phone ? `<a href="${esc(phoneHref(c.phone))}">${ICON.phone(16)} ${esc(c.phone)}</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}">${ICON.mail(16)} ${esc(c.email)}</a>` : ''}</div>`).join('');
       // A contact may be just a name; without a phone or address the family still needs the pointer to the sources.
       out += section(t('card.contacts'), contacts + (a.contacts.some(c => c.phone || c.email) ? '' : `<p class="np">${esc(t('card.noContact'))}</p>`));
       const photo = a.practical?.photo;
       if (photo || a.practical?.gallery) out += section(t('card.photos'), (photo ? `<figure class="place-photo"><img src="${esc(photo.path)}" alt="${esc(photo.alt)}" loading="lazy" width="960" height="443"><figcaption>${esc(photo.caption)} ${link(photo.source, esc(photo.credit), 'inline-link')}</figcaption></figure>` : '') + (a.practical.gallery ? link(a.practical.gallery, esc(t('card.gallery')) + ICON.out(14), 'inline-link') : '') + `<p class="hint">${esc(t('card.photoNote'))}</p>`);
-      out += section(t('card.sources'), a.sources.filter(s => /^https:\/\//i.test(s.url)).length ? `<ul class="srcs"${en}>${a.sources.filter(s => /^https:\/\//i.test(s.url)).map(s => `<li>${link(s.url, `<span>${esc(s.label)}</span>${ICON.out(16)}`)}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
+      const sourcesHtml = section(t('card.sources'), a.sources.filter(s => /^https:\/\//i.test(s.url)).length ? `<ul class="srcs"${en}>${a.sources.filter(s => /^https:\/\//i.test(s.url)).map(s => `<li>${link(s.url, `<span>${esc(s.label)}</span>${ICON.out(16)}`)}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
+      // The check and its sources are about trust in the card, not about the outing: one closed block at the end, its date in the heading.
+      out += `<details class="more how"><summary>${esc(t('card.how'))}${P.checkAge(a, C.today()) === null ? '' : ' · ' + esc(F.dateLabel(a.checked))}</summary><p class="d-status" id="detail-data-status"><i class="dot ${statusClass[status]}" aria-hidden="true"></i>${esc(t('status.' + status + '.long'))}</p>${checkedLine(a)}${checkedHtml}${sourcesHtml}</details>`;
       // The correction form reaches the editors only through the family service; without it, the e-mail under the facts is the way.
       out += `<div class="d-more">${ctx.syncConnected?.() ? `<button type="button" class="linkbtn" data-action="report-change">${ICON.flag(16)} ${esc(t('card.report'))}</button>` : ''}${!C.isArchive(a) ? `<a class="linkbtn" href="${esc(plainPage(a.id))}">${esc(t('card.publicPage'))}</a>` : ''}</div></div>`;
       const url = organiserURL(a), first = a.contacts.find(c => c.phone), mail = a.contacts.find(c => c.email);
