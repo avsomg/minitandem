@@ -19,7 +19,7 @@ export function fakeStorage(initial={}){
     removeItem:k=>{map.delete(k);},blockWrites:value=>{blocked=value;},read:k=>JSON.parse(map.get(k))};
 }
 // today and nowHm fix the clock the catalogue sees; lang is the interface language; local and session are initial storage contents.
-export function loadStack({today='2026-10-14',nowHm='10:00',lang='en',local={},session={},browserLanguages=null}={}){
+export function loadStack({today='2026-10-14',nowHm='10:00',lang='en',local={},session={},browserLanguages=null,summaries=false}={}){
   const localStorage=fakeStorage(local),sessionStorage=fakeStorage(session);
   const window={};
   const context={window,structuredClone,URL,URLSearchParams,Intl,Date,TextEncoder,localStorage,sessionStorage,location:{hash:'',hostname:'localhost',origin:'http://localhost:8787',href:'http://localhost:8787/'},
@@ -29,6 +29,8 @@ export function loadStack({today='2026-10-14',nowHm='10:00',lang='en',local={},s
   const run=file=>vm.runInContext(read(file),context,{filename:file});
   // data-childcare.js is loaded by the page only with the Daycare tab; the tests have it from the start.
   for(const file of ['strings-en.js','strings-de.js','strings-fr.js','i18n.js','data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-towns.js','data-childcare.js'])run(file);
+  // The short fields change how a card is shown; the tests of the full card see none unless they ask (summaries:true).
+  if(summaries)run('data-summaries.js');
   for(const file of LOGIC)run(file);
   const W=window,I=W.MinitandemI18n,P=W.MinitandemPlanning,X=W.MinitandemExchange,K=W.MinitandemCatalogue;
   I.setLang(lang,{persist:false});

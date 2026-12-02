@@ -21,6 +21,8 @@ try{
   await page.waitForSelector('#list .row');
   const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'horizontal overflow');
   const rows=()=>page.locator('#list .row').count();
+  // A card with short fields keeps its dates in a closed block: the visitor taps its heading.
+  const openDates=async()=>{const box=page.locator('#detail details.more:not(.how)').filter({has:page.locator('[data-ics],[data-plan]')});if(await box.count()&&!await box.first().evaluate(el=>el.open))await box.first().locator('summary').click();};
   const catalogTotal=await page.evaluate(()=>ACTIVITIES.filter(a=>!['closed','excluded'].includes(a.status)).length);
 
   // First screen: a bounded batch, "show more", and no filter control stays fixed while the list scrolls.
@@ -113,6 +115,8 @@ try{
     const a=ACTIVITIES.find(a=>a.id===button.dataset.ics),event=a.events[Number(button.dataset.event)];
     return event.date.replaceAll('-','')+'T'+event.start.replace(':','')+'00';
   });
+  // A card with short fields folds its dates into a closed block; the visitor opens it first.
+  await openDates();
   const icsPromise=page.waitForEvent('download');
   await page.locator('#detail [data-ics]').first().click();
   const ics=await icsPromise;const icsText=fs.readFileSync(await ics.path(),'utf8');
@@ -144,6 +148,7 @@ try{
   // Visit planning from a card, and the plan in the saved view.
   await page.locator('#q').fill('krabbel');
   await page.locator('#list .row[data-id="krabbel-plaffeien"]').click();
+  await openDates();
   await page.locator('#detail [data-plan]').first().click();
   assert.equal(await page.locator('#utility').evaluate(el=>el.open),true);
   await page.locator('#visit-date').fill('2027-01-20');await page.locator('#visit-time').fill('09:30');

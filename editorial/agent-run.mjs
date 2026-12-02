@@ -20,6 +20,7 @@ import {runClaudeWorker,assertClaudeReady} from './claude-worker.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {assertWorkerInput,workerInputSize,canClaimWorker,blockWorkerInput} from './worker-input.mjs';
 import {numberProblem} from './quote-numbers.mjs';
+import {SUMMARY_KINDS} from './summary-contract.mjs';
 import {performance} from 'node:perf_hooks';
 
 import {promptFor,workerEvidenceFiles,CONTRACTS} from './worker-prompt.mjs';
@@ -30,7 +31,7 @@ export function modelRoute(job,policy){
   const role=Object.keys(ROLE_KINDS).find(role=>ROLE_KINDS[role].includes(job.kind));
   const config=policy.roles[role];
   if(!config?.model)throw Error('Deterministic role does not need a model');
-  const critical=['editorial','integrate','review-patch'].includes(job.kind)||
+  const critical=['editorial','integrate','review-patch','review-summary'].includes(job.kind)||
     ['adjudicate','adjudicate-facts'].includes(job.kind)&&job.payload.dispute?.questions.length>3||
     job.kind==='verify-facts'&&job.payload.bundle?.claims.some(c=>c.status==='supported');
   const model=policy.workerProvider==='claude'?config.claudeModel:config.model;
@@ -236,6 +237,8 @@ export async function withJobLease(queue,job,role,work,{leaseMs=900000,timeoutMs
 }
 export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveSnapshot,queue=null,sources=null,hostIgnore=null,signal,assertActive=()=>{}}={}){
   assertActive();
+  // A summary is written and checked from the card's own text, so its workers get no web captures.
+  if(SUMMARY_KINDS.includes(job.kind))return {...job,payload:{...job.payload,preparedEvidence:[],evidenceFailures:[]}};
   // A verifier also receives the sources fetched for leads of an earlier round; otherwise it cannot see what following its lead produced.
   const urls=[...(job.payload.sourceIssues||[]).map(i=>i.details?.url),...(job.payload.researchLeads||[]).map(l=>l.source),...(job.kind==='verify-facts'?job.payload.followedLeads||[]:[]).map(l=>l.source),
     ...(job.payload.draft?.bindings||[]).map(b=>b.source),

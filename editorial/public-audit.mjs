@@ -125,6 +125,13 @@ function publishedBoundMentions(root,rel,text){
       return n+(update.draft?.snapshots||[]).reduce((m,snapshot)=>m+count(JSON.stringify(snapshot.text??'')),0);
     },0);
   }
+  // The short fields of a card (editorial/summary-contract.mjs) may name its published age bound, as the card does.
+  if(rel==='data-summaries.js'||rel==='editorial/approved-summaries.json'){
+    const {ids}=publishedBoundCards(root);
+    let entries;
+    try{entries=rel==='data-summaries.js'?Object.entries(JSON.parse(text.slice(text.indexOf('{',text.indexOf('freeze(')),text.lastIndexOf('}')+1))):JSON.parse(text).summaries.map(entry=>[entry.cardId,entry]);}catch{return 0;}
+    return entries.reduce((n,[id,entry])=>ids.has(id)?n+count(JSON.stringify(entry)):n,0);
+  }
   return 0;
 }
 // The owner decided on 24 November 2026 that draft.snapshots[].text in approved-updates.json is exempt from the Cyrillic check as well, for the

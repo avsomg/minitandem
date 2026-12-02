@@ -135,6 +135,19 @@
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>`
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
+      // With short fields, the row says what the activity is, then the place, then the known facts; the week view keeps its time line.
+      const S = when === null && summaryFor(a);
+      if (S) {
+        const place = String(a.name).split(' · ')[0], ok = C.ageFit(a, age()) === true;
+        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
+          S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
+        const act = S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+        const unknown = [S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
+        return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
+          `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
+          `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
+          `<span class="r-l3"><span class="r-marks">${chips}${act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
+      }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
         `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(placeLine(a))}</span></span>` +
@@ -246,6 +259,11 @@
     /* ---------- card page ---------- */
     const fr = (label, value) => `<div class="fr"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
     const np = (value) => value ? esc(value) : `<span class="np">${esc(t('common.notPublished'))}</span>`;
+    // The short fields of a card (data-summaries.js, editorial/summary-contract.mjs): English only, and not after their date.
+    const summaryFor = a => (!ctx.lang || ctx.lang() === 'en') && !ctx.inEnglish?.(a) && (() => {
+      const s = window.MINITANDEM_SUMMARIES?.[a.id];
+      return s && (!s.until || s.until >= C.today()) ? s : null;
+    })();
     const section = (title, body, cls = '') => `<section class="dsec ${cls}"><h3>${esc(title)}</h3>${body}</section>`;
     const bullets = (items, lang = '') => `<ul class="plain"${lang}>${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
     const organiserURL = a => (a.sources.find(s => /^https:\/\//i.test(s.url)) || {}).url || '';
@@ -340,19 +358,27 @@
         tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
       const langs = F.langText(a), variedAddress = a.events.some(e => e.address && e.address !== a.address);
       // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).
-      const facts = (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') + (upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
-        (a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
+      // allOf: with short fields the tiles hold other words, so the full block repeats the card's own age, schedule and price.
+      const facts = (allOf = false) => (allOf ? fr(t('fact.age'), cardText(a.age)) : '') + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') +
+        (allOf || upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
+        (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
         fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : (a.address ? cardText(a.address) : np(a.address)) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
         (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
         fr(t('fact.format'), esc(t('format.' + a.format)));
+      const S = !why && summaryFor(a);
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
         `<p class="d-kicker">${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        verdict + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
-        tiles + `<!--second--><dl class="facts">${facts}</dl>`;
-      if (a.events.length) out += section(t('dates.title'), dateRows(a));
+        (S ? `<dl class="tiles">` + tile(t('fact.age'), S.age ? esc(S.age) : np2, ageFitNote(a)) + tile(t('tile.when'), S.when ? esc(S.when) : np2) +
+          tile(t('fact.price'), S.price ? esc(S.price) : np2, S.priceNote ? `<span class="sub">${esc(S.priceNote)}</span>` : '') +
+          tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl><!--second-->` +
+          (a.intro ? `<p class="d-intro">${esc(a.intro)}</p>` : '') + section(t('card.goodToKnow'), bullets(S.good)) : tiles + `<!--second--><dl class="facts">${facts()}</dl>`);
+      if (a.events.length) out += S ? `<details class="more"><summary>${esc(t('dates.title'))}</summary>${dateRows(a)}</details>` : section(t('dates.title'), dateRows(a));
+      // With short fields, everything the card says follows in one closed block: nothing is dropped, only folded.
+      const cut = out.length;
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);
       const notes = a.notes.filter(take);
       if (notes.length) out += section(t('card.goodToKnow'), bullets(notes, en));
@@ -376,6 +402,11 @@
       const rem = (a.research?.remaining || []).filter(take);
       const askTo = a.contacts.find(c => c.email)?.email;
       if (rem.length) out += section(t('card.askTitle'), bullets(rem, en) + `<div class="rowbtns">${askTo ? `<a class="ghost" href="mailto:${esc(askTo)}?subject=${encodeURIComponent(t('card.askSubject', {name: a.name}))}&amp;body=${encodeURIComponent(rem.map(q => '– ' + q).join('\n'))}">${ICON.mail(18)}${esc(t('card.askMail'))}</a>` : ''}<button type="button" class="linkbtn" data-action="copy-questions">${ICON.copy(16)} ${esc(t('card.copyQuestions'))}</button></div>`);
+      if (S) {
+        const full = out.slice(cut);
+        out = out.slice(0, cut) + (S.ask.length ? section(t('card.askTitle'), bullets(S.ask) + (askTo ? `<div class="rowbtns"><a class="ghost" href="mailto:${esc(askTo)}?subject=${encodeURIComponent(t('card.askSubject', {name: a.name}))}&amp;body=${encodeURIComponent(S.ask.map(q => '– ' + q).join('\n'))}">${ICON.mail(18)}${esc(t('card.askMail'))}</a></div>` : '')) : '') +
+          `<details class="more how full-text"><summary>${esc(t('card.fullText'))}</summary><dl class="facts">${facts(true)}</dl>${full}</details>`;
+      }
       out += visitPlans(a) + notesBox(a);
       const contacts = a.contacts.map(c => `<div class="contact">${c.name ? `<strong${en}>${esc(c.name)}</strong>` : ''}${c.phone ? `<a href="${esc(phoneHref(c.phone))}">${ICON.phone(16)} ${esc(c.phone)}</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}">${ICON.mail(16)} ${esc(c.email)}</a>` : ''}</div>`).join('');
       // A contact may be just a name; without a phone or address the family still needs the pointer to the sources.

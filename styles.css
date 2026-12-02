@@ -654,3 +654,15 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
 .facts:empty { display: none; }
 details.how { margin-top: 20px; border-top: 1px solid var(--r); }
 details.how > summary { font-weight: 600; text-decoration: none; min-height: 52px; }
+
+/* Rows with short fields (data-summaries.js): what it is, then the place, then the known facts. */
+.row.has-summary .r-name { grid-area: cat; }
+.row.has-summary .r-cat { grid-area: name; }
+.row.has-summary .r-l3 { grid-area: facts; display: block; }
+.r-mark.plain { background: #fff; color: var(--t); box-shadow: inset 0 0 0 1px var(--r); }
+.d-intro { margin: 16px 0 0; font-size: 15px; }
+@media (min-width: 1200px) {
+  .row.has-summary { grid-template-columns: var(--icon-col) minmax(0, 1fr); grid-template-areas: "tile cat" "tile name" "tile facts"; }
+  .row.has-summary .r-name { grid-area: cat; } .row.has-summary .r-cat { grid-area: name; } .row.has-summary .r-l3 { grid-area: facts; display: block; }
+  .row.has-summary .r-marks { display: flex; }
+}

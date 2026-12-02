@@ -247,6 +247,7 @@
   'card.askMail': 'Diese Fragen schreiben',
   'card.askSubject': 'Fragen zu {name}',
   'card.how': 'So wurde geprüft',
+  'card.fullText': 'Alles zu diesem Angebot',
   'card.contacts': 'Kontakt',
   'card.noContact': 'Kein öffentlicher Kontakt angegeben. Die Quellen unten führen zum Anbieter.',
   'card.photos': 'Fotos',

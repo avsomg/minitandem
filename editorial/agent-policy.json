@@ -11,6 +11,7 @@
   "leaseMinutes": 15,
   "maxAttempts": 3,
   "backpressure": 24,
+  "summaries": {"cards": ["swim-tentlingen", "sellenhof-wednesday", "ludo-trottinette-chatel", "broc-outdoor-pool", "alice-marly", "christmas-plaffeien", "elki-plaffeien", "verrerie-tire-ailes", "krabbel-plaffeien", "verslimorgen-duedingen", "museum", "conservatoire"], "note": "Short card fields (summary-contract.mjs). A list of card ids while the rollout is a pilot; \"all\" for every published card."},
   "roles": {
     "search": {"model": "gpt-6-luna", "claudeModel": "claude-haiku-5-5", "effort": "medium", "writes": ["candidate", "claims"], "criticalEffort": "medium"},
     "verify": {"maxInputChars": 90000, "inputBudgetReason": "Independently review the complete editor draft with the same approved claims and source evidence; a size-matched rework must also fit its downstream review, without splitting cross-field consistency checks.", "model": "gpt-6.1-sol", "claudeModel": "claude-sonnet-5-5", "effort": "low", "writes": ["receipt", "dispute", "correction", "claim-verdict", "patch-verdict"], "criticalEffort": "medium"},

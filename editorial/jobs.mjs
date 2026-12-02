@@ -5,8 +5,9 @@ import {DatabaseSync} from 'node:sqlite';
 import {PROJECT_ID} from './project-id.mjs';
 
 export const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-export const ROLE_KINDS={search:['search','facts'],verify:['verify','verify-facts','review-patch'],
-  arbitrate:['adjudicate','adjudicate-facts'],editor:['editorial','integrate'],qa:['qa'],release:['release']};
+// summarize and review-summary write and check a card's short fields from its approved text (summary-contract.mjs).
+export const ROLE_KINDS={search:['search','facts'],verify:['verify','verify-facts','review-patch','review-summary'],
+  arbitrate:['adjudicate','adjudicate-facts'],editor:['editorial','integrate','summarize'],qa:['qa'],release:['release']};
 const decode=row=>row?{...row,payload:JSON.parse(row.payload)}:null;
 export function failureCategory(message){
   if(/rate.?limit|quota|too many requests|usage limit|HTTP 429/i.test(message))return 'provider-limit';
@@ -260,7 +261,7 @@ export class JobQueue{
       const writes=this.db.prepare('SELECT * FROM outbox WHERE delivered=0 ORDER BY id').all();
       for(const item of writes){
         if(!/^editorial\/(external-candidates|external-disputes|external-decisions|corrections|agent-artifacts|correction-versions)\/[a-zA-Z0-9-]+\.json$/.test(item.file)&&
-          !['editorial/external-review-receipts.json','editorial/approved-updates.json'].includes(item.file))throw Error('Unsafe outbox path');
+          !['editorial/external-review-receipts.json','editorial/approved-updates.json','editorial/approved-summaries.json'].includes(item.file))throw Error('Unsafe outbox path');
         const file=path.resolve(root,item.file);
         if(!file.startsWith(path.resolve(root)+path.sep))throw Error('Unsafe outbox path');
         fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});

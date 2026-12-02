@@ -13,6 +13,7 @@ import {PROJECT_ID} from './project-id.mjs';
 import {approvalSummary} from './catalogue-journal.mjs';
 import {canClaimWorker,reconcileWorkerInputs} from './worker-input.mjs';
 import {NUMBER_FIELDS,numberProblem,writesNumber} from './quote-numbers.mjs';
+import {summaryRevision,summaryCards,currentSummaries,validateSummary,summaryCheckFields,emptySummaries} from './summary-contract.mjs';
 
 export const here=path.join(root,'editorial');
 export {root};
@@ -30,11 +31,12 @@ export function currentInputs(){
   const catalog=loadCatalog(),records=catalog.ACTIVITIES,{receipts}=readExternalReviewInputs(),inputs=readPipelineInputs();
   const pipeline=pipelineReport(records,receipts,inputs.receiptBaseline,inputs.registry,inputs.candidates,inputs.disputes,inputs.decisions,today(),inputs.corrections,inputs.approvedUpdates);
   const approvedUpdates=read(path.join(here,'approved-updates.json'),{updates:[]}).updates;
-  return {records,receipts,...inputs,pipeline,approvedUpdates,staleUpdates:catalog.STALE_UPDATES||[]};
+  const approvedSummaries=read(path.join(here,'approved-summaries.json'),emptySummaries(PROJECT_ID));
+  return {records,receipts,...inputs,pipeline,approvedUpdates,approvedSummaries,staleUpdates:catalog.STALE_UPDATES||[]};
 }
 export const dependencyRevision=(input,id)=>digest([input.candidates.get(id)||null,
   input.receipts.find(r=>r.id===id)||null,input.disputes.get(id)||null,input.decisions.get(id)||null]);
-export function taskSpecs(input,{quality=null,monitor=null,date=today()}={}){
+export function taskSpecs(input,{quality=null,monitor=null,date=today(),policy=null}={}){
   const byId=new Map(input.records.map(r=>[r.id,r]));
   const priority=new Map((quality?.queue||[]).map(row=>[row.id,row.priority]));
   const jobs=[];
@@ -83,6 +85,14 @@ export function taskSpecs(input,{quality=null,monitor=null,date=today()}={}){
     jobs.push({kind:'facts',cardId:row.id,inputRevision:digest(['facts',cardRevision,triggerRevision]),
       priority:row.priority,payload:{card,cardRevision,triggerRevision,requestedReview,critical:row.critical,sourceIssues:row.sourceIssues,sourceTasks,sourceVersions:sourceRevisions,
         urgent:row.sourceIssues.some(issue=>issue.kind==='possible-closure'||issue.details?.fields?.includes('address'))||Boolean(row.nextEvent&&row.nextEvent>=date&&row.nextEvent<=new Date(Date.parse(date+'T12:00:00Z')+14*86400000).toISOString().slice(0,10)),date}});
+  }
+  // A card without a current summary gets one, behind all fact work (priority 40): a summary only shortens what the card already says.
+  const summarized=currentSummaries(input.approvedSummaries,input.records);
+  for(const card of summaryCards(input.records,policy)){
+    if(summarized[card.id])continue;
+    const revision=summaryRevision(card);
+    jobs.push({kind:'summarize',cardId:card.id,inputRevision:digest(['summarize-v1',revision,digest(card)]),priority:40,
+      payload:{card,cardRevision:digest(card),summaryRevision:revision,date}});
   }
   for(const [file,intake] of input.intakeReports||[]){
     if(intake.status!=='pending-review')continue;
@@ -159,8 +169,9 @@ export function syncQueue(queue){
   const monitor=read(path.join(here,'monitor-state.json'));
   const quality=qualityReport(input.records,sources,today(),monitor);
   queue.transaction(()=>resumeAwaitingSources(queue,input,monitor,today(),sources));
-  queue.reconcile(unprocessedSpecs(queue,taskSpecs(input,{quality,monitor})));
-  reconcileWorkerInputs(queue,input.records,read(path.join(here,'agent-policy.json')));
+  const policy=read(path.join(here,'agent-policy.json'));
+  queue.reconcile(unprocessedSpecs(queue,taskSpecs(input,{quality,monitor,policy})));
+  reconcileWorkerInputs(queue,input.records,policy);
   return {input,summary:queue.summary()};
 }
 export function validateClaims(bundle,card,{now=new Date().toISOString()}={}){
@@ -577,6 +588,34 @@ export function commitResult(queue,{jobId,token,role,result},{getInputs=currentI
           staleApprovedUpdates:job.payload.staleApprovedUpdates,
           rejectedDraft:job.payload.draft,reviewFeedback:result.reason,reworkCount:(job.payload.reworkCount||0)+1},job.priority+60);
       }else state=result.verdict==='reject'?'attention':'await-source';
+    }else if(job.kind==='summarize'){
+      if(job.payload.summaryRevision!==summaryRevision(card))throw Error('Card text changed; summary is stale');
+      // Workers returned the fields without the summary key in 3 of 11 cards of the first run; both shapes hold the same fields.
+      const summary=result.summary??result;
+      validateSummary(summary,card,{today:today()});
+      next('review-summary',{summary,summaryHash:digest(summary),summaryRevision:job.payload.summaryRevision,
+        editorJobId:job.id,editorOwner:job.owner,reworkCount:job.payload.reworkCount||0},job.priority+10);
+    }else if(job.kind==='review-summary'){
+      if(job.owner===job.payload.editorOwner)throw Error('Editor cannot approve its own summary');
+      if(!['approve','reject'].includes(result.verdict)||!result.reason?.trim())throw Error('Invalid summary verdict');
+      if(result.summaryHash!==digest(job.payload.summary))throw Error('Review does not match summary');
+      if(!Array.isArray(result.problems)||result.problems.some(p=>!p?.field||!p?.issue))throw Error('Summary review needs a problems list');
+      if(result.verdict==='approve'){
+        if(result.problems.length)throw Error('A summary with problems cannot be approved');
+        if(job.payload.summaryRevision!==summaryRevision(card))throw Error('Card text changed; summary is stale');
+        validateSummary(job.payload.summary,card,{today:today()});
+        if(!Array.isArray(result.checkedFields)||summaryCheckFields(job.payload.summary).some(field=>!result.checkedFields.includes(field)))throw Error('Summary review omits fields');
+        const journal=read(path.join(outputRoot,'editorial','approved-summaries.json'),emptySummaries(PROJECT_ID));
+        if(journal.schema!==1||journal.project!==PROJECT_ID)throw Error('Wrong summary journal');
+        journal.summaries=journal.summaries.filter(entry=>entry.cardId!==card.id).concat({cardId:card.id,sourceRevision:job.payload.summaryRevision,
+          summary:job.payload.summary,editorJobId:job.payload.editorJobId,reviewJobId:job.id,approvedOn:today(),
+          approvalArtifact:digest({project:PROJECT_ID,jobId:job.id,role,inputRevision:job.input_revision,result})});
+        journal.summaries.sort((a,b)=>a.cardId.localeCompare(b.cardId));
+        writes.push({file:'editorial/approved-summaries.json',data:journal});
+      }else if((job.payload.reworkCount||0)<2){
+        next('summarize',{summaryRevision:job.payload.summaryRevision,rejectedSummary:job.payload.summary,reviewFeedback:result.reason,
+          reviewProblems:result.problems,reworkCount:(job.payload.reworkCount||0)+1},job.priority);
+      }else state='attention';
     }else throw Error('Use the deterministic QA/release command for this job');
     if(state==='await-source'){
       const resumeWhen=resumeCondition(job.payload,null,result.decision?.reviewAfter);

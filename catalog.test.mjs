@@ -811,8 +811,9 @@ test('default ordering puts published ages first and then sorts by name without 
 });
 
 test('detail presentation preserves every note, finding, question, price and source for all records',()=>{
-  for(const age of [null,AGE]){
-    const {records,V,t,P,C}=load({age});
+  // With the short fields too (summaries:true): they fold the card's text away, never drop it.
+  for(const [age,summaries] of [[null,false],[AGE,false],[null,true],[AGE,true]]){
+    const {records,V,t,P,C}=load({age,summaries,...(summaries?{today:'2026-12-02'}:{})});
     // Whatever is not a notice that is over (past-notices.test.mjs) is shown: a text keeps all its clauses but the obsolete ones.
     const kept=text=>P.withoutPastNotices(text,C.today());
     for(const a of records){

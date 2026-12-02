@@ -247,6 +247,7 @@
   'card.askMail': 'Write these questions',
   'card.askSubject': 'Questions about {name}',
   'card.how': 'How we checked',
+  'card.fullText': 'Everything on this card',
   'card.contacts': 'Contact',
   'card.noContact': 'No public contact listed. The sources below lead to the organiser.',
   'card.photos': 'Photos',

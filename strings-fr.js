@@ -247,6 +247,7 @@
   'card.askMail': 'Écrire ces questions',
   'card.askSubject': 'Questions sur {name}',
   'card.how': 'Comment c’est vérifié',
+  'card.fullText': 'Tout sur cette activité',
   'card.contacts': 'Contact',
   'card.noContact': 'Aucun contact public indiqué. Les sources ci-dessous mènent à l’organisateur.',
   'card.photos': 'Photos',

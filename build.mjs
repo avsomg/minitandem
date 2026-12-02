@@ -9,6 +9,7 @@ import {generatePublicPages,site} from './public-pages.mjs';
 import {generateCaseStudy} from './case-study.mjs';
 import {generateLegalPages,generateNotFoundPage} from './legal-pages.mjs';
 import {generateDaycareGuides} from './daycare-guides.mjs';
+import {summariesScript} from './editorial/summary-contract.mjs';
 import {SCRIPTS,LAZY_SCRIPTS,STATIC,ASSETS,GENERATED,BUILD_INFO} from './ui-files.mjs';
 import {preparePublicOutput} from './public-output.mjs';
 import {externalReviewReport,assertPublicationReviewed,readExternalReviewInputs} from './editorial/external-review.mjs';
@@ -29,6 +30,8 @@ generate(['editorial','compile-geo.mjs']);
 const context = { window: {}, structuredClone };
 for(const file of ['data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js']) vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'), context);
 const records = context.window.ACTIVITIES;
+// The short fields of the cards, current ones only (editorial/summary-contract.mjs).
+fs.writeFileSync(path.join(root,'data-summaries.js'),summariesScript(JSON.parse(fs.readFileSync(path.join(root,'editorial','approved-summaries.json'),'utf8')),records));
 if(context.window.STALE_UPDATES?.length)throw Error('Approved updates need reapproval against changed base: '+context.window.STALE_UPDATES.map(s=>s.id).join(', '));
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
 // The publication gates read private evidence (external review receipts, the visitor check) that is not in the public repository.
@@ -76,7 +79,7 @@ for (const a of records) {
 }
 fs.writeFileSync(path.join(root, 'research.md'), lines.join('\n'));
 // The catalogue as published: its layers, the German and French card texts and the Daycare places that the app loads on demand.
-const revisionInputs=['data.js','data-reviewed.js','data-practical.js','data-geo.js','regions.js',...LAZY_SCRIPTS];
+const revisionInputs=['data.js','data-reviewed.js','data-practical.js','data-geo.js','regions.js','data-summaries.js',...LAZY_SCRIPTS];
 const revision=crypto.createHash('sha256').update(revisionInputs.map(file=>fs.readFileSync(path.join(root,file))).join('\n')).digest('hex').slice(0,16);
 const revisionDir=path.join(root,'editorial','catalog-versions',revision);
 if(!fs.existsSync(revisionDir)){
