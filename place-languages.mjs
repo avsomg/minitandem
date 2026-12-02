@@ -18,7 +18,7 @@ export function languageLayer(lang) {
   if (!PAGE_LANGS.includes(lang)) throw Error('No such page language: ' + lang);
   if (layers.has(lang)) return layers.get(lang);
   const context = {window: {}, structuredClone, TextEncoder};
-  const files = ['strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'format.js', 'catalogue-i18n.js', 'childcare.js', 'views.js', ...lang === ROOT_LANG ? [] : [`data-${lang}.js`]];
+  const files = ['strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'format.js', 'catalogue-i18n.js', 'childcare.js', 'views.js', 'data-summaries.js', ...lang === ROOT_LANG ? [] : [`data-${lang}.js`]];
   for (const file of files) vm.runInNewContext(read(file), context, {filename: file});
   const W = context.window, I = W.MinitandemI18n;
   I.setLang(lang, {persist: false});
@@ -32,7 +32,9 @@ export function languageLayer(lang) {
     // fallback(card) says that it is English although another language is the page's.
     cards(list) {
       if (lang === ROOT_LANG) return {shown: card => card, fallback: () => false, stale: []};
-      const overlay = CI.overlay(list, data, order);
+      // A card's short fields are part of its translated text (data-summaries.js), so the overlay sees each card as the app has it.
+      const summaries = W.MINITANDEM_SUMMARIES || {};
+      const overlay = CI.overlay(list.map(card => Object.hasOwn(summaries, card.id) && !card.summary ? {...card, summary: summaries[card.id]} : card), data, order);
       return {shown: card => overlay.card(card), fallback: card => !overlay.translated(card), stale: overlay.stale, missing: overlay.missing};
     }
   };

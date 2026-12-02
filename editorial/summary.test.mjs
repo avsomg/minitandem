@@ -132,22 +132,31 @@ test('a summary of a card that changed while it was written or reviewed is refus
     {...f,getInputs:()=>changed}),/stale/);
 });
 
-test('the app shows the short fields in English only, and keeps every text of the card in one closed block',()=>{
+test('the app shows the short fields in the card\'s language, and keeps every text of the card in one closed block',()=>{
   const en=loadStack({today:'2026-12-02',summaries:true});
   const a=en.records.find(r=>r.id==='swim-tentlingen');
   assert.ok(a,'the pilot card exists');
   const short={...summary,ask:[...summary.ask]};
-  en.window.MINITANDEM_SUMMARIES={[a.id]:short};
+  a.summary=short;en.window.MINITANDEM_SUMMARIES={[a.id]:short};
   const row=en.V.rows([a]),page=en.V.detail(a);
   assert.match(row,/class="row has-summary/);assert.ok(row.includes('Baby swimming with a parent'));
   assert.ok(page.includes(en.V.esc ? en.V.esc(summary.verdict) : summary.verdict));
   const fold=page.indexOf('class="more how full-text"');
   assert.ok(fold>0);
   for(const note of a.notes)assert.ok(page.indexOf(note.replace(/&/g,'&amp;').replace(/</g,'&lt;'))>fold||!page.includes(note),'a note is in the closed block');
-  // Past its date, or in German, the card shows its usual page.
+  // Past its date the card shows its usual page.
   en.window.MINITANDEM_SUMMARIES={[a.id]:{...short,until:'2026-12-01'}};
   assert.doesNotMatch(en.V.rows([a]),/has-summary/);
+  // The summary is part of the card's translation unit: in German a translated card shows it translated, an untranslated one its usual page.
   const de=loadStack({today:'2026-12-02',lang:'de',summaries:true});
-  de.window.MINITANDEM_SUMMARIES={[a.id]:short};
-  assert.doesNotMatch(de.V.rows([a]),/has-summary/);
+  const b=de.records.find(r=>r.id==='swim-tentlingen'),CI=de.window.MinitandemCatalogueI18n,order=de.window.MinitandemViews.PRACTICAL_ORDER;
+  b.summary=short;de.window.MINITANDEM_SUMMARIES={[b.id]:short};
+  const unit=CI.unitStrings(b,order);
+  assert.equal(unit['summary.kind'],short.kind);assert.equal(unit['summary.good[0]'],short.good[0]);
+  const shown=CI.overlay([b],{[b.id]:{rev:CI.revision(b,order),strings:{'summary.kind':'Babyschwimmen mit Elternteil','summary.verdict':'Kurs buchen.'}}},order);
+  const view=inEnglish=>de.window.MinitandemViews.create({t:de.t,C:de.C,P:de.P,X:de.X,F:de.F,store:de.store,state:()=>de.state,shown:shown.card,inEnglish});
+  const translated=view(x=>!shown.translated(x));
+  assert.ok(translated.rows([b]).includes('Babyschwimmen mit Elternteil'));
+  assert.ok(translated.detail(b).includes('Kurs buchen.'));
+  assert.doesNotMatch(view(()=>'stale').rows([b]),/has-summary/);
 });

@@ -259,10 +259,11 @@
     /* ---------- card page ---------- */
     const fr = (label, value) => `<div class="fr"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
     const np = (value) => value ? esc(value) : `<span class="np">${esc(t('common.notPublished'))}</span>`;
-    // The short fields of a card (data-summaries.js, editorial/summary-contract.mjs): English only, and not after their date.
-    const summaryFor = a => (!ctx.lang || ctx.lang() === 'en') && !ctx.inEnglish?.(a) && (() => {
+    // The short fields of a card (data-summaries.js, editorial/summary-contract.mjs), in the card's language: a is the shown card, translated
+    // with its summary. Not after their date, and not on a card shown in English for want of a current translation.
+    const summaryFor = a => !ctx.inEnglish?.(a) && (() => {
       const s = window.MINITANDEM_SUMMARIES?.[a.id];
-      return s && (!s.until || s.until >= C.today()) ? s : null;
+      return s && a.summary && (!s.until || s.until >= C.today()) ? a.summary : null;
     })();
     const section = (title, body, cls = '') => `<section class="dsec ${cls}"><h3>${esc(title)}</h3>${body}</section>`;
     const bullets = (items, lang = '') => `<ul class="plain"${lang}>${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;

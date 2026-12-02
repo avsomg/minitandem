@@ -111465,6 +111465,336 @@
         "Is the group held indoors for the whole session?"
       ]
     }
+  },
+  {
+    "jobId": "7afb8d4b-87d0-4c75-a9ca-8fe2bc2311d2",
+    "approvedOn": "2026-11-30",
+    "baseRecord": {
+      "route": "outside",
+      "format": "self",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Age limits are not published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Information from a 2020 tourist list; check the current opening arrangements and access before travelling",
+      "days": [],
+      "events": [],
+      "address": "Sortie de Jaun vers le Jaunpass, 1656 Jaun",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "La Gruyère Tourisme",
+          "phone": "026 919 85 00",
+          "email": "info@la-gruyere.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf",
+          "label": "Tourist list of picnic sites, 22.06.2020"
+        }
+      ],
+      "notes": [
+        "A site by the forest and the river with a small play area, covered tables, a grill and a toilet.",
+        "The description and equipment are based on a 2020 document; a current check is needed before a visit."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-28",
+      "id": "chateau-neuf-jaun",
+      "region": "gruyere",
+      "name": "Château Neuf · family picnic site",
+      "category": "play",
+      "town": "Jaun",
+      "intro": "A site by the forest and the river with a small play area, covered tables, a grill and a toilet.",
+      "research": {
+        "date": "2026-09-28",
+        "outcome": "unresolved",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "Tourist list of 22.06.2020: A site by the forest and the river with a small play area, covered tables, a grill and a toilet.",
+            "url": "https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf"
+          }
+        ],
+        "remaining": [
+          "Confirm access, equipment and rules of use; the river bank requires constant supervision."
+        ]
+      },
+      "practical": {
+        "scenario": "visit",
+        "indoor": {
+          "value": false,
+          "text": "Tourist list of 22.06.2020: A site by the forest and the river with a small play area, covered tables, a grill and a toilet.",
+          "source": "https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf",
+          "checked": "2026-09-28"
+        },
+        "warnings": [
+          "Confirm access, equipment and rules of use; the river bank requires constant supervision."
+        ]
+      }
+    },
+    "research": {
+      "date": "2026-11-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "Tourist list of 22.06.2020: A site by the forest and the river with a small play area, covered tables, a grill and a toilet.",
+          "url": "https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf"
+        },
+        {
+          "field": "Site description",
+          "kind": "visitor",
+          "text": "A third-party fireplace listing describes two covered tables with benches at this site, and a rough path that is only partly barrier-free.",
+          "url": "https://www.schweizerfeuerstellen.ch/chateau-neuf-jaun-voralpen"
+        }
+      ],
+      "remaining": [
+        "Confirm access, equipment and rules of use; the river bank requires constant supervision.",
+        "Is the site currently open and available, and what are the current opening arrangements?",
+        "Are there age limits, fees or rules of use for families?",
+        "Is there a visitor toilet, and is the stream bank safe for young children without constant supervision?",
+        "Is there a current official contact for this exact site?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "intro": "A fireplace site about 1 km east of Jaun, at the hamlet of Kappelboden, by a stream.",
+        "notes": [
+          "The path to the fireplace is rough and only partly barrier-free, according to a third-party listing.",
+          "Two covered tables with benches are described for this site, according to a third-party listing."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "chateau-neuf-jaun",
+      "findings": [
+        {
+          "field": "Site description",
+          "kind": "visitor",
+          "text": "A third-party fireplace listing describes two covered tables with benches at this site, and a rough path that is only partly barrier-free.",
+          "url": "https://www.schweizerfeuerstellen.ch/chateau-neuf-jaun-voralpen"
+        }
+      ],
+      "remaining": [
+        "Is the site currently open and available, and what are the current opening arrangements?",
+        "Are there age limits, fees or rules of use for families?",
+        "Is there a visitor toilet, and is the stream bank safe for young children without constant supervision?",
+        "Is there a current official contact for this exact site?"
+      ]
+    }
+  },
+  {
+    "jobId": "34782168-2d03-4ff2-a9eb-1392a941ef12",
+    "approvedOn": "2026-12-01",
+    "baseRecord": {
+      "id": "lire-marly",
+      "name": "Né pour lire · Bibliothèque de Marly",
+      "category": "books",
+      "town": "Marly",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Toddlers with an adult; no age range is published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Every 2nd Friday of the month, 09:30–10:30, from September 2026 (Marly regional library).",
+      "days": [
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-10-09",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2026-11-13",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-01-08",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-03-12",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-05-14",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "date": "2027-06-11",
+          "start": "09:30",
+          "end": "10:30"
+        }
+      ],
+      "address": "Route de Fribourg 15, Centre commercial La Jonction (1er étage), 1723 Marly",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Bibliothèque régionale de Marly",
+          "phone": "026 435 50 95",
+          "email": "biblio@marly.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nepourlire.ch/de/agenda?page=25",
+          "label": "Né pour lire register: Marly"
+        },
+        {
+          "url": "https://www.marly.ch/fileadmin/Version_RS_interactive.pdf",
+          "label": "Marly 2026 directory"
+        },
+        {
+          "url": "https://www.marly.ch/brm/ne-pour-lire",
+          "label": "Additional check: Address"
+        }
+      ],
+      "notes": [
+        "Open to everyone, whether or not they are library members.",
+        "The library is on the first floor of the La Jonction shopping centre.",
+        "The register lists no sessions in February or April."
+      ],
+      "checked": "2026-09-27",
+      "scheduleValidThrough": "2027-06-11",
+      "reviewAfter": "2026-12-01",
+      "research": {
+        "date": "2026-11-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15.",
+            "url": "https://www.marly.ch/brm/ne-pour-lire"
+          },
+          {
+            "field": "Programme",
+            "kind": "official",
+            "text": "The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language.",
+            "url": "https://www.marly.ch/brm/ne-pour-lire"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly.",
+            "url": "https://www.marly.ch/brm/ne-pour-lire"
+          }
+        ],
+        "remaining": [
+          "The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.",
+          "What ages is the session meant for? No age range is published.",
+          "Is registration required, and is there a charge? Neither is published.",
+          "In which language is the session held?",
+          "Does the adult take part in the activity, or may they step away? The listing does not say."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "duration": {
+          "value": 60,
+          "text": "One session lasts 60 minutes (09:30–10:30).",
+          "source": "https://www.marly.ch/brm/ne-pour-lire",
+          "checked": "2026-11-30"
+        }
+      },
+      "region": "sarine",
+      "addressPrecision": "exact",
+      "parentDetails": "Toddlers come with a parent, grandparent or day-mother. The listing does not say whether the adult joins in the activity or may leave the child.",
+      "intro": "A monthly meeting at the Marly library for toddlers with a parent, grandparent or day-mother. Open to everyone, whether or not they are library members.",
+      "geo": {
+        "label": "Route de Fribourg 15 1723 Marly",
+        "lat": 46.78019714355469,
+        "lon": 7.150331974029541,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Fribourg+15+1723+Marly&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-11-30",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-01",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        },
+        {
+          "field": "Programme",
+          "kind": "official",
+          "text": "The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Marly municipal library page, rechecked on 1 December 2026, still gives the pattern as every 2nd Friday of the month, 09:30–10:30, and lists upcoming dates from 11 December 2026 to 11 June 2027.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        }
+      ],
+      "remaining": [
+        "The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.",
+        "What ages is the session meant for? No age range is published.",
+        "Is registration required, and is there a charge? Neither is published.",
+        "In which language is the session held?",
+        "Does the adult take part in the activity, or may they step away? The listing does not say."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "lire-marly",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Marly municipal library page, rechecked on 1 December 2026, still gives the pattern as every 2nd Friday of the month, 09:30–10:30, and lists upcoming dates from 11 December 2026 to 11 June 2027.",
+          "url": "https://www.marly.ch/brm/ne-pour-lire"
+        }
+      ],
+      "remaining": []
+    }
   }
 ];
 })();

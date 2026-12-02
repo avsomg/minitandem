@@ -99,9 +99,13 @@ const published=records.filter(record=>!['closed','excluded'].includes(record.st
 fs.writeFileSync(path.join(output,BUILD_INFO),JSON.stringify({revision,catalogueUpdated:latestReview,records:records.length,published,archived:records.length-published},null,2)+'\n');
 // German and French card texts: a card whose English changed after it was translated is shown in English. Reported, never a failure.
 const i18n={window:{},structuredClone,TextEncoder};
+// The cards as the page has them: with their short fields, which are part of the translated text.
+const summarizedContext={window:{ACTIVITIES:structuredClone(records)},structuredClone};
+vm.runInNewContext(fs.readFileSync(path.join(root,'data-summaries.js'),'utf8'),summarizedContext);
+const summarized=summarizedContext.window.ACTIVITIES;
 for(const file of ['catalogue-i18n.js','views.js',...LAZY_SCRIPTS])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),i18n,{filename:file});
 const translations=Object.fromEntries(i18n.window.MinitandemCatalogueI18n.LANGS.map(lang=>{
-  const shown=i18n.window.MinitandemCatalogueI18n.overlay(records,i18n.window.MINITANDEM_CARDS?.[lang],i18n.window.MinitandemViews.PRACTICAL_ORDER);
+  const shown=i18n.window.MinitandemCatalogueI18n.overlay(summarized,i18n.window.MINITANDEM_CARDS?.[lang],i18n.window.MinitandemViews.PRACTICAL_ORDER);
   return [lang,{translated:shown.count,stale:shown.stale.length,missing:shown.missing.length,unmapped:shown.unmapped.length,...(shown.stale.length?{staleCards:shown.stale}:{})}];
 }));
 fs.mkdirSync(path.join(output,'assets'),{recursive:true});

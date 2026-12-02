@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-11-30. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-01. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -1790,12 +1790,13 @@ To confirm before visiting:
 - The library is on the first floor of the La Jonction shopping centre.
 - The register lists no sessions in February or April.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-01
 
 - **Participation** (Organiser source): Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Address** (Organiser source): The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15. [Source](https://www.marly.ch/brm/ne-pour-lire)
 - **Programme** (Organiser source): The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language. [Source](https://www.marly.ch/brm/ne-pour-lire)
 - **Address** (Organiser source): The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly. [Source](https://www.marly.ch/brm/ne-pour-lire)
+- **Schedule** (Organiser source): The Marly municipal library page, rechecked on 1 December 2026, still gives the pattern as every 2nd Friday of the month, 09:30–10:30, and lists upcoming dates from 11 December 2026 to 11 June 2027. [Source](https://www.marly.ch/brm/ne-pour-lire)
 
 To confirm before visiting:
 - The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.
@@ -8768,17 +8769,23 @@ To confirm before visiting:
 - Schedule: Information from a 2020 tourist list; check the current opening arrangements and access before travelling
 - Price: Price not published
 - Contact: La Gruyère Tourisme; 026 919 85 00; info@la-gruyere.ch
-- A site by the forest and the river with a small play area, covered tables, a grill and a toilet.
-- The description and equipment are based on a 2020 document; a current check is needed before a visit.
+- The path to the fireplace is rough and only partly barrier-free, according to a third-party listing.
+- Two covered tables with benches are described for this site, according to a third-party listing.
 
-### Additional check: 2026-09-28
+### Additional check: 2026-11-30
 
 - **Availability and format** (Organiser source): Tourist list of 22.06.2020: A site by the forest and the river with a small play area, covered tables, a grill and a toilet. [Source](https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf)
+- **Site description** (Visitor experience): A third-party fireplace listing describes two covered tables with benches at this site, and a rough path that is only partly barrier-free. [Source](https://www.schweizerfeuerstellen.ch/chateau-neuf-jaun-voralpen)
 
 To confirm before visiting:
 - Confirm access, equipment and rules of use; the river bank requires constant supervision.
+- Is the site currently open and available, and what are the current opening arrangements?
+- Are there age limits, fees or rules of use for families?
+- Is there a visitor toilet, and is the stream bank safe for young children without constant supervision?
+- Is there a current official contact for this exact site?
 
 - [Tourist list of picnic sites, 22.06.2020](https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf)
+- [Additional check: Site description](https://www.schweizerfeuerstellen.ch/chateau-neuf-jaun-voralpen)
 
 ### Visit conditions
 

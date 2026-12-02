@@ -18,7 +18,7 @@ export function translationsFolder(argument=''){
 // The English cards as the page assembles them, the unit builder and the order of the practical facts.
 export function english(){
   const context={window:{},structuredClone,URL,TextEncoder};
-  for(const file of ['data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','catalogue-i18n.js','views.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
+  for(const file of ['data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-summaries.js','catalogue-i18n.js','views.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
   return {cards:context.window.ACTIVITIES,CI:context.window.MinitandemCatalogueI18n,order:context.window.MinitandemViews.PRACTICAL_ORDER};
 }
 // One language: {data: {id: {rev, strings}}, report}. A file that does not belong to a current card, or a string that is not text,

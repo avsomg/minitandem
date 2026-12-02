@@ -129,7 +129,7 @@ function publishedBoundMentions(root,rel,text){
   if(rel==='data-summaries.js'||rel==='editorial/approved-summaries.json'){
     const {ids}=publishedBoundCards(root);
     let entries;
-    try{entries=rel==='data-summaries.js'?Object.entries(JSON.parse(text.slice(text.indexOf('{',text.indexOf('freeze(')),text.lastIndexOf('}')+1))):JSON.parse(text).summaries.map(entry=>[entry.cardId,entry]);}catch{return 0;}
+    try{entries=rel==='data-summaries.js'?Object.entries(JSON.parse(text.match(/MINITANDEM_SUMMARIES = Object\.freeze\((\{[\s\S]*?\})\);\n/)[1])):JSON.parse(text).summaries.map(entry=>[entry.cardId,entry]);}catch{return 0;}
     return entries.reduce((n,[id,entry])=>ids.has(id)?n+count(JSON.stringify(entry)):n,0);
   }
   return 0;

@@ -501,8 +501,9 @@ test('deep review covers active cards and preserves receipts for ended events',(
   assert.equal(Object.values(counts).reduce((sum,count)=>sum+count,0),main.length);
   // A new full review turns an enriched card into a rechecked one; the full reviews approved on 3 and 7 November 2026 resolved twelve unresolved cards,
   // the approved update of 21 November 2026 resolved maison-petits-villarlod, the full reviews of 24 November 2026 chez-betty-massonnens
-  // and vaulruz-football-play, that of 25 November 2026 entrepot-mini-bulle, and that of 30 November 2026 broc-outdoor-pool.
-  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=20);
+  // and vaulruz-football-play, that of 25 November 2026 entrepot-mini-bulle, and those of 30 November 2026 broc-outdoor-pool and
+  // chateau-neuf-jaun (released on 2 December 2026).
+  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=19);
   // memo-rat-mission-2026-09-30 and herbstbasteln were closed by approved updates on 26 October and 3 November 2026, once their only
   // date (30 September) had passed; memo-valise-magique-2026-11-04 and rabel-giffers by those of 21 November 2026, once their only
   // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November).

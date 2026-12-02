@@ -24,6 +24,13 @@
     (card.research?.remaining || []).forEach((item, index) => put(`research.remaining[${index}]`, item));
     (card.contacts || []).forEach((contact, index) => put(`contacts[${index}].name`, contact.name));
     (card.sources || []).forEach((source, index) => put(`sources[${index}].label`, source.label));
+    // The short fields (data-summaries.js) are translated with the card they belong to.
+    const S = card.summary;
+    if (S) {
+      for (const key of ['kind', 'when', 'price', 'priceNote', 'age', 'verdict']) put(`summary.${key}`, S[key]);
+      (S.good || []).forEach((item, index) => put(`summary.good[${index}]`, item));
+      (S.ask || []).forEach((item, index) => put(`summary.ask[${index}]`, item));
+    }
     return strings;
   }
 
