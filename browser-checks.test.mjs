@@ -93,6 +93,13 @@ test('a focus check waits for focus that arrives late and names the element that
   assert.ok(source('verify-accessibility.mjs').includes(`expectFocus(page,'#list .row[data-id="fritime-piccolo-bulle"]','Detail returns focus to its row')`));
 });
 
+test('the Today check runs with the other browser checks on a fixed date at 320 and 390 px in three languages',()=>{
+  const run=fs.readFileSync(new URL('./scripts/browser-checks.mjs',import.meta.url),'utf8');
+  assert.ok(run.includes("'verify-today.mjs'"));
+  const source=fs.readFileSync(new URL('./verify-today.mjs',import.meta.url),'utf8');
+  for(const part of ["date:'2026-12-03T08:00:00Z'",'{width:320,height:640}','{width:390,height:844}',"['en','de','fr']","artifactDirectory('today')",'scanPage','assertAccessible','clippedLabels','expectFocus'])assert.ok(source.includes(part),part);
+});
+
 test('layout shifts are totalled like Lighthouse: the worst window of shifts less than 1 s apart and 5 s long',()=>{
   assert.equal(worstShiftWindow([]),0);
   assert.equal(worstShiftWindow([{startTime:100,value:0.1},{startTime:900,value:0.2}]),0.30000000000000004);

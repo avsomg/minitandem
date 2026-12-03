@@ -17,7 +17,8 @@ try{
   const errors=await prepareContext(context,url);
   const page=await context.newPage();
   page.setDefaultTimeout(5000);
-  await page.goto(url);
+  // Today is the start screen (verify-today.mjs); these checks are about the list, so they open it by its address.
+  await page.goto(url+'#view=catalog');
   await page.waitForSelector('#list .row');
   const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'horizontal overflow');
   const rows=()=>page.locator('#list .row').count();
@@ -31,7 +32,9 @@ try{
   assert.match(await page.locator('#moreBtn').textContent(),new RegExp(`24 of ${catalogTotal}`));
   assert.match(await page.locator('#count').textContent(),new RegExp(`${catalogTotal} activities`));
   const sticky=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>['fixed','sticky'].includes(getComputedStyle(el).position)&&el.getClientRects().length).map(el=>el.tagName+'#'+el.id+'.'+el.className));
-  assert.deepEqual(sticky,[],'Nothing may be fixed or sticky on a phone');
+  // The one exception is the bar of views, fixed to the bottom edge; no filter control floats.
+  assert.deepEqual(sticky,['NAV#.tabs'],'Only the bar of views may be fixed on a phone');
+  assert.equal(await page.locator('nav.tabs').evaluate(el=>Math.round(el.getBoundingClientRect().bottom)===innerHeight),true,'The bar of views sits on the bottom edge');
   await page.screenshot({path:path.join(screenshots,'iphone15-list.png')});
   await page.evaluate(()=>window.scrollTo(0,1400));
   assert.equal(await page.locator('#fbar').evaluate(el=>el.getBoundingClientRect().bottom<0),true,'The filter row scrolls away with the page');
@@ -126,7 +129,7 @@ try{
   await page.waitForFunction(()=>!document.querySelector('#detail').open);
   const stale=await context.newPage();
   await stale.addInitScript(()=>window.addEventListener('storage',event=>event.stopImmediatePropagation(),true));
-  await stale.goto(url);await stale.waitForSelector('#list .row');
+  await stale.goto(url+'#view=catalog');await stale.waitForSelector('#list .row');
   await page.locator('#list .row[data-id="krabbel-plaffeien"]').click();
   await page.locator('#personal-note').fill('New note from tab A.');
   await stale.locator('#q').fill('hostellerie');
@@ -241,7 +244,7 @@ try{
   await page.locator('#langSeg [data-lang="en"]').click();
   for(const [locale,expected] of [['de-CH','de'],['fr-FR','fr'],['ru-RU','en'],['pt-BR','en']]){
     const other=await browser.newContext({viewport:{width:393,height:852},locale});
-    const p=await other.newPage();await p.goto(url);await p.waitForSelector('#list .row');
+    const p=await other.newPage();await p.goto(url+'#view=catalog');await p.waitForSelector('#list .row');
     assert.equal(await p.evaluate(()=>document.documentElement.lang),expected,'Default language for '+locale);
     await other.close();
   }
@@ -272,8 +275,8 @@ try{
   await page.setViewportSize({width:320,height:740});await noOverflow();
   await page.setViewportSize({width:852,height:393});await noOverflow();
   await page.setViewportSize({width:1440,height:1000});await noOverflow();
-  // The five views share one line on a 360 and a 390 px phone in every language, each still a 44 px target.
-  for(const width of [360,390]){
+  // The five views share one line on a 320, a 360 and a 390 px phone in every language, each still a 44 px target.
+  for(const width of [320,360,390]){
     await page.setViewportSize({width,height:800});
     for(const lang of ['en','de','fr']){
       await page.locator(`#langSeg [data-lang="${lang}"]`).click();
@@ -297,5 +300,5 @@ try{
   }
   await page.locator('#langSeg [data-lang="en"]').click();
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({result:'PASS',engine,target:'iPhone 15, 393x852 @3x',url,checks:['bounded batch and show more','nothing fixed on a phone','44px tap targets','16px inputs','way back to the filters','district filter and reload','browser back and forward','notes, status and favourites','ICS timezone','cross-tab merge','saved view','visit planning','age boundaries and unknown ages','empty state and reset','map','three languages and defaults','backup download','storage failure warning','320px, landscape and desktop overflow','one line of views at 360 and 390 px','the Daycare guides in one line above the search','no JavaScript errors']},null,2));
+  console.log(JSON.stringify({result:'PASS',engine,target:'iPhone 15, 393x852 @3x',url,checks:['bounded batch and show more','only the bar of views fixed on a phone','44px tap targets','16px inputs','way back to the filters','district filter and reload','browser back and forward','notes, status and favourites','ICS timezone','cross-tab merge','saved view','visit planning','age boundaries and unknown ages','empty state and reset','map','three languages and defaults','backup download','storage failure warning','320px, landscape and desktop overflow','one line of views at 320, 360 and 390 px','the Daycare guides in one line above the search','no JavaScript errors']},null,2));
 }finally{if(browser)await browser.close();await fixture.close();}

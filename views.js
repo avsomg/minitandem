@@ -132,6 +132,16 @@
       if (P.checkAge(a, C.today()) === null) return '';
       return `<p class="d-checked">${esc(t('card.checked', {date: F.dateLabel(a.checked)}))}</p>` + (P.checkStale(a, C.today()) ? `<p class="d-stale">${esc(t('card.checkedOld'))}</p>` : '');
     }
+    // The marks of a phone row (and of the start screen): booking said as an action, and what is not published named once ("Ask: …").
+    function bookingMark(a) {
+      const booking = a.practical?.booking?.value;
+      return booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+    }
+    function askMark(a, {noTimes = false} = {}) {
+      const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
+      const ask = [F.bounds(a) || fits ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
+      return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
+    }
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
@@ -147,10 +157,7 @@
       const more = when === null && !next && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const ask = [F.bounds(a) || fits ? '' : 'age', F.noPrice(a) ? 'price' : '', noSchedule ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
-      const booking = a.practical?.booking?.value;
-      const marks = (booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
-        (ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '');
+      const marks = bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
@@ -243,6 +250,96 @@
         return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + holidayNotes(d.holidays) + sessions + rest +
           (sessions || rest ? '' : `<p class="hint">${esc(t('week.emptyDay'))}</p>`) + '</section>';
       }).join('');
+    }
+
+    /* ---------- today (the start screen) ---------- */
+    // What a parent can simply come to on one of the seven days (catalogue.js dayPicks): who it is for, the day, the weather where the service
+    // has it, a strip of days, up to five picks, and on the current day short blocks for tomorrow and the weekend. Catalogue filters play no
+    // part. weather: the service's forecast (catalogue.js weatherClient), or null.
+    const capital = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
+    const todayHeading = (date, offset, format = F.dayMedium) => offset === 0 ? t('week.today', {date: format(date)}) : offset === 1 ? t('week.tomorrow', {date: format(date)}) : capital(format(date));
+    // The time of a pick: a session's clock time, a slot of the weekly hours, or the mark of a regular offer whose schedule gives no time.
+    const clock = time => time === '24:00' ? '00:00' : time;
+    const pickTime = p => p.kind === 'session' ? F.clockLabel(p.event) : p.ranges.length ? p.ranges.map(r => `${r.start}–${clock(r.end)}`).join(', ') : t('week.regularMark');
+    function relative(p) {
+      const w = p.timing;
+      if (w.state === 'open') return t('today.openUntil', {time: clock(w.until)});
+      if (w.state === 'soon') return w.minutes < 60 ? t('today.startsIn', {n: w.minutes}) : t('today.startsAt', {time: w.at});
+      return '';
+    }
+    // The facts a pick shows as marks, in the order of the row: age fit, booking, price, indoors, what to ask.
+    function pickMarks(p) {
+      const a = shown(p.card), a0 = age(), en = ctx.inEnglish?.(a) ? ' lang="en"' : '';
+      const fits = Number.isFinite(a0) && C.ageFit(a, a0) === true, price = F.priceShort(a);
+      const priceMark = a.priceKind === 'free' ? t('today.free') : a.priceKind === 'donation' ? t('today.donation') : '';
+      return (fits ? `<span class="r-mark ok">${ICON.tick(14)} ${esc(t('today.fits', {age: F.ageLabel(a0)}))}</span>` : '') + bookingMark(a) +
+        (priceMark ? `<span class="r-mark plain">${esc(priceMark)}</span>` : a.priceKind === 'visit' && !F.noPrice(a) && price.length <= 28 ? `<span class="r-mark plain"${en}>${esc(price)}</span>` : '') +
+        (a.practical?.indoor?.value === true ? `<span class="r-mark plain">${esc(t('today.indoors'))}</span>` : '') + askMark(a, {noTimes: !p.start && p.kind !== 'regular'});
+    }
+    // The one mark a short row of the tomorrow and weekend blocks has room for.
+    function oneMark(p) {
+      const a = p.card, booking = a.practical?.booking?.value, a0 = age();
+      return booking === true ? t('row.book') : booking === false ? t('row.noBooking') : Number.isFinite(a0) && C.ageFit(a, a0) === true ? t('today.fits', {age: F.ageLabel(a0)})
+        : a.priceKind === 'free' ? t('today.free') : a.priceKind === 'donation' ? t('today.donation') : a.practical?.indoor?.value === true ? t('today.indoors') : '';
+    }
+    const whereText = a => [C.venueFor(a)?.name, a.town].filter(Boolean).filter((v, i, all) => all.indexOf(v) === i).join(' · ');
+    const savedMark = a => personal().favorites.includes(a.id) ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : '';
+    function pick(p, key) {
+      const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', rel = relative(p), dist = distanceText(a);
+      const title = p.kind === 'session' && a.events[p.eventIndex]?.title && !a.name.includes(a.events[p.eventIndex].title) ? a.events[p.eventIndex].title : '';
+      return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}">` + categoryIcon(a.category) +
+        `<span class="r-main"><span class="p-time"><b>${esc(pickTime(p))}</b>${rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}</span>` +
+        `<span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
+        `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
+        `<span class="r-marks">${pickMarks(p)}</span></a></li>`;
+    }
+    function shortRow(p, key, prefix = '') {
+      const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', time = p.kind === 'session' ? (p.event.start || t('time.tbc')) : p.ranges[0]?.start || '';
+      const sub = [a.town, distanceText(a), oneMark(p)].filter(Boolean).join(' · ');
+      return `<li><a class="trow" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}"><span class="t-t">${esc([prefix, time || t('week.regularMark')].filter(Boolean).join(' '))}</span>` +
+        `<span class="t-n"><span class="t-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span><span class="t-s">${esc(sub)}</span></span></a></li>`;
+    }
+    function today({date, weather = null}) {
+      const K = window.MinitandemCatalogue, s = state(), near = s.near, a0 = age(), start = C.today();
+      const days = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(start, n)), offset = Math.max(0, days.indexOf(date));
+      const line = K.weatherLine(weather, near, date), wet = line?.wet === true;
+      const opts = (day, limit) => ({age: a0, near, wet: K.weatherLine(weather, near, day)?.wet === true, limit});
+      const main = C.dayPicks(date, {age: a0, near, wet, limit: 5});
+      const ageText = Number.isFinite(a0) ? F.ageLabel(a0) : t('today.anyAge');
+      const placeText = near ? (near.kind === 'town' ? near.name : t('today.location')) : t('today.setTown');
+      const who = `<p class="t-who"><span>${esc(t('today.for'))}</span><button type="button" class="t-pill${Number.isFinite(a0) ? ' on' : ''}" data-today="age" aria-haspopup="dialog">${esc(ageText)}<span class="sr">, ${esc(t('today.changeAge'))}</span></button>` +
+        (near ? `<span>${esc(t('today.near'))}</span>` : '') + `<button type="button" class="t-pill${near ? ' on' : ''}" data-today="near" aria-haspopup="dialog">${near ? '' : ICON.pin(16)}${esc(placeText)}<span class="sr">, ${esc(t('today.changeNear'))}</span></button></p>`;
+      const holidayOf = h => !h ? '' : h.public.length ? 'public' : h.school ? 'school' : '';
+      const strip = `<div class="t-days" role="group" aria-label="${esc(t('today.days'))}">` + days.map((d, n) => {
+        // The name begins with what the button shows ('Tue 8', WCAG 2.5.3) and goes on with the whole day and a holiday: 'Tue 8: Tuesday 8 December: public holiday'.
+        const kind = holidayOf(C.holidaysOn(d)), label = todayHeading(d, n, F.dayLong) + (kind ? F.colon() + ' ' + t(kind === 'public' ? 'today.dayPublic' : 'today.daySchool') : '');
+        return `<button type="button" class="t-day${kind ? ' is-holiday' : ''}" data-pick-day="${d}" aria-pressed="${d === date}"${n === 0 ? ' aria-current="date"' : ''}${kind ? ` title="${esc(label)}"` : ''}>` +
+          `<small>${esc(t('weekday.' + K.weekdayOf(d)))}</small> <b>${Number(d.slice(8))}</b><span class="sr">${F.colon()} ${esc(label)}</span>${kind ? '<span class="t-hol" aria-hidden="true"></span>' : ''}</button>`;
+      }).join('') + '</div>';
+      const moreText = [main.more ? t(offset === 0 ? 'today.moreToday' : 'today.moreDay', {n: main.more, day: F.weekdayLong(date)}) : '', main.places ? t('today.places', {n: main.places}) : ''].filter(Boolean).join(' · ');
+      const picks = main.picks.length
+        ? `<ul class="list t-picks" aria-labelledby="todayTitle">${main.picks.map((p, i) => pick(p, 'main:' + i)).join('')}</ul>` + (moreText ? `<button type="button" class="ghost t-more" data-week-day="${date}">${esc(moreText)}</button>` : '')
+        : `<div class="empty t-empty"><p class="tt">${esc(t('today.emptyTitle'))}</p><p class="hint">${esc(t('today.emptyText'))}</p><div class="rowbtns"><button type="button" class="ghost" data-view="week">${esc(t('today.week'))}</button><button type="button" class="ghost" data-view="catalog">${esc(t('today.all'))}</button></div></div>`;
+      let blocks = '';
+      if (offset === 0) {
+        const head = (id, title, day, extra) => `<div class="t-bhead"><h3 id="${id}"><button type="button" data-pick-day="${day}">${esc(title)}${ICON.chev(16)}</button></h3>${extra}</div>`;
+        const next = C.dayPicks(days[1], opts(days[1], 3));
+        if (next.picks.length) blocks += `<section class="t-block" aria-labelledby="tb-tomorrow">` + head('tb-tomorrow', t('week.tomorrow', {date: F.dayDate(days[1])}), days[1],
+          `<button type="button" class="linkbtn" data-pick-day="${days[1]}">${esc(t('today.options', {n: next.count}))}</button>`) + `<ul class="list t-short">${next.picks.map((p, i) => shortRow(p, 'tomorrow:' + i)).join('')}</ul></section>`;
+        const weekend = K.weekendAhead(start).map(d => ({d, r: C.dayPicks(d, opts(d, 3))})).filter(x => x.r.picks.length);
+        if (weekend.length) {
+          const mixed = [];
+          for (let i = 0; mixed.length < 3 && weekend.some(x => x.r.picks[i]); i++) for (const x of weekend) if (x.r.picks[i] && mixed.length < 3) mixed.push({d: x.d, p: x.r.picks[i]});
+          mixed.sort((x, y) => (x.d + (x.p.start || '99:99')).localeCompare(y.d + (y.p.start || '99:99')));
+          const dayButtons = weekend.map(x => `<button type="button" class="linkbtn" data-pick-day="${x.d}">${esc(F.dayDate(x.d))} · ${esc(t('today.options', {n: x.r.count}))}</button>`).join('');
+          blocks += `<section class="t-block" aria-labelledby="tb-weekend">` + head('tb-weekend', t('today.weekend'), weekend[0].d, `<span class="t-bdays">${dayButtons}</span>`) +
+            `<ul class="list t-short">${mixed.map((x, i) => shortRow(x.p, 'weekend:' + i, t('weekday.' + K.weekdayOf(x.d)))).join('')}</ul></section>`;
+        }
+      }
+      const weatherHtml = line ? `<p class="t-wx"><b>${esc(t('today.weather', {town: line.name, tmax: line.tmax, kind: t('weather.' + line.kind)}))}</b>${wet ? ' ' + esc(t('today.wetNote')) : ''}</p>` : '';
+      return `<div class="t-top">${who}<h2 class="t-head" id="todayTitle" tabindex="-1">${esc(todayHeading(date, offset))}</h2>${weatherHtml}</div>` + strip + holidayNotes(C.holidaysOn(date)) + picks + blocks +
+        `<div class="t-foot">${main.picks.length ? `<button type="button" class="ghost" data-view="week">${esc(t('today.week'))}</button>` : ''}` +
+        (line ? `<p class="hint t-credit">${esc(t('today.weatherCredit'))} <a class="inline-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p>` : '') + '</div>';
     }
 
     /* ---------- filter panel ---------- */
@@ -500,6 +597,8 @@
         (calendar && calendarChanged() ? `<p class="hint feed-changed">${esc(t('feed.changed'))}</p>` : '') +
         `<label class="glabel" for="plan-status">${esc(t('saved.filterStatus'))}</label><span class="select"><select class="field" id="plan-status"><option value="">${esc(t('saved.allStatuses'))}</option>${C.PERSONAL.map(v => `<option value="${v || 'none'}" ${state().f.planStatus === (v || 'none') ? 'selected' : ''}>${esc(keyed('personalStatus', v))}</option>`).join('')}</select></span><p class="hint">${esc(t('saved.privateNote'))}</p>`;
       }
+        // The week view is reached from Today, and goes back to it.
+      if (view === 'week') return `<p class="week-back"><button type="button" class="linkbtn" data-view="today">${ICON.back(16)}${esc(t('week.backToday'))}</button></p>`;
       if (view === 'shared') return `<button type="button" class="go" data-action="save-shared" ${itemsCount ? '' : 'disabled'}>${ICON.bookmark(18)}${esc(t('shared.save'))}</button><p class="hint">${esc(t('shared.note'))}</p>`;
       return '';
     }
@@ -596,7 +695,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, today, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

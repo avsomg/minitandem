@@ -41,7 +41,7 @@ try{
     if(['conservatoire','elki-heitenried','montsalvens-lakeside-walk'].includes(correction.id))
       await page.screenshot({path:path.join(screenshots,correction.id+'.png')});
   }
-  await page.goto(url);await page.waitForSelector('#list .row');
+  await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
   await page.locator('#q').fill('Fritime Piccolo');
   await page.locator('#fpMore').click();
   await page.locator('.chip[data-kind="day"][data-val="6"]').click();

@@ -18,7 +18,8 @@ page.setDefaultTimeout(5000);
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 try{
-  await page.goto(url);
+  // Today is the start screen; these checks are about the list, so they open it by its address.
+  await page.goto(url+'#view=catalog');
   await page.waitForSelector('#list .row');
   await page.evaluate(()=>localStorage.clear());
   await page.reload();await page.waitForSelector('#list .row');

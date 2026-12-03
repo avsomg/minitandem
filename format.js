@@ -11,6 +11,9 @@
     const dayDate = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'short', day: 'numeric', month: 'short'}).format(at(d));
     // 'Wednesday 14 October' for the day headings of the week view ('mercredi 14 octobre' in French).
     const dayLong = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long', day: 'numeric', month: 'long'}).format(at(d));
+    // 'Thursday 3 Dec' for the heading of the start screen ('Donnerstag, 3. Dez.', 'jeudi 3 déc.'); 'Thursday' alone.
+    const dayMedium = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long', day: 'numeric', month: 'short'}).format(at(d));
+    const weekdayLong = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long'}).format(at(d));
     // 1 = Monday ... 7 = Sunday (1 January 2024 was a Monday).
     const weekdayName = n => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'short'}).format(new Date(Date.UTC(2024, 0, n)));
     const clockLabel = e => e.start ? `${e.start}${e.end ? '–' + e.end : ''}` : t('time.tbc');
@@ -58,7 +61,7 @@
     const NBSP = String.fromCharCode(160);
     const mark = sign => (/^fr\b/.test(locale()) ? NBSP : '') + sign;
     const colon = () => mark(':'), semicolon = () => mark(';');
-    return {dateLabel, shortDate, dayDate, dayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
+    return {dateLabel, shortDate, dayDate, dayLong, dayMedium, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
   }
   window.MinitandemFormat = {create};
 })();

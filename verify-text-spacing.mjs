@@ -31,7 +31,7 @@ try{
       if(found.length)await page.screenshot({path:path.join(screenshots,`${target.name}-${lang}-${state}.png`)});
     };
     const closeDialog=async selector=>{await page.keyboard.press('Escape');await page.waitForFunction(selector=>!document.querySelector(selector).open,selector);};
-    await page.goto(url+'?lang='+lang);await page.waitForSelector('#list .row');
+    await page.goto(url+'?lang='+lang+'#view=catalog');await page.waitForSelector('#list .row');
     await page.addStyleTag({content:spacingStyle()});
     await check('list');
     // Filters: a sheet on a phone, a column beside the list on a desktop (read with the list). A long district name is the longest pill text.
@@ -51,8 +51,10 @@ try{
     await page.locator('#openData').click();await page.waitForFunction(()=>document.querySelector('#utility').open);
     await check('data');
     await closeDialog('#utility');
-    // The week and the saved list.
-    await page.locator('.tab[data-view="week"]').click();await page.waitForSelector('.wday');
+    // Today, the week (reached from Today) and the saved list.
+    await page.locator('.tab[data-view="today"]').click();await page.waitForSelector('#todayBox .pick');
+    await check('today');
+    await page.locator('#todayBox .t-foot [data-view="week"]').click();await page.waitForSelector('.wday');
     await check('week');
     await page.locator('.tab[data-view="saved"]').click();await page.waitForSelector('#list .row');
     await check('saved');

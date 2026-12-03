@@ -20,7 +20,8 @@
   const DAY_WHEN = ['today', 'weekend', 'week'];
   const DAY_KEYS = [1, 2, 3, 4, 5, 6, 7];
   // 'childcare' is the Daycare tab (childcare.js); the address names it like the other views.
-  const VIEWS = ['catalog', 'week', 'map', 'saved', 'archive', 'shared', 'venue', 'childcare'];
+  // 'today' is the start screen (dayPicks below); the address names it like the other views.
+  const VIEWS = ['today', 'catalog', 'week', 'map', 'saved', 'archive', 'shared', 'venue', 'childcare'];
   const MAX_AGE = 18;
   // Places have a German and a French name; a visitor may type either.
   const ALIASES = {Fribourg: 'Freiburg', Murten: 'Morat', 'Düdingen': 'Guin', Tafers: 'Tavel', Plaffeien: 'Planfayon', Kerzers: 'Chiètres', Meyriez: 'Merlach',
@@ -143,6 +144,103 @@
   }
   // What a row shows: one decimal under 1 km, whole kilometres above.
   const roundKm = km => km < 1 ? Math.max(0.1, Math.round(km * 10) / 10) : Math.round(km);
+
+  // ---- Today: times of a day ----
+  // A clock time as 'HH:MM' ("9" and "09" are 09:00, "8:00" is 08:00); '' when it is none.
+  const hm = s => { const m = String(s ?? '').trim().match(/^(\d{1,2})(?::(\d{2}))?$/); return m && +m[1] <= 24 && (!m[2] || +m[2] < 60) ? `${m[1].padStart(2, '0')}:${m[2] || '00'}` : ''; };
+  const minutesOf = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+  // The ranges of a slot as scheduleSlot gives it ("09:30–11:00, 14:00–17:00"); an end at midnight ("–00:00") is the end of the day.
+  function slotRanges(slot) {
+    return String(slot || '').split(/,\s*/).map(part => {
+      const [start, end] = part.split('–').map(hm);
+      return start && end ? {start, end: end === '00:00' ? '24:00' : end} : null;
+    }).filter(Boolean);
+  }
+  // Where a day's ranges stand at the clock time now: 'open' (until), 'soon' (starts within two hours: at, minutes), 'later' (at),
+  // 'over' (every range has ended) or '' (no time known, or started with no end known).
+  function timing(ranges, now) {
+    if (!ranges.length || !hm(now)) return {state: ''};
+    const n = minutesOf(hm(now));
+    const live = ranges.find(r => r.end && minutesOf(r.start) <= n && n < minutesOf(r.end));
+    if (live) return {state: 'open', until: live.end};
+    const next = ranges.find(r => minutesOf(r.start) > n);
+    if (next) { const minutes = minutesOf(next.start) - n; return minutes <= 120 ? {state: 'soon', at: next.start, minutes} : {state: 'later', at: next.start}; }
+    return ranges.every(r => r.end && minutesOf(r.end) <= n) ? {state: 'over'} : {state: ''};
+  }
+  // The Saturday and Sunday inside the seven days from `date` that are neither that day nor the next: Thursday gives Saturday and Sunday,
+  // Friday only Sunday, Saturday none, Sunday the next Saturday.
+  const weekendAhead = date => [2, 3, 4, 5, 6].map(n => addDays(date, n)).filter(d => weekdayOf(d) >= 6);
+  // Whether the weekly hours of a schedule can be offered as a plan for a date. scheduleSlot reads the times but not the conditions written
+  // next to them, and a pick that says "open until 18:30" has to be true. Not a plan: hours given "until" a day that has passed or that
+  // cannot be read ("Daily 09:00–18:30 until 30.09", read in December), hours that depend on the season or the weather, and hours the
+  // card itself calls unconfirmed. A clause about school or summer holidays is no such condition (the day's holiday mark says that),
+  // unless it asks to check dates.
+  const MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const UNSURE = /to be confirmed|not (?:yet )?(?:confirmed|published|stated)|depends on|\bseasonal|outside the season|current season|\bask\b|\bcheck\b|\bconfirm\b|weather|\b(?:in|during)(?: the)? (?:winter|summer|spring|autumn)\b|\b(?:winter|summer) (?:season|break|lift)/i;
+  function hoursCertain(schedule, date) {
+    const text = String(schedule || ''), iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    for (const clause of clausesOf(text)) if (UNSURE.test(clause) && (!/holiday/i.test(clause) || /\bdates?\b/i.test(clause))) return false;
+    for (const m of text.matchAll(/\buntil\b\s*/gi)) {
+      const rest = text.slice(m.index + m[0].length, m.index + m[0].length + 40).toLowerCase(), year = date.slice(0, 4);
+      const numeric = rest.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?/), named = rest.match(/^(\d{1,2})\.? ([a-z]+)(?: (\d{4}))?/), monthEnd = rest.match(/^the end of ([a-z]+)(?: (\d{4}))?/);
+      let end = '';
+      if (numeric && +numeric[2] >= 1 && +numeric[2] <= 12) end = iso(numeric[3] || year, numeric[2], numeric[1]);
+      else if (named && MONTH_NAMES.includes(named[2])) end = iso(named[3] || year, MONTH_NAMES.indexOf(named[2]) + 1, named[1]);
+      else if (monthEnd && MONTH_NAMES.includes(monthEnd[1])) end = iso(monthEnd[2] || year, MONTH_NAMES.indexOf(monthEnd[1]) + 1, 31);
+      if (!end || end < date) return false;
+    }
+    return true;
+  }
+
+  // ---- Today: the weather line ----
+  // The service's forecast (GET /api/v1/weather, server.mjs) for a few towns of the canton. Only a well-formed answer counts; anything else is
+  // as if there were none, and nothing is logged. One request per page session, kept in memory and for 30 minutes in sessionStorage.
+  const WEATHER_KINDS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm'], WET_KINDS = ['rain', 'snow', 'storm'];
+  const WEATHER_KEY = 'minitandem-weather-v1', WEATHER_MAX_AGE = 30 * 60 * 1000;
+  function cleanWeather(body) {
+    if (!body || typeof body !== 'object' || !Array.isArray(body.points)) return null;
+    const points = body.points.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim() && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Array.isArray(p.days))
+      .map(p => ({id: p.id, name: p.name.trim().slice(0, 60), lat: p.lat, lon: p.lon,
+        days: p.days.filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && WEATHER_KINDS.includes(d.kind) && Number.isFinite(d.tmax)).map(d => ({date: d.date, kind: d.kind, tmax: d.tmax, precipMm: Number.isFinite(d.precipMm) ? d.precipMm : 0, precipProb: Number.isFinite(d.precipProb) ? d.precipProb : 0}))}))
+      .filter(p => p.days.length);
+    return points.length ? {source: typeof body.source === 'string' ? body.source : '', points} : null;
+  }
+  // enabled(): the feature flag; fetch: the browser's (or a test's); now(): milliseconds, for the stored copy's age.
+  function weatherClient({fetch, enabled, storage = null, now = null, url = '/api/v1/weather'}) {
+    let data = null, pending = null, done = false;
+    function stored() {
+      if (!storage || !now) return null;
+      try { const saved = JSON.parse(storage.getItem(WEATHER_KEY) || 'null'); return saved && now() - saved.at >= 0 && now() - saved.at < WEATHER_MAX_AGE ? cleanWeather(saved.data) : null; } catch { return null; }
+    }
+    function load() {
+      if (!enabled() || typeof fetch !== 'function') return Promise.resolve(null);
+      if (data || done) return Promise.resolve(data);
+      if (pending) return pending;
+      data = stored();
+      if (data) { done = true; return Promise.resolve(data); }
+      pending = Promise.resolve().then(() => fetch(url, {credentials: 'omit', headers: {accept: 'application/json'}}))
+        .then(response => response && response.ok && /application\/json/i.test(response.headers?.get?.('content-type') || '') ? response.json() : null)
+        .then(body => {
+          data = cleanWeather(body);
+          if (data && storage && now) { try { storage.setItem(WEATHER_KEY, JSON.stringify({at: now(), data})); } catch {} }
+          return data;
+        }, () => null)
+        .then(result => { done = true; pending = null; return result; });
+      return pending;
+    }
+    return {load, current: () => data};
+  }
+  // The forecast of one day at the point nearest to `near` (the point 'fribourg' without one): {name, tmax, kind, wet}, or null. The day is found
+  // by its date, never by its position (a stored copy may start with yesterday). Wet: rain, snow or a storm that brings something, at least
+  // 1 mm or a chance of 50 % (snow grains with 0 mm are not a reason to stay in).
+  function weatherLine(data, near, date) {
+    if (!data?.points?.length) return null;
+    const point = near && Number.isFinite(near.lat) && Number.isFinite(near.lon)
+      ? data.points.reduce((best, p) => distanceKm(near, p) < distanceKm(near, best) ? p : best)
+      : data.points.find(p => p.id === 'fribourg');
+    const day = point?.days.find(d => d.date === date);
+    return day ? {name: point.name, tmax: Math.round(day.tmax), kind: day.kind, wet: WET_KINDS.includes(day.kind) && (day.precipMm >= 1 || day.precipProb >= 50)} : null;
+  }
 
   // Canton Fribourg's school and public holidays (data-holidays.js), for the week view and the day filters. Nothing is known outside
   // coversFrom..coversUntil, nor without the data: then every answer is null and the interface keeps its general wording.
@@ -342,6 +440,56 @@
       }
       return days;
     }
+    // Today: what a parent can simply come to on one date, at most `limit`, in the order the start screen shows them. The catalogue's
+    // filters play no part; only the child's age and the point distances are measured from. Left out: archived cards, cards for older
+    // children (status 'future'), courses with enrolment (admission 'course'), places without published hours for that day (they are only
+    // counted), and on the current day what is over. A candidate is a dated session not over yet, a regular group or individual offer
+    // that meets on that weekday (repeatsOn), or a place visited on one's own whose hours give a time for that day (scheduleSlot).
+    // Order: with a time for that day and walk-in confirmed, or a dated session with a time and no required booking; then the rest with
+    // a time; then what has no time for the day (it may be over, nobody can tell); what needs booking last. Within that: indoors first
+    // on a wet day; with a point to measure from, what lies within 10 km, then within 25 km, then the rest (a museum 45 km away is not a
+    // plan for this morning, however well it fits); the published age fit before an age not published (with an age); nearest first;
+    // then by start time. No more than two of one category and one café or restaurant (they are open all day, every day, and would fill the
+    // screen); one entry per card. Weekly hours whose own wording makes them conditional are not offered as a plan (hoursCertain);
+    // those cards stay in the week view and in the counts. Cards whose information is current (status 'active') come before those to check.
+    // Returns {date, picks, count, more, places}: count is every candidate (one per card), more and places what the day lists beyond the
+    // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
+    function dayPicks(date, {age = null, near = null, wet = false, limit = 5} = {}) {
+      const weekday = weekdayOf(date), now = date === today() ? clock.nowHm() : '', byAge = Number.isFinite(age), candidates = [];
+      const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
+      const band = d => !near ? 0 : !d ? 2 : d.km <= 10 ? 0 : d.km <= 25 ? 1 : 2;
+      for (const a of activities) {
+        if (isArchive(a) || a.status === 'future' || P.admission(a) === 'course' || (byAge && ageFit(a, age) === false)) continue;
+        const add = (kind, ranges, extra) => {
+          const when = now ? timing(ranges, now) : {state: ''};
+          if (when.state === 'over') return;
+          const d = distanceOf(a, near);
+          candidates.push({card: a, kind, ranges, start: ranges[0]?.start || '', end: ranges[ranges.length - 1]?.end || '', timing: when, ...extra,
+            key: [rank(a, kind, ranges.length > 0), wet && a.practical?.indoor?.value === true ? 0 : 1, band(d), a.status === 'active' ? 0 : 1, byAge ? ageRank(a, age) : 0, d ? (d.km < 1 ? 0 : Math.round(d.km)) : Infinity, ranges[0]?.start || '99:99']});
+        };
+        for (const e of sessionsOn(a, date)) add('session', e.start ? [{start: e.start, end: e.end || ''}] : [], {event: e, eventIndex: a.events.indexOf(e), slot: ''});
+        if (!repeatsOn(a, date)) continue;
+        const slot = scheduleSlot((a.english || a).schedule, weekday, date) || '';
+        if ((a.format === 'self' && !slot) || !hoursCertain((a.english || a).schedule, date)) continue;
+        add(a.format === 'self' ? 'place' : 'regular', slotRanges(slot), {event: null, eventIndex: -1, slot});
+      }
+      const cmp = (x, y) => x === y ? 0 : x < y ? -1 : 1;
+      candidates.sort((x, y) => x.key.reduce((r, v, i) => r || cmp(v, y.key[i]), 0) || x.card.name.localeCompare(y.card.name, 'en'));
+      const seen = new Set(), unique = candidates.filter(c => !seen.has(c.card.id) && seen.add(c.card.id));
+      const perCategory = new Map(), picks = [];
+      for (const c of unique) {
+        if (picks.length >= limit) break;
+        const n = perCategory.get(c.card.category) || 0;
+        if (n >= (c.card.category === 'dining' ? 1 : 2)) continue;
+        perCategory.set(c.card.category, n + 1); picks.push(c);
+      }
+      // What the week view lists for this date with no filter but the age: dated sessions (each), regular offers, places.
+      const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
+      const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => repeatsOn(a, date));
+      const places = repeating.filter(a => a.format === 'self').length, others = sessions + repeating.length - places;
+      const shownPlaces = picks.filter(p => p.kind === 'place').length;
+      return {date, picks, count: unique.length, more: Math.max(0, others - (picks.length - shownPlaces)), places: Math.max(0, places - shownPlaces)};
+    }
     // Holidays. The data is the canton's, so a card outside canton Fribourg gets no mark; a dated session gets none either (callers ask only
     // for rows that come from weekly hours). holidaysKnown: every one of the dates lies inside the data.
     const H = holidayCalendar(holidays);
@@ -391,8 +539,9 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageRank, bounded, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, whenDates, whenInfo, sessionsOn, repeatsOn, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
-  window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
+  window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
+    slotRanges, timing, weekendAhead, hoursCertain, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

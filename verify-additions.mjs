@@ -57,7 +57,8 @@ try{
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url);
+  // Today is the start screen; these checks are about the list, so they open it by its address.
+  await page.goto(url+'#view=catalog');
   await page.waitForSelector('#list .row');
   const rows=()=>page.locator('#list .row').count();
   const row=id=>page.locator(`#list .row[data-id="${id}"]`).count();

@@ -68,7 +68,9 @@
   // The Daycare tab: cf its filters, cview its part ('list', 'map', 'mine'), cLimit the rows shown, placeId the place whose page is open,
   // pendingPlace a place asked for (by the address) before the places were loaded.
   const state = {view: 'catalog', venueId: '', sharedIds: [], f: K.defaultFilters(), limit: 24, openId: null, outingDate: '', opener: null, returnId: null,
-    near: null, nearStatus: '', weekOpen: new Set(), cf: CHM.defaultFilters(), cview: 'list', cLimit: 24, placeId: null, returnPlace: null, pendingPlace: ''};
+    near: null, nearStatus: '', weekOpen: new Set(), cf: CHM.defaultFilters(), cview: 'list', cLimit: 24, placeId: null, returnPlace: null, pendingPlace: '',
+    // The start screen: the day chosen in its strip ('' is the current day) and the pick a card was opened from (focus returns to it).
+    todayDate: '', returnPick: null};
   const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config)});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
@@ -84,7 +86,7 @@
   const els = {};
   for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
     'sheet', 'sheetBody', 'sheetDone', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
-    'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox'])
+    'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
   const toast = W.MinitandemToast.create({node: els.toast, document});
   const wide = W.matchMedia('(min-width: 1000px)');
@@ -92,8 +94,11 @@
 
   /* ---------- parsing the address hash ---------- */
   function readHash() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    const view = K.VIEWS.includes(p.get('view')) ? p.get('view') : 'catalog';
+    const raw = location.hash.slice(1), p = new URLSearchParams(raw);
+    // An address that names a view opens it; one that names a card, a shared list, a venue or a place opens the list behind it, as it always
+    // did. With nothing, the start screen. Any other fragment (#results, #top) names no view: null, the current view stays.
+    const asks = ['activity', 'list', 'venue', 'place', 'show'].some(key => p.has(key));
+    const view = K.VIEWS.includes(p.get('view')) ? p.get('view') : asks ? 'catalog' : raw ? null : 'today';
     // A place of the Daycare tab is checked by the form of its id here: the places may not be loaded yet.
     const place = p.get('place') || '';
     return {view, venueId: p.get('venue') || '', sharedIds: P.shareIds(p.get('list'), C.byId), activity: C.byId.has(p.get('activity')) ? p.get('activity') : null,
@@ -105,7 +110,7 @@
     try { history[push ? 'pushState' : 'replaceState']({minitandemDetail: push && !!id}, '', next); } catch {}
   }
   const first = readHash();
-  state.view = first.view; state.venueId = first.venueId; state.sharedIds = first.sharedIds; state.cview = first.cview;
+  state.view = first.view || 'catalog'; state.venueId = first.venueId; state.sharedIds = first.sharedIds; state.cview = first.cview;
 
   /* ---------- language ---------- */
   function applyStatic() {
@@ -187,6 +192,8 @@
     renderToken++;
     try { session.setItem(SESSION_FILTERS, JSON.stringify(C.serializeFilters(state.f))); } catch {}
     if (state.view === 'childcare') { renderChildcare(); return; }
+    if (state.view === 'today') { renderToday(); return; }
+    els.todayBox.hidden = true; els.todayBox.innerHTML = ''; panelTitles(false);
     // Back from the Daycare tab: the activities' panel, search words and second pill.
     if (els.panel.dataset.kind !== 'activities') buildPanel();
     els.childcareBox.hidden = true; els.childcareBox.innerHTML = ''; els.viewLead.hidden = true; els.viewGuides.hidden = true; els.viewParts.hidden = true; els.viewParts.innerHTML = '';
@@ -201,8 +208,7 @@
     const n = cards.length, a0 = age(), af = filterCount(), total = C.activities.filter(a => !C.isArchive(a)).length;
     document.body.dataset.view = view;
     // tabs and titles
-    for (const b of $$('[data-view].tab')) { const on = b.dataset.view === view; b.setAttribute('aria-pressed', String(on)); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-    els.tabSaved.querySelector('.tabn').textContent = String(store.personal.favorites.filter(id => C.byId.has(id)).length);
+    markTab(view);
     const heading = {saved: t('view.saved'), map: t('view.map'), week: t('view.week'), shared: t('view.shared'), archive: t('view.archive'), venue: C.venues.find(v => v.id === state.venueId)?.name || t('view.venue')}[view];
     els.viewTitle.textContent = heading || ''; els.viewTitle.hidden = !heading || view === 'map';
     // search, pills, count bar
@@ -264,6 +270,61 @@
     syncPanel();
     if (isMap && n) mountMap(list);
   }
+  // The menu: the current view's item is pressed; the week view is reached from Today, so Today is the current item there.
+  function markTab(view) {
+    const current = view === 'week' ? 'today' : view;
+    for (const b of $$('[data-view].tab')) { const on = b.dataset.view === current; b.setAttribute('aria-pressed', String(on)); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+    els.tabSaved.querySelector('.tabn').textContent = String(store.personal.favorites.filter(id => C.byId.has(id)).length);
+  }
+  // On Today the filter panel shows only the age and the point distances are measured from (styles.css), and its titles say so.
+  function panelTitles(today) {
+    const title = t(today ? 'today.panelTitle' : 'filters.title');
+    $('#sheetTitle').textContent = title; els.colTitle.textContent = title;
+  }
+  /* ---------- Today, the start screen ---------- */
+  // The forecast comes from the service only where the build turns it on (features.js weather); otherwise no request is made.
+  const weather = K.weatherClient({fetch: typeof W.fetch === 'function' ? (...args) => W.fetch(...args) : null, enabled: () => W.MINITANDEM_FEATURES?.weather === true,
+    storage: session, now: () => Date.now()});
+  // The chosen day, kept inside the seven days from the current one.
+  function todayDate() {
+    const start = C.today();
+    if (!state.todayDate || state.todayDate < start || state.todayDate > K.addDays(start, 6)) state.todayDate = start;
+    return state.todayDate;
+  }
+  function renderToday() {
+    if (els.panel.dataset.kind !== 'activities') buildPanel();
+    document.body.dataset.view = 'today';
+    markTab('today'); panelTitles(true);
+    retryCardText();
+    els.viewTitle.hidden = true; els.childcareBox.hidden = true; els.childcareBox.innerHTML = '';
+    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.whenNote, els.contentNote, els.nearNote,
+      els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
+    for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
+    els.count.textContent = '';
+    els.sheetDone.textContent = t('today.sheetDone');
+    const data = weather.current();
+    if (!data) weather.load().then(answer => { if (answer && state.view === 'today') render(); });
+    els.todayBox.innerHTML = V.today({date: todayDate(), weather: data}); els.todayBox.hidden = false;
+    syncPanel();
+  }
+  // A day of the strip, or a block's heading: the screen for that day. From the strip the focus stays on the day; from a block it goes to the heading.
+  function chooseDay(date, fromStrip) {
+    state.todayDate = date; render();
+    if (fromStrip) $(`#todayBox .t-days [data-pick-day="${CSS.escape(date)}"]`)?.focus();
+    else { W.scrollTo(0, 0); $('#todayTitle')?.focus({preventScroll: true}); }
+  }
+  // "N more for today": the week view at that day's heading.
+  function weekAt(date) {
+    switchView('week');
+    const h = document.getElementById('wd-' + date);
+    if (h) { h.scrollIntoView({block: 'start'}); h.focus({preventScroll: true}); }
+  }
+  // The child's age from Today: the age group of the panel, in the sheet on a phone, in the left column on a wide screen.
+  function openAge() {
+    if (!wide.matches) { openSheet('age'); return; }
+    els.colBody.closest('.col').scrollTop = 0; $('#age', els.panel)?.focus();
+  }
+
   // Nothing found for "today", "this weekend" or "next 7 days": what the same day filter finds without the other filters (with the child's
   // age if that still finds something, else without it), so that the visitor is offered a way on instead of a dead end.
   function whenAlternative() {
@@ -334,8 +395,7 @@
     if (key !== childcareKey) { state.cLimit = PAGE; childcareKey = key; }
     const chips = childcareChips(), af = chips.length, mine = view === 'mine', filtering = !status && !mine;
     document.body.dataset.view = 'childcare';
-    for (const b of $$('[data-view].tab')) { const on = b.dataset.view === 'childcare'; b.setAttribute('aria-pressed', String(on)); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-    els.tabSaved.querySelector('.tabn').textContent = String(store.personal.favorites.filter(id => C.byId.has(id)).length);
+    markTab('childcare'); els.todayBox.hidden = true; els.todayBox.innerHTML = ''; panelTitles(false);
     els.viewTitle.textContent = t('view.childcare'); els.viewTitle.hidden = false;
     els.viewLead.textContent = CH.loaded ? t('childcare.lead', {date: F.dateLabel(CH.checkedOn())}) : ''; els.viewLead.hidden = !CH.loaded;
     // The guides under the introduction: written again only when their words change (a language switch), so an open list stays open.
@@ -551,7 +611,7 @@
   /* ---------- card page ---------- */
   function openDetail(id, push = true) {
     const a = C.byId.get(id); if (!a) return;
-    if (!els.detail.open) { state.opener = document.activeElement; state.returnId = id; state.returnPlace = null; }
+    if (!els.detail.open) { state.opener = document.activeElement; state.returnId = id; state.returnPlace = null; state.returnPick = null; }
     if (push) setHash(id, !state.openId);
     state.openId = id; state.placeId = null;
     els.detail.innerHTML = V.detail(a);
@@ -569,7 +629,8 @@
   // The focus goes back to the row the card or place was opened from.
   let closedAt = 0;
   function restoreFocus() {
-    const restored = (state.returnId && $(`#list [data-id="${CSS.escape(state.returnId)}"]`)) ||
+    const restored = (state.returnPick && state.view === 'today' && $(`#todayBox [data-pick="${CSS.escape(state.returnPick)}"]`)) ||
+      (state.returnId && $(`#list [data-id="${CSS.escape(state.returnId)}"]`)) ||
       (state.returnPlace && $$(`#childcareBox [data-place="${CSS.escape(state.returnPlace)}"]`).find(el => el.getClientRects().length));
     (restored || (state.opener?.isConnected ? state.opener : els.results)).focus({preventScroll: true});
   }
@@ -750,7 +811,12 @@
     if (!el) return;
     const d = el.dataset;
     if (d.lang) { switchLanguage(d.lang); return; }
-    if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'catalog'; setHash(null, true); render(); W.scrollTo(0, 0); return; }
+    // The name at the top starts over: the start screen on the current day, no filters.
+    if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'today'; state.todayDate = ''; setHash(null, true); render(); W.scrollTo(0, 0); return; }
+    if (d.pickDay) { chooseDay(d.pickDay, Boolean(el.closest('.t-days'))); return; }
+    if (d.weekDay) { weekAt(d.weekDay); return; }
+    if (d.today === 'age') { openAge(); return; }
+    if (d.today === 'near') { openNear(); return; }
     if (el.hasAttribute('data-reset')) { reset(); return; }
     // A place of the Daycare tab (a row, a map popup, the list of applications); a row opened in a new tab keeps its link.
     if (d.place) { if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return; e.preventDefault(); if (els.utility.open) els.utility.close(); openPlace(d.place); return; }
@@ -776,6 +842,23 @@
   for (const box of [els.list, els.weekBox]) box.addEventListener('click', e => {
     const a = e.target.closest('a.row'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); openDetail(a.dataset.id, true);
+  });
+  // A pick of the start screen opens the card like a row; closing it returns the focus to the same pick.
+  els.todayBox.addEventListener('click', e => {
+    const a = e.target.closest('a[data-id]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault(); const opening = !els.detail.open; openDetail(a.dataset.id, true); if (opening) state.returnPick = a.dataset.pick || null;
+  });
+  // A phone's menu bar covers the bottom of the screen: an element that gets the focus under it is scrolled above it (WCAG 2.4.11), where
+  // the browser's own scroll-padding (styles.css) has not done so already. Only focus the visitor can see moving (the keyboard): a tap that
+  // focuses a whole section (Safari focuses the nearest focusable box, not the button) must not scroll the page under the finger. The top
+  // of the element never leaves the screen for it.
+  document.addEventListener('focusin', e => {
+    const el = e.target, bar = $('.tabs');
+    if (wide.matches || !(el instanceof Element) || el.closest('dialog, .tabs') || !bar || getComputedStyle(bar).position !== 'fixed') return;
+    let visible = true; try { visible = el.matches(':focus-visible'); } catch {}
+    if (!visible) return;
+    const top = bar.getBoundingClientRect().top, box = el.getBoundingClientRect();
+    if (box.bottom > top - 4) W.scrollBy(0, Math.max(0, Math.min(box.bottom - top + 12, box.top - 8)));
   });
   // A folded list of the week view (a day's regular groups or its places) is built when it is opened and dropped when it is closed;
   // the week view is rebuilt on every change and keeps what is unfolded.
@@ -868,7 +951,7 @@
   W.addEventListener('hashchange', () => {
     goingBack = false;
     const h = readHash();
-    state.view = h.view; state.venueId = h.venueId; state.sharedIds = h.sharedIds; state.cview = h.cview;
+    state.view = h.view || state.view; state.venueId = h.venueId; state.sharedIds = h.sharedIds; state.cview = h.cview;
     if (h.place && h.view === 'childcare') openPlace(h.place, false); else if (h.activity) openDetail(h.activity, false); else if (els.detail.open) els.detail.close();
     render();
     // A dialog Chromium closed itself just before this step back (a second Escape it does not let the page cancel) lost the focus to this render.

@@ -380,18 +380,8 @@ dialog .toast { position: absolute; top: 76px; bottom: auto; }
 .tab { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--raised); color: var(--chip); font-weight: 500; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .tab[aria-pressed="true"] { background: var(--t); color: var(--inv); }
 .tabn { font-variant-numeric: tabular-nums; font-size: 12.5px; opacity: .8; }
-/* Phones: the five views share one line from 360 px in all three languages (French says "7 jours" in the tab, the view's title says the rest)
-   and wrap only on the narrowest screens. Saved becomes a bookmark with the count; its word stays for screen readers. The text keeps its size. */
+/* The icons of the views are for the phone's menu bar (below); the wide layout keeps the pills with their words. */
 .tab-icon { display: none; }
-@media (max-width: 419px) {
-  .tabs { gap: 4px; }
-  .tab { flex: 1 1 auto; justify-content: center; min-width: 44px; padding: 0 7px; font-size: 14px; }
-  .tab-icon { display: block; }
-  .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-@media (max-width: 379px) {
-  .tab { padding: 0 5px; }
-}
 .viewtitle { margin: 0 0 4px; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; }
 .syncstate, .updates, .viewtools { margin: 0 0 6px; }
 .syncstate { font-size: 13px; color: var(--d); }
@@ -619,8 +609,6 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
 @media (max-width: 559px) {
   .cc-facts .fr, .cc-rules .fr, .cc-app .pr .fr { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
-/* The narrowest phones: where the five views need two lines, the Daycare tab starts the second one at its own width. */
-@media (max-width: 359px) { .tab[data-view="childcare"] { flex-grow: 0; } }
 .cc-rules-title { margin: 18px 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .cc-rules + .hint, .cc-rules ~ .hint { margin-top: 8px; }
 .cc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
@@ -682,3 +670,84 @@ details.how > summary { font-weight: 600; text-decoration: none; min-height: 52p
   .row.has-summary .r-name { grid-area: cat; } .row.has-summary .r-cat { grid-area: name; } .row.has-summary .r-l3 { grid-area: facts; display: block; }
   .row.has-summary .r-marks { display: flex; }
 }
+
+/* The menu on phones and tablets: a bar fixed at the bottom of the screen, icon over word, the current view in bold with a mark above it (not
+   colour alone). The page keeps room for it at its end (body padding), focus never lands under it (scroll-padding, and app.js for what that
+   misses), and toasts sit above it. Dialogs open in the top layer, above it. */
+:root { --navh: 0px; }
+@media (max-width: 999px) {
+  :root { --navh: 64px; }
+  html { scroll-padding-bottom: calc(var(--navh) + 16px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--navh) + 32px + env(safe-area-inset-bottom)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; gap: 2px; flex-wrap: nowrap;
+    padding: 3px max(4px, env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    background: var(--bg); border-top: 1px solid var(--r); }
+  .tab { position: relative; flex: 1 1 auto; min-width: 44px; min-height: 56px; padding: 4px 2px; border-radius: 12px; background: transparent; color: var(--d);
+    flex-direction: column; justify-content: center; gap: 3px; font-size: 12px; line-height: 1.15; font-weight: 500; }
+  .tab[aria-pressed="true"] { background: transparent; color: var(--t); font-weight: 700; }
+  .tab[aria-pressed="true"]::before { content: ""; position: absolute; top: -3px; left: 22%; right: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--t); }
+  .tab:focus-visible { outline-offset: -2px; }
+  .tab-icon { display: block; }
+  .tab-label { white-space: nowrap; }
+  .tabn { position: absolute; top: 2px; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--t); color: var(--inv);
+    font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; opacity: 1; }
+  .toast { bottom: calc(var(--navh) + 12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 359px) { .tab { font-size: 11px; padding-inline: 1px; } }
+@media (hover: hover) and (max-width: 999px) { .tab:not([aria-pressed="true"]):hover { background: var(--surface); color: var(--t); } }
+
+/* Today, the start screen (views.js today). The catalogue's search, filters and count are not part of it; its panel holds only the age and
+   the point distances are measured from. */
+body[data-view="today"] .bar { display: none; }
+body[data-view="today"] .panel > :not(#g-near):not(#g-age), body[data-view="today"] #unkRow,
+body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"] #g-near .select:has(#nearRadius) { display: none !important; }
+.today { display: grid; gap: 12px; min-width: 0; }
+.t-top { display: grid; gap: 6px; }
+.t-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 14px; color: var(--d); }
+.t-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--raised); color: var(--t);
+  font-size: 14.5px; font-weight: 600; text-align: left; }
+.t-pill.on { background: var(--t); color: var(--inv); }
+.t-head { margin: 6px 0 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
+.t-head:focus { outline: none; }
+.t-wx { margin: 0; font-size: 14px; color: var(--d); }
+.t-wx b { color: var(--t); font-weight: 600; }
+.t-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.t-day { position: relative; min-height: 52px; padding: 4px 0 8px; border: 0; border-radius: 12px; background: var(--raised); color: var(--t); display: grid; place-items: center; line-height: 1.1; }
+.t-day small { font-size: 12px; color: var(--d); }
+.t-day b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-day[aria-pressed="true"] { background: var(--t); color: var(--inv); }
+.t-day[aria-pressed="true"] small { color: #d0d0d0; }
+/* A holiday: a bar under the date, a shape that the other days do not have; the button's name says which holiday. */
+.t-hol { position: absolute; left: 30%; right: 30%; bottom: 4px; height: 3px; border-radius: 2px; background: currentColor; }
+@media (max-width: 359px) { .t-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.today .wholiday { margin: 0; }
+.pick { display: grid; grid-template-columns: var(--icon-col) minmax(0, 1fr); grid-template-areas: "tile main" "tile marks"; column-gap: 12px; row-gap: 8px; align-items: start;
+  padding: 14px; color: inherit; text-decoration: none; }
+.pick .cat-icon { grid-area: tile; align-self: start; }
+.pick .r-main { grid-area: main; display: grid; gap: 2px; min-width: 0; }
+.pick .r-marks { grid-area: marks; display: flex; }
+.p-time { font-size: 13.5px; color: var(--d); }
+.p-time b { color: var(--t); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-name { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; overflow-wrap: break-word; }
+.p-sub { font-size: 14px; color: var(--t); overflow-wrap: break-word; }
+.p-where { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font-size: 14px; color: var(--d); }
+.p-where > span:first-child { flex: 1 1 8em; overflow-wrap: break-word; }
+.pick:focus-visible, .trow:focus-visible { outline-offset: -3px; }
+.t-more, .t-foot .ghost { width: 100%; min-height: 48px; text-align: center; }
+.t-block { display: grid; gap: 8px; margin-top: 10px; }
+.t-bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+.t-bhead h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.t-bhead h3 button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
+.t-bhead .linkbtn { padding: 0 4px; font-size: 13.5px; }
+.t-bdays { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.trow { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 2px 12px; min-height: 44px; padding: 11px 14px; color: inherit; text-decoration: none; font-size: 14px; line-height: 1.35; }
+.trow .t-t { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.t-name { display: block; font-weight: 600; overflow-wrap: break-word; }
+.t-s { display: block; color: var(--d); font-size: 13px; }
+.t-foot { display: grid; gap: 10px; margin-top: 6px; }
+.t-credit a { color: var(--t); }
+.week-back { margin: 0; }
+.week-back .linkbtn { display: inline-flex; align-items: center; gap: 4px; padding-left: 0; }
+@media (hover: hover) { .pick:hover, .trow:hover { background: var(--raised); } .t-pill:not(.on):hover { background: #e2e2e2; } .t-day:not([aria-pressed="true"]):hover { background: #e2e2e2; } }
+@media (min-width: 1200px) { .pick .r-marks { display: flex; } }
+@media (min-width: 700px) { .t-head { font-size: 32px; } }

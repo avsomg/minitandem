@@ -1,4 +1,4 @@
-// Layout shift (Lighthouse's CLS) of the built home page. Chromium only: WebKit has no layout-shift entries.
+// Layout shift (Lighthouse's CLS) of the built home page (the Today screen). Chromium only: WebKit has no layout-shift entries.
 // The scripts are held back for 300 ms, so the page paints before the list exists, as on a slow connection.
 // The script gives no input, so every shift counts. The two Lighthouse sizes make the numbers comparable with its report.
 // Usage: node scripts/layout-shift.mjs [runs]. Fails above 0.1, the limit for "good".
@@ -27,7 +27,7 @@ try{
               nodes:entry.sources.map(source=>source.node?.nodeName.toLowerCase()+(source.node?.id?'#'+source.node.id:source.node?.className?'.'+String(source.node.className).split(' ')[0]:''))});
           }).observe({type:'layout-shift',buffered:true});
         });
-        await page.goto(fixture.url);await page.waitForSelector('#list .row');await page.waitForTimeout(1500);
+        await page.goto(fixture.url);await page.waitForSelector('#todayBox .pick, #todayBox .t-empty');await page.waitForTimeout(1500);
         const shifts=await page.evaluate(()=>window.__shifts);
         scores.push(Number(worstShiftWindow(shifts).toFixed(4)));
         for(const shift of shifts)for(const node of shift.nodes)moved.add(node);

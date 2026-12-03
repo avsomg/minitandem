@@ -23,9 +23,9 @@ try{
   const c=await browser.newContext({viewport:{width:1440,height:1000},locale:'en-GB'});
   await c.addInitScript(k=>{if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({version:1,favorites:[],notes:{},statuses:{},age:3}));},key);
   const a=await c.newPage(),b=await c.newPage();
-  await a.goto(url);await a.waitForSelector('#list .row');
+  await a.goto(url+'#view=catalog');await a.waitForSelector('#list .row');
   await b.addInitScript(()=>window.addEventListener('storage',e=>e.stopImmediatePropagation(),true));
-  await b.goto(url);await b.waitForSelector('#list .row');
+  await b.goto(url+'#view=catalog');await b.waitForSelector('#list .row');
   await a.locator('.chip.age[data-age="5"]').click();
   assert.equal(await a.evaluate(k=>JSON.parse(localStorage.getItem(k)).age,key),5);
   await b.locator('#importFile').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,favorites:[],notes:{museum:'Explicit backup'},statuses:{museum:'waiting'},age:3}))});
@@ -63,7 +63,7 @@ try{
     localStorage.setItem(corrections,'[]');
   },[oldFamily,oldCorrections]);
   const m=await migration.newPage();
-  await m.goto(url);await m.waitForSelector('#list .row');
+  await m.goto(url+'#view=catalog');await m.waitForSelector('#list .row');
   const moved=await m.evaluate(old=>({family:JSON.parse(localStorage.getItem('minitandem-family-v1')),oldKeys:Object.keys(localStorage).filter(k=>old.includes(k))}),[oldFamily,oldCorrections]);
   assert.equal(moved.family.notes.museum,'From the earlier version');assert.equal(moved.family.age,4);assert.deepEqual(moved.oldKeys,[]);
   assert.equal(await m.locator('#fpAgeV').textContent(),'4 years','The remembered age is applied');

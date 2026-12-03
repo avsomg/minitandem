@@ -17,7 +17,7 @@ try{
     const {name,viewport,isMobile:mobile}=target;
     const context=await browser.newContext(contextOptions(target));
     const errors=await prepareContext(context,url),page=await context.newPage();
-    await page.goto(url);await page.waitForSelector('#list .row');
+    await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
     const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+': horizontal overflow');
     // On a phone the age lives in the filter sheet, on a wide screen in the left column.
     const filters=async open=>{if(mobile){if(open)await page.locator('#fpAge').click();else await page.locator('#sheetDone').click();}};

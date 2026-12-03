@@ -229,7 +229,8 @@ test('the tab\'s words exist in English, German and French, for every kind, stat
 });
 test('the page: a fifth tab, a box for the tab, its two scripts in the shell and its places loaded only with the tab',()=>{
   const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),app=fs.readFileSync(path.join(root,'app.js'),'utf8');
-  assert.match(index,/<button type="button" class="tab" data-view="childcare" aria-pressed="false"><span data-i18n="tab.childcare">Daycare<\/span><\/button>/);
+  // The tab carries an icon for the phone's menu bar (index.html), then its word.
+  assert.match(index,/<button type="button" class="tab" data-view="childcare" aria-pressed="false"><svg class="tab-icon"[^>]*aria-hidden="true">.*?<\/svg><span class="tab-label" data-i18n="tab.childcare">Daycare<\/span><\/button>/);
   assert.ok(index.includes('<div id="childcareBox" class="childcare" hidden></div>')&&index.includes('<p class="viewlead" id="viewLead" hidden></p>'));
   assert.ok(SCRIPTS.indexOf('childcare.js')<SCRIPTS.indexOf('app.js')&&SCRIPTS.indexOf('views.js')<SCRIPTS.indexOf('childcare-views.js'));
   for(const file of ['data-childcare.js','data-childcare-de.js','data-childcare-fr.js'])assert.ok(LAZY_SCRIPTS.includes(file)&&!index.includes(file)&&sw.includes(`'/${file}'`),file);

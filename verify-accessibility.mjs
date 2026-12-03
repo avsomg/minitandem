@@ -23,7 +23,7 @@ try{
       };
       const filters=async open=>{if(target.isMobile)await page.locator(open?'#fpMore':'#sheetDone').click();};
       const closeDetail=async()=>{await page.locator('#detail [data-close]').click();await page.waitForFunction(()=>!document.querySelector('#detail').open);};
-      await page.goto(url);await page.waitForSelector('#list .row');
+      await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
       await audit('catalogue');
       // Keyboard access to search, a modal and the save action complements axe's DOM checks.
       await page.keyboard.press('Tab');
@@ -112,7 +112,7 @@ try{
       const audit=async state=>{reports.push(await scanPage(page,target.name+'-'+state));};
       const filters=async open=>{if(target.isMobile)await page.locator(open?'#fpMore':'#sheetDone').click();};
       const ids=()=>page.locator('#list .row').evaluateAll(rows=>rows.map(row=>row.dataset.id).sort());
-      await page.goto(url);await page.waitForSelector('#list .row');
+      await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
       await page.locator('#q').fill('Browser age');
       await filters(true);await page.locator('#age').fill('3');await page.locator('#unk').click();await filters(false);
       assert.deepEqual(await ids(),['browser-age-absent','browser-age-null','browser-age-positive','browser-age-undefined']);
@@ -147,7 +147,7 @@ try{
   const context=await browser.newContext(contextOptions(targets[1]));
   try{
     const errors=await prepareContext(context,url),page=await context.newPage();
-    await page.goto(url);await page.waitForSelector('#list .row');
+    await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
     await page.setContent('<!doctype html><html lang="en"><head><title>Accessibility fixture</title></head><body><main><h1>Contrast fixture</h1><p style="color:#ccc;background:#fff;font-size:16px">This invented sentence has insufficient contrast.</p></main></body></html>');
     const fault=await scanPage(page,'injected-contrast-fixture');
     fs.writeFileSync(path.join(directory,'injected-fault.json'),JSON.stringify(fault,null,2)+'\n');

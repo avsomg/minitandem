@@ -19,7 +19,7 @@ try{
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(url);await page.waitForSelector('#list .row');
+  await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
   const noOverflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label+': overflow');
   for(const id of ids){
     const card=await page.evaluate(id=>JSON.parse(JSON.stringify(ACTIVITIES.find(a=>a.id===id))),id);
