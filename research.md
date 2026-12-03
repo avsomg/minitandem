@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-01. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-03. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -15,17 +15,19 @@ Catalogue updated 2026-12-01. The date of the in-depth check is shown on each ca
 - Schedule: Wednesday 14:00–17:00 · last afternoon 9 December 2026 (16 December if the weather is very bad) · winter break from 20 December 2026 to the end of February 2027
 - Price: CHF 45 / visit; snack included
 - Contact: Sellenhof; 026 419 33 33; info@sellenhof.ch
+- Date: 2026-12-09 time to be confirmed · Last children's riding afternoon before the winter break
 - Sellenhof: horse care, games and accompanied riding. Wednesday is open without prior registration.
 - The minimum age and whether a parent may stay for the whole session are not published. Admission of young children must be agreed in advance.
 - 5 visits CHF 200; 10 visits CHF 380. Check whether it runs during school holidays.
 - Regular lessons take place on other weekdays; there are also birthdays and organised visits. A group for toddlers is not confirmed.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Team** (Organiser source): According to the Sellenhof team biographies, one team member is a primary school teacher with a master’s degree in special needs education (Heilpädagogik) and a Swiss vocational certificate in horse care (Pferdefachfrau EFZ); another holds the same certificate (Pferdefachmann EFZ) and completed training in 2022. It is not stated who leads the Wednesday session. These qualifications are described by the farm itself and have not been independently verified. [Source](https://sellenhof.ch/team)
 - **Address and parking** (Organiser source): The farm's booking form gives the address Seeliweg 21, 1716 Plaffeien. The exact entrance and parking should be agreed when booking. [Source](https://sellenhof.ch/de/Reservationen)
 - **Schedule** (Organiser source): The farm says the last children's riding afternoon of the year is on 9 December, with 16 December as the fallback date in very bad weather. The winter break starts on 20 December and lasts until the end of February 2027, with no children's riding afternoon in that period. [Source](https://sellenhof.ch/Reitangebote)
 - **Practical** (Organiser source): The open children's riding afternoon runs on Wednesdays from 14:00 to 17:00 and is described as open to join at any time without registration. [Source](https://sellenhof.ch/Reitangebote)
+- **Schedule** (Organiser source): The last children's riding afternoon before the winter break is on 9 December, and the farm presents it as a Christmas story by the fire for the little ones, spent in the forest. The farm does not publish a start time or meeting point for that date on the page text. Families should ask the farm. [Source](https://sellenhof.ch/Reitangebote)
 
 To confirm before visiting:
 - Admission of young children, whether an adult may stay nearby, the specific leader, equipment and language. An open Wednesday does not equal a confirmed format for young children.
@@ -295,19 +297,21 @@ To confirm before visiting:
 - Age is determined at the start of the course. The course has 15 published dates; there are no sessions on 16 and 23 October.
 - The morning groups for 18–36 months on Thursday and Friday, 10:45–11:15, were full when last checked.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Method and preparation** (Organiser source): Soft-Baby-Swimming is described as getting used to water with constant physical contact with an adult, without work on "survival reflexes". This is the school's description of its method, not a promise of results. [Source](https://www.schwimmschule.ch/index.php/de/kurse)
 - **Instructors** (Organiser source): The school states that all instructors hold valid SLRG certificates: levels plus, pro or expert. The level and name of the instructor of this particular group are not published. Changing rooms are small; a second parent is in the water only by arrangement. [Source](https://www.schwimmschule.ch/index.php/de/q-a)
 - **Places** (Organiser source): On 27 September the booking portal showed 2 places in the Friday 17:30 group; this is a snapshot, not a booking. Age is counted at the first session of the cycle. [Source](https://portal.schwimmschule.ch/events/detail?tx_eddaylight_readobjects%5Bid%5D=8529&tx_eddaylight_readobjects%5BsecurityHash%5D=dbd870a8c142b4ae3f5b0bafd92f2575&cHash=ae09f1ef2ae4006daac973ce0b21ff22)
 - **Age** (Organiser source): The school's course overview publishes Soft-Baby-Swimming for ages 3–36 months. The 18–36 month range shown for this Friday group was not found on any readable school page, so the exact group's age range is still to be confirmed. [Source](https://www.schwimmschule.ch/index.php/de/kurse)
 - **Venue address** (Organiser source): The school's pool list gives the Heim Linde pool in Tentlingen at Stersmühlestrasse 1, 1734 Tentlingen. The list does not say which courses run there, so it does not confirm the Friday group, its visitor entrance, or whether the pool is indoor. [Source](https://www.schwimmschule.ch/index.php/de/schwimmbaeder)
+- **Venue address** (Organiser source): As of 3 December 2026, the school's pool list still places the Heim Linde pool in Tentlingen at Stersmühlestrasse 1, 1734 Tentlingen, and links a leaflet for it. The list does not say which courses run there. The school's booking page for the Friday group showed only an error label, so that group's dates, times, price and age range remain unconfirmed. [Source](https://www.schwimmschule.ch/index.php/de/schwimmbaeder)
 
 To confirm before visiting:
 - Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.
 - Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 20 November 2026.
 - Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group could not be read on 30 November 2026.
 - Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read.
+- Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group showed only an error on 3 December 2026.
 
 - [Friday group: dates and price](https://portal.schwimmschule.ch/events/detail?tx_eddaylight_readobjects%5Bid%5D=8529&tx_eddaylight_readobjects%5BsecurityHash%5D=dbd870a8c142b4ae3f5b0bafd92f2575&cHash=ae09f1ef2ae4006daac973ce0b21ff22)
 - [Age and swimming formats](https://www.schwimmschule.ch/index.php/de/kurse)
@@ -588,13 +592,14 @@ To confirm before visiting:
 - The child comes with an accompanying person. Whether the adult has to take part in the session is not stated.
 - The language of the session is not stated.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Participation** (Organiser source): The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Address** (Organiser source): The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Dates and admission** (Organiser source): The Buchstart register currently lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free, for children up to 3 years with an accompanying person. The register gives no start or end time. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Dates** (Organiser source): On 20 November 2026 the Buchstart register lists only one date for the Düdingen Verslimorgen: Thursday 3 December 2026. No start or end time is published there, so earlier times and the 5 November session are not confirmed. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Dates and admission** (Organiser source): On 30 November 2026 the Buchstart register still lists one date for the Düdingen Verslimorgen: Thursday 3 December 2026. Admission is free. No start or end time is published in the register entry. [Source](https://www.nepourlire.ch/de/agenda?page=25)
+- **Dates and admission** (Organiser source): On 3 December 2026 the Buchstart register still lists the Düdingen Verslimorgen with Thursday 3 December 2026 as its only date. Admission is free. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 
 To confirm before visiting:
 - Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.
@@ -1505,13 +1510,14 @@ To confirm before visiting:
 - No registration. Play together, with an early childhood specialist taking part.
 - Dates are published in the calendar of the AEF (Association pour l’Éducation Familiale). Check for changes before you travel, especially during school holidays.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Participation** (Organiser source): The municipality confirms a free café without registration on Wednesdays 09:00–11:00, with shared play and an early childhood specialist present. Unlike the separate Espace des familles, the café description is addressed to all parents and accompanying adults, without restriction to residents of Marly. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Age** (Organiser source): The municipal page addresses the café to all parents or anyone concerned with a child's upbringing and publishes no age range for the children. The 0–4 range on the same page belongs to the separate Friday family space. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Format** (Organiser source): The municipality runs the parent-child café every Wednesday from 09:00 to 11:00 at the Maison de quartier together with the Association Education familiale, with an early-childhood professional present. The offer is free, needs no registration and is addressed to all parents or anyone concerned with a child's upbringing. The page gives no end date or school-holiday arrangement. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Cost and audience** (Organiser source): The municipal page states that the parent-child café is free and needs no registration, and that it is open to all parents or anyone concerned with a child's upbringing. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Schedule, venue and cost** (Organiser source): The municipality of Marly, in collaboration with the Association Education familiale, offers the parent-child café every Wednesday from 9:00 to 11:00 at the Maison de quartier, with an early-childhood professional present. The offer is free and needs no registration. The building's published address is Rte des Ecoles 32, 1723 Marly. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
+- **Schedule, venue and cost** (Organiser source): On the municipal page, the parent-child café is offered every Wednesday from 9:00 to 11:00 at the Maison de quartier, run with the Association Education familiale, with an early-childhood professional present. The offer is free and needs no registration. The page gives an opening window only, not a length for one session. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 
 To confirm before visiting:
 - Whether it takes place during school holidays, and whether a German-speaking staff member is present at a chosen session, is not confirmed.
@@ -1522,6 +1528,7 @@ To confirm before visiting:
 - Are individual dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.
 - Do the café sessions take place during school holidays, and until what date is the schedule published? The calendar page could not be opened, so check with Marly pour tous before you travel.
 - Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.
+- Is there a fixed length for one session? The official page gives only the 9:00–11:00 opening window.
 
 - [Official source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - [AEF calendar: Café Parents-Enfants à Marly](https://tockify.com/educationfamiliale/detail/756/1790751600000)
@@ -1530,7 +1537,7 @@ To confirm before visiting:
 
 - Booking: No registration [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Course payment: Free meeting [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
-- Duration: One session runs 09:00–11:00 [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
+- Duration: The official page gives the café opening window (Wednesday 09:00–11:00) but no length for one session. Is there a fixed session length? [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Indoors: Held at the Maison de quartier; the official page does not say whether the activity is indoors [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Coordinates of the address (not the entrance): 46.782806396484375, 7.146188735961914. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+%C3%89coles+32+1723+Marly&type=locations&origins=address&limit=5&sr=4326)
 
@@ -1561,7 +1568,7 @@ To confirm before visiting:
 - The price, registration, language and any separate age limits for the Friday meeting are not specified in the current programme. Not to be confused with the separate free Tilou group on Mondays in the same premises.
 - Only the dates published by AEF are listed here; school holidays are excluded.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Published meetings** (Organiser source): The AEF calendar lists Friday meetings from 09:00 to 11:00 at Le Milieu until 18 December 2026. There is a break in October. [Source](https://tockify.com/educationfamiliale/detail/782/1790924400000)
 - **Venue and format** (Organiser source): The commune describes the AEF Friday café as children playing with adults and a conversation with a member of staff from Éducation Familiale at Route de Villars-Vert 26. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
@@ -1570,6 +1577,7 @@ To confirm before visiting:
 - **Venue address** (Organiser source): The commune page gives the location of the Friday café as the Le Milieu activity centre, Route de Villars-Vert 26. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Venue and format** (Organiser source): The commune page describes the Friday café as a play space for children and their parents or accompanying adults, with an Éducation Familiale staff member present, and as a chance to share questions about children’s upbringing over a coffee and snack. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Published dates** (Organiser source): The commune page prints the Friday café as every Friday 9:00–11:00, 8 September to 22 December (except 20 and 27 October and 8 December), with no year. Other entries on the same page carry dates from 2023 and 2024, so the page may not describe the 2026 season and does not confirm the 2026 dates listed on this card. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
+- **Published dates** (Organiser source): The commune page prints the Friday café as every Friday 9:00–11:00, from 8 September to 22 December (except 20 and 27 October and 8 December), with no year. The page does not say which year these dates belong to, so the 2026 dates on this card could not be re-confirmed from it. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 
 To confirm before visiting:
 - For the Friday café, the age limits, cost, registration and language need to be checked separately; the conditions of the Monday Tilou group do not necessarily apply.
@@ -1578,12 +1586,15 @@ To confirm before visiting:
 - Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year.
 - Is the Friday café running on the dates currently listed for autumn 2026? The commune page prints its dates without a year, so please confirm with Éducation Familiale.
 - For the Friday café, the age limits, cost, registration, language and whether it is indoors are not published on the commune page; they need checking separately.
+- Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year, so please confirm with Éducation Familiale.
+- For the Friday café, the age limits, cost, registration, language and whether it takes place indoors are not published on the commune page; they need checking separately.
 
 - [AEF: autumn meetings and address](https://tockify.com/educationfamiliale/detail/782/1790924400000)
 - [Commune: format with a parent and address](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 
 ### Visit conditions
 
+- Duration: One Friday session runs from 9:00 to 11:00, about 120 minutes. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - Indoors: The meeting takes place indoors at Le Milieu. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - Coordinates of the address (not the entrance): 46.800052642822266, 7.128391742706299. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+26+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326)
 
@@ -1774,13 +1785,11 @@ To confirm before visiting:
 - Checked: 2026-09-27
 - Address: Route de Fribourg 15, Centre commercial La Jonction (1er étage), 1723 Marly
 - Age: Toddlers with an adult; no age range is published
-- Adult: Toddlers come with a parent, grandparent or day-mother. The listing does not say whether the adult joins in the activity or may leave the child.
+- Adult: Toddlers attend with a parent, grandparent or childminder. The page does not say whether the adult must join in actively or may only watch.
 - Language: To be confirmed
 - Schedule: Every 2nd Friday of the month, 09:30–10:30, from September 2026 (Marly regional library).
 - Price: Price not published
 - Contact: Bibliothèque régionale de Marly; 026 435 50 95; biblio@marly.ch
-- Date: 2026-10-09 09:30–10:30
-- Date: 2026-11-13 09:30–10:30
 - Date: 2026-12-11 09:30–10:30
 - Date: 2027-01-08 09:30–10:30
 - Date: 2027-03-12 09:30–10:30
@@ -1790,13 +1799,14 @@ To confirm before visiting:
 - The library is on the first floor of the La Jonction shopping centre.
 - The register lists no sessions in February or April.
 
-### Additional check: 2026-12-01
+### Additional check: 2026-12-03
 
 - **Participation** (Organiser source): Children can come with a parent, grandparent or childminder (Tagesmutter), even without a library membership. The Né pour lire register confirms the published dates and the time 09:30–10:30. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Address** (Organiser source): The municipal page places the Marly regional library on the first floor of the La Jonction shopping centre, Route de Fribourg 15. [Source](https://www.marly.ch/brm/ne-pour-lire)
 - **Programme** (Organiser source): The Marly library page describes a monthly session on the 2nd Friday, 09:30–10:30, for toddlers with a parent, grandparent or childminder, with stories, nursery rhymes and play. It gives no age range and no session language. [Source](https://www.marly.ch/brm/ne-pour-lire)
 - **Address** (Organiser source): The Marly municipal page gives the library's visitor address as the first floor of the La Jonction shopping centre, Route de Fribourg 15, 1723 Marly. [Source](https://www.marly.ch/brm/ne-pour-lire)
 - **Schedule** (Organiser source): The Marly municipal library page, rechecked on 1 December 2026, still gives the pattern as every 2nd Friday of the month, 09:30–10:30, and lists upcoming dates from 11 December 2026 to 11 June 2027. [Source](https://www.marly.ch/brm/ne-pour-lire)
+- **Schedule** (Organiser source): The Né pour lire register entry for the Marly library lists five remaining dates, from 11 December 2026 to 11 June 2027, in the series held every 2nd Friday of the month, 09:30–10:30. The earlier October and November 2026 dates have passed. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 
 To confirm before visiting:
 - The price and whether registration is required for the 2026/27 season are not confirmed; admission was free in the past, which does not confirm the current price.
@@ -2026,7 +2036,7 @@ To confirm before visiting:
 - Coop restaurant on the 4th floor.
 - Only the dates from the published AEF programme have been entered in the calendar.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Published dates** (Organiser source): The official AEF calendar currently lists seven upcoming Parent-Child Café sessions at Fribourg Centre, from 5 November to 17 December 2026, each 09:00–11:00 in the Coop restaurant (4th floor), Av. de la Gare 10, Fribourg. None is marked as cancelled. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Play area** (Organiser source): The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1. [Source](https://fribourg-centre.com/le-centre/services/)
@@ -2036,6 +2046,7 @@ To confirm before visiting:
 - **Schedule** (Organiser source): On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **Schedule** (Organiser source): On 20 November 2026 the Fribourg Centre page still lists the parent-child café every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4 of Fribourg Centre. The page gives no end date or list of dated sessions. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **Schedule** (Organiser source): On 30 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4 of Fribourg Centre, every Thursday morning from 09:00 to 11:00. The page gives no list of dated sessions. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
+- **Parking** (Organiser source): The Fribourg Centre services page, read on 3 December 2026, lists a covered public car park with 120 spaces. The first hour costs CHF 1.50. [Source](https://fribourg-centre.com/le-centre/services/)
 
 To confirm before visiting:
 - The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.
@@ -2048,6 +2059,7 @@ To confirm before visiting:
 - Are there sessions after 17 December 2026?
 - Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?
 - Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?
+- Which dates are confirmed for the parent-child café after 3 December 2026, and until when does the weekly café run?
 
 - [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/754/1790838000000)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
@@ -2058,7 +2070,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Duration: Each session runs 09:00–11:00 (about 2 hours). [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
-- Parking: Paid public underground car park at Fribourg Centre (first hour CHF 1.50). [Source](https://fribourg-centre.com/le-centre/services/)
+- Parking: Paid covered public underground car park at Fribourg Centre, 120 spaces (first hour CHF 1.50). [Source](https://fribourg-centre.com/le-centre/services/)
 - Toilet: Visitor toilets are available on levels 2 and -1 of the centre. [Source](https://fribourg-centre.com/le-centre/services/)
 - Play area: A children's corner is in the Coop restaurant on level 4, where the café is held. [Source](https://fribourg-centre.com/le-centre/services/)
 
@@ -2497,12 +2509,13 @@ To confirm before visiting:
 - Open sports hall for preschool children with an adult reference person; no registration. A free healthy snack is offered in the meeting area.
 - Sessions are listed from 6 December 2026 to 21 March 2027; none are listed between 13 December 2026 and 10 January 2027. The session language is not published: ask the organisers.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Participation** (Organiser source): The city calendar lists the sessions in the gym hall of the Schönberg primary school, with free entry and no advance registration required. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 - **Age** (Organiser source): The organizer publishes the offer for children from age 0. [Source](https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg)
 - **Participation** (Organiser source): Entry is free, no advance registration is required, and a free healthy snack is offered in the meeting area of the Sunday sports hall. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 - **Schedule** (Organiser source): The organizer's event table lists Sunday sessions from 9:00 to 11:30 from 6 December 2026 to 21 March 2027. Some dates carry a theme (movement on 6 December, resilience on 24 January, family accompaniment on 7 February, relaxation on 7 March). [Source](https://www.ideesport.ch/de/angebot/minimove/minimove-fribourg-schoenberg)
+- **Cost** (Organiser source): The city calendar lists free entry for the Schönberg Sunday sports hall and a free healthy snack in the meeting area. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 
 To confirm before visiting:
 - The German text of the listing does not guarantee a German-speaking leader. Ask whether quiet participation is possible and what the photography rules are.
@@ -2521,7 +2534,7 @@ To confirm before visiting:
 - Course payment: Entry is free; no course or block purchase is listed. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 - Duration: One session runs from 9:00 to 11:30, about 150 minutes. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 - Indoors: The sessions take place in sports halls (indoors). [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
-- Cost calculation: Free entry; no other tariff is published on the city pages [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
+- Cost calculation: Free entry. A free healthy snack is offered in the meeting area. No other tariff is published on the city page. [Source](https://www.ville-fribourg.ch/de/agenda/minimove-schoenberg-0)
 - Coordinates of the address (not the entrance): 46.81013488769531, 7.174888610839844. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+la+Heitera+17&type=locations&origins=address&limit=5&sr=4326)
 
 ## Conservatoire · music with a parent
@@ -3139,10 +3152,10 @@ To confirm before visiting:
 - Status: Current information available
 - Place: Plaffeien
 - District: Sense / Singine
-- Checked: 2026-09-27
-- Address: Dorfplatz Plaffeien
+- Checked: 2026-12-03
+- Address: Dorfplatz Plaffeien (descriptive area, exact entrances not established)
 - Age: Age to be confirmed
-- Adult: To be confirmed
+- Adult: Conditions for adult participation not published
 - Language: To be confirmed
 - Schedule: Food and drink stands from 16:30; the procession is expected to enter the village around 17:30.
 - Price: Price not published
@@ -3153,11 +3166,13 @@ To confirm before visiting:
 - Every child receives a gingerbread.
 - Food and drink stands of the three organising clubs serve from about 16:45 to 20:00.
 
-### Additional check: 2026-11-24
+### Additional check: 2026-12-03
 
 - **Programme** (Organiser source): 6 December 2026, Dorfplatz: the procession arrives at about 17:30. After it, there is an appearance from the balcony of the Hirschen, a welcome for the children and gingerbread. Trychler and Gysler take part: this is a noisy street festival. One page gives two different opening times for the kiosk: 16:30 and about 16:45. [Source](https://elternverein-plaffeien.ch/aktivitaeten/santiklousumzug/)
 - **Schedule** (Organiser source): The procession takes place on Sunday 6 December 2026 at the Dorfplatz in Plaffeien. Food and drink stands open from 16:30 and the procession is expected to enter the village around 17:30. [Source](https://elternverein-plaffeien.ch/aktivitaeten/santiklousumzug/)
 - **Address** (Organiser source): The organiser's page lists the procession for Sunday 6 December 2026 and names the Dorfplatz in Plaffeien as the place. [Source](https://elternverein-plaffeien.ch/aktivitaeten/santiklousumzug/)
+- **Schedule** (Organiser source): The organiser's page gives two start times for the food and drink stands: from 16:30 in the dated programme line, and from about 16:45 to about 20:00 in the description. The procession is expected to enter the village around 17:30. [Source](https://elternverein-plaffeien.ch/aktivitaeten/santiklousumzug/)
+- **Programme** (Organiser source): The organiser's page lists the Santiklous procession for Sunday 6 December 2026 at the Dorfplatz in Plaffeien, organised by the Elternverein, the Jubla and the Landfrauen Plaffeien. The page states no age range, admission price, registration requirement or event language. [Source](https://elternverein-plaffeien.ch/aktivitaeten/santiklousumzug/)
 
 To confirm before visiting:
 - The duration, any overlap with other events and a good place to watch with young children are not yet confirmed. No admission fee is stated.
@@ -4444,14 +4459,14 @@ To confirm before visiting:
 - Schedule: Once a month, 9:00–11:00 a.m.; individual dates are listed separately on the programme page.
 - Price: Price not published
 - Contact: Kirchgemeinde Murten Sekretariat; 026 672 37 00; sekretariat@kirche-murten.ch
-- Date: 2026-12-16 time to be confirmed · Krabbeltreff Meyriez
+- Date: 2026-12-16 09:00–11:00 · Krabbeltreff Meyriez
 - Held once a month in Meyriez.
 - No registration needed; a snack (Znüni) is offered.
 - The page also has a WhatsApp group sign-up for general family news; this sign-up is separate from attending the meeting.
 
-### Additional check: 2026-11-03
+### Additional check: 2026-12-02
 
-- **Dates** (Organiser source): The programme page lists the Krabbeltreff Meyriez on 16 December 2026 without a start time or address for that date. The monthly meeting is described as running 9–11 am. [Source](https://www.kirche-murten.ch/krabbelgruppe)
+- **Dates** (Organiser source): The church calendar lists the Krabbeltreff Meyriez on Wednesday 16 December 2026 from 9:00 to 11:00. No address is shown for that listing. [Source](https://www.kirche-murten.ch/veranstaltung/12103)
 
 To confirm before visiting:
 - The price, the conditions for young children and the language of the leader have not been confirmed by the organiser.
@@ -4459,7 +4474,7 @@ To confirm before visiting:
 - Is there an upper or lower age limit?
 - Which language is used at the meeting?
 - Will further dates after 16 December 2026 be published?
-- What are the start time and venue on 16 December 2026?
+- Where exactly does the meeting on 16 December 2026 take place?
 
 - [Family meetings: programme and dates](https://www.kirche-murten.ch/krabbelgruppe)
 - [Meeting of 23 September: address and time](https://www.kirche-murten.ch/veranstaltung/12103)
@@ -5762,13 +5777,14 @@ To confirm before visiting:
 - The library publishes age 0–4 for toddlers and their parents; it does not describe how actively the adult takes part.
 - Booking is through the form on the library page, where a date is chosen.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Address and contact** (Organiser source): The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08. [Source](https://estabiblio.ch/)
 - **Programme aim** (Organiser source): The Né pour lire workshops aim to encourage parents and grandparents to talk with their young children, tell them stories and discover books with them. [Source](https://estabiblio.ch/nepourlire)
 - **Session length and cost** (Organiser source): The library page gives the session hours as 9:30 to 11:00 (90 minutes). It publishes no workshop fee; the only free offer it mentions is the Né pour lire library membership for children aged 0 to 1, which is not a workshop fee. [Source](https://estabiblio.ch/nepourlire)
 - **Dates and times** (Organiser source): The library page lists four upcoming meetings: Thursday 10 December 2026, Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30 to 11:00. [Source](https://estabiblio.ch/nepourlire)
 - **Registration form** (Organiser source): The workshop page has a sign-up form where one of the four listed dates is chosen. It asks families to give the first name and age of the participants. [Source](https://estabiblio.ch/nepourlire)
+- **Dates and registration** (Organiser source): As of 3 December 2026 the workshop page still lists four upcoming dates (Thursday 10 December 2026, Friday 8 January 2027, Thursday 4 February 2027, Tuesday 2 March 2027), 9:30 to 11:00, and a sign-up form where one date is chosen. [Source](https://estabiblio.ch/nepourlire)
 
 To confirm before visiting:
 - Check availability of places, cost and language of the specific session.
@@ -5788,7 +5804,7 @@ To confirm before visiting:
 
 ### Visit conditions
 
-- Booking: The library website has a sign-up form where a workshop date is chosen. [Source](https://estabiblio.ch/nepourlire)
+- Booking: The library website has a sign-up form where one workshop date is chosen. [Source](https://estabiblio.ch/nepourlire)
 - Duration: One session runs from 9:30 to 11:00, about 90 minutes. [Source](https://estabiblio.ch/nepourlire)
 - Indoors: Not published [Source](https://estabiblio.ch/nepourlire)
 - Cost calculation: The workshop fee is not published. The library's Né pour lire membership benefit is free for children aged 0 to 1; this is not a fee for the workshop itself. [Source](https://estabiblio.ch/nepourlire)
@@ -9170,7 +9186,7 @@ To confirm before visiting:
 - Place: Rue
 - District: Glâne
 - Checked: 2026-09-28
-- Address: Départ Rue, 1673 Rue
+- Address: Départ Rue, 1673 Rue (descriptive area, exact entrances not established)
 - Age: Age limits are not published
 - Adult: Together with an adult
 - Language: To be confirmed
@@ -9181,18 +9197,20 @@ To confirm before visiting:
 - Vehicles are not allowed. Access to the falls is on foot or by bike from the town of Rue.
 - There is no access from the left bank (cliffs).
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Availability and format** (Organiser source): A tourist route leads from Rue to the Broye waterfall; about 20 minutes' walk for the descent is stated. [Source](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
 - **Availability and format** (Organiser source): The tourist office route page states that the falls are closed to the public until further notice because of safety works, and that access is prohibited until further notice. No reopening date is given. [Source](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
 - **Route details** (Organiser source): The tourist office route page lists the walk as a family hike rated fairly easy, about 1 km long and about 20 minutes, with a descent of about 80 m. [Source](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
 - **Access** (Organiser source): The tourist office route page, rechecked on 2026-11-30, says vehicles are not allowed at the falls; visitors must come on foot or by bike from the town of Rue. It publishes no opening days or hours. [Source](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
+- **Access** (Organiser source): The tourist office route page says there is no access to the falls from the left bank (cliffs). Access is only from the town of Rue, on foot or by bike. [Source](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
 
 To confirm before visiting:
 - Suitability for pushchairs is not confirmed; the safety of the approach to the water depends on conditions.
 - When will the falls reopen to the public after the safety works?
 - What are the access hours, the exact start point address and is the route suitable for pushchairs? The official page does not say.
 - Is there an entry fee, and may children go with an adult? The official page does not say.
+- What are the access hours and the exact start point of the walk, and is the route suitable for pushchairs? The official page does not say.
 
 - [Route to the waterfall and access safety](https://fribourg.ch/fr/romontregion/randonnees-pedestres/chutes-de-chavannettes/)
 
@@ -10891,17 +10909,17 @@ To confirm before visiting:
 - Status: Needs confirmation
 - Place: Besencens
 - District: Veveyse
-- Checked: 2026-09-28
-- Address: Old school of Besencens, 1609 Besencens (descriptive area, exact entrances not established)
-- Age: From age 2 until the start of Kindergarten
-- Adult: The commune page does not say whether an adult may or must stay with the child, or whether there is a settling-in period.
+- Checked: 2026-12-03
+- Address: Visit address not published (descriptive area, exact entrances not established)
+- Age: From 2 years until kindergarten entry
+- Adult: Conditions for adult participation not published
 - Language: To be confirmed
-- Schedule: Days and times are not published
+- Schedule: Schedule not published
 - Price: Price not published
 - The commune page does not say whether an adult may stay with the child or whether there is a settling-in period. Families can ask the organizer before registering.
 - Not to be confused with the separate crèche CARPATI in the centre of Saint-Martin.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-03
 
 - **Availability and format** (Organiser source): The commune of Saint-Martin confirms an Atelier-jeux in the old school of Besencens for children from two years old until school age. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
 - **Age and adult participation** (Organiser source): The commune page lists the Atelier-jeux in the former school of Besencens for children from 2 years until kindergarten entry. It gives no rule on whether an adult may or must stay with the child. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
@@ -10909,12 +10927,15 @@ To confirm before visiting:
 - **Age and location** (Organiser source): The commune page, re-read on 2026-11-07, says the Atelier-jeux is housed in the former school building in Besencens and accepts children from 2 years until they start kindergarten. It publishes no opening days, hours, price, session language or booking rule for this offer. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
 - **Age and location** (Organiser source): The commune page, re-read on 2026-11-21, lists the Atelier-jeux in the former school building in Besencens and says it takes children from 2 years until they start kindergarten. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
 - **Availability and format** (Organiser source): The commune page, re-read on 2026-11-30, still lists the Atelier-jeux in the former school building in Besencens for children from 2 years until they start kindergarten. A road-closure notice on the same page concerns the cantonal road between Saint-Martin and Fiaugères and does not mention the Atelier-jeux. The page still publishes no opening days, hours, price, session language or booking rule for this offer. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
+- **Availability and format** (Organiser source): The commune page, re-read on 2026-12-03, still lists the Atelier-jeux in the former school building in Besencens for children from 2 years until they start kindergarten. The road-closure notice on the same page concerns the cantonal road between Saint-Martin and Fiaugères and does not mention the Atelier-jeux. The page publishes no hours, price, language, booking rule or visitor entrance for this offer. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
+- **Age and location** (Organiser source): The commune page, re-read on 2026-12-03, says the former school building in Besencens houses the Atelier-jeux, which takes children from 2 years until they start kindergarten. The only tariff grid linked on the page sits under the separate crèche entry, so no price is published for the Atelier-jeux. [Source](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
 
 To confirm before visiting:
 - Price, hours, places, language and the possibility of gradual settling-in are not published.
 - May an adult stay with the child, and is there a settling-in period?
 - Is the activity held indoors?
 - Is advance registration required, and is the playgroup open this season?
+- Which days and hours does the playgroup meet, and what does it cost?
 
 - [Commune: age, place and contact](https://www.saint-martin-fr.ch/structure-daccueil-de-la-petite-enfance/)
 

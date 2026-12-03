@@ -3,6 +3,99 @@
   "project": "vmeste",
   "summaries": [
     {
+      "cardId": "aef-attalens",
+      "sourceRevision": "22fe60a3d056a0dee063d2fc19c5543307ca45e21f614773bde093d7f8e99384",
+      "summary": {
+        "kind": "Parent-child café with coffee and parenting chat",
+        "when": "09:00–11:00 on listed dates only",
+        "price": null,
+        "priceNote": "Price not published",
+        "age": "Age to be confirmed",
+        "verdict": "Ask the organiser first: age, price and registration are not published, and the commune page showed no upcoming session.",
+        "action": "ask",
+        "good": [
+          "Described as a café where adults have coffee and a snack, talk about education and practise it with the children on the spot; children's attendance is to be confirmed.",
+          "Dates from the organiser's calendar as of 7 November: 11 and 25 November, 2 and 16 December 2026. The commune page on 20 November showed only a past session on 17 June.",
+          "Said to be indoors in the AES hall of the Aviateur school building, to be confirmed. School car park is for teachers; visitors can park towards the Hôtel de Ville."
+        ],
+        "ask": [
+          "Confirm the age range, price, whether registration is needed and the language of the session.",
+          "Do children attend the session in person, or is it a meeting for adults only?",
+          "Are the sessions on 25 November and 2 and 16 December 2026 still going ahead? The organiser's calendar could not be checked on 20 November 2026.",
+          "Is the meeting held indoors in the school hall?"
+        ],
+        "until": "2026-12-16"
+      },
+      "editorJobId": "e21fe9b0-0e6b-4f84-8474-c05c49e45ea2",
+      "reviewJobId": "93d48814-f3ba-4408-9723-c0779bda3870",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "cfe642db74c90e01de35a3c17b7844a1ef85dfe2c89eac9147c3f0e4aab9bfd6"
+    },
+    {
+      "cardId": "aef-mpe",
+      "sourceRevision": "8f84f9f4d1a40b9eeeb572181f7ca699eba0eaa0985ad3bcb082e3623e28d6be",
+      "summary": {
+        "kind": "Parent-child café with coffee and snack",
+        "when": "09:00–11:00 on listed dates; next listed 15 December 2026",
+        "price": null,
+        "priceNote": "Price not published",
+        "age": null,
+        "verdict": "Only 15 December 2026 is still listed. Ask the organiser to confirm the date, age, price and registration before you go.",
+        "action": "ask",
+        "good": [
+          "An adult comes with the child. It is a joint meeting, not childcare without a parent.",
+          "Adults talk about parenting over coffee and try interacting with the children there and then.",
+          "The host venue's own offer is for children aged 0 to 4 completed with an adult. The café's own age range is not stated.",
+          "Sessions are on individual dates from the organiser's calendar, with no weekly pattern stated. No session is listed for 8 December."
+        ],
+        "ask": [
+          "What age is the café intended for?",
+          "How much does it cost to take part?",
+          "Is advance registration needed?",
+          "In which languages is the café held, and is there a German-speaking facilitator?",
+          "Must an adult be present and stay with the child throughout the session?",
+          "Are places available on the chosen date?",
+          "Is there a session on 8 December 2026?",
+          "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
+        ],
+        "until": "2026-12-15"
+      },
+      "editorJobId": "8cf7cd66-175c-4d04-8b51-6d2e6a49daa0",
+      "reviewJobId": "916e9886-adcb-434b-9c00-a1ebf2807728",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "aa20ee0dddfc7c551fcca6763217b68986599d092b972752cd1eac7dd5d22f67"
+    },
+    {
+      "cardId": "aef-villars",
+      "sourceRevision": "5f8f0b0721ad6b916fd10d8205a6682de7039449ae4f3090458763a95ff5ff11",
+      "summary": {
+        "kind": "Parent-child play café with a staff member",
+        "when": "Fridays 09:00–11:00, listed dates until 18 Dec 2026",
+        "price": null,
+        "priceNote": null,
+        "age": null,
+        "verdict": "Ask Éducation Familiale first: the 2026 dates are not confirmed, and age, price, registration and language are not published.",
+        "action": "ask",
+        "good": [
+          "Parents or accompanying adults stay and play with the children. A staff member is present. Whether attendance is mandatory is not published.",
+          "Questions about children's upbringing can be shared over coffee and a snack.",
+          "Listed Fridays left: 4, 11 and 18 December 2026. School holidays are excluded.",
+          "Not the same as the separate free Monday Tilou group in the same premises; its conditions may not apply."
+        ],
+        "ask": [
+          "Are the age limits, cost, registration and language for the Friday café published? They need checking separately; the Monday Tilou group's conditions do not necessarily apply.",
+          "Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year and excludes 20 and 27 October.",
+          "Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year.",
+          "Does the café take place indoors? The commune page names the centre but does not say."
+        ],
+        "until": "2026-12-18"
+      },
+      "editorJobId": "f9c3f28b-afae-4878-8b7f-a28a35af7458",
+      "reviewJobId": "b4a102e2-087d-4ec0-b733-eb8c0233c124",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "67f8b3582f479194bfa12a7d9968b29bfddc1eea3d08049799da3ee9cdea3bab"
+    },
+    {
       "cardId": "alice-marly",
       "sourceRevision": "2ef0b2412a44d5bdd89a87ca5f030565b6b95b07ee3fddf8f14ced8c75bfe831",
       "summary": {
@@ -64,6 +157,37 @@
       "reviewJobId": "e9da9875-6494-4a79-86a7-6b1a71c2da7b",
       "approvedOn": "2026-12-02",
       "approvalArtifact": "ebb4515c3d2b6b8358801e6b4a7c460cd887ed72b1d8e76aa2e41899028d11f0"
+    },
+    {
+      "cardId": "cafe-marly",
+      "sourceRevision": "0dee59be16c45c5982512acd9c954fdc0dce2a5637bb95f17c1a0a1939f6fea5",
+      "summary": {
+        "kind": "Weekly parent-child café, play together",
+        "when": "Wednesday 09:00–11:00",
+        "price": "Free",
+        "priceNote": null,
+        "age": null,
+        "verdict": "No registration needed, but check dates with Marly pour tous before you travel: the calendar could not be opened and school holidays are unconfirmed.",
+        "action": "ask",
+        "good": [
+          "An early childhood professional is present and takes part in the play.",
+          "Open to all parents or anyone concerned with a child's upbringing, not only Marly residents.",
+          "No commitment needed.",
+          "Listed dates are Wednesdays up to 16 December 2026; the card says to check for changes."
+        ],
+        "ask": [
+          "Are the individual dates confirmed, does it run during school holidays, and until what date is the schedule published? The calendar page could not be opened.",
+          "What age range of children is the café meant for? The official page publishes none.",
+          "In which language is the café held, and is a German-speaking staff member present at a chosen session? Not confirmed.",
+          "Is the café held indoors in the Maison de quartier? The official page only names the venue.",
+          "Is there a fixed length for one session? The official page gives only the 09:00–11:00 opening window."
+        ],
+        "until": "2026-12-16"
+      },
+      "editorJobId": "5d4fdbbe-a318-456e-aee7-b5a19084eedb",
+      "reviewJobId": "029e7e57-a01d-44f6-9f4b-236a1369e041",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "3b10a2b43403dd773a57218d17523fe918621715bc75522cba6940943b2dd573"
     },
     {
       "cardId": "christmas-plaffeien",
@@ -155,6 +279,102 @@
       "approvalArtifact": "6ab30a46962dac33e8da9c3b7b40a958d2586796f406a9ebc80a64cff6b42ce1"
     },
     {
+      "cardId": "familienkonzert-kerzers-2026",
+      "sourceRevision": "f34bca27ec9b8dfc4d151824bbd903291beaab044188ecbcc6ae19ae6e1e6414",
+      "summary": {
+        "kind": "Family concert in a church",
+        "when": "Sat 12 Dec 2026, 16:00–17:00",
+        "price": null,
+        "priceNote": "Price not published; entry fee or donation not confirmed",
+        "age": null,
+        "verdict": "Ask before going: the parish page gives no price, age range, language or registration info (last checked 30 Nov).",
+        "action": "ask",
+        "good": [
+          "Meant for families to attend together; no audience age is given.",
+          "Religion classes 1H to 6H and the KUW children take part; this is not an audience age range.",
+          "Indoors in the church, about 60 minutes.",
+          "Parish page still listed it on 30 Nov, with no cancellation notice."
+        ],
+        "ask": [
+          "Is there an entrance fee or a donation collection?",
+          "Which language is used, and is there an age recommendation for the audience?",
+          "Is registration needed?",
+          "Can families step out with a child during the concert?",
+          "What is the street address of the church entrance?"
+        ],
+        "until": "2026-12-12"
+      },
+      "editorJobId": "6319d52a-8290-43a8-9999-1f590f9cb039",
+      "reviewJobId": "07b74c22-353d-4274-a245-684e7d83470a",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "70e58fe4e47508357c3380fcf95c7e6be920f515b7a126cb4c1d9201508695ca"
+    },
+    {
+      "cardId": "family-cafe-murten",
+      "sourceRevision": "3a84258ad5b2c5e530f177cdb67684ddc31a93ecf67f41736206fe22c29f6137",
+      "summary": {
+        "kind": "Family café with songs and stories",
+        "when": "Wednesdays 09:00–11:00, not in school holidays",
+        "price": null,
+        "priceNote": "Price not published; cost to be confirmed",
+        "age": "Babies and toddlers, no age range published",
+        "verdict": "Drop-in, no booking. Ask first where the 2 and 9 December sessions in Murten are held: the published address is from 30 September.",
+        "action": "ask",
+        "good": [
+          "Songs run 10:00–10:45 and stories 10:00–10:30. The café and play room are open 09:00–11:00.",
+          "Indoors, in a café with a play room. Small snacks for children and adults.",
+          "Families come together with their children. Whether adults join in or only watch is not published. Session leader to be confirmed.",
+          "Meetings alternate between Murten and Meyriez. The 16 December meeting is in Meyriez.",
+          "An optional WhatsApp group shares news about upcoming family events."
+        ],
+        "ask": [
+          "Cost, and can children just play and skip the shared part? To be confirmed. Is there a charge for the café or snacks?",
+          "In which language are the sessions held?",
+          "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+          "Where do the November and the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "How long does one session last? The 09:00–11:00 span is the café's opening time."
+        ],
+        "until": "2026-12-09"
+      },
+      "editorJobId": "8c2ee4d3-eb6f-4d79-b284-b0ed0c6bfb0d",
+      "reviewJobId": "32ce5491-8b08-4733-a153-881ec4bfd7bc",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "bcbd0ed832b6472e72b85d2ea62e26a618e4bf8ea0a70de6cbd591d936e4f594"
+    },
+    {
+      "cardId": "krabbel-kerzers",
+      "sourceRevision": "54db839955d67fd38a3b3c47740370a8976f542269c45962ffb50ac53c739133",
+      "summary": {
+        "kind": "Weekly playgroup for babies and toddlers",
+        "when": "Mondays, 09:00 to 11:00",
+        "price": null,
+        "priceNote": "Price not published",
+        "age": "0 to 4 years",
+        "verdict": "Registration is requested with the co-leaders, but the card does not say it is required. Cost is not published, so ask before your first visit.",
+        "action": "ask",
+        "good": [
+          "Parents or grandparents are present during play and snack time; whether they must stay is not published.",
+          "No group during the Kerzers summer and Christmas school holidays. Listed dates run to 1 March 2027.",
+          "Short-notice changes are announced in a WhatsApp chat.",
+          "Once a month a family support team member is there for informal parenting questions.",
+          "The Saturday 5 December 2026 Chlouser Krabbelgruppe at 08:00 is a separate offer."
+        ],
+        "ask": [
+          "What does it cost, and in which language is the group run?",
+          "Which room in the church house does the group use, is it accessible with a pushchair, and which entrance do families use?",
+          "On which dates does the monthly family-support visit take place?",
+          "Is registration required, or only welcome?",
+          "Does an adult stay with the child for the whole session?",
+          "Is the group held indoors for the whole session?"
+        ],
+        "until": "2027-03-01"
+      },
+      "editorJobId": "5234bd88-d6f2-4bfe-acb8-0b9d2643ba0b",
+      "reviewJobId": "15557195-65a9-43e1-ba6e-1cb36c024f1a",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "a0b440d56ba71ab61f9800c6434bb95590b4fa48d9da8bbafea96e8633beb948"
+    },
+    {
       "cardId": "krabbel-plaffeien",
       "sourceRevision": "3a9b010f703fcb87bf9394c4b6cd42c7ad7f73bc670336388e52a2671716331b",
       "summary": {
@@ -186,6 +406,66 @@
       "approvalArtifact": "ffd3bff376da2d311bf6cd2036f5001d7f3727c4b605ff1ca0ecf43807b5cf54"
     },
     {
+      "cardId": "krabbel-ursen",
+      "sourceRevision": "c2b8758e869382f3b7225e6c6cd75586ec7bb5405cf3bf43152d289a0b5d9f89",
+      "summary": {
+        "kind": "Baby and toddler playgroup with a parent",
+        "when": "Thursdays 09:00–11:00, on published dates",
+        "price": "CHF 2 per family per morning",
+        "priceNote": null,
+        "age": "From birth to Kindergarten",
+        "verdict": "Register with the group leader at least 24 hours before. Next published date is 10 Dec 2026.",
+        "action": "book",
+        "good": [
+          "A parent comes along. A small snack is provided.",
+          "Held indoors in the Mehrzwecksaal St. Ursen.",
+          "From age 4, check whether the child attends Kindergarten: admission depends on the start of schooling.",
+          "The 10 June 2027 meeting is at the Schwandholz fire pit in suitable weather; confirm the place first.",
+          "Early leaving is not stated separately."
+        ],
+        "ask": [
+          "Which is the exact entrance to the Mehrzwecksaal, and is there pushchair access?",
+          "Which language is used to communicate?",
+          "What is the weather and meeting place on 10 June 2027?"
+        ],
+        "until": "2027-06-10"
+      },
+      "editorJobId": "355b4649-6bbd-4d82-bb16-7b8f6b372ee2",
+      "reviewJobId": "33d887b3-68ca-42b9-82d1-d11faa5d2219",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "95447a5b93b3edb1873ee2db7dfa51810bfaa7e9f41b91f19ce2dc289f731d1d"
+    },
+    {
+      "cardId": "lire-marly",
+      "sourceRevision": "caee8ceaa1afbd0044ec9c2b1e738ac79249a22f6dc7d8c34d716d5107f98e7d",
+      "summary": {
+        "kind": "Monthly stories and rhymes for toddlers with an adult",
+        "when": "2nd Friday monthly, 09:30–10:30",
+        "price": null,
+        "priceNote": "Price not published; it was free in the past, which does not confirm the current price",
+        "age": "Toddlers, no age range published",
+        "verdict": "Next session is 11 Dec 2026. Ask about price and registration first, as neither is published for 2026/27.",
+        "action": "ask",
+        "good": [
+          "Stories, nursery rhymes and play; a parent, grandparent or childminder comes with the child.",
+          "Open to everyone, with or without library membership.",
+          "Library is on the first floor of the La Jonction shopping centre, Route de Fribourg 15, Marly.",
+          "Remaining dates: 11 Dec 2026, 8 Jan, 12 Mar, 14 May and 11 Jun 2027. No sessions listed in February or April."
+        ],
+        "ask": [
+          "Is registration required for the 2026/27 season, and is there a charge? Neither is published; admission was free in the past, which does not confirm the current price.",
+          "What ages is the session meant for? No age range is published.",
+          "In which language is the session held?",
+          "Does the adult take part in the activity, or may they step away? The listing does not say."
+        ],
+        "until": "2027-06-11"
+      },
+      "editorJobId": "871e6f45-47a6-47b5-8746-4a9d6e59cdb0",
+      "reviewJobId": "f41465fc-9545-46b0-82ab-54a0fba7c6fe",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "5f845de617245529f89da79e37a2ff6e2b66f9b9b536b822e0a00aab8f6c8573"
+    },
+    {
       "cardId": "ludo-trottinette-chatel",
       "sourceRevision": "62e06be78b07d0d73cba99968df061fe46c33e24afdb4041b8e7f5c97518f333",
       "summary": {
@@ -215,65 +495,208 @@
       "approvalArtifact": "0b5da6a20e49fd4fbe77c23444776d0876dfa06a83d79f12119916c2e634f6af"
     },
     {
-      "cardId": "sellenhof-wednesday",
-      "sourceRevision": "261110c6953e7956c7071649f3a3a822db41673560161aa7d48fd7783b23acc8",
+      "cardId": "memo-buchstart",
+      "sourceRevision": "5f8ddab4a66162ef2692bb068a4d94e67531490b501a793e401edc572af6bad5",
       "summary": {
-        "kind": "Open horse afternoon: grooming and led riding",
-        "when": "Wednesday 14:00–17:00",
+        "kind": "Bilingual rhymes and picture-book morning",
+        "when": "Listed Tuesdays, 09:30–11:00",
+        "price": null,
+        "priceNote": null,
+        "age": "0–5 years (national register: 0–3)",
+        "verdict": "Next listed date is 15 December. Registration and price are not published, so ask MEMO first. Check your child's age if unsure.",
+        "action": "ask",
+        "good": [
+          "Rhymes, picture books and play in French and German, with a parent or other trusted adult.",
+          "Families may arrive and leave whenever they like, but a child may not be left alone.",
+          "Changing table and toilets on the first floor; a cushion and a comfortable space for breastfeeding.",
+          "Whether the adult must take an active part is not stated."
+        ],
+        "ask": [
+          "Is registration required for this meeting, and is it free of charge?",
+          "MEMO's event page gives ages 0 to 5, but the national register lists 0 to 3. If in doubt about a child's age, contact MEMO before coming."
+        ],
+        "until": "2027-03-23"
+      },
+      "editorJobId": "05357b9f-bfaf-4344-ba80-108d76b59886",
+      "reviewJobId": "6caf4055-b177-4157-859a-e4c109573e73",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "9c1666a7a532e6836742b0a65505b314cd82cb4131a3a9aee94ee7a4a6704c68"
+    },
+    {
+      "cardId": "minimove-jura",
+      "sourceRevision": "c791d1afe6cc68e14ce0618b52d0888cd72475a2d38eeac5a39c0d774a30dca3",
+      "summary": {
+        "kind": "Sunday sports hall for play, with an adult",
+        "when": "Listed Sundays 09:00–11:30, 06.12.2026–21.03.2027",
+        "price": "Free",
+        "priceNote": "Free entry, no registration; healthy snack offered",
+        "age": "Preschool age, with one adult; no numeric range",
+        "verdict": "Just come with indoor sports shoes, no registration. First listed session: Sunday 06.12.2026, 09:00–11:30.",
+        "action": "go",
+        "good": [
+          "Each child comes with one reference adult. The card does not say whether the adult joins in, only watches, or may leave.",
+          "Only the Sundays in the organiser's dated list are sessions; some have a themed event or a guest organisation.",
+          "Photos and videos are taken for the programme's communication. Ask on arrival about taking part without being filmed.",
+          "Two project leaders are named, but who is present at each session is not guaranteed."
+        ],
+        "ask": [
+          "Which language is used in the sessions? The team's language, the number of participants and the possibility of quieter play are not guaranteed.",
+          "Are there parking, a visitor toilet, a changing table, stroller access or a breastfeeding space at the hall? Not stated by the organiser.",
+          "Is there a maximum group size, and can families watch a first visit or arrive and leave flexibly? Not stated by the organiser.",
+          "The city calendar still lists Sundays in November 2026, while the organiser's calendar starts on 06.12.2026. Will the city calendar be updated to match?"
+        ],
+        "until": "2027-03-21"
+      },
+      "editorJobId": "f4e58469-7301-4211-b53f-b887b9060bdf",
+      "reviewJobId": "af0e9c72-bfe8-4157-a5e5-982474867ec4",
+      "approvedOn": "2026-12-02",
+      "approvalArtifact": "c88a224d20cace6a46b34371f6c6930faa499061fa48cc9665d5b8c60f4d9315"
+    },
+    {
+      "cardId": "minimove-schonberg",
+      "sourceRevision": "9bf38dc2ac2f40eaf7dfe1d9edaa80fb9494415e314d811be4b5fee84221345a",
+      "summary": {
+        "kind": "Open sports hall for preschoolers with an adult",
+        "when": "Sundays 9:00–11:30, 6 Dec 2026 to 21 Mar 2027",
+        "price": "Free",
+        "priceNote": "A free healthy snack is offered in the meeting area",
+        "age": "From birth to end of kindergarten",
+        "verdict": "No registration needed, just come. No sessions are listed between 13 December 2026 and 10 January 2027.",
+        "action": "go",
+        "good": [
+          "Indoors, in the hall of the Schönberg primary school; one adult reference person comes with the child.",
+          "Some dates have a theme: movement 6 Dec, resilience 24 Jan, family accompaniment 7 Feb, relaxation 7 Mar."
+        ],
+        "ask": [
+          "Which language is spoken in the sessions? The German listing does not guarantee a German-speaking leader, and the flyer's language and conditions could not be read.",
+          "Is quiet participation possible, and what are the photography rules?",
+          "Does the adult join in the activities or mainly watch?"
+        ],
+        "until": "2027-03-21"
+      },
+      "editorJobId": "503a8ae1-4769-418c-b481-98ded72a37f5",
+      "reviewJobId": "68672121-420d-4a24-a66b-16f6c9e0f549",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "5ac52357bc081a521c66ebfe231d545f86df3a2fbc5b8c7bdb348dc3957b3733"
+    },
+    {
+      "cardId": "ne-pour-lire-estavayer",
+      "sourceRevision": "73340939bbcf22f1b68f1e34c68a603ab7d4edf243a6c2827f02dff6086dc1e9",
+      "summary": {
+        "kind": "Story and book workshop for toddlers with a parent",
+        "when": "Thu 10 Dec, Fri 8 Jan, Thu 4 Feb, Tue 2 Mar, 09:30–11:00",
+        "price": null,
+        "priceNote": "Fee not published. Free Né pour lire membership for ages 0–1 is not a workshop fee",
+        "age": "0–4 years",
+        "verdict": "Sign up on the library's form and pick one of four dates; the fee and the language are not published.",
+        "action": "book",
+        "good": [
+          "Parents attend with their toddler; the aim is to encourage parents and grandparents to talk, tell stories and read together.",
+          "Each session lasts about 90 minutes.",
+          "The sign-up form asks for the first name and age of the participants.",
+          "Whether the adult may leave during the session is not confirmed."
+        ],
+        "ask": [
+          "Are places still available, and is the workshop free or paid?",
+          "In which language is the session held?",
+          "Is the workshop indoors, and where exactly in the library is it held?",
+          "Which weekdays will future sessions fall on?",
+          "Does the adult join in the activity, only watch, or may they leave during the session?",
+          "Is there a changing table, toilet or breastfeeding space for visitors?"
+        ],
+        "until": "2027-03-02"
+      },
+      "editorJobId": "77ff15b7-50d0-414e-adec-5f483f6c0243",
+      "reviewJobId": "fe96255b-6d7f-4e5b-bfef-409a03d7776e",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "9173287f667d21fec6089af4dbbc3b97151ff22924263f36847c1a69c49cf05f"
+    },
+    {
+      "cardId": "sellenhof-wednesday",
+      "sourceRevision": "efec4620c2e46af600f890b2fdfb71b59bb955fee8dd597d33696353e17ad238",
+      "summary": {
+        "kind": "Children's horse afternoon: grooming, led riding",
+        "when": "Wednesdays 14:00–17:00; last one 9 Dec 2026",
         "price": "CHF 45 per visit",
-        "priceNote": "Snack included; passes: 5 visits CHF 200, 10 visits CHF 380",
+        "priceNote": "Snack included. Optional passes: 5 visits CHF 200, 10 visits CHF 380",
         "age": "Age to be confirmed",
-        "verdict": "Last afternoon is 9 Dec (16 Dec if weather is very bad). Ask about age and whether a parent may stay before going.",
+        "verdict": "Ask the farm first about minimum age and whether a parent may stay. Last afternoon is 9 December (16 December if the weather is very bad).",
         "action": "ask",
         "good": [
           "For children with little horse experience: they help with grooming and ride safe, led horses.",
-          "No registration needed on Wednesdays, but young children must be agreed in advance.",
-          "Winter break from 20 December 2026 to the end of February 2027.",
-          "Seeliweg 21, Plaffeien. Exact entrance and parking are to be agreed when booking."
+          "Wednesdays are open without registration, but admission of young children must be agreed in advance.",
+          "Winter break from 20 December 2026 to the end of February 2027, with no children's afternoon.",
+          "The 9 December afternoon is a Christmas story by the fire for the little ones, in the forest. No start time or meeting point is published.",
+          "Team qualifications are the farm's own claims, not verified. Who leads the Wednesday session is not stated."
         ],
         "ask": [
-          "What is the minimum or maximum age, are young children admitted, and may a parent stay nearby during the afternoon?",
-          "Who leads the Wednesday session, what equipment is needed, and which language is used?",
-          "Does the Wednesday afternoon also pause in the Fribourg autumn holidays? The farm states a pause only for lessons.",
-          "Is there a visitor toilet, a changing table or parking? None of these is stated for this afternoon.",
-          "Where do families meet on 9 December, which the farm describes as held in the forest, and at what time?"
+          "Is there a minimum or maximum age, may young children join, and may a parent stay nearby during the afternoon? Also the specific leader and equipment.",
+          "Does the Wednesday afternoon also pause during the Fribourg autumn holidays? The farm states the holiday pause only for riding lessons.",
+          "Which language is used, and is there a visitor toilet, changing table or parking? None of these is stated for this afternoon.",
+          "Where do families meet for the last afternoon on 9 December, which the farm describes as held in the forest, and at what time?"
         ],
-        "until": "2026-12-16"
+        "until": "2026-12-09"
       },
-      "editorJobId": "e7d6332b-ade0-4340-964d-ed86f6542eff",
-      "reviewJobId": "fc1477bf-62ce-4967-8144-341e06a99bac",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "4c03d6e8ea91aa61ae64cb57b8add3044de477735e3cc368cb27849926674c9d"
+      "editorJobId": "d21dbbe9-b42f-44d1-a0b4-f5a1458cbebf",
+      "reviewJobId": "2a501b8b-468d-4438-8e1b-550922510e1d",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "d8aa785b5006af0336c35bf7ba1c1e8452739d8bdd2b3277b8a6cddfecad5889"
+    },
+    {
+      "cardId": "swim-marly",
+      "sourceRevision": "d591cb50f09a1eb0ac389663384450de7988f7b9b9325e7f97cf3d8ba344129d",
+      "summary": {
+        "kind": "Parent-and-child swim class, indoor pool",
+        "when": "Wednesdays 14:00–14:30",
+        "price": "CHF 250 for 10 sessions",
+        "priceNote": "Pool entry included",
+        "age": "2–4 years",
+        "verdict": "The cycle ends 9 December. Ask about places, the price for joining late and a trial session before you pay.",
+        "action": "ask",
+        "good": [
+          "A parent takes part with the child. The class is in French.",
+          "Registration is confirmed by payment online or at the desk. Bookings are not taken by email.",
+          "Missed group sessions are not made up."
+        ],
+        "ask": [
+          "Availability of places, the price for joining late, a trial session and the specific instructor. The poster does not give a full biography of the instructor."
+        ],
+        "until": "2026-12-09"
+      },
+      "editorJobId": "26df4cd1-5b40-4bb6-b15d-e03e6362ad59",
+      "reviewJobId": "dca2239c-7f9e-4cb7-8fac-d067b9c2406d",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "8a7d50f134a8c3321edeb9c274a4addff51ad05dd075ea403170ede7fb6e0bc0"
     },
     {
       "cardId": "swim-tentlingen",
-      "sourceRevision": "7ac904e8204abb0e17aa5512bc3ee84b4da5cc96a34cce363d6332cc1dfab33c",
+      "sourceRevision": "2588da65682640ef5efa2203a18ff40b4e5f6470a234b7621aff27ec494db57b",
       "summary": {
-        "kind": "Parent-and-child swimming course",
-        "when": "Fridays 17:30–18:00, 28.08–18.12.2026",
-        "price": "CHF 375 for 15 sessions",
-        "priceNote": "About CHF 25 per session; late joining is paid proportionally",
+        "kind": "Parent-and-toddler swimming course",
+        "when": "Fridays 17:30–18:00, until 18 Dec 2026",
+        "price": "CHF 375 for 15 sessions of 30 minutes",
+        "priceNote": "Works out at about CHF 25 per session; not a single-visit ticket",
         "age": "18–36 months, to be confirmed",
-        "verdict": "Book the course, but first confirm the age range and free places: 2 were shown on 27 September, a snapshot only.",
-        "action": "book",
+        "verdict": "The school's booking page for this group showed only an error on 3 Dec. Confirm age, dates, price and places before booking.",
+        "action": "ask",
         "good": [
-          "A parent or other adult is in the water with the child; a second adult joins by arrangement.",
-          "Groups of up to 6 children, permanent instructor with possible substitutes.",
-          "No sessions on 16 and 23 October. Instructors speak German and French; Hochdeutsch is not guaranteed.",
-          "Booking commits you to payment; missed sessions are not compensated.",
-          "School says its instructors hold SLRG certificates; this group's instructor is not named."
+          "A parent or another adult is in the water with the child; a second parent joins only by arrangement.",
+          "The school's overview lists 3–36 months; 18–36 months for this Friday group was not found on a readable school page.",
+          "The leaflet describes groups of up to 6 children and a permanent instructor, with possible substitutes. The instructor is not named.",
+          "Instructors speak German and French; groups are not split by language. Standard German is not guaranteed.",
+          "Booking commits you to payment; late joining is paid proportionally; missed sessions are not compensated. No sessions on 16 and 23 October."
         ],
         "ask": [
-          "Trial session, final invoice for the rest of the cycle, conditions for an adult to join, and what the instructor does if a child refuses an exercise.",
-          "Which age range, dates, times, price and free places apply to the Friday 17:30 group? The booking page could not be read on 30 November 2026.",
-          "Is the Heim Linde pool indoors? The pool list does not say, and the leaflet could not be read."
+          "Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.",
+          "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group showed only an error on 3 December 2026.",
+          "Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read."
         ],
         "until": "2026-12-18"
       },
-      "editorJobId": "3cd8bc8d-4ce4-4c67-b97c-cf7acb70436f",
-      "reviewJobId": "30a968f8-9e70-4c89-b55b-b33c6efc961e",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "2668e7b3bece1a5acc3c420b01241970489a5115db8a1d5eaadc0b19b919a3e4"
+      "editorJobId": "a7433313-fffe-4b15-ba96-8638553b0c43",
+      "reviewJobId": "f871ffa6-d7e7-4590-a233-c355cb615726",
+      "approvedOn": "2026-12-03",
+      "approvalArtifact": "49f917a2d0385ee100ead98dff4cfbc38a36ff49a3db978e01c44e264da41c21"
     },
     {
       "cardId": "verrerie-tire-ailes",
