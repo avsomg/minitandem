@@ -137,7 +137,10 @@ test('pilot totals count self-reported attendance only and disclose no personal 
 test('public pages use one data source, escape content and contain no personal storage',()=>{
   const a={...allowed.get('mpe'),name:'Test <script>alert(1)</script>',personalNote:'SECRET',practical:{...allowed.get('mpe').practical}};
   const html=placePage(a,catalog.CATALOG_REGIONS,'2026-09-27');
-  assert.doesNotMatch(html,/<script|SECRET|localStorage/);assert.match(html,/&lt;script&gt;/);
+  // The JSON-LD data block is the one script element, and the card's name inside it is escaped as well (\u003c, not <).
+  const data=html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/);
+  assert.ok(data);assert.equal(JSON.parse(data[1])['@graph'][1].name,a.name);
+  assert.doesNotMatch(html.replace(data[0],''),/<script|SECRET|localStorage/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(data[1],/SECRET/);
   assert.ok(html.includes(`${SITE_ORIGIN}/places/mpe/`));
   assert.match(html,/<html lang="en">/);
   assert.match(html,/schema.org\/Article/);assert.match(html,/Practical facts/);

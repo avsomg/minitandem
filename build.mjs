@@ -110,7 +110,7 @@ const translations=Object.fromEntries(i18n.window.MinitandemCatalogueI18n.LANGS.
 }));
 fs.mkdirSync(path.join(output,'assets'),{recursive:true});
 for (const file of ASSETS) fs.copyFileSync(path.join(root,'assets',file),path.join(output,'assets',file));
-const publicPages=generatePublicPages(records,context.window.CATALOG_REGIONS,output,new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'}));
+const publicPages=generatePublicPages(records,context.window.CATALOG_REGIONS,output,new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'}),{revision,summaries:summarizedContext.window.MINITANDEM_SUMMARIES});
 generateCaseStudy(root,output);
 generateLegalPages(root,output);
 generateNotFoundPage(output);

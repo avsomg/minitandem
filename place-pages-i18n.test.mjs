@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test, {after} from 'node:test';
 import {loadCatalog} from './editorial/quality.mjs';
-import {generatePublicPages, placePage} from './public-pages.mjs';
+import {generatePublicPages, placePage, PLACE_TYPES, zurichOffset, zurichDateTime, postalAddress, addressOf, ageRange, scriptJSON, catalogueData} from './public-pages.mjs';
 import {PAGE_LANGS, PAGE_TEXT, languageLayer, placeURL, directoryURL, sentences} from './place-languages.mjs';
 import {LEGAL_LABELS, LANGUAGE_NAMES, legalURL} from './legal-pages.mjs';
 import {GUIDE_URLS} from './daycare-guides.mjs';
@@ -151,9 +151,15 @@ test('footer links to the notices are in the page language, and the button into 
   }
 });
 
+// The one script element a page may hold: the JSON-LD data block of a place page, in the head. Browsers do not run it, so the policy
+// (script-src 'self') does not concern it; anything else that starts with <script still fails below.
+const DATA_BLOCK = /<script type="application\/ld\+json">[^<]*<\/script>/g;
 test('the pages stay script-free and inside the Content-Security-Policy: one local stylesheet, no inline style, no handler', () => {
-  for (const {url, html} of allPages()) {
-    assert.doesNotMatch(html, /<script|<style|\sstyle=|\son[a-z]+=|<iframe|<object|<embed|<form|@import/i, url);
+  for (const {url, id, html} of allPages()) {
+    const blocks = html.match(DATA_BLOCK) || [];
+    assert.equal(blocks.length, id ? 1 : 0, url + ': one JSON-LD block on a place page, none on the directory');
+    if (id) assert.ok(html.indexOf(blocks[0]) < html.indexOf('</head>'), url + ': the block is in the head');
+    assert.doesNotMatch(html.replace(DATA_BLOCK, ''), /<script|<style|\sstyle=|\son[a-z]+=|<iframe|<object|<embed|<form|@import/i, url);
     assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['/styles.css'], url);
     assert.doesNotMatch(html, /\s(?:src|srcset)=/i, url);
   }
@@ -244,4 +250,193 @@ test('a call link drops the trunk zero that "+41 (0)26" and "(+41) 026" keep in 
   assert.match(own, /^tel:\+41[1-9]\d{8}$/);
   const page = placePage(riggli, regions, DATE);
   assert.ok(page.includes(`href="${own}"`) && !page.includes('tel:+410'), 'place page call link');
+});
+
+// schema.org JSON-LD on the place pages, /catalogue.json and /llms.txt (public-pages.mjs). Every property is there only when the card states it.
+const ldOf = html => JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
+const itemsOf = html => ldOf(html)['@graph'].slice(1);
+const base = records.find(a => a.id === 'sellenhof-wednesday');
+// A card made from a real one with the fields under test replaced. Contacts and texts use placeholder values (the public scan allows no others here).
+const card = (fields = {}) => ({...structuredClone(base), id: 'ld-test', events: [], intro: 'An intro.', contacts: [{name: 'Organiser', phone: '026 000 00 00', email: 'info@example.org'}], ...fields});
+const single = (fields, lang = 'en', date = DATE) => itemsOf(placePage(card(fields), regions, date, lang));
+const session = (date, start, end) => ({date, ...(start && {start}), ...(end && {end})});
+
+test('JSON-LD: one block in the head of every place page, with the page language, the check date and the canonical address', () => {
+  for (const {lang, url, id, html} of allPages().filter(page => page.id)) {
+    const graph = ldOf(html)['@graph'], [page, ...items] = graph;
+    assert.equal(ldOf(html)['@context'], 'https://schema.org');
+    assert.equal(page['@type'], 'WebPage', url);
+    assert.equal(page.inLanguage, lang, url);
+    assert.equal(page.url, SITE_ORIGIN + url, url);
+    assert.ok(items.length >= 1 && items.length <= 10, url);
+    assert.deepEqual(page.about.map(ref => ref['@id']), items.map(item => item['@id']), url);
+    for (const item of items) assert.equal(item.url, SITE_ORIGIN + url, url);
+    const a = records.find(r => r.id === id);
+    if (/^20\d{2}-\d{2}-\d{2}$/.test(a.checked)) assert.equal(page.lastReviewed, a.checked, url);
+  }
+});
+
+test('JSON-LD: a card with sessions from today is its next ten Events; past sessions do not count; any other card is one place', () => {
+  const many = Array.from({length: 14}, (_, i) => session(`2026-11-${String(i + 1).padStart(2, '0')}`, '09:00', '10:00'));
+  const events = single({events: [session('2026-10-01', '09:00'), ...many.reverse()]});
+  assert.equal(events.length, 10);
+  assert.ok(events.every(e => e['@type'] === 'Event'));
+  assert.deepEqual(events.map(e => e.startDate.slice(0, 10)), many.reverse().slice(0, 10).map(e => e.date), 'in order, from the next one');
+  for (const e of events) {
+    assert.equal(e.eventAttendanceMode, 'https://schema.org/OfflineEventAttendanceMode');
+    assert.equal(e.eventStatus, 'https://schema.org/EventScheduled');
+    assert.equal(e.location['@type'], 'Place');
+    assert.ok(e.name && e.startDate && e.location.address, 'Google\'s required Event properties');
+  }
+  assert.equal('eventStatus' in single({status: 'check', events: [session('2026-11-20', '09:00')]})[0], false, 'a card that needs confirmation does not call its session scheduled');
+  const past = single({events: [session('2026-10-01', '09:00')]});
+  assert.equal(past.length, 1);
+  assert.equal(past[0]['@type'], 'Place');
+  assert.equal(single({category: 'dining'})[0]['@type'], 'FoodEstablishment');
+  for (const category of ['books', 'water', 'play', 'nature', 'horses']) assert.equal(single({category})[0]['@type'], 'Place', category);
+  assert.deepEqual(PLACE_TYPES, {dining: 'FoodEstablishment'});
+});
+
+test('JSON-LD: start and end in Swiss time with the offset of that day; a session without a time has its date only, and no end', () => {
+  const [winter, summer, dateOnly] = single({events: [session('2026-12-10', '14:00', '16:30'), session('2027-06-10', '09:15', '10:00'), session('2027-07-01', '', '12:00')]});
+  assert.equal(winter.startDate, '2026-12-10T14:00:00+01:00');
+  assert.equal(winter.endDate, '2026-12-10T16:30:00+01:00');
+  assert.equal(summer.startDate, '2027-06-10T09:15:00+02:00');
+  assert.equal(dateOnly.startDate, '2027-07-01');
+  assert.equal('endDate' in dateOnly, false);
+  assert.equal('endDate' in single({events: [session('2026-12-10', '14:00')]})[0], false, 'no end on the card, none here');
+  // The days the clocks change: 29 March 2026 (02:00 becomes 03:00) and 25 October 2026 (03:00 becomes 02:00).
+  assert.equal(zurichOffset('2026-03-29', '01:30'), '+01:00');
+  assert.equal(zurichOffset('2026-03-29', '03:30'), '+02:00');
+  assert.equal(zurichOffset('2026-10-25', '01:00'), '+02:00');
+  assert.equal(zurichOffset('2026-10-25', '04:00'), '+01:00');
+  assert.equal(zurichDateTime('2026-10-25', undefined), '2026-10-25');
+});
+
+test('JSON-LD: free only when priceKind says so; an offer only for a numeric amount, never for a donation', () => {
+  const dated = {events: [session('2026-12-10', '14:00')]};
+  assert.equal(single({...dated, priceKind: 'free', amount: 0})[0].isAccessibleForFree, true);
+  assert.equal(single({priceKind: 'free', amount: null})[0].isAccessibleForFree, true, 'a place too');
+  for (const priceKind of ['visit', 'unknown', 'donation']) assert.equal('isAccessibleForFree' in single({...dated, priceKind})[0], false, priceKind);
+  const offer = single({...dated, priceKind: 'visit', amount: 2, price: 'CHF 2 / family / morning'})[0].offers;
+  assert.deepEqual({...offer, url: undefined}, {'@type': 'Offer', price: 2, priceCurrency: 'CHF', description: 'CHF 2 / family / morning', url: undefined});
+  for (const priceKind of ['course', 'year']) assert.equal('offers' in single({...dated, priceKind, amount: 250, price: 'CHF 250 / 10 sessions'})[0], false, priceKind + ': not the price of one session');
+  assert.equal('offers' in single({...dated, priceKind: 'unknown', amount: null, price: 'Price to be confirmed'})[0], false);
+  assert.equal('offers' in single({...dated, priceKind: 'donation', amount: 0})[0], false);
+  assert.equal('offers' in single({priceKind: 'visit', amount: 45})[0], false, 'a Place has no offers in schema.org');
+});
+
+test('JSON-LD: an age range only from numeric bounds, and only a real one', () => {
+  const dated = {events: [session('2026-12-10', '14:00')]};
+  assert.equal(single({...dated, min: 2, max: 4})[0].typicalAgeRange, '2-4');
+  assert.equal(single({...dated, min: 2.5, max: null})[0].typicalAgeRange, '2.5-');
+  for (const [min, max] of [[null, null], [0, null], [null, 3]]) assert.equal('typicalAgeRange' in single({...dated, min, max})[0], false, `${min}–${max}`);
+  assert.equal(ageRange({min: 0, max: 3}), '0-3');
+});
+
+test('JSON-LD: a point only where data-geo.js has the exact address of the card', () => {
+  const geo = {lat: 46.7, lon: 7.3, precision: 'address', label: 'x', source: 'https://example.org', checked: '2026-09-27'};
+  assert.deepEqual(single({geo, addressPrecision: 'exact'})[0].geo, {'@type': 'GeoCoordinates', latitude: 46.7, longitude: 7.3});
+  assert.equal('geo' in single({geo, addressPrecision: 'area'})[0], false, 'a descriptive area');
+  assert.equal('geo' in single({geo: {...geo, precision: 'town'}})[0], false, 'not an address point');
+  assert.equal('geo' in single({geo: undefined})[0], false, 'no point');
+  const [atCard, elsewhere] = single({geo, addressPrecision: 'exact', events: [session('2026-12-10', '14:00'), {...session('2026-12-11', '14:00'), address: 'Schulweg 2, 1700 Fribourg'}]});
+  assert.ok(atCard.location.geo);
+  assert.equal('geo' in elsewhere.location, false, 'a session at another address');
+  assert.deepEqual(elsewhere.location.address, {'@type': 'PostalAddress', streetAddress: 'Schulweg 2', postalCode: '1700', addressLocality: 'Fribourg'});
+});
+
+test('JSON-LD: a structured address only for "street, NNNN town"; otherwise the text; a placeholder states the town only', () => {
+  assert.deepEqual(postalAddress('Seeliweg 21, 1716 Plaffeien'), {'@type': 'PostalAddress', streetAddress: 'Seeliweg 21', postalCode: '1716', addressLocality: 'Plaffeien'});
+  assert.deepEqual(postalAddress('Route des Arsenaux 23A, 1700 Fribourg')?.streetAddress, 'Route des Arsenaux 23A');
+  for (const text of ['Sellenhof, Seeliweg 21, 1716 Plaffeien', 'Rue de l’Hôpital 2, Fribourg', 'Rte principale 69, 1786 Sugiez (Nant)', 'Av. du Midi 3-7, 1700 Fribourg',
+    'Route du Port, 1568 Delley-Portalban', 'Salle polyvalente, 1786 Nant', '1678 Siviriez', 'Dorfplatz Plaffeien'])
+    assert.equal(postalAddress(text), null, text);
+  assert.equal(single({address: 'Sellenhof, Seeliweg 21, 1716 Plaffeien'})[0].address, 'Sellenhof, Seeliweg 21, 1716 Plaffeien');
+  assert.equal(single({address: 'Seeliweg 21, 1716 Plaffeien'})[0].address.postalCode, '1716');
+  for (const address of ['Address to be confirmed', 'Visit address not published'])
+    assert.deepEqual(single({address, town: 'Plaffeien'})[0].address, {'@type': 'PostalAddress', addressLocality: 'Plaffeien'}, address);
+  assert.deepEqual(addressOf('Adresse à confirmer', 'Address to be confirmed', 'Marly'), {'@type': 'PostalAddress', addressLocality: 'Marly'}, 'recognised by the English card');
+});
+
+test('JSON-LD: organiser, description and session language only when the card has them; no phone number or e-mail address', () => {
+  const dated = {events: [session('2026-12-10', '14:00')]};
+  const [e] = single({...dated, languages: ['DE']});
+  assert.deepEqual(e.organizer, {'@type': 'Organization', name: 'Organiser'});
+  assert.equal(e.description, 'An intro.');
+  assert.equal(e.inLanguage, 'de');
+  assert.deepEqual(single({...dated, languages: ['DE/FR']})[0].inLanguage, ['de', 'fr']);
+  for (const languages of [[], ['none']]) assert.equal('inLanguage' in single({...dated, languages})[0], false, String(languages));
+  const bare = single({...dated, contacts: [{phone: '026 000 00 00'}], intro: undefined})[0];
+  assert.equal('organizer' in bare, false);
+  assert.equal('description' in bare, false);
+  assert.equal('organizer' in single({...dated, contacts: []})[0], false);
+  const text = JSON.stringify(ldOf(placePage(card(dated), regions, DATE)));
+  assert.doesNotMatch(text, /026 000 00 00|info@example\.org/);
+});
+
+test('JSON-LD: the texts are those of the page, translated where the page shows the translation', () => {
+  let checked = 0;
+  for (const {lang, url, id, html} of allPages().filter(page => page.id && page.lang !== 'en')) {
+    const intro = html.match(/<p class="public-intro" itemprop="description"(?: lang="en")?>([^<]*)<\/p>/);
+    const name = html.match(/<h1 itemprop="headline"(?: lang="en")?>([^<]*)<\/h1>/)[1];
+    const [item] = itemsOf(html), unesc = value => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    if (item['@type'] !== 'Event') assert.equal(item.name, unesc(name), url);
+    if (intro) { assert.equal(item.description, unesc(intro[1]), url); checked++; }
+    else assert.equal('description' in item, false, url);
+  }
+  assert.ok(checked > 200);
+  const fr = languageLayer('fr').cards(records), translated = published.find(a => a.intro && !fr.fallback(a) && fr.shown(a).intro !== a.intro);
+  assert.equal(itemsOf(read(output, placeURL(translated.id, 'fr')))[0].description, fr.shown(translated).intro);
+});
+
+test('JSON-LD: the block cannot end the script element or open a comment, whatever a card says', () => {
+  const hostile = 'Café </script><script>alert(1)</script> <!-- & "quoted" ' + String.fromCharCode(0x2028);
+  const html = placePage(card({name: hostile, intro: hostile}), regions, DATE);
+  const block = html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/);
+  assert.ok(block, 'the block ends at its own closing tag');
+  assert.doesNotMatch(block[1], /[<>&]|\u2028/);
+  assert.equal(ldOf(html)['@graph'][1].name, hostile, 'and reads back as the card has it');
+  assert.equal(scriptJSON('</script>'), '"\\u003c/script\\u003e"');
+});
+
+test('catalogue.json: every published card in English with its public fields, and no phone number or e-mail address', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(output, 'catalogue.json'), 'utf8'));
+  assert.deepEqual(data.cards.map(c => c.id).sort(), published.map(a => a.id).sort(), 'published cards only');
+  assert.equal(data.about.cards, published.length);
+  assert.equal(data.about.generated, DATE);
+  assert.equal(data.about.site, SITE_ORIGIN + '/');
+  assert.match(data.about.note, /checked/);
+  const text = JSON.stringify(data);
+  assert.doesNotMatch(text, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, 'no e-mail address');
+  assert.doesNotMatch(text, /(?:\+41|\b0)[ ]?[0-9]{2}[ ]?[0-9]{3}[ ]?[0-9]{2}[ ]?[0-9]{2}\b/, 'no phone number');
+  for (const c of data.cards) {
+    const a = records.find(r => r.id === c.id);
+    assert.equal(c.url, SITE_ORIGIN + placeURL(c.id, 'en'));
+    assert.deepEqual(Object.keys(c.pages).sort(), [...PAGE_LANGS].sort());
+    assert.equal(c.checked, a.checked);
+    assert.equal(c.name, a.name, 'English');
+    assert.equal('contacts' in c, false);
+    assert.ok(c.sessions.every(e => e.date >= DATE), c.id + ': upcoming sessions only');
+  }
+  // A card whose texts hold contact data: the contact block is not copied, and a text with a number or an address is left out.
+  const [one] = catalogueData([card({price: 'CHF 5; call 026 000 00 00', schedule: 'Wed 14:00–17:00', status: 'active'}), card({id: 'gone', status: 'closed'}), card({id: 'out', status: 'excluded'})], regions, {date: DATE, revision: 'r'}).cards;
+  assert.equal(one.organiser, 'Organiser');
+  assert.equal('price' in one, false);
+  assert.equal(one.schedule, 'Wed 14:00–17:00');
+  assert.doesNotMatch(JSON.stringify(one), /026 000|example\.org/);
+  // The short fields go with the card until their date, as in the app.
+  const summary = {kind: 'Open afternoon', when: 'Wed', price: null, priceNote: null, age: null, verdict: 'Go.', action: 'go', good: ['Point'], ask: [], until: '2026-10-25'};
+  assert.equal(catalogueData([card()], regions, {date: DATE, summaries: {'ld-test': summary}}).cards[0].summary.kind, 'Open afternoon');
+  assert.equal('summary' in catalogueData([card()], regions, {date: '2026-10-26', summaries: {'ld-test': summary}}).cards[0], false);
+});
+
+test('llms.txt: what the site is, its three languages, the address of a place page, the pointer to catalogue.json and how freshness is given', () => {
+  const text = fs.readFileSync(path.join(output, 'llms.txt'), 'utf8');
+  assert.match(text, /^# Minitandem\n\n> /);
+  assert.ok(text.includes(`${SITE_ORIGIN}/catalogue.json`));
+  for (const lang of PAGE_LANGS) assert.ok(text.includes(SITE_ORIGIN + placeURL('<id>', lang)), lang);
+  assert.match(text, /German, French, English/);
+  assert.match(text, /"checked"/);
+  assert.ok(text.includes(`${published.length} cards`));
 });

@@ -113,7 +113,7 @@ test('the pages and files named in the review have the security headers, the cac
   for(const [url,file,type] of [['/','index.html','text/html; charset=utf-8'],['/projekt/','projekt/index.html','text/html; charset=utf-8'],['/impressum/','impressum/index.html','text/html; charset=utf-8'],
     ['/datenschutz/','datenschutz/index.html','text/html; charset=utf-8'],['/places/','places/index.html','text/html; charset=utf-8'],['/sitemap.xml','sitemap.xml','application/xml'],
     ['/robots.txt','robots.txt','text/plain; charset=utf-8'],['/sw.js','sw.js','text/javascript; charset=utf-8'],['/manifest.webmanifest','manifest.webmanifest','application/manifest+json'],
-    ['/build-info.json','build-info.json','application/json'],['/assets/favicon.svg','assets/favicon.svg','image/svg+xml'],['/assets/icon-512.png','assets/icon-512.png','image/png']]){
+    ['/build-info.json','build-info.json','application/json'],['/catalogue.json','catalogue.json','application/json'],['/llms.txt','llms.txt','text/plain; charset=utf-8'],['/assets/favicon.svg','assets/favicon.svg','image/svg+xml'],['/assets/icon-512.png','assets/icon-512.png','image/png']]){
     const expected={'content-security-policy':csp,'cache-control':'public, max-age=0, must-revalidate','content-type':type,...EDGE_BEFORE};
     const now=caddyHeaders(file),response=await fetch(base+url),before=tidy({...headersOf(response),...EDGE_BEFORE});
     for(const [name,value] of Object.entries(expected)){

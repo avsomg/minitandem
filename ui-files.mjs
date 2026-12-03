@@ -20,3 +20,6 @@ export const GENERATED=['research.md'];
 // Written by build.mjs into the output: {revision,catalogueUpdated,records} of the catalogue as built. It holds no time of day, so a build is reproducible.
 // server.mjs reads it for /healthz; .vercelignore lets it through. Not in GENERATED, because that list is copied from the source folder.
 export const BUILD_INFO='build-info.json';
+// Written by public-pages.mjs into the output, for search engines and assistants: the published cards in English without contacts, and a
+// plain description of the site and its data. Not in GENERATED (they exist only in the output) and not in sw.js (no visitor needs them offline).
+export const MACHINE_READABLE=['catalogue.json','llms.txt'];

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import vm from 'node:vm';
 import {SITE_ORIGIN} from './site.mjs';
-import {SCRIPTS,LAZY_SCRIPTS,LAZY_ASSETS} from './ui-files.mjs';
+import {SCRIPTS,LAZY_SCRIPTS,LAZY_ASSETS,MACHINE_READABLE} from './ui-files.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const origin=SITE_ORIGIN;
@@ -40,6 +40,16 @@ test('the shell is exactly the page, its styles, manifest, every script and the 
   let work;handlers.install({waitUntil:promise=>{work=promise;}});await work;
   const expected=new Set(['/','/index.html','/styles.css','/manifest.webmanifest','/boot.js',...SCRIPTS.map(f=>'/'+f),'/assets/favicon.svg','/assets/icon-512.png','/assets/apple-touch-icon.png',...LAZY_ASSETS.map(f=>'/assets/'+f)]);
   assert.deepEqual([...stored.keys()].sort(),[...expected].sort());
+});
+
+test('the files for machines (catalogue.json, llms.txt) are neither precached nor answered by the worker',async()=>{
+  const {handlers,stored}=worker();
+  let work;handlers.install({waitUntil:promise=>{work=promise;}});await work;
+  for(const file of MACHINE_READABLE){
+    assert.equal(stored.has('/'+file),false,file+' is not precached');
+    let answered=false;handlers.fetch({request:{method:'GET',url:origin+'/'+file},respondWith:()=>{answered=true;},waitUntil:()=>{}});
+    assert.equal(answered,false,file+' goes to the network untouched');
+  }
 });
 
 test('the cache has the new name and every cache of an earlier version is removed on activation',async()=>{
