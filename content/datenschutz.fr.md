@@ -22,6 +22,8 @@ La page ne demande votre position que si vous le souhaitez, par le service de lo
 
 Lorsque vous ouvrez la carte, votre navigateur charge les tuiles de la carte directement depuis le géoportail fédéral (wmts.geo.admin.ch). L’Office fédéral de topographie swisstopo voit alors votre adresse IP et les tuiles demandées. Votre position n’est pas transmise, mais les tuiles montrent quelle partie de la carte vous regardez.
 
+La ligne météo de la page d’accueil vient de notre serveur. Il récupère au plus une fois par heure une prévision à 7 jours pour sept localités fixes auprès d’Open-Meteo (open-meteo.com) ; votre navigateur ne contacte pas Open-Meteo, et aucune information vous concernant n’est transmise.
+
 Google Maps ne s’ouvre qu’après un clic sur le lien, en dehors de ce site. Le lien contient la destination et, si vous avez saisi un point de départ, ce point de départ. La déclaration de confidentialité de Google s’y applique. De même, les liens vers les organisateurs et les sources n’ouvrent les sites correspondants qu’après un clic.
 
 ## Signaler une erreur

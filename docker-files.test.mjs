@@ -73,6 +73,9 @@ test('the Dockerfile builds from tracked files with the public flag, runs unpriv
   assert.ok(file.lastIndexOf('AS app')>file.indexOf('AS edge')&&file.indexOf('AS edge')>file.indexOf('AS build'),'stages: build, edge, app');
   assert.match(file,/ARG NODE_VERSION=24\.\d+\.\d+/);
   assert.doesNotMatch(file,/new-admin/);
+  // The page of the image shows the weather, which the service of the same image answers (features.mjs weatherEnabled); set in the build stage.
+  const buildStage=file.slice(file.indexOf('AS build'),file.indexOf('AS edge'));
+  assert.match(buildStage,/^ARG MINITANDEM_WEATHER=1$/m);assert.match(buildStage,/^ENV MINITANDEM_WEATHER=\$\{MINITANDEM_WEATHER\}$/m);
   assert.doesNotMatch(file,/(?:^|\s)COPY[^\n]*(?:workflow-state|archive-ru|receipts|release-identity)/);
 });
 
@@ -222,14 +225,16 @@ test('the site builds from the files the Docker build context lets in',t=>{
   }
   // The image installs the pipeline's dependencies in its own stage; here the checkout's copy stands in for them.
   if(fs.existsSync(path.join(root,'editorial/node_modules')))fs.symlinkSync(path.join(root,'editorial/node_modules'),path.join(context,'editorial/node_modules'));
-  const build=spawnSync(process.execPath,['build.mjs','--public'],{cwd:context,encoding:'utf8',env:{...process.env,MINITANDEM_FAMILY_SYNC:'0'}});
+  const build=spawnSync(process.execPath,['build.mjs','--public'],{cwd:context,encoding:'utf8',env:{...process.env,MINITANDEM_FAMILY_SYNC:'0',MINITANDEM_WEATHER:'0'}});
   assert.equal(build.status,0,build.stderr.slice(-800));
   for(const file of ['index.html','projekt/index.html','projekt/en/index.html','places/index.html','impressum/index.html','impressum/fr/index.html','impressum/en/index.html','datenschutz/index.html','datenschutz/fr/index.html','datenschutz/en/index.html','daycare/getting-a-place/index.html','daycare/getting-a-place/de/index.html','daycare/settling-in/fr/index.html','sitemap.xml','build-info.json'])
     assert.ok(fs.existsSync(path.join(context,'.publish',file)),file);
   assert.match(fs.readFileSync(path.join(context,'.publish/features.js'),'utf8'),/familySync":false/);
-  const enabled=spawnSync(process.execPath,['build.mjs','--public'],{cwd:context,encoding:'utf8',env:{...process.env,MINITANDEM_FAMILY_SYNC:'1'}});
+  assert.match(fs.readFileSync(path.join(context,'.publish/features.js'),'utf8'),/"weather":false/);
+  const enabled=spawnSync(process.execPath,['build.mjs','--public'],{cwd:context,encoding:'utf8',env:{...process.env,MINITANDEM_FAMILY_SYNC:'1',MINITANDEM_WEATHER:'1'}});
   assert.equal(enabled.status,0,enabled.stderr.slice(-800));
   assert.match(fs.readFileSync(path.join(context,'.publish/features.js'),'utf8'),/familySync":true/);
+  assert.match(fs.readFileSync(path.join(context,'.publish/features.js'),'utf8'),/"weather":true/);
 });
 
 const HAS_CURL=spawnSync('curl',['--version'],{stdio:'ignore'}).status===0;

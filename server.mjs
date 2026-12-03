@@ -11,6 +11,7 @@ import {operationsReport} from './editorial/operations-report.mjs';
 import {SITE_ORIGIN} from './site.mjs';
 import {BUILD_INFO} from './ui-files.mjs';
 import {FEED_PATH, feedQuery, calendarFeeds, zurichToday} from './calendar-feed.mjs';
+import {WEATHER_PATH, weatherCache} from './weather.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const stateDir=process.env.MINITANDEM_STATE_DIR||path.join(root,'server-state');
@@ -184,8 +185,10 @@ function preflight(req,res,pathname){
 // where Node allows five minutes and one. Caddy keeps an idle connection to this service for up to two minutes (its default), so Node keeps one a little longer
 // than that: the proxy then never sends a request down a connection that Node has just closed. The check runs every second, not every thirty.
 // today: the date in Zurich the calendar feed counts from; given by tests.
-export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAliveTimeout=125_000,writesPerMinute=30,today=()=>zurichToday()}={}){
+// weather: the options of the weather cache (weather.mjs weatherCache: fetch, now, log, timeoutMs); tests give a fetch that never leaves the process.
+export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAliveTimeout=125_000,writesPerMinute=30,today=()=>zurichToday(),weather={}}={}){
   const writes=writeLimiter(writesPerMinute);
+  const forecast=weatherCache(weather);
   const tooMany=(res,wait)=>json(res,429,{error:'Too many writes, try again later',code:'rate.limit'},{'Retry-After':String(wait)});
   const handle=guard(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -216,6 +219,15 @@ export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAl
       try{query=feedQuery(params);}catch(error){return json(res,400,{error:error.message});}
       const text=calendarFeed({...query,today:today()});
       res.writeHead(200,{'Content-Type':'text/calendar; charset=utf-8','Cache-Control':'public, max-age=3600','Content-Length':Buffer.byteLength(text)});
+      return res.end(req.method==='HEAD'?undefined:text);
+    }
+    // The forecast for the district towns (weather.mjs), from the copy in memory. Like the calendar it needs no state and no key. The query is
+    // ignored and nothing of the request reaches Open-Meteo: the upstream call is the same for everyone and starts at most once an hour.
+    if(pathname===WEATHER_PATH){
+      if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:'Method not allowed'},{Allow:'GET, HEAD'});
+      const text=await forecast.current();
+      if(!text)return json(res,503,{error:'Weather is not available',code:'weather.unavailable'});
+      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=1800','Content-Length':Buffer.byteLength(text)});
       return res.end(req.method==='HEAD'?undefined:text);
     }
     if(!familySyncEnabled() && (pathname==='/api/v1/family'||pathname.startsWith('/api/v1/family/')||pathname==='/api/v1/corrections'))

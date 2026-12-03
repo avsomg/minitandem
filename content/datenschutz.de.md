@@ -22,6 +22,8 @@ Die Seite fragt den Standort nur ab, wenn Sie es verlangen, und zwar über den O
 
 Wenn Sie die Karte öffnen, lädt Ihr Browser die Kartenkacheln direkt vom Geoportal des Bundes (wmts.geo.admin.ch). Dabei sieht das Bundesamt für Landestopografie swisstopo Ihre IP-Adresse und welche Kacheln angefragt werden. Ihr Standort wird nicht übertragen, aber die Kacheln zeigen, welchen Kartenausschnitt Sie ansehen.
 
+Die Wetterzeile auf der Startseite kommt von unserem Server. Er holt höchstens einmal pro Stunde eine 7-Tage-Vorhersage für sieben feste Orte bei Open-Meteo (open-meteo.com); Ihr Browser nimmt keinen Kontakt zu Open-Meteo auf, und es werden keine Angaben über Sie weitergegeben.
+
 Google Maps öffnet sich erst nach einem Klick auf den Link, und zwar ausserhalb dieser Website. Der Link enthält das Ziel und, falls Sie einen Startpunkt eingetragen haben, auch diesen. Dort gilt die Datenschutzerklärung von Google. Auch Links zu Anbietern und Quellen öffnen deren Websites erst nach einem Klick.
 
 ## Fehler melden

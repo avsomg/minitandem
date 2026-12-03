@@ -16,6 +16,9 @@ ENV MINITANDEM_FAMILY_SYNC=${MINITANDEM_FAMILY_SYNC}
 # The page of the image offers the calendar subscription, because the service of the same image answers /api/v1/calendar.ics (features.mjs).
 ARG MINITANDEM_CALENDAR_FEED=1
 ENV MINITANDEM_CALENDAR_FEED=${MINITANDEM_CALENDAR_FEED}
+# The page of the image shows the weather, because the service of the same image answers /api/v1/weather (features.mjs, weather.mjs).
+ARG MINITANDEM_WEATHER=1
+ENV MINITANDEM_WEATHER=${MINITANDEM_WEATHER}
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/editorial/node_modules editorial/node_modules

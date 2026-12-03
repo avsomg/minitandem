@@ -22,6 +22,8 @@ The page asks for your location only when you request it, through your browserâ€
 
 When you open the map, your browser loads the map tiles directly from the federal geoportal (wmts.geo.admin.ch). The Federal Office of Topography swisstopo then sees your IP address and which tiles are requested. Your location is not sent, but the tiles show which part of the map you are viewing.
 
+The weather line on the start page comes from our server. The server fetches a 7-day forecast for seven fixed towns from Open-Meteo (open-meteo.com) at most once an hour; your browser does not contact Open-Meteo, and nothing about you is passed on.
+
 Google Maps opens only after you click the link, outside this site. The link contains the destination and, if you entered a starting point, that starting point. Googleâ€™s privacy policy applies there. Links to organisers and sources also open their websites only after a click.
 
 ## Report an error

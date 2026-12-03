@@ -724,6 +724,20 @@ Die Schaltfläche erscheint nur in einem Build, dessen Dienst die Route beantwor
 
 Prüfen nach einem Deployment: `curl -sI 'https://minitandem.ch/api/v1/calendar.ics?ids=krabbel-ursen&lang=de'` antwortet mit 200 und `text/calendar; charset=utf-8`; ohne `ids` kommt ein leerer Kalender, mit mehr als 60 Kennungen 400.
 
+## Wetter (`/api/v1/weather`)
+
+Die Seite zeigt das Wetter der nächsten sieben Tage für einen Hauptort pro Bezirk: Fribourg (Saane), Tafers (Sense), Murten (See), Bulle (Greyerz), Romont (Glane), Estavayer-le-Lac (Broye) und Châtel-St-Denis (Vivisbach). Sie fragt dafür nur unseren Dienst (`connect-src 'self'`). Der Dienst holt die Vorhersage bei Open-Meteo (`https://api.open-meteo.com/v1/forecast`, Tageswerte Wettercode, Höchst- und Tiefsttemperatur, Niederschlagssumme und -wahrscheinlichkeit, `timezone=Europe/Zurich`, 7 Tage), alle sieben Orte in einer einzigen Anfrage, und hält die Antwort nur im Speicher (`weather.mjs`).
+
+Wie oft: Nur wenn eine Anfrage kommt und die Kopie älter als 60 Minuten ist, startet ein Abruf; gleichzeitige Anfragen teilen ihn und bekommen derweil die alte Kopie. Ohne Besucher fragt der Dienst nie. Nach einem Fehler (Zeitüberschreitung nach 5 Sekunden, HTTP-Fehler, eine Antwort, die die Prüfung nicht besteht) wartet er 5 Minuten. Eine Kopie wird bis 6 Stunden nach ihrem Abruf ausgeliefert, danach antwortet die Route mit 503 (`Cache-Control: no-store`), und die Seite zeigt kein Wetter. Fest im Code steht eine Obergrenze von 48 Abrufen pro UTC-Tag (`MAX_UPSTREAM_PER_DAY`); stündlich braucht es 24. Die kostenlose Stufe von Open-Meteo erlaubt nicht-kommerzielle Nutzung unter 10'000 Abrufen pro Tag (Bedingungen gelesen am 3. Dezember 2026, https://open-meteo.com/en/terms). Nach einem Neustart ist der Speicher leer; der erste Besucher wartet dann höchstens 5 Sekunden auf den Abruf. Ein Fehler steht als eine kurze Zeile im Log des Dienstes (`Weather refresh failed timeout`, `… HTTP 429`, `… malformed answer: …`), nie mit dem Inhalt der Antwort.
+
+Von den Besuchern geht nichts hinaus: Die Adresse an Open-Meteo ist fest (die sieben Koordinaten aus `data-towns.js`), ohne Query, Header oder IP-Adresse der Anfrage. Der `User-Agent` lautet `minitandem.ch weather cache`. Über die Besucher wird nichts gespeichert oder protokolliert. Der Container braucht dafür ausgehendes HTTPS; auf dem Server ist nur Port 25 nach aussen gesperrt.
+
+Lizenz: Die Wetterdaten stehen unter CC BY 4.0; die Seite nennt Open-Meteo als Quelle neben dem Wetter (die Antwort trägt dafür `"source":"Open-Meteo"`).
+
+Die Anzeige erscheint nur in einem Build, dessen Dienst die Route beantwortet: `features.mjs` (`weatherEnabled`) schreibt `weather` in `features.js`, und nur `MINITANDEM_WEATHER=1` schaltet es ein. Das Dockerfile setzt den Wert im Build-Schritt auf 1. Ausschalten: das Image mit `--build-arg MINITANDEM_WEATHER=0` bauen (oder das Build-Argument in `compose.yaml` setzen) und den Container neu erstellen; die Seite fragt dann nicht mehr nach dem Wetter, und ohne Anfragen ruft der Dienst Open-Meteo nie auf. Ein Build für einen statischen Host und die Builds der Browser-Prüfungen lassen das Wetter weg. Die Route selbst antwortet unabhängig davon.
+
+Prüfen nach einem Deployment: `curl -s https://minitandem.ch/api/v1/weather | head -c 300` zeigt `"source":"Open-Meteo"` und sieben Orte; `curl -sI https://minitandem.ch/api/v1/weather` antwortet mit 200, `application/json; charset=utf-8` und `Cache-Control: public, max-age=1800`.
+
 ## Familienabgleich ausschalten (auf dem Server seit 17. Oktober 2026)
 
 Der Standard ist aus. Nur `MINITANDEM_FAMILY_SYNC=1` schaltet den Abgleich ein; jede andere oder fehlende Angabe lässt ihn aus. `features.mjs` wertet die Variable für Build, Server und Entrypoint aus. Compose reicht dieselbe Variable aus `.env` an den Image-Build und an den laufenden Dienst weiter. Nach einer Änderung das Image neu bauen und den Container neu erstellen; nur ein Neustart baut die Oberfläche nicht neu.
