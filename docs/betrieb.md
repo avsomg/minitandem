@@ -714,6 +714,16 @@ Auf dem Server, am 15. und 16. Oktober 2026:
 
 **Nicht geprüft:** ein Rollback *nach* dem Umschalten auf dem echten Server (geübt ist bisher nur der Abbruch davor), ein Neustart des ganzen Servers (die Container haben `restart: unless-stopped`, Docker startet beim Booten) und das Erneuern eines Zertifikats. Die jetzigen Zertifikate gelten bis zum 12. Januar 2027; Caddy erneuert sie vorher selbst, voraussichtlich ab Mitte Dezember 2026.
 
+## Kalender-Abo (`/api/v1/calendar.ics`)
+
+In der Ansicht «Gemerkt» bietet die Seite ein Kalender-Abo an, sobald ein gemerktes Angebot einen kommenden Termin mit Datum hat; auf einer Angebotsseite mit kommenden Terminen gibt es dasselbe für dieses eine Angebot. Der Dialog enthält einen `webcal://`-Link, einen Link für Google Kalender und «Link kopieren». Die Kalender-App holt die Adresse `https://minitandem.ch/api/v1/calendar.ics?ids=…&lang=…` selbst ab und fragt alle paar Stunden neu (`REFRESH-INTERVAL` und `X-PUBLISHED-TTL` sechs Stunden, `Cache-Control` eine Stunde).
+
+Der Dienst speichert dabei nichts: keine Cookies, kein Schlüssel, kein Zustand. Die Route antwortet auch bei ausgeschaltetem Familienabgleich und mit `MINITANDEM_API_ONLY=1`; Caddy reicht sie wie alle `/api/*`-Pfade unverändert weiter. Die Liste der Karten steht in der Adresse und geht nur an unseren Server (bei Google Kalender holt Google die Adresse ab). Das Zugriffsprotokoll speichert keine URI (siehe «Neue Zugriffsprotokolle»), die Kartenliste landet also in keinem Protokoll. Die Datenschutzerklärung nennt das Abo in den drei Sprachen.
+
+Die Schaltfläche erscheint nur in einem Build, dessen Dienst die Route beantwortet: `features.mjs` (`calendarFeedEnabled`) schreibt `calendarFeed` in `features.js`, und nur `MINITANDEM_CALENDAR_FEED=1` schaltet es ein. Das Dockerfile setzt den Wert im Build-Schritt auf 1. Ein Build für einen statischen Host und die Builds der Browser-Prüfungen lassen das Abo weg. Die Route selbst antwortet unabhängig davon.
+
+Prüfen nach einem Deployment: `curl -sI 'https://minitandem.ch/api/v1/calendar.ics?ids=krabbel-ursen&lang=de'` antwortet mit 200 und `text/calendar; charset=utf-8`; ohne `ids` kommt ein leerer Kalender, mit mehr als 60 Kennungen 400.
+
 ## Familienabgleich ausschalten (auf dem Server seit 17. Oktober 2026)
 
 Der Standard ist aus. Nur `MINITANDEM_FAMILY_SYNC=1` schaltet den Abgleich ein; jede andere oder fehlende Angabe lässt ihn aus. `features.mjs` wertet die Variable für Build, Server und Entrypoint aus. Compose reicht dieselbe Variable aus `.env` an den Image-Build und an den laufenden Dienst weiter. Nach einer Änderung das Image neu bauen und den Container neu erstellen; nur ein Neustart baut die Oberfläche nicht neu.

@@ -707,6 +707,12 @@
     'offline-addresses': () => { const list = store.personal.favorites.map(id => C.byId.get(id)).filter(Boolean); if (list.length) { download(EX.addressesFile(list)); toast(t('toast.addressesExported')); } },
     'share-list': () => utility(V.shareList(), () => utility(V.shareList())),
     'share-send': () => sendShare(true), 'share-copy': () => sendShare(false),
+    // The calendar subscription (views.js calendarDialog): the Saved view's list, or the one card that is open.
+    'calendar-subscribe': () => { feedFor = {ids: V.calendarIds(), saved: true}; utility(V.calendarDialog(feedFor.ids)); },
+    'calendar-card': () => { const a = C.byId.get(state.openId); if (!a) return; feedFor = {ids: [a.id], saved: false}; utility(V.calendarDialog(feedFor.ids, false)); },
+    // The link itself goes on to the calendar; the list it named is remembered, so the Saved view can say when it has changed since.
+    'calendar-opened': () => subscribed(),
+    'calendar-copy': () => { const url = $('[data-action="calendar-copy"]')?.dataset.feed; if (!url) return; subscribed(); copy(url); },
     'save-shared': () => { const p = store.personal; for (const id of state.sharedIds) if (!p.favorites.includes(id)) { p.favorites.push(id); p.tracked[id] = P.snapshot(C.byId.get(id), C.today()); } const saved = store.persist(); render(); toast(t(saved ? 'shared.saved' : 'shared.savedMemory')); },
     'plan-exchange': () => utility(V.planExchange()),
     'plan-import': () => els.planImportFile.click(),
@@ -724,6 +730,13 @@
       host.lastElementChild.querySelector('input').focus(); updateFamilyPrice();
     }
   };
+  let feedFor = null;
+  function subscribed() {
+    if (!feedFor?.saved) return;
+    store.saveCalendar(feedFor.ids);
+    // The list now matches the subscription: the note goes; the buttons stay, so the focus can return to the one that opened the dialog.
+    els.viewTools.querySelector('.feed-changed')?.remove();
+  }
   const syncError = error => error.status === 401 ? t('sync.badKey') : t('sync.offline');
   async function sendShare(native) {
     const ids = $$('[name="share-place"]:checked').map(el => el.value);

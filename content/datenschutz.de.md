@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-Stand: 16. Oktober 2026
+Stand: 3. Dezember 2026
 
 ## Verantwortlich
 
@@ -13,6 +13,8 @@ E-Mail: hello@minitandem.ch
 Gemerkte Angebote, Notizen, Status, Besuchspläne, Kita-Anmeldungen, das Alter des Kindes und der gespeicherte Startpunkt bleiben in Ihrem Browser. Auch Filter, der gewählte Ort für Entfernungen, die für die Kita-Anmeldungen gewählte Gemeinde und die Sprache werden dort gespeichert. Eine Sicherungsdatei, die Sie exportieren, wird auf Ihr Gerät heruntergeladen. Diese Daten werden nicht an unseren Server gesendet. Sie können Ihre Aufzeichnungen in der Oberfläche ändern oder die gespeicherten Websitedaten im Browser löschen. Heruntergeladene Dateien löschen Sie auf Ihrem Gerät.
 
 Der Abgleich zwischen Geräten ist ausgeschaltet. Der Server nimmt keine Familiendaten an.
+
+Wenn Sie Angebote im Kalender abonnieren, enthält der Link deren Kennungen und die Sprache; Ihre Kalender-App (bei Google Kalender Google) ruft ihn alle paar Stunden von unserem Server ab, und der Server speichert ihn nicht.
 
 ## Standort und Karte
 

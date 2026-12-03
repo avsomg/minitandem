@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   const KEYS = {family: 'minitandem-family-v1', sync: 'minitandem-sync-v1', corrections: 'minitandem-pending-corrections-v1', filters: 'minitandem-family-v1-filters',
-    near: 'minitandem-near-town-v1', childcare: 'minitandem-childcare-v1'};
+    near: 'minitandem-near-town-v1', childcare: 'minitandem-childcare-v1', calendar: 'minitandem-calendar-v1'};
   const cleanOrigin = value => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80) : '';
   const emptyPersonal = () => ({version: 1, favorites: [], notes: {}, statuses: {}, visits: {}, tracked: {}, age: null, origin: ''});
   const emptyChildcare = () => ({version: 1, commune: '', applications: {}});
@@ -116,6 +116,10 @@
     // synced). A position from the browser's location service is never stored.
     store.loadNear = () => { try { const name = storage.getItem(KEYS.near); return typeof name === 'string' ? cleanOrigin(name) : ''; } catch { return ''; } };
     store.saveNear = name => { try { if (name) storage.setItem(KEYS.near, cleanOrigin(name)); else storage.removeItem(KEYS.near); } catch {} };
+    // The card ids of the last calendar subscription link the visitor opened or copied (views.js calendarDialog), so the Saved view can say
+    // when the saved list has changed since. Only public card ids, kept in this browser apart from the family records (not in a backup, never synced).
+    store.loadCalendar = () => { try { const ids = JSON.parse(storage.getItem(KEYS.calendar) || 'null'); return Array.isArray(ids) && ids.length <= 60 && ids.every(id => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id)) ? ids : null; } catch { return null; } };
+    store.saveCalendar = ids => { try { storage.setItem(KEYS.calendar, JSON.stringify(ids)); } catch {} };
     store.hasFamilyData = value => Boolean(value.favorites.length || Object.keys(value.notes).length || Object.keys(value.statuses).length || Object.keys(value.visits).length);
     return store;
   }

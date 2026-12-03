@@ -73,6 +73,24 @@
     const link = (url, label, cls = '') => /^https:\/\//i.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
     // '+41 (0)26 …' and '(+41) 026 …' keep the trunk zero in print; the dialled number drops it.
     const phoneHref = phone => 'tel:' + phone.replace(/[^+\d]/g, '').replace(/^0(?=\d{9}$)/, '+41').replace(/^\+410(?=\d{9}$)/, '+41');
+    /* The calendar subscription: the service writes the dated sessions of the cards named in the address (calendar-feed.mjs). Offered only
+       in a build whose service answers it (features.mjs calendarFeed); a static copy of the site has no API. */
+    const feedOn = () => window.MINITANDEM_FEATURES?.calendarFeed === true;
+    const MAX_FEED_IDS = 60;
+    const datedAhead = a => Boolean(a) && !C.isArchive(a) && C.upcoming(a).length > 0;
+    // The saved cards a subscription link names: all open ones, so that dates published later arrive by themselves; cards with dates
+    // ahead go first when there are more than the feed takes. Sorted, so that the same list always gives the same address.
+    function calendarIds() {
+      const cards = personal().favorites.map(id => C.byId.get(id)).filter(a => a && !C.isArchive(a));
+      return [...cards.filter(datedAhead), ...cards.filter(a => !datedAhead(a))].slice(0, MAX_FEED_IDS).map(a => a.id).sort();
+    }
+    function feedLinks(ids) {
+      const https = (ctx.origin || '') + '/api/v1/calendar.ics?ids=' + ids.join(',') + '&lang=' + (ctx.lang ? ctx.lang() : 'en');
+      const webcal = https.replace(/^https?:/, 'webcal:');
+      return {https, webcal, google: 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal)};
+    }
+    // Whether the saved list differs from the one of the last subscription link the visitor opened or copied (store.js loadCalendar).
+    const calendarChanged = () => { const last = store.loadCalendar?.(); return Boolean(last) && last.slice().sort().join(',') !== calendarIds().join(','); };
     const statusClass = {active: 'good', check: 'check', future: 'later', closed: 'gone', excluded: 'gone'};
     const hashFor = (id, view = state().view) => {
       const p = new URLSearchParams({view});
@@ -318,6 +336,7 @@
       return `<p class="admission ${P.admission(a)}">${esc(t('admission.' + P.admission(a)))}${P.admission(a) === 'course' ? '. ' + esc(t('admission.courseJoin')) : ''}</p>` +
         (head.length ? `<ul class="dlist">${head.map(line).join('')}</ul>` : '') +
         (rest.length ? `<details class="more"><summary>${esc(t('dates.showAll', {n: coming.length}))}</summary><ul class="dlist">${rest.map(line).join('')}</ul></details>` : '') +
+        (coming.length && feedOn() && !C.isArchive(a) ? `<p class="dfeed"><button type="button" class="linkbtn" data-action="calendar-card">${ICON.calPlus(18)}${esc(t('feed.card'))}</button></p>` : '') +
         (gone.length ? (head.length ? `<details class="more"><summary>${esc(t('dates.past', {n: gone.length}))}</summary><ul class="dlist">${gone.map(line).join('')}</ul></details>` : `<ul class="dlist">${gone.map(line).join('')}</ul>`) : '');
     }
     function cost(a) {
@@ -474,8 +493,13 @@
       return {changes: changes.count, html: outing() + `<section class="dsec saved-visits"><h3>${esc(t('saved.visits'))} · ${entries.length}</h3><div class="rowbtns"><button type="button" class="ghost" data-action="plan-exchange" ${entries.some(([, v]) => v.date) ? '' : 'disabled'}>${ICON.calPlus(18)}${esc(t('saved.sharePlan'))}</button><button type="button" class="ghost" data-action="plan-import">${ICON.upload(18)}${esc(t('saved.loadPlan'))}</button>${entries.length ? `<button type="button" class="ghost" data-action="pilot-summary">${esc(t('saved.summary'))}</button>` : ''}</div>${entries.length ? visitRows(entries) : `<p class="hint">${esc(t('saved.noVisits'))}</p>`}</section>` + changes.html};
     }
     function viewTools(view, hasFavorites, itemsCount) {
-      if (view === 'saved') return `<div class="rowbtns"><button type="button" class="ghost" data-action="share-list" ${hasFavorites ? '' : 'disabled'}>${ICON.share(18)}${esc(t('saved.shareList'))}</button><button type="button" class="ghost" data-action="offline-addresses" ${hasFavorites ? '' : 'disabled'}>${ICON.download(18)}${esc(t('saved.addresses'))}</button></div>` +
+      if (view === 'saved') {
+        const calendar = feedOn() && personal().favorites.some(id => datedAhead(C.byId.get(id)));
+        return `<div class="rowbtns"><button type="button" class="ghost" data-action="share-list" ${hasFavorites ? '' : 'disabled'}>${ICON.share(18)}${esc(t('saved.shareList'))}</button><button type="button" class="ghost" data-action="offline-addresses" ${hasFavorites ? '' : 'disabled'}>${ICON.download(18)}${esc(t('saved.addresses'))}</button>` +
+        (calendar ? `<button type="button" class="ghost" data-action="calendar-subscribe">${ICON.calPlus(18)}${esc(t('feed.button'))}</button>` : '') + '</div>' +
+        (calendar && calendarChanged() ? `<p class="hint feed-changed">${esc(t('feed.changed'))}</p>` : '') +
         `<label class="glabel" for="plan-status">${esc(t('saved.filterStatus'))}</label><span class="select"><select class="field" id="plan-status"><option value="">${esc(t('saved.allStatuses'))}</option>${C.PERSONAL.map(v => `<option value="${v || 'none'}" ${state().f.planStatus === (v || 'none') ? 'selected' : ''}>${esc(keyed('personalStatus', v))}</option>`).join('')}</select></span><p class="hint">${esc(t('saved.privateNote'))}</p>`;
+      }
       if (view === 'shared') return `<button type="button" class="go" data-action="save-shared" ${itemsCount ? '' : 'disabled'}>${ICON.bookmark(18)}${esc(t('shared.save'))}</button><p class="hint">${esc(t('shared.note'))}</p>`;
       return '';
     }
@@ -522,6 +546,14 @@
       const items = personal().favorites.map(id => C.byId.get(id)).filter(Boolean).map(shown);
       return {title: t('share.title'), body: `${p('share.text')}<div class="checks">${items.map((a, i) => `<label class="tickrow"><input type="checkbox" name="share-place" value="${esc(a.id)}" ${i < 50 ? 'checked' : ''}><span>${esc(a.name)}</span></label>`).join('')}</div><div class="rowbtns"><button type="button" class="go" data-action="share-send">${ICON.share(18)}${esc(t('share.send'))}</button><button type="button" class="ghost" data-action="share-copy">${ICON.copy(18)}${esc(t('share.copy'))}</button></div>`};
     }
+    // The dialog of a subscription: ids are the cards of the feed; saved says it is the Saved view's list (then "subscribe again" applies).
+    function calendarDialog(ids, saved = true) {
+      const {https, webcal, google} = feedLinks(ids);
+      return {title: t('feed.title'), body: `${p('feed.text')}<div class="rowbtns feed-links"><a class="go" href="${esc(webcal)}" data-action="calendar-opened">${ICON.calPlus(18)}${esc(t('feed.open'))}</a>` +
+        `<a class="ghost" href="${esc(google)}" target="_blank" rel="noopener noreferrer" data-action="calendar-opened">${esc(t('feed.google'))}${ICON.out(14)}</a>` +
+        `<button type="button" class="ghost" data-action="calendar-copy" data-feed="${esc(https)}">${ICON.copy(18)}${esc(t('share.copy'))}</button></div>` +
+        `<p class="hint">${esc(t('feed.notBooking'))}${saved ? ' ' + esc(t('feed.again')) : ''}</p>`};
+    }
     function planExchange() {
       const entries = Object.entries(personal().visits).filter(([, v]) => P.validDate(v.date)).sort(([, a], [, b]) => (a.date + a.time).localeCompare(b.date + b.time));
       return {title: t('exchange.title'), body: `<p class="notice">${esc(t('exchange.notice'))}</p>${entries.length ? `<div class="checks">${entries.map(([id, v]) => `<label class="tickrow"><input type="checkbox" name="plan-visit" value="${esc(id)}" ${v.date >= C.today() && v.booking !== 'cancelled' ? 'checked' : ''}><span>${esc(visitLabel(v))}<br>${esc(shown(C.byId.get(v.activity)).name)}<br><small>${esc(t('booking.' + v.booking))}</small></span></label>`).join('')}</div><div class="rowbtns"><button type="button" class="go" data-action="plan-download">${ICON.download(18)}${esc(t('exchange.file'))}</button><button type="button" class="ghost" data-action="plan-calendar">${ICON.calPlus(18)}${esc(t('exchange.calendar'))}</button></div>` : p('exchange.none')}<p class="hint">${esc(t('exchange.copyNote'))}</p>`};
@@ -564,7 +596,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

@@ -23,16 +23,17 @@
   function create(ctx) {
     const {t, P, byId, regions, today, format} = ctx;
     const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const calendar = (product, body) => ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Minitandem//${product}//${ctx.lang().toUpperCase()}`, 'CALSCALE:GREGORIAN', ...ZURICH, ...body, 'END:VCALENDAR'].map(foldLine).join('\r\n') + '\r\n';
+    // head: properties of the calendar itself, after CALSCALE (the subscription feed names itself and how often it is to be fetched).
+    const calendar = (product, body, head = []) => ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Minitandem//${product}//${ctx.lang().toUpperCase()}`, 'CALSCALE:GREGORIAN', ...head, ...ZURICH, ...body, 'END:VCALENDAR'].map(foldLine).join('\r\n') + '\r\n';
 
     // The card as it reads today (planning.js current): a closure or a "next meeting" that is over does not travel into a file.
     const current = a => P.current(a, today());
     // The check date inside a sentence, written as the interface writes dates ('28 Sept 2026'); a card without a valid date keeps what it has.
     const checkedLabel = a => P.validDate(a.checked) ? format.dateLabel(a.checked) : a.checked;
 
-    function eventFile(id, index) {
-      const a = current(byId.get(id)), e = a?.events[index];
-      if (!e) return null;
+    // One dated session of a card as it reads today (a: current(card)). The UID is made of the card, the date and the start time only, so the
+    // entry of a session downloaded on its own and the same session in the subscription feed are one event in the calendar, not two.
+    function eventLines(a, e) {
       const date = e.date.replace(/-/g, '');
       const lines = ['BEGIN:VEVENT', `UID:${a.id}-${date}-${e.start || 'date'}@${UID_DOMAIN}`, `DTSTAMP:${stamp()}`];
       if (e.start) { lines.push(`DTSTART;TZID=Europe/Zurich:${date}T${e.start.replace(':', '')}00`); if (e.end) lines.push(`DTEND;TZID=Europe/Zurich:${date}T${e.end.replace(':', '')}00`); }
@@ -42,7 +43,27 @@
       lines.push(`SUMMARY:${icsEscape((course ? t('ics.coursePrefix') + ' · ' : '') + (e.title ? e.title + ' · ' : '') + a.name + (e.start ? '' : ' ' + t('ics.timeTbc')))}`,
         `LOCATION:${icsEscape(eventAddress(a, e) || t('ics.addressTbc', {town: a.town}))}`,
         `DESCRIPTION:${icsEscape([e.title || a.name, participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url)].join('\n'))}`, 'END:VEVENT');
-      return {name: `${a.id}-${e.date}.ics`, text: calendar('Family Activities', lines), type: 'text/calendar;charset=utf-8'};
+      return lines;
+    }
+    function eventFile(id, index) {
+      const a = current(byId.get(id)), e = a?.events[index];
+      if (!e) return null;
+      return {name: `${a.id}-${e.date}.ics`, text: calendar('Family Activities', eventLines(a, e)), type: 'text/calendar;charset=utf-8'};
+    }
+    // The calendar a visitor subscribes to (server.mjs, /api/v1/calendar.ics): every dated session from the day `from` onwards of the cards
+    // named, each written as eventFile writes it. Unknown ids and closed or excluded cards give nothing; a schedule given only as text
+    // ("Tuesdays 9:30") is not turned into repeating events. The calendar application fetches it again after REFRESH-INTERVAL.
+    function feedFile(ids, from) {
+      const lines = [];
+      for (const id of ids) {
+        const card = byId.get(id);
+        if (!card || ['closed', 'excluded'].includes(card.status)) continue;
+        const a = current(card);
+        for (const e of a.events.slice().sort((x, y) => (x.date + (x.start || '')).localeCompare(y.date + (y.start || ''))))
+          if (P.validDate(e.date) && e.date >= from) lines.push(...eventLines(a, e));
+      }
+      const head = ['X-WR-CALNAME:Minitandem', 'X-WR-TIMEZONE:Europe/Zurich', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H'];
+      return {name: 'minitandem.ics', text: calendar('Calendar Feed', lines, head), type: 'text/calendar;charset=utf-8'};
     }
     function planFile(plan) {
       const lines = [];
@@ -79,7 +100,7 @@
           ...a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' · ')), t('addresses.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url), ''])].join('\n');
       return {name: `minitandem-addresses-${today()}.txt`, text, type: 'text/plain;charset=utf-8'};
     }
-    return {eventFile, planFile, planJson, backupFile, pilotFile, correctionFile, csvFile, addressesFile};
+    return {eventFile, feedFile, planFile, planJson, backupFile, pilotFile, correctionFile, csvFile, addressesFile};
   }
   window.MinitandemExports = {create, icsEscape, foldLine, eventAddress, hasVaryingEventAddress, phoneLink, UID_DOMAIN};
 })();

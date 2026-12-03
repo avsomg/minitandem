@@ -1,6 +1,6 @@
 # Protection des données
 
-État au 16 octobre 2026
+État au 3 décembre 2026
 
 ## Responsable
 
@@ -13,6 +13,8 @@ E-mail : hello@minitandem.ch
 Les activités enregistrées, notes, statuts, plans de visite, inscriptions en crèche, l’âge de l’enfant et le point de départ enregistré restent dans votre navigateur. Les filtres, la localité choisie pour les distances, la commune choisie pour les inscriptions en crèche et la langue y sont aussi enregistrés. Un fichier de sauvegarde que vous exportez est téléchargé sur votre appareil. Ces données ne sont pas envoyées à notre serveur. Vous pouvez modifier vos données dans l’interface ou effacer les données du site dans votre navigateur. Vous pouvez effacer les fichiers téléchargés sur votre appareil.
 
 La synchronisation entre appareils est désactivée. Le serveur n’accepte aucune donnée familiale.
+
+Si vous vous abonnez à des activités dans un calendrier, le lien contient leurs identifiants et la langue ; votre application de calendrier (pour Google Agenda, Google) le récupère sur notre serveur toutes les quelques heures, et le serveur ne l’enregistre pas.
 
 ## Position et carte
 

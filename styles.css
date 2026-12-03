@@ -453,6 +453,11 @@ textarea.field { display: block; }
 .wday { scroll-margin-top: 12px; }
 .d-report { margin: 10px 0 0; }
 .d-report .linkbtn { display: inline-flex; align-items: center; gap: 6px; padding-left: 0; }
+.dfeed { margin: 6px 0 0; }
+.dfeed .linkbtn { display: inline-flex; align-items: center; gap: 6px; padding-left: 0; text-align: left; }
+.feed-changed { margin-top: 6px; }
+.feed-links { margin: 12px 0; }
+.feed-links a.ghost { color: var(--t); text-decoration: none; }
 
 /* Distance from: a point chosen in the filter panel */
 #g-near .near-geo { justify-self: start; }

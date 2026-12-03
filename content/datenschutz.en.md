@@ -1,6 +1,6 @@
 # Privacy notice
 
-As of 16 October 2026
+As of 3 December 2026
 
 ## Responsible person
 
@@ -13,6 +13,8 @@ E-mail: hello@minitandem.ch
 Saved activities, notes, statuses, visit plans, daycare applications, the child’s age and the saved starting point stay in your browser. Filters, the town selected for distances, the commune chosen for the daycare applications and the language are stored there too. A backup file that you export is downloaded to your device. These records are not sent to our server. You can change your records in the interface or delete the site’s stored data in your browser. You can delete downloaded files on your device.
 
 Syncing between devices is switched off. The server accepts no family data.
+
+If you subscribe to activities in a calendar, the link contains their IDs and the language; your calendar application (with Google Calendar, Google) fetches it from our server every few hours, and the server does not store it.
 
 ## Location and map
 

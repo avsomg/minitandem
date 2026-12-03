@@ -10,6 +10,7 @@ import {JobQueue} from './editorial/jobs.mjs';
 import {operationsReport} from './editorial/operations-report.mjs';
 import {SITE_ORIGIN} from './site.mjs';
 import {BUILD_INFO} from './ui-files.mjs';
+import {FEED_PATH, feedQuery, calendarFeeds, zurichToday} from './calendar-feed.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const stateDir=process.env.MINITANDEM_STATE_DIR||path.join(root,'server-state');
@@ -28,6 +29,8 @@ const apiOnly=process.env.MINITANDEM_API_ONLY==='1';
 const catalog=loadCatalog();
 const allowed=new Map(catalog.ACTIVITIES.map(a=>[a.id,a]));
 const published=catalog.ACTIVITIES.filter(record=>!['closed','excluded'].includes(record.status)).length;
+// The calendar feed reads the same catalogue; it needs no state and no key, so it answers whether family sync is on or off.
+const calendarFeed=calendarFeeds(catalog.ACTIVITIES);
 const statuses=new Set(['','discuss','contact','waiting','booked','visited','skip']);
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const randomToken=()=>crypto.randomBytes(32).toString('base64url');
@@ -180,7 +183,8 @@ function preflight(req,res,pathname){
 // The limits can be given for tests; the defaults are what runs. A whole request (head and body) must have arrived after 30 s and its head after 10 s,
 // where Node allows five minutes and one. Caddy keeps an idle connection to this service for up to two minutes (its default), so Node keeps one a little longer
 // than that: the proxy then never sends a request down a connection that Node has just closed. The check runs every second, not every thirty.
-export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAliveTimeout=125_000,writesPerMinute=30}={}){
+// today: the date in Zurich the calendar feed counts from; given by tests.
+export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAliveTimeout=125_000,writesPerMinute=30,today=()=>zurichToday()}={}){
   const writes=writeLimiter(writesPerMinute);
   const tooMany=(res,wait)=>json(res,429,{error:'Too many writes, try again later',code:'rate.limit'},{'Retry-After':String(wait)});
   const handle=guard(async(req,res)=>{
@@ -193,8 +197,8 @@ export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAl
     // A body announced as larger than any route reads is refused before anything else, whatever the route.
     if(Number(req.headers['content-length'])>MAX_BODY)return fail(res,tooLarge());
     // A target that is not a URL ('//[') is the caller's mistake: 400, and the process goes on.
-    let pathname;
-    try{pathname=new URL(req.url,'http://localhost').pathname;}catch{return json(res,400,{error:'Malformed request target'});}
+    let pathname,params;
+    try{({pathname,searchParams:params}=new URL(req.url,'http://localhost'));}catch{return json(res,400,{error:'Malformed request target'});}
     if(req.method==='OPTIONS')return preflight(req,res,pathname);
     // For container health checks and uptime monitors: answers from memory, reads no state and needs no key.
     // It also says which build is live (revision of the catalogue files, date of the latest review, deployed commit); nothing in it is secret.
@@ -204,6 +208,16 @@ export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAl
     }
     if(apiOnly&&pathname!=='/healthz'&&!pathname.startsWith('/api/'))return json(res,404,{error:'Not found'});
     if(!pathname.startsWith('/api/'))return ['GET','HEAD'].includes(req.method)?staticFile(req,res,pathname):json(res,405,{error:'Method not allowed'});
+    // The calendar a visitor subscribes to (calendar-feed.mjs): the saved card ids are in the address, nothing is stored or read from the state.
+    // Before the family-sync gate, because it works without it. Calendar applications fetch it every few hours; an hour of caching is enough.
+    if(pathname===FEED_PATH){
+      if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:'Method not allowed'},{Allow:'GET, HEAD'});
+      let query;
+      try{query=feedQuery(params);}catch(error){return json(res,400,{error:error.message});}
+      const text=calendarFeed({...query,today:today()});
+      res.writeHead(200,{'Content-Type':'text/calendar; charset=utf-8','Cache-Control':'public, max-age=3600','Content-Length':Buffer.byteLength(text)});
+      return res.end(req.method==='HEAD'?undefined:text);
+    }
     if(!familySyncEnabled() && (pathname==='/api/v1/family'||pathname.startsWith('/api/v1/family/')||pathname==='/api/v1/corrections'))
       return json(res,503,{error:'Family sync is disabled',code:'sync.disabled'});
     try{

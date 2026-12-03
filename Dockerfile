@@ -13,6 +13,9 @@ RUN npm ci --omit=dev --ignore-scripts
 FROM node:${NODE_VERSION}-alpine AS build
 ARG MINITANDEM_FAMILY_SYNC=0
 ENV MINITANDEM_FAMILY_SYNC=${MINITANDEM_FAMILY_SYNC}
+# The page of the image offers the calendar subscription, because the service of the same image answers /api/v1/calendar.ics (features.mjs).
+ARG MINITANDEM_CALENDAR_FEED=1
+ENV MINITANDEM_CALENDAR_FEED=${MINITANDEM_CALENDAR_FEED}
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/editorial/node_modules editorial/node_modules
