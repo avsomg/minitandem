@@ -26,6 +26,8 @@ try{
     assert.ok(card,id+' is in the catalogue');
     await page.locator('#q').fill(card.name);
     await page.locator(`#list .row[data-id="${id}"]`).click();
+    // A card with short fields keeps the published text in closed blocks: the check reads the page with them open.
+    await page.evaluate(()=>document.querySelectorAll('#detail details').forEach(box=>{box.open=true;}));
     const text=(await page.locator('#detail').innerText()).replace(/ /g,' ').replace(/\s+/g,' ');
     for(const field of ['age','price','schedule'])assert.ok(text.includes(card[field].replace(/\s+/g,' ')),`${id}: ${field} is shown as published`);
     const varying=card.events.some(e=>e.address&&e.address!==card.address);
@@ -43,8 +45,9 @@ try{
   // Dated cards appear under the date filter, with their next date on the row.
   await page.locator('#q').fill('parents-enfants');
   await page.locator('#fpMore').click();await page.locator('.chip[data-kind="when"][data-val="upcoming"]').click();await page.locator('#sheetDone').click();
-  const dated=await page.evaluate(()=>[...document.querySelectorAll('#list .row')].map(r=>({id:r.dataset.id,when:r.querySelector('.r-when').textContent})));
-  assert.ok(dated.length>0&&dated.every(row=>row.when.startsWith('Next: ')),'Only cards with published upcoming dates, each showing the next one');
+  // A row with short fields says when in its own words (views.js row); every other row shows the next date.
+  const dated=await page.evaluate(()=>[...document.querySelectorAll('#list .row')].map(r=>({id:r.dataset.id,short:r.classList.contains('has-summary'),when:r.querySelector('.r-when')?.textContent??'',marks:r.querySelector('.r-marks')?.textContent??''})));
+  assert.ok(dated.length>0&&dated.every(row=>row.short?row.marks.trim():row.when.startsWith('Next: ')),'Only cards with published upcoming dates, each showing the next one or its short fields');
   await page.locator('#q').fill('');
   await noOverflow('list');
   await page.setViewportSize({width:320,height:740});
