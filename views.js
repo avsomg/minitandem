@@ -115,8 +115,9 @@
       return `<p class="d-checked">${esc(t('card.checked', {date: F.dateLabel(a.checked)}))}</p>` + (P.checkStale(a, C.today()) ? `<p class="d-stale">${esc(t('card.checkedOld'))}</p>` : '');
     }
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
-    // ("Regular, confirm holidays", "Hours"), when replaces the rest of it. Card text that falls back to English carries lang="en".
-    function row(card, {time = '', lead = '', when = null} = {}) {
+    // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
+    // with a mark that the day may differ. Card text that falls back to English carries lang="en".
+    function row(card, {time = '', lead = '', when = null, holiday = ''} = {}) {
       const a = shown(card), status = C.statusOf(a, age()), upcoming = C.upcoming(a), next = F.nextText(a, upcoming, C.past(a));
       const saved = personal().favorites.includes(a.id), dist = distanceText(a), en = ctx.inEnglish?.(a) ? ' lang="en"' : '';
       // The age slot holds an age: without a published bound it says so (or that the chosen age fits, "from birth" for example); the card
@@ -132,7 +133,7 @@
       const booking = a.practical?.booking?.value;
       const marks = (booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
         (ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '');
-      const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>`
+      const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
       // With short fields, the row says what the activity is, then the place, then the known facts; the week view keeps its time line.
@@ -155,7 +156,8 @@
         `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
-    // time its schedule gives for the matching weekday when the text says it plainly (scheduleSlot), else its whole schedule.
+    // time its schedule gives for the matching weekday when the text says it plainly (scheduleSlot), else its whole schedule, and with the
+    // holiday mark of that day (holidayMark) as in the week view.
     // Without a day filter, weekdays chosen in the filter panel do the same: a card that repeats on each of them shows the time of each (for
     // its next such day, so that "until" and "from" in the text are checked) when the text gives it plainly; otherwise the row is as usual.
     function dayRow(a) {
@@ -169,9 +171,23 @@
       }
       if (!info || info.kind === 'session') return row(a);
       const weekday = K.weekdayOf(info.date), slot = K.scheduleSlot((a.english || a).schedule, weekday, info.date);
-      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule});
+      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule, holiday: C.holidayMark?.(a, info.date) || ''});
     }
     const rows = items => items.map(dayRow).join('');
+    // Holidays (catalogue.js holidaysOn, data-holidays.js). The mark at the end of a row's date line: plain words, no colour of its own.
+    const holidayMark = kind => ` · <span class="r-hol">${esc(t('row.holiday.' + kind))}</span>`;
+    // The lines under a day's heading: each public holiday, then the school holidays, with where in the canton they hold.
+    const PUBLIC_WHERE = {canton: 'canton', catholic: 'most', reformed: 'some'};
+    function holidayNotes(h) {
+      if (!h) return '';
+      const where = key => t('holiday.where.' + key);
+      const lines = h.public.map(p => t('holiday.public', {where: where(PUBLIC_WHERE[p.scope] || 'some'), name: t('holiday.name.' + p.key)}));
+      if (h.school) lines.push(h.school.single ? t('holiday.schoolDay', {where: where(h.school.where), name: t('holiday.name.' + h.school.key)})
+        : t('holiday.school', {where: where(h.school.where), date: F.dayDate(h.school.to)}));
+      return lines.map(line => `<p class="wholiday">${esc(line)}</p>`).join('');
+    }
+    // Whether the general lines may say that Fribourg's holidays are marked: only when every day they speak of lies inside the data.
+    const holidaysKnown = dates => Boolean(C.holidaysKnown?.(dates));
     // The line under the count: each filter that is on as a chip that removes it, then the rainy-day switch while it is off.
     // active: [{key, label}] from app.js; key is what removing it needs ('cat:music', 'age', 'indoor').
     function filterChips(active) {
@@ -189,7 +205,8 @@
       : F.dayLong(d.date).replace(/^\p{Ll}/u, c => c.toUpperCase());
     function weekGroup(d, kind) {
       const mark = t(kind === 'regular' ? 'week.regularMark' : 'week.hoursMark');
-      return (kind === 'places' ? `<p class="hint">${esc(t('week.regularNote'))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: shown(a).schedule})).join('')}</ul>`;
+      const note = holidaysKnown([d.date]) ? 'week.regularNoteKnown' : 'week.regularNote';
+      return (kind === 'places' ? `<p class="hint">${esc(t(note))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: shown(a).schedule, holiday: C.holidayMark?.(a, d.date) || ''})).join('')}</ul>`;
     }
     function week(days) {
       const open = state().weekOpen || new Set();
@@ -200,11 +217,12 @@
         return `<details class="more wfold" data-day="${esc(d.date)}" data-kind="${kind}"${isOpen ? ' open' : ''}><summary>${esc(summary)}</summary><div class="wfold-body">${isOpen ? weekGroup(d, kind) : ''}</div></details>`;
       };
       const jump = days.length > 1 ? `<nav class="wjump" aria-label="${esc(t('week.jump'))}">` + days.map(d => `<button type="button" class="wjump-day" data-jump="${esc(d.date)}" aria-label="${esc(dayHeading(d))}"${d.offset === 0 ? ' aria-current="date"' : ''}><small>${esc(t('weekday.' + d.weekday))}</small><b>${Number(d.date.slice(8))}</b></button>`).join('') + '</nav>' : '';
-      return jump + `<p class="hint week-note">${esc(t('week.note'))}</p>` + days.map(d => {
+      const note = holidaysKnown(days.map(d => d.date)) ? 'week.noteKnown' : 'week.note';
+      return jump + `<p class="hint week-note">${esc(t(note))}</p>` + days.map(d => {
         const sessions = d.sessions.length ? `<p class="wsub">${esc(t('week.sessions', {n: d.sessions.length}))}</p><ul class="list">` +
           d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), when: [e.title, e.address && e.address !== s.address ? e.address : ''].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
         const rest = folded(d, 'regular') + folded(d, 'places');
-        return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + sessions + rest +
+        return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + holidayNotes(d.holidays) + sessions + rest +
           (sessions || rest ? '' : `<p class="hint">${esc(t('week.emptyDay'))}</p>`) + '</section>';
       }).join('');
     }
@@ -232,7 +250,7 @@
         `<div class="group" id="g-place"><label class="glabel" for="place">${esc(t('filter.place'))}</label><span class="select"><select class="field" id="place">${placeOptionsHtml()}</select></span></div>` +
         group('g-cat', t('filter.category'), `<div class="chips">${C_KEYS.category.map(k => chip('cat', k, t('category.' + k), count({field: 'category', value: k}))).join('')}</div>`) +
         group('g-fmt', t('filter.format'), `<div class="chips">${C_KEYS.format.map(k => chip('fmt', k, t('format.' + k), count({field: 'format', value: k}))).join('')}</div>`) +
-        group('g-when', t('filter.when'), `<div class="chips">${C_KEYS.when.map(k => chip('when', k, t('when.' + k))).join('')}</div><p class="hint">${esc(t('filter.whenHint'))}</p>`) +
+        group('g-when', t('filter.when'), `<div class="chips">${C_KEYS.when.map(k => chip('when', k, t('when.' + k))).join('')}</div><p class="hint">${esc(t(holidaysKnown(C.whenDates?.('week') || []) ? 'filter.whenHintKnown' : 'filter.whenHint'))}</p>`) +
         group('g-days', t('filter.days'), `<div class="chips">${C_KEYS.days.map(n => chip('day', String(n), t('weekday.' + n))).join('')}</div>`) +
         group('g-lang', t('filter.language'), `<div class="chips">${C_KEYS.language.map(k => chip('lang', k, t('langFilter.' + k))).join('')}</div><p class="hint">${esc(t('filter.languageHint'))}</p>`) +
         group('g-price', t('filter.price'), `<div class="chips">${C_KEYS.price.map(k => chip('price', k, t('priceFilter.' + k))).join('')}</div>`) +

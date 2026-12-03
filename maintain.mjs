@@ -38,6 +38,17 @@ for(const a of records){
     if(a.scheduleValidThrough&&e.date>a.scheduleValidThrough)fail('event beyond published schedule');
   }
 }
+// Canton Fribourg's school and public holidays (data-holidays.js): the week view and the day filters mark them up to coversUntil and say
+// "not taken into account" after it. A warning 60 days before that date, so that the canton's next dates (docs/holidays-sources.md) can be
+// added in time; a failure once it has passed.
+const HOLIDAY_WARNING_DAYS=60;
+const holidayContext={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'data-holidays.js'),'utf8'),holidayContext);
+const coversUntil=holidayContext.window.MINITANDEM_HOLIDAYS?.coversUntil;
+const holidayDaysLeft=isDate(coversUntil||'')?Math.round((Date.parse(coversUntil+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000):null;
+if(holidayDaysLeft===null)failures.push('data-holidays.js: coversUntil is not a date');
+else if(holidayDaysLeft<0)failures.push(`data-holidays.js: the holiday data ended on ${coversUntil}; add the canton's next school and public holidays (docs/holidays-sources.md)`);
+else if(holidayDaysLeft<HOLIDAY_WARNING_DAYS)warnings.push(`data-holidays.js: the holiday data ends on ${coversUntil}, in ${holidayDaysLeft} days; add the canton's next school and public holidays (docs/holidays-sources.md)`);
 const active=records.filter(a=>!['closed','excluded'].includes(a.status));
 const lastListedEvent=a=>a.events.reduce((last,e)=>e.date>last?e.date:last,'');
 const nextListedEvent=a=>a.events.map(e=>e.date).filter(date=>date>=today).sort()[0]??null;
@@ -50,6 +61,6 @@ const needsConfirmation=active.filter(a=>a.status==='check').map(a=>{
   const relevance=(ageFit==='confirmed'?4:ageFit==='possible'?1:-5)+(a.parent==='unknown'?2:0)+(!a.address?4:0);
   return {id:a.id,region:a.region,name:a.name,route:a.route,ageFit,nextEvent,lastEvent:lastListedEvent(a)||null,priority,relevance};
 }).sort((a,b)=>({now:0,review:1,later:2}[a.priority]-{now:0,review:1,later:2}[b.priority])||b.relevance-a.relevance||(a.nextEvent??'9999').localeCompare(b.nextEvent??'9999')||a.id.localeCompare(b.id));
-const result={date:today,targetAge:TARGET_AGE,records:records.length,catalog:active.length,archive:records.length-active.length,coverage:Object.fromEntries(Object.keys(context.window.CATALOG_COVERAGE).map(id=>[id,{state:context.window.CATALOG_COVERAGE[id],count:active.filter(a=>a.region===id).length}])),failures,warnings,due,needsConfirmation};
+const result={date:today,targetAge:TARGET_AGE,holidays:{coversUntil:coversUntil??null,daysLeft:holidayDaysLeft},records:records.length,catalog:active.length,archive:records.length-active.length,coverage:Object.fromEntries(Object.keys(context.window.CATALOG_COVERAGE).map(id=>[id,{state:context.window.CATALOG_COVERAGE[id],count:active.filter(a=>a.region===id).length}])),failures,warnings,due,needsConfirmation};
 console.log(JSON.stringify(result,null,2));
 if(failures.length)process.exitCode=1;

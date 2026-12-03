@@ -28,14 +28,14 @@ export function loadStack({today='2026-10-14',nowHm='10:00',lang='en',local={},s
   vm.createContext(context);
   const run=file=>vm.runInContext(read(file),context,{filename:file});
   // data-childcare.js is loaded by the page only with the Daycare tab; the tests have it from the start.
-  for(const file of ['strings-en.js','strings-de.js','strings-fr.js','i18n.js','data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-towns.js','data-summaries.js','data-childcare.js'])run(file);
+  for(const file of ['strings-en.js','strings-de.js','strings-fr.js','i18n.js','data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-towns.js','data-summaries.js','data-holidays.js','data-childcare.js'])run(file);
   // The short fields are part of a card's translation, so they stay on the cards; the tests of the full card show none unless they ask (summaries:true).
   if(!summaries)window.MINITANDEM_SUMMARIES=Object.freeze({});
   for(const file of LOGIC)run(file);
   const W=window,I=W.MinitandemI18n,P=W.MinitandemPlanning,X=W.MinitandemExchange,K=W.MinitandemCatalogue;
   I.setLang(lang,{persist:false});
   const t=I.t;
-  const C=K.create({activities:W.ACTIVITIES,venues:W.ACTIVITY_VENUES||[],regions:W.CATALOG_REGIONS,towns:W.CATALOG_TOWNS,coverage:W.CATALOG_COVERAGE,planning:P,clock:{today:()=>today,nowHm:()=>nowHm},t});
+  const C=K.create({activities:W.ACTIVITIES,venues:W.ACTIVITY_VENUES||[],regions:W.CATALOG_REGIONS,towns:W.CATALOG_TOWNS,coverage:W.CATALOG_COVERAGE,planning:P,clock:{today:()=>today,nowHm:()=>nowHm},t,holidays:W.MINITANDEM_HOLIDAYS});
   const F=W.MinitandemFormat.create({t,locale:I.locale});
   const store=W.MinitandemStore.create({storage:localStorage,byId:C.byId,P,today:C.today,statusKeys:K.PERSONAL_KEYS,canonicalId:K.canonicalId,applicationKeys:W.MinitandemChildcare.APPLICATION_KEYS});
   // The same state object the page keeps; tests change it directly.

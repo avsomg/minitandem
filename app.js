@@ -19,7 +19,7 @@
   { const params = new URLSearchParams(location.search), linkLang = params.get('lang');
     if (linkLang) { if (I.LANGS.includes(linkLang)) I.setLang(linkLang, {persist: false}); params.delete('lang'); const rest = params.toString(); try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch {} } }
   const ALL = W.ACTIVITIES;
-  const C = K.create({activities: ALL, venues: W.ACTIVITY_VENUES || [], regions: W.CATALOG_REGIONS, towns: W.CATALOG_TOWNS || {}, coverage: W.CATALOG_COVERAGE, planning: P, t});
+  const C = K.create({activities: ALL, venues: W.ACTIVITY_VENUES || [], regions: W.CATALOG_REGIONS, towns: W.CATALOG_TOWNS || {}, coverage: W.CATALOG_COVERAGE, planning: P, t, holidays: W.MINITANDEM_HOLIDAYS || null});
   const F = W.MinitandemFormat.create({t, locale: I.locale});
   /* Card texts in German or French: data-de.js or data-fr.js, loaded from this site only when that language is chosen. A card is shown
      translated while its English still matches the translation; otherwise, and until the file is loaded, it is shown in English. */
@@ -235,8 +235,10 @@
     const unknownLeftOut = state.near && state.f.radius ? C.filter({...state.f, radius: 0}, {age: a0, view, personal: store.personal, venueId: state.venueId, sharedIds: state.sharedIds}).filter(a => !C.distanceOf(a, state.near)).length : 0;
     els.nearText.textContent = !state.near ? '' : (state.near.kind === 'town' ? t('near.listFromTown', {town: state.near.name}) : t('near.listFromLocation')) +
       (unknownLeftOut ? ' ' + t('near.radiusUnknown', {n: unknownLeftOut}) : '');
-    // Today, this weekend, the next 7 days: weekly hours count, and the line says that holidays are not in the data.
-    els.whenNote.hidden = !K.DAY_WHEN.includes(state.f.when) || !n; els.whenNote.textContent = els.whenNote.hidden ? '' : t('note.whenRegular');
+    // Today, this weekend, the next 7 days: weekly hours count, and the line says which holidays the rows mark: canton Fribourg's school and
+    // public holidays while the days lie inside data-holidays.js, else that holidays are not taken into account.
+    els.whenNote.hidden = !K.DAY_WHEN.includes(state.f.when) || !n;
+    els.whenNote.textContent = els.whenNote.hidden ? '' : t(C.holidaysKnown(C.whenDates(state.f.when) || []) ? 'note.whenRegularKnown' : 'note.whenRegular');
     // body of the results
     const shown = list.slice(0, state.limit);
     els.listhead.hidden = isMap || isWeek || !n;

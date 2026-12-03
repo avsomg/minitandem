@@ -144,7 +144,49 @@
   // What a row shows: one decimal under 1 km, whole kilometres above.
   const roundKm = km => km < 1 ? Math.max(0.1, Math.round(km * 10) / 10) : Math.round(km);
 
-  function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key}) {
+  // Canton Fribourg's school and public holidays (data-holidays.js), for the week view and the day filters. Nothing is known outside
+  // coversFrom..coversUntil, nor without the data: then every answer is null and the interface keeps its general wording.
+  // A town is matched by its exact name only (or a spelling the data lists as the same commune); anything else counts as the canton's
+  // general case: the majority school calendar and the Catholic list of public holidays.
+  function holidayCalendar(data) {
+    if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.coversFrom || '') || !/^\d{4}-\d{2}-\d{2}$/.test(data.coversUntil || '')) return null;
+    const names = list => new Set((list || []).flatMap(name => [name, ...(data.aliases?.[name] || [])]));
+    const schoolTowns = Object.fromEntries(Object.entries(data.schoolCalendars || {}).map(([id, list]) => [id, names(list)]));
+    const reformed = new Set([...names(data.reformedPart?.communes), ...(data.reformedPart?.localities || [])]);
+    const known = date => date >= data.coversFrom && date <= data.coversUntil;
+    const calendarOf = town => Object.keys(schoolTowns).find(id => schoolTowns[id].has(town)) || 'majority';
+    const ALL = ['majority', ...Object.keys(schoolTowns)];
+    // The day as the canton has it: school {key, to, single, where} and public holidays [{key, scope}], or null outside the data.
+    // where: 'canton' when every calendar has the same period, 'most' when the majority calendar has it (its end is the one named),
+    // else the one region whose calendar has it.
+    function on(date) {
+      if (!known(date)) return null;
+      const hits = (data.school || []).filter(p => p.from <= date && date <= p.to);
+      const main = hits.find(p => p.calendars.includes('majority')) || hits[0];
+      let school = null;
+      if (main) {
+        const covered = new Set(hits.flatMap(p => p.calendars));
+        const same = hits.every(p => p.to === main.to && p.key === main.key);
+        const where = ALL.every(id => covered.has(id)) && same ? 'canton' : main.calendars.includes('majority') ? 'most' : main.calendars[0];
+        school = {key: main.key, to: main.to, single: main.from === main.to, where};
+      }
+      const publicDays = (data.publicHolidays || []).filter(h => h.date === date).map(h => ({key: h.key, scope: h.scope}));
+      return {school, public: publicDays};
+    }
+    // Whether a day may differ for a card in a given town: 'public' (a public holiday there), 'school' (school holidays of its calendar),
+    // or '' (neither, or not known).
+    function forTown(towns, date) {
+      if (!known(date)) return '';
+      const inReformed = towns.some(town => reformed.has(town));
+      const holiday = (data.publicHolidays || []).some(h => h.date === date && (h.scope === 'canton' || (h.scope === 'catholic' ? !inReformed : inReformed)));
+      if (holiday) return 'public';
+      const calendars = new Set(towns.map(calendarOf));
+      return (data.school || []).some(p => p.from <= date && date <= p.to && p.calendars.some(id => calendars.has(id))) ? 'school' : '';
+    }
+    return {on, forTown, known, coversUntil: data.coversUntil, coversFrom: data.coversFrom};
+  }
+
+  function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null}) {
     const byId = new Map(activities.map(a => [a.id, a]));
     const localities = [...new Map(activities.flatMap(a => placeNames(a).map(name => {
       const key = placeKey(a.region, name);
@@ -284,7 +326,8 @@
     // the day, whose schedule has not run out by then (scheduleValidThrough) and does not limit that weekday (repeatsOn). These are cards of the list, with the same
     // status on each row, so "check details" and "for later" stay visible as such. They are split into regular groups, courses and
     // individual offers (regular) and places to visit on your own during their hours (places, format 'self'). Weekly times are never
-    // turned into dates, so holidays and breaks are unknown. A day outside a chosen weekday or "when" filter is left out.
+    // turned into dates; a day carries canton Fribourg's school and public holidays where the data knows them (holidays: holidaysOn), and an
+    // organiser's own breaks stay unknown. A day outside a chosen weekday or "when" filter is left out.
     function week(items, f, {age = null, near = null} = {}) {
       const start = today(), [from, to] = f.when ? P.range(f.when, start) : [start, '9999-12-31'];
       const byTime = (x, y) => (x.e.start || '99:99').localeCompare(y.e.start || '99:99') || x.a.name.localeCompare(y.a.name, 'en');
@@ -294,11 +337,17 @@
         if ((f.days.size && !f.days.has(weekday)) || date < from || date > to) continue;
         const sessions = items.flatMap(a => a.events.map((e, index) => ({a, e, index}))).filter(({e}) => e.date === date && inFuture(e)).sort(byTime);
         const repeating = items.filter(a => repeatsOn(a, date));
-        days.push({date, weekday, offset, sessions, regular: sortItems(repeating.filter(a => a.format !== 'self'), f, {age, near}),
+        days.push({date, weekday, offset, holidays: holidaysOn(date), sessions, regular: sortItems(repeating.filter(a => a.format !== 'self'), f, {age, near}),
           places: sortItems(repeating.filter(a => a.format === 'self'), f, {age, near})});
       }
       return days;
     }
+    // Holidays. The data is the canton's, so a card outside canton Fribourg gets no mark; a dated session gets none either (callers ask only
+    // for rows that come from weekly hours). holidaysKnown: every one of the dates lies inside the data.
+    const H = holidayCalendar(holidays);
+    const holidaysOn = date => H ? H.on(date) : null;
+    const holidayMark = (a, date) => !H || a.region === 'outside' ? '' : H.forTown(placeNames(a), date);
+    const holidaysKnown = dates => Boolean(H) && dates.length > 0 && dates.every(H.known);
     // The cards a week lists, each once.
     const weekCards = days => [...new Map(days.flatMap(d => [...d.sessions.map(s => s.a), ...d.regular, ...d.places]).map(a => [a.id, a])).values()];
     // Filters shown as active: every option chosen in the panel counts once; the search text has its own field.
@@ -342,8 +391,8 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageRank, bounded, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, whenDates, whenInfo, sessionsOn, repeatsOn, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, whenDates, whenInfo, sessionsOn, repeatsOn, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
-  window.MinitandemCatalogue = {create, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
+  window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();
