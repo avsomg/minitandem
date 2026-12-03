@@ -109,10 +109,11 @@ h1 { margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.032em; lin
 .listhead { display: none; }
 .row { display: grid; grid-template-columns: var(--icon-col) minmax(0, 1fr); grid-template-areas: "tile cat" "tile name" "tile facts" "tile l3"; column-gap: 12px; row-gap: 3px; align-items: start; padding: 14px; min-height: 64px; color: inherit; text-decoration: none; }
 .r-main { display: contents; }
-.r-cat { grid-area: cat; display: flex; align-items: baseline; column-gap: 10px; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--d); }
-/* The category gives way (it wraps onto a second line) so that a session's time and the distance stay on the same line. */
-.r-catname { min-width: 0; overflow-wrap: anywhere; }
-.r-time { flex: none; color: var(--t); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-cat { grid-area: cat; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--d); }
+/* The category gives way so that a session's time and the distance stay on the same line: it wraps between words where it has room for
+   a few, and moves to a line of its own where it has not. It never shrinks below its longest word, so a word is not cut into letters. */
+.r-catname { flex: 1 1 7em; overflow-wrap: break-word; }
+.r-time { flex: 0 1 auto; color: var(--t); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Straight-line distance, shown once the visitor sets a point: on the category line, pushed to its right end. */
 .r-dist { flex: none; margin-left: auto; color: var(--t); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .r-name { grid-area: name; font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.012em; overflow-wrap: anywhere; }
@@ -650,6 +651,12 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
 .tile dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .tile dd .sub, .tile dd .fitnote { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--d); }
 .tile dd .np { font-weight: 400; }
+/* On a narrow phone (or with large text) a value column would be narrower than a German word: the tiles take one column and a fact's
+   label goes above its value. */
+@media (max-width: 359px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .facts .fr, .pr .fr { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
 .d-second + .d-report + .facts, .facts:empty { margin-top: 8px; }
 .facts:empty { display: none; }
 details.how { margin-top: 20px; border-top: 1px solid var(--r); }
