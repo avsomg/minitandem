@@ -20,7 +20,12 @@ test('stale cards: per language, with missing ones, and nothing that is not a ca
   assert.deepEqual(staleCards(translations(['a'],[],{missing:1,missingCards:['c','a']})).de,['a','c']);
   for(const bad of ['a b','--lang=fr','x;rm -rf .','',' ','A','a,b',7,null])assert.throws(()=>staleCards(translations([bad])),/not a card id/,String(bad));
   assert.throws(()=>staleCards(translations(['a'],[],{missing:2})),/does not name them/);
-  assert.throws(()=>staleCards({translations:{de:{stale:0,missing:0},fr:{stale:0,missing:0,staleCards:[]}}}),/does not list stale cards for de/);
+  // What build.mjs really prints when nothing is stale: the count and no list (8 December 2026: the first real run stopped here).
+  assert.deepEqual(staleCards({translations:{de:{translated:325,stale:0,missing:0,unmapped:0},fr:{translated:325,stale:0,missing:0,unmapped:0}}}),{de:[],fr:[]});
+  assert.throws(()=>staleCards({translations:{de:{stale:2,missing:0},fr:{stale:0,missing:0}}}),/does not list stale cards for de/);
+  assert.throws(()=>staleCards({translations:{de:{missing:0},fr:{stale:0,missing:0}}}),/does not list stale cards for de/);
+  assert.throws(()=>staleCards({translations:{de:{stale:0,missing:0,staleCards:'a'},fr:{stale:0,missing:0}}}),/does not list stale cards for de/);
+  assert.throws(()=>staleCards({translations:{de:{stale:2,missing:0,staleCards:['a']},fr:{stale:0,missing:0}}}),/counts 2 stale de cards and names 1/);
 });
 
 test('translation commands always carry the ids; an empty list is refused',()=>{

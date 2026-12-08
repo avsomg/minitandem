@@ -44,9 +44,11 @@ export function staleCards(report){
   const out={};
   for(const lang of LANGS){
     const t=report.translations[lang];
-    if(!t||!Array.isArray(t.staleCards))throw Error(`the build report does not list stale cards for ${lang}`);
+    // build.mjs names the stale cards only when there are some: a language with stale 0 has no list, and that is a complete language.
+    if(!t||!Number.isInteger(t.stale)||(t.stale>0||t.staleCards!==undefined)&&!Array.isArray(t.staleCards))throw Error(`the build report does not list stale cards for ${lang}`);
+    if((t.staleCards||[]).length!==t.stale)throw Error(`the build report counts ${t.stale} stale ${lang} cards and names ${(t.staleCards||[]).length}`);
     if(t.missing&&!Array.isArray(t.missingCards))throw Error(`${t.missing} cards have no ${lang} translation and the build does not name them`);
-    const ids=[...new Set([...t.staleCards,...(t.missingCards||[])])];
+    const ids=[...new Set([...(t.staleCards||[]),...(t.missingCards||[])])];
     for(const id of ids)if(typeof id!=='string'||!CARD_ID.test(id))throw Error(`not a card id: ${JSON.stringify(id)}`);
     out[lang]=ids;
   }
