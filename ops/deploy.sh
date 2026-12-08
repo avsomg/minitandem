@@ -91,12 +91,14 @@ smoke() {
     '/robots.txt text/plain' '/manifest.webmanifest application/manifest+json' '/sw.js text/javascript'; do
     path=${pair% *} type=${pair#* }
     head=$(curl -fsS --max-time 10 -o /dev/null -D - "$base$path" | tr -d '\r') || die "$base$path does not answer"
-    printf '%s\n' "$head" | grep -qi "^content-type: *$type" || die "$base$path is not served as $type"
+    # No pipe into grep -q here: grep leaves at its first match, a printf still writing the later lines is then killed by SIGPIPE, and
+    # pipefail turns that into a failed check: the likely cause of a healthy answer refused on a busy machine (tests on GitHub, 2 and 8 Dec 2026).
+    grep -qi "^content-type: *$type" <<<"$head" || die "$base$path is not served as $type"
     for name in content-security-policy strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy \
       cross-origin-opener-policy cross-origin-resource-policy cache-control; do
-      printf '%s\n' "$head" | grep -qi "^$name:" || die "$base$path is served without $name"
+      grep -qi "^$name:" <<<"$head" || die "$base$path is served without $name"
     done
-    ! printf '%s\n' "$head" | grep -qi '^via:' || die "$base$path is served with a Via header"
+    ! grep -qi '^via:' <<<"$head" || die "$base$path is served with a Via header"
   done
   code=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$base/projekt" 2>/dev/null || true)
   [ "$code" = 301 ] || die "$base/projekt is not redirected with 301 (answer $code)"

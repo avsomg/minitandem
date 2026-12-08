@@ -455,6 +455,15 @@ test('a Caddyfile that the new Caddy image does not accept stops a release with 
   assert.equal(s.tagInEnv(),s.oldTag);untouched(s);
 });
 
+test('no check of the deployment pipes into a reader that leaves early',()=>{
+  // Under pipefail, "printf … | grep -q" fails when grep leaves at its first match while printf still writes (SIGPIPE):
+  // a healthy answer is then refused now and then. The checks read a here-string instead.
+  const text=fs.readFileSync(script,'utf8');
+  assert.match(text,/set -euo pipefail/);
+  assert.doesNotMatch(text,/\|\s*grep\s+-[a-zA-Z]*q/);assert.doesNotMatch(text,/\|\s*head\b/);
+  assert.equal((text.match(/grep -qi [^\n]*<<<"\$head"/g)||[]).length,3);
+});
+
 test('a healthy new API with the old public files in front rolls back both, and the old files are checked again',{skip:HAS_TOOLS?false:'bash or git is not installed'},t=>{
   // Caddy keeps serving the old files after the switch: /healthz shows the new build, /build-info.json does not.
   const s=split(t,{files:{'static-stale':''}}),result=s.run(s.nextSha);
