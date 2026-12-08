@@ -104,6 +104,8 @@ The live deployment baseline is not stored by this tool, so its scope is all cur
 
 ## Worker input size
 
+For the fact verifier (`verify-facts`) a text-only snapshot of at most 20,000 characters travels inside the prompt, between two marker lines, and no file is written for it: every Read of a short page was paid for again on each later step. At most 30,000 inline characters per job, smallest pages first, and the prompt with inline text stays under 60,000 characters; longer pages, images and OCR snapshots stay files, and other roles are unchanged. Trial of 8 December 2026 on the calibration sample (page as a file → inline): input tokens 473 → 314 thousand on 18 development cards and 143 → 86 thousand on the six held-out cards, tool calls 51 → 22 and 18 → 7, held-out verdicts identical. The same day the contract gained one sentence, "a claim whose status is unknown is never approved": in the trial one job per arm approved all six of its unknown claims without it and none did with it.
+
 Worker prompts share one evidence metadata row and one file for each identical
 snapshot across prepared evidence, bundles and drafts. References name that file;
 its captured text remains complete. Snapshots with different content remain
