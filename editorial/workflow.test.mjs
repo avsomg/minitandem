@@ -724,8 +724,12 @@ test('model routing raises effort only for critical work and keeps bulk evidence
   // The earlier Codex route stays in the policy, so a provider rollback needs one field.
   assert.deepEqual(modelRoute(job,{...policy,workerProvider:'codex'}),{role:'search',model:'gpt-6-luna',effort:'medium'});
   assert.equal(modelRoute({...job,kind:'review-patch'},policy).effort,'medium');
-  const prompt=promptFor({...job,kind:'verify-facts',payload:{bundle}});
-  assert.ok(prompt.includes('children aged 2 to 5'));assert.ok(!prompt.includes('Admission is free.'));
+  // Bulk evidence stays out of the task data. Since December 2026 the verifier receives a short text-only page once,
+  // in a marked inline block ahead of the task data (worker-prompt.mjs); other roles still get it only as a file.
+  const prompt=promptFor({...job,kind:'verify-facts',payload:{bundle}}),[instructions,data]=prompt.split('TASK DATA:\n');
+  assert.ok(data.includes('children aged 2 to 5'));assert.ok(!data.includes('Admission is free.'));
+  assert.equal(instructions.split(evidence.text).length,2);
+  assert.ok(!promptFor({...job,kind:'review-patch',payload:{bundle}}).includes('Admission is free.'));
 });
 test('release is bound to tested public files and source revision',()=>{
   const manifest={revision:'rev',files:{'index.html':'hash'}};

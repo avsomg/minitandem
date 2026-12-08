@@ -206,9 +206,11 @@ export async function runClaudeWorker(job,policy,{route,promptImpl,evidenceFiles
     const settingsFile=path.join(directory,'worker-settings.json');
     fs.writeFileSync(settingsFile,JSON.stringify(claudeSettings(directory)),{mode:0o600});
     let split=false;
-    for(const {file,evidence} of evidenceFilesImpl(job)){
+    for(const {file,evidence,inline} of evidenceFilesImpl(job)){
       validateSnapshot(evidence);
       if(path.basename(file)!==file)throw Error('Invalid worker evidence filename');
+      // An inline snapshot travels in the prompt (worker-prompt.mjs): it is validated like a file, but none is written.
+      if(inline)continue;
       const written=readableEvidence(file,evidence);split||=written.length>1;
       for(const part of written)fs.writeFileSync(path.join(directory,part.file),part.content,{mode:0o600,flag:'wx'});
     }

@@ -164,7 +164,10 @@ test('large evidence becomes a pageable text file whose quotes still match the o
     child.stdin.end=prompt=>{seen={prompt,files:fs.readdirSync(options.cwd).sort(),body:fs.readFileSync(path.join(options.cwd,'bundle-evidence-0.txt'),'utf8')};end();};
     return child;
   }});
-  assert.deepEqual(seen.files,['bundle-evidence-0.json','bundle-evidence-0.txt','evidence-0.json','worker-settings.json']);
+  // This verifier's short page travels inline in its prompt (worker-prompt.mjs), so only the long one is a file.
+  assert.deepEqual(seen.files,['bundle-evidence-0.json','bundle-evidence-0.txt','worker-settings.json']);
+  assert.ok(seen.prompt.includes('=====BEGIN EVIDENCE evidence-0 snapshotId='+small.id+' marker=')&&seen.prompt.includes('\n'+small.text+'\n=====END EVIDENCE evidence-0 marker='));
+  assert.ok(!seen.prompt.includes(large.text));
   assert.equal(seen.body,body.content);assert.match(seen.prompt,/EVIDENCE FILES IN THIS WORKER/);
   await runClaude(job,policy,{authImpl:()=>{},runImpl:(_command,args,options)=>{
     const child=childFor(args,options,[{type:'result',subtype:'success',structured_output:envelope}]),end=child.stdin.end;
