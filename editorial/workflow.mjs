@@ -656,7 +656,10 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
       const directory=path.join(here,'workflow-state','backups');fs.mkdirSync(directory,{recursive:true,mode:0o700});
       const file=path.join(directory,new Date().toISOString().replace(/[:.]/g,'-')+'.sqlite');
       queue.db.prepare('VACUUM INTO ?').run(file);fs.chmodSync(file,0o600);
-      for(const old of fs.readdirSync(directory).filter(f=>f.endsWith('.sqlite')).sort().slice(0,-2))fs.rmSync(path.join(directory,old)); // owner 30 Nov 2026: keep the current and the previous copy
+      for(const old of fs.readdirSync(directory).filter(f=>/^\d{4}-\d{2}-\d{2}T[\d-]+Z\.sqlite$/.test(f)).sort().slice(0,-1)){ // owner 8 Dec 2026: one backup (two since 30 Nov)
+        fs.appendFileSync(path.join(directory,'removed.jsonl'),JSON.stringify({at:new Date().toISOString(),removed:old,bytes:fs.statSync(path.join(directory,old)).size,kept:path.basename(file)})+'\n',{mode:0o600});
+        fs.rmSync(path.join(directory,old));
+      }
       console.log(JSON.stringify({backup:file,scope:'editorial-queue-only'},null,2));
     }else if(command==='report'){
       const summary=queue.summary();await writeJsonAtomic(path.join(here,'workflow-report.json'),{...summary,jobs:queue.list().map(({token,...job})=>job)});

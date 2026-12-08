@@ -86,6 +86,15 @@ case "$1 $2" in
   # As the real one: compose run reads stdin, where the deploy program arrives through ssh.
   "compose run") cat >/dev/null; echo "validated with tag $MINITANDEM_TAG" >> "$FAKE/log"; [ -f "$FAKE/caddy-invalid" ] && { echo "invalid Caddyfile" >&2; exit 1; }; echo "Valid configuration" ;;
   "image inspect") grep -qx "$(echo "$3" | sed 's/^minitandem-app://')" "$FAKE/images" ;;
+  # The images on the server: both names for every tag that was built, the base images, and one without a tag.
+  "image ls")
+    [ -f "$FAKE/list-fails" ] && exit 1
+    sort -u "$FAKE/images" | while read -r tag; do echo "minitandem-app:$tag"; echo "minitandem-caddy:$tag"; done
+    echo "node:24.22.0-alpine"; echo "caddy:2.11.7-alpine"; echo "minitandem-app:<none>" ;;
+  "image rm")
+    [ "$(cat "$FAKE/rm-fails" 2>/dev/null)" = "$3" ] && { echo "image is in use" >&2; exit 1; }
+    echo "$3" >> "$FAKE/removed" ;;
+  "builder prune") [ -f "$FAKE/prune-fails" ] && exit 1; cat >/dev/null ;;
   "rm -f") rm -f "$FAKE/preview-up" "$FAKE/preview-api-up" ;;
   "network create") touch "$FAKE/preview-network" ;;
   "network rm") rm -f "$FAKE/preview-network" ;;
@@ -493,4 +502,57 @@ test('a failed rollback leaves recovery locked when the old API is back but the 
   assert.equal(fs.existsSync(path.join(s.server,'.deploy-lock')),true);
   const id=fs.readFileSync(path.join(s.server,'.deploy-lock','id'),'utf8').trim();
   assert.match(fs.readFileSync(path.join(s.server,'.deployments',id),'utf8'),/stage=recovery-needed/);
+});
+
+// The owner's decision of 8 December 2026: after a deployment the server holds the live build and the one before it.
+test('a finished deployment removes the images of older releases, keeps the live and the previous one, and prunes old build cache',{skip:HAS_TOOLS?false:'bash or git is not installed'},t=>{
+  const s=scenario(t,{split:true});
+  fs.appendFileSync(path.join(s.fake,'images'),'aaaa111\nbbbb222\n');
+  const result=s.run(s.nextSha);
+  assert.equal(result.status,0,result.stderr+result.stdout);
+  const removed=fs.readFileSync(path.join(s.fake,'removed'),'utf8').split('\n').filter(Boolean).sort();
+  assert.deepEqual(removed,['minitandem-app:aaaa111','minitandem-app:bbbb222','minitandem-caddy:aaaa111','minitandem-caddy:bbbb222']);
+  for(const image of removed)assert.match(result.stdout,new RegExp('Tidy: removed the old image '+image));
+  assert.match(result.stdout,new RegExp(`Tidy: kept the images of ${s.newTag} \\(live\\) and ${s.oldTag} \\(the way back\\)`));
+  const log=s.log();
+  assert.ok(log.includes('docker builder prune -af --filter until=24h'),'only build cache unused for a day is pruned');
+  const done=log.findIndex(line=>line==='up '+s.newTag),first=log.findIndex(line=>line.startsWith('docker image rm'));
+  assert.ok(done>=0&&first>done,'nothing is removed before the switch');
+  assert.ok(log.lastIndexOf('curl https://site.test/healthz')<first,'nor before the public site is verified');
+  assert.equal(log.some(line=>/^docker image rm (node|caddy|alpine)|<none>/.test(line)),false,'base images and untagged ones are never named');
+  assert.equal(fs.existsSync(path.join(s.server,'.deploy-lock')),false);
+});
+
+test('tidying never fails a deployment: an image docker refuses to remove, a failed listing and a failed prune are only reported',{skip:HAS_TOOLS?false:'bash or git is not installed'},t=>{
+  const refused=scenario(t,{files:{'rm-fails':'minitandem-app:aaaa111','prune-fails':''}});
+  fs.appendFileSync(path.join(refused.fake,'images'),'aaaa111\n');
+  const first=refused.run(refused.nextSha);
+  assert.equal(first.status,0,first.stderr+first.stdout);
+  assert.match(first.stdout,/Tidy: the old image minitandem-app:aaaa111 is still there/);
+  assert.match(first.stdout,/Tidy: removed the old image minitandem-caddy:aaaa111/);
+  assert.match(first.stdout,/Tidy: the build cache was not pruned/);
+  assert.equal(refused.tagInEnv(),refused.newTag);assert.equal(refused.running(),refused.newTag);
+  const record=fs.readdirSync(path.join(refused.server,'.deployments')).map(name=>fs.readFileSync(path.join(refused.server,'.deployments',name),'utf8')).join('');
+  assert.match(record,/stage=done/);
+  const blind=scenario(t,{files:{'list-fails':''}});
+  fs.appendFileSync(path.join(blind.fake,'images'),'aaaa111\n');
+  const second=blind.run(blind.nextSha);
+  assert.equal(second.status,0,second.stderr+second.stdout);
+  assert.match(second.stdout,/Tidy: docker did not list the images; nothing removed/);
+  assert.equal(fs.existsSync(path.join(blind.fake,'removed')),false);
+});
+
+test('a deployment that is refused, rolled back or already live removes no image',{skip:HAS_TOOLS?false:'bash or git is not installed'},t=>{
+  const refused=scenario(t,{preview:257});
+  const unhealthy=scenario(t,{files:{'unhealthy-<new>':''}});
+  const live=scenario(t);
+  for(const s of [refused,unhealthy,live])fs.appendFileSync(path.join(s.fake,'images'),'aaaa111\n');
+  fs.writeFileSync(path.join(live.fake,'gh.json'),JSON.stringify([{conclusion:'success',status:'completed',headSha:live.oldSha}]));
+  assert.notEqual(refused.run(refused.nextSha).status,0);
+  assert.notEqual(unhealthy.run(unhealthy.nextSha).status,0);
+  assert.equal(live.run(live.oldSha).status,0);
+  for(const s of [refused,unhealthy,live]){
+    assert.equal(fs.existsSync(path.join(s.fake,'removed')),false);
+    assert.equal(s.log().some(line=>/^docker (image (ls|rm)|builder prune)/.test(line)),false,'the images were not even listed');
+  }
 });

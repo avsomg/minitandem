@@ -7,14 +7,14 @@
 #   heartbeat                       reads at most 16 KB of one-line JSON from stdin, stores it as $WATCH_DIR/heartbeat.json
 #   backup YYYY-MM-DD <sha256 hex>  reads a .tar.gz (at most 2 GB) from stdin, checks the checksum and the date (not after tomorrow), stores it as
 #                                   $DROP_BACKUP_DIR/editorial-YYYY-MM-DD.tar.gz (never overwrites a different file),
-#                                   keeps the newest $DROP_KEEP, writes $WATCH_DIR/backup.json
+#                                   keeps the newest $DROP_KEEP (each removal is written to removed.log first), writes $WATCH_DIR/backup.json
 # Everything else is refused with a message on stderr and exit code 1. The key cannot read, list or delete anything.
 #
 # Environment (sshd passes none of it from the client; the defaults are the production paths, a test sets its own):
 #   WATCH_DIR                  default /var/lib/minitandem-watch (owned by the login user; cycle-watch.sh reads it)
 #   DROP_BACKUP_DIR            default $HOME/editorial-backups
-#   DROP_KEEP                  archives to keep, default 2: the new one and the one before (the owner's decision of 15 November 2026;
-#                              with 14 kept, 14 copies of about 174 MB no longer left room in the total budget for the next one)
+#   DROP_KEEP                  archives to keep, default 1: the new one only (the owner's decision of 8 December 2026: one backup;
+#                              before that 2 since 15 November 2026, when 14 copies no longer left room in the total budget)
 #   DROP_MAX_BACKUP_BYTES      default 2147483648
 #   DROP_MAX_HEARTBEAT_BYTES   default 16384
 #   DROP_TOTAL_BACKUP_BYTES    default 2147483648 (stored files plus the incoming archive)
@@ -27,7 +27,7 @@ umask 077
 
 WATCH_DIR=${WATCH_DIR:-/var/lib/minitandem-watch}
 BACKUP_DIR=${DROP_BACKUP_DIR:-${HOME:?HOME is not set}/editorial-backups}
-KEEP=${DROP_KEEP:-2}
+KEEP=${DROP_KEEP:-1}
 MAX_BACKUP=${DROP_MAX_BACKUP_BYTES:-2147483648}
 MAX_HEARTBEAT=${DROP_MAX_HEARTBEAT_BYTES:-16384}
 TOTAL_BACKUP=${DROP_TOTAL_BACKUP_BYTES:-2147483648}
@@ -157,9 +157,14 @@ backup() {
   fi
   rm -f "$tmp"
 
-  # Keep the newest $KEEP by name (the name carries the date)
+  # Keep the newest $KEEP by name (the name carries the date). What goes is written down first; an archive whose line could not be
+  # written stays. The new archive is complete and checked by now, so the one before it is no longer the only copy.
   ls -1 "$BACKUP_DIR" | grep -E '^editorial-[0-9]{4}-[0-9]{2}-[0-9]{2}\.tar\.gz$' | sort -r | tail -n +$((KEEP + 1)) |
-    while IFS= read -r old; do rm -f -- "$BACKUP_DIR/$old"; done
+    while IFS= read -r old; do
+      if printf '%s removed %s %s kept editorial-%s.tar.gz\n' "$(now_utc)" "$old" "$(size_of "$BACKUP_DIR/$old")" "$day" >> "$BACKUP_DIR/removed.log"; then
+        rm -f -- "$BACKUP_DIR/$old"
+      fi
+    done
 
   receipt=$WATCH_DIR/.backup.$$
   printf '{"at":"%s","name":"%s","bytes":%s}\n' "$(now_utc)" "editorial-$day.tar.gz" "$size" > "$receipt"

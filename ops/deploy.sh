@@ -132,6 +132,27 @@ cleanup() {
   if [ "$STAGE" != recovery-needed ] && owns; then rm -f "$LOCK/id" "$LOCK/owner"; rmdir "$LOCK"; fi
   exit "$status"
 }
+# The owner's decision of 8 December 2026: the server holds the live build and the one before it (the way back), nothing older.
+# Called only after the switch is verified and recorded. Every image named here carries one of this project's two names and a tag
+# that is neither the new nor the previous one; each removal is printed. Build cache that no build used for a day goes too (the
+# layers the build just used stay, so the next build is as fast). Nothing here can fail the deployment: what docker refuses is reported.
+# </dev/null: this program arrives on stdin (see the note at "compose run" below), and nothing here may read the rest of it.
+tidy() {
+  local images image tag
+  images=$(docker image ls --format '{{.Repository}}:{{.Tag}}' </dev/null) || { say 'Tidy: docker did not list the images; nothing removed.'; return 0; }
+  while IFS= read -r image; do
+    case "$image" in minitandem-app:*|minitandem-caddy:*) ;; *) continue ;; esac
+    tag=${image#*:}
+    [[ $tag =~ ^[A-Za-z0-9._-]+$ ]] || continue
+    if [ "$tag" = "$NEW_TAG" ] || [ "$tag" = "$PREV_TAG" ]; then continue; fi
+    if docker image rm "$image" >/dev/null 2>&1 </dev/null; then say "Tidy: removed the old image $image"
+    else say "Tidy: the old image $image is still there (docker did not remove it)"; fi
+  done <<IMAGES
+$images
+IMAGES
+  docker builder prune -af --filter until=24h >/dev/null 2>&1 </dev/null || say 'Tidy: the build cache was not pruned.'
+  say "Tidy: kept the images of $NEW_TAG (live) and $PREV_TAG (the way back)."
+}
 trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
@@ -255,4 +276,5 @@ record done
 say "Deployed $SHA as tag $NEW_TAG. Previous tag: $PREV_TAG (checkout $PREV_REF)"
 say "Recovery record: $STATE"
 say "Rollback: inspect $STATE and follow docs/betrieb.md under the deployment lock."
+tidy || say 'Tidy: stopped early; the deployment itself is complete.'
 REMOTE

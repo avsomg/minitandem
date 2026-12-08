@@ -2,8 +2,9 @@
 //   1. node editorial/backup.mjs create --to=<staging>/<date>   (queue + editorial files, no family data; refuses while a job is leased)
 //   2. node editorial/backup.mjs verify <staging>/<date>
 //   3. tar -czf <staging>/editorial-<date>.tar.gz, then the unpacked folder is removed
-//   4. sha256, then the archive is streamed to `ssh ... backup <date> <sha256>` (ops/drop.sh checks the sum, keeps the newest 2)
+//   4. sha256, then the archive is streamed to `ssh ... backup <date> <sha256>` (ops/drop.sh checks the sum, keeps the newest only)
 //   5. the local archive is removed. The Mac keeps nothing: its disk is nearly full and the server holds the copies.
+//   6. old release snapshots and old nightly archives on this Mac are removed (ops/retention.mjs: the current build and one backup stay)
 // On any failure the script says which step failed, exits 1 and leaves nothing in the staging folder.
 // `--dry-run` does steps 1 to 4 up to the checksum and keeps the archive (it prints path, size and sha256); nothing leaves the Mac.
 // Other options: --staging=DIR (default ~/Backups/minitandem-editorial/staging, outside the repository), --date=YYYY-MM-DD (default: today in Zurich).
@@ -21,6 +22,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {runDropWithRetry} from './drop-client.mjs';
 import {takeProcessLock} from '../editorial/process-lock.mjs';
+import {tidy,summary,defaultFolders} from './retention.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.join(here,'..');
@@ -100,6 +102,9 @@ export async function offsite(args=process.argv.slice(2),env=process.env){
     const result=await runDropWithRetry(`backup ${day} ${sum}`,{inputFile:archive,timeoutMs:2*3600000,env},[60000]);
     if(!result.ok)throw new StepError('upload',`ssh status ${result.status} after ${result.attempts} attempt(s): ${result.stderr}`);
     log(`done: ${day} ${bytes} bytes sha256 ${sum}; server: ${result.stdout.trim()}`);
+    // The day's copy is on the server. Now this Mac drops what is older than the current build and one backup (ops/retention.mjs).
+    // A failure here is reported and never fails the copy that has just succeeded.
+    try{log('retention: '+summary(tidy(defaultFolders(env,repo))));}catch(error){log(`retention: not done (${error.message})`);}
     return {dryRun:false,date:day,bytes,sha256:sum,server:result.stdout.trim()};
   }finally{
     fs.rmSync(folder,{recursive:true,force:true});

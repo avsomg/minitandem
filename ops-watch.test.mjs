@@ -125,7 +125,7 @@ for(const shell of SHELLS){
     assert.deepEqual(box.list(box.backups),[]);
   });
 
-  test(`drop.sh (${shell}) keeps the new archive and the one before, touches no other file and never overwrites a different archive`,t=>{
+  test(`drop.sh (${shell}) keeps only the new archive, writes down what it removes, touches no other file and never overwrites a different archive`,t=>{
     const box=dropSandbox(t);
     fs.mkdirSync(box.backups,{recursive:true});
     for(let day=1;day<=16;day++)fs.writeFileSync(path.join(box.backups,`editorial-2026-09-${String(day).padStart(2,'0')}.tar.gz`),'old');
@@ -133,8 +133,21 @@ for(const shell of SHELLS){
     const data=archive('new');
     assert.equal(box.run(`backup ${D0} ${sha(data)}`,data,{},shell).status,0);
     const names=box.list(box.backups);
-    assert.deepEqual(names.filter(name=>name.startsWith('editorial-')).sort(),['editorial-2026-09-16.tar.gz',`editorial-${D0}.tar.gz`]);
-    assert.ok(!names.includes('editorial-2026-09-01.tar.gz')&&!names.includes('editorial-2026-09-15.tar.gz'),'the older ones are gone');
+    assert.deepEqual(names.filter(name=>name.startsWith('editorial-')).sort(),[`editorial-${D0}.tar.gz`]);
+    assert.ok(!names.includes('editorial-2026-09-01.tar.gz')&&!names.includes('editorial-2026-09-16.tar.gz'),'the older ones are gone');
+    const removed=fs.readFileSync(path.join(box.backups,'removed.log'),'utf8').trim().split('\n');
+    assert.equal(removed.length,16,'one line for each archive that went');
+    for(const line of removed)assert.match(line,new RegExp(`^\\d{4}-\\d{2}-\\d{2}T[\\d:]+Z removed editorial-2026-09-\\d{2}\\.tar\\.gz 3 kept editorial-${D0}\\.tar\\.gz$`));
+    // two are kept when the server is told so
+    const two=dropSandbox(t);fs.mkdirSync(two.backups,{recursive:true});
+    for(let day=1;day<=3;day++)fs.writeFileSync(path.join(two.backups,`editorial-2026-09-0${day}.tar.gz`),'old');
+    assert.equal(two.run(`backup ${D0} ${sha(data)}`,data,{DROP_KEEP:'2'},shell).status,0);
+    assert.deepEqual(two.list(two.backups).filter(name=>name.startsWith('editorial-')).sort(),['editorial-2026-09-03.tar.gz',`editorial-${D0}.tar.gz`]);
+    // an archive whose removal cannot be written down stays
+    const mute=dropSandbox(t);fs.mkdirSync(path.join(mute.backups,'removed.log'),{recursive:true});
+    fs.writeFileSync(path.join(mute.backups,'editorial-2026-09-01.tar.gz'),'old');
+    assert.equal(mute.run(`backup ${D0} ${sha(data)}`,data,{},shell).status,0);
+    assert.ok(mute.list(mute.backups).includes('editorial-2026-09-01.tar.gz'),'not written down, not removed');
     assert.ok(names.includes('notes.txt'),'files that are not archives are left alone');
     // a different archive for the same day is refused and the first one stays
     const other=archive('different');
@@ -396,7 +409,7 @@ test('buildHeartbeat keeps the text plain and short',()=>{
 
 function offsiteSandbox(t){
   const folder=tmp(t,'minitandem-offsite-'),staging=tmp(t,'minitandem-offsite-staging-');
-  for(const file of ['editorial-offsite.mjs','drop-client.mjs'])fs.copyFileSync(path.join(root,'ops',file),write(path.join(folder,'ops',file),''));
+  for(const file of ['editorial-offsite.mjs','drop-client.mjs','retention.mjs'])fs.copyFileSync(path.join(root,'ops',file),write(path.join(folder,'ops',file),''));
   fs.copyFileSync(path.join(root,'editorial','process-lock.mjs'),write(path.join(folder,'editorial','process-lock.mjs'),''));
   // editorial/backup.mjs as the pipeline has it, reduced to the commands the script uses
   write(path.join(folder,'editorial','backup.mjs'),`import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
@@ -762,4 +775,62 @@ test('the install templates carry no secret, no personal path and no address, an
   assert.match(timer,/^OnUnitActiveSec=30min$/m);
   for(const text of [plist,service,timer])assert.doesNotMatch(text,/[\w.+-]+@(?!minitandem\.ch)[\w-]+\.[a-z]{2,}|ssh-ed25519|BEGIN [A-Z ]*PRIVATE KEY/i);
   for(const file of ['drop.sh','cycle-watch.sh'])assert.ok(fs.statSync(path.join(root,'ops',file)).mode&0o111,file+' is executable');
+});
+
+// The owner's decision of 8 December 2026: the current build and one backup, nothing older.
+test('editorial-offsite tidies this Mac after the copy has reached the server, and not on a dry run or after a failed upload',t=>{
+  const hex=letter=>letter.repeat(64);
+  const fill=box=>{
+    const snapshots=path.join(box.folder,'editorial','workflow-state','release-snapshots'),pulled=path.join(box.folder,'Backups','minitandem');
+    [hex('a'),hex('b'),hex('c')].forEach((name,index)=>{
+      write(path.join(snapshots,name,'index.html'),'page');
+      const at=new Date(Date.now()-(30-index*10)*24*3600000);fs.utimesSync(path.join(snapshots,name),at,at);
+    });
+    for(const day of ['06','07'])write(path.join(pulled,`minitandem-state-2026-12-${day}-0315.tgz`),'archive');
+    return {snapshots,pulled,names:()=>[fs.readdirSync(snapshots).filter(name=>name.length===64).sort(),fs.readdirSync(pulled).filter(name=>name.endsWith('.tgz')).sort()]};
+  };
+  const all=[[hex('a'),hex('b'),hex('c')],['minitandem-state-2026-12-06-0315.tgz','minitandem-state-2026-12-07-0315.tgz']];
+  const dry=offsiteSandbox(t),dryFiles=fill(dry);
+  assert.equal(dry.run({},[`--date=${D0}`,'--dry-run']).status,0);
+  assert.deepEqual(dryFiles.names(),all,'a dry run removes nothing');
+  const failed=offsiteSandbox(t),failedFiles=fill(failed);
+  assert.equal(failed.run({FAKE_FAIL:'verify'}).status,1);
+  assert.deepEqual(failedFiles.names(),all,'without a copy on the server nothing is removed');
+  const done=offsiteSandbox(t),doneFiles=fill(done);
+  const result=done.run();
+  assert.equal(result.status,0,result.stderr+result.stdout);
+  assert.deepEqual(doneFiles.names(),[[hex('b'),hex('c')],['minitandem-state-2026-12-07-0315.tgz']]);
+  assert.match(result.stdout,/retention: removed 1 old release snapshot\(s\) and 1 old nightly archive\(s\)/);
+  assert.ok(fs.existsSync(path.join(doneFiles.snapshots,'removed.jsonl'))&&fs.existsSync(path.join(doneFiles.pulled,'removed.jsonl')));
+});
+
+test('backup.sh keeps the newest archive of each kind, prints what it removes and refuses a keep that is not a number from 1',t=>{
+  const folder=tmp(t,'minitandem-backup-'),bin=path.join(folder,'bin'),backups=path.join(folder,'backups');
+  // docker run --rm -v VOLUME:/source:ro -v DIR:/backup alpine sh -c "... tar czf /backup/NAME ..."
+  write(path.join(bin,'docker'),`#!/bin/sh
+for argument; do case "$argument" in *:/backup) directory=\${argument%:/backup};; esac; last=$argument; done
+name=$(printf '%s' "$last" | sed -n 's|.*tar czf /backup/\\([^ ]*\\) .*|\\1|p')
+[ -n "$directory" ] && [ -n "$name" ] || { echo "fake docker: unexpected call" >&2; exit 99; }
+printf 'archive' > "$directory/$name"
+`);
+  fs.chmodSync(path.join(bin,'docker'),0o755);
+  fs.mkdirSync(backups,{recursive:true});
+  for(const day of ['01','02','03'])for(const kind of ['state','caddy'])fs.writeFileSync(path.join(backups,`minitandem-${kind}-2026-11-${day}-0315.tgz`),'old');
+  fs.writeFileSync(path.join(backups,'backup.log'),'earlier lines\n');fs.writeFileSync(path.join(backups,'minitandem-state-notes.tgz'),'not ours');
+  const run=(extra={})=>spawnSync('sh',[path.join(root,'ops','backup.sh')],{encoding:'utf8',env:{PATH:bin+path.delimiter+process.env.PATH,HOME:folder,BACKUP_DIR:backups,...extra}});
+  for(const keep of ['0','two','-1','']){
+    const refused=run({KEEP:keep});
+    if(keep===''){assert.equal(refused.status,0,'an empty KEEP is the default');continue;}
+    assert.equal(refused.status,2,keep);assert.match(refused.stderr,/KEEP must be a number from 1/);
+  }
+  const names=fs.readdirSync(backups).sort();
+  const ours=names.filter(name=>/^minitandem-(state|caddy)-\d{4}-\d{2}-\d{2}-\d{4}\.tgz$/.test(name));
+  assert.equal(ours.length,2,names.join(' '));
+  assert.ok(ours.every(name=>!name.includes('2026-11-')),'the three older ones of each kind are gone');
+  assert.ok(names.includes('backup.log')&&names.includes('minitandem-state-notes.tgz'),'other files are left alone');
+  const two=run({KEEP:'2'});
+  assert.equal(two.status,0,two.stderr);
+  assert.doesNotMatch(two.stdout,/backup removed/,'the same minute writes the same names again: nothing older than two is there');
+  const first=spawnSync('sh',[path.join(root,'ops','backup.sh')],{encoding:'utf8',env:{PATH:bin+path.delimiter+process.env.PATH,HOME:folder,BACKUP_DIR:path.join(folder,'fresh')}});
+  assert.equal(first.status,0,first.stderr);assert.match(first.stdout,/backup ok: minitandem-state-/);
 });
