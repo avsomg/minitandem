@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {imageSize} from 'image-size';
+import {toolCommand} from './local-tools.mjs';
 
 const runFile=promisify(execFile);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -37,7 +38,7 @@ export async function recognizeImage(bytes,contentType,{run=runFile}={}){
   try{
     const file=path.join(directory,'source.'+image.extension);await fs.writeFile(file,bytes,{mode:0o600});
     const env=Object.fromEntries(['PATH','TMPDIR','LANG','LC_ALL'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]));
-    const {stdout}=await run('tesseract',[file,'stdout','-l','eng','--psm','3'],
+    const {stdout}=await run(toolCommand('tesseract'),[file,'stdout','-l','eng','--psm','3'],
       {timeout:20000,maxBuffer:2000000,env:{...env,OMP_THREAD_LIMIT:'1'}});
     return {image,text:stdout.trim()};
   }finally{await fs.rm(directory,{recursive:true,force:true});}

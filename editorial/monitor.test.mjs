@@ -874,3 +874,15 @@ test('main: the first full pass writes page records beside the versions, a dry r
     assert.deepEqual(await fs.readdir(path.join(dir,'versions','krabbel')),[version+'.txt']);
   }finally{server.close();await fs.rm(dir,{recursive:true,force:true});}
 });
+test('a PDF reader that does not start on this Mac stops the run and files no outage for the source',async()=>{
+  const pdf={id:'rules',url:'https://example.org/rules.pdf',type:'pdf',recordIds:['card-a'],intervalDays:1};
+  const state={schema:1,sources:{},queue:[]};
+  const missing=Object.assign(Error('spawn pdftotext ENOENT'),{code:'ENOENT',syscall:'spawn pdftotext'});
+  const fetchImpl=async()=>new Response(new Uint8Array([37,80,68,70]),{status:200,headers:{'content-type':'application/pdf'}});
+  await assert.rejects(runMonitor({sources:[pdf],state,now:'2026-12-08T06:00:00Z',fetchImpl,pdfImpl:async()=>{throw missing;}}),
+    error=>error.code==='LOCAL_TOOL_MISSING'&&/rules was not read: spawn pdftotext ENOENT/.test(error.message));
+  assert.deepEqual(state.queue,[]);
+  // A PDF that the reader opens and finds broken is still the source's fault.
+  const report=await runMonitor({sources:[pdf],state:{schema:1,sources:{},queue:[]},now:'2026-12-08T06:00:00Z',fetchImpl,pdfImpl:async()=>{throw Error('Syntax Error: Couldn\'t read xref table');}});
+  assert.deepEqual(report.state.queue.map(task=>[task.sourceId,task.kind]),[['rules','source-unavailable']]);
+});

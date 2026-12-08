@@ -12,6 +12,7 @@ import {curlResponse,pinnedResponse} from './source-fetch.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {decodeBytes,bodyText,monitorView,viewText,hostRules} from './page-text.mjs';
 import {readRecord} from './page-record.mjs';
+import {toolCommand} from './local-tools.mjs';
 
 const runFile=promisify(execFile);
 export const MAX_PDF_BYTES=20_000_000;
@@ -54,7 +55,7 @@ async function pdfText(bytes){
   const folder=await fs.mkdtemp(path.join(os.tmpdir(),'minitandem-evidence-'));
   try{
     const file=path.join(folder,'source.pdf');await fs.writeFile(file,bytes);
-    const {stdout}=await runFile('pdftotext',['-layout','-enc','UTF-8',file,'-'],{maxBuffer:8_000_000,timeout:20000});
+    const {stdout}=await runFile(toolCommand('pdftotext'),['-layout','-enc','UTF-8',file,'-'],{maxBuffer:8_000_000,timeout:20000});
     return stdout.trim();
   }finally{await fs.rm(folder,{recursive:true,force:true});}
 }

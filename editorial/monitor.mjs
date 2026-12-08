@@ -7,6 +7,7 @@ import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {newAlarms,significance,ALARM_PARSER} from './alarm.mjs';
 import {writeRecord,hasRecord as hasPageRecord} from './page-record.mjs';
+import {toolCommand,requireSourceTools,localToolFailure} from './local-tools.mjs';
 import {compact,htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostOf,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes,pageAlarms,fullView} from './page-text.mjs';
 // The text functions moved to page-text.mjs (the controller's capture uses them too); the names stay importable from here.
 export {htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes};
@@ -53,7 +54,7 @@ async function responseBytes(response,maxBytes){
 }
 async function pdfText(bytes){
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'minitandem-source-'));
-  try{const input=path.join(temp,'source.pdf');await fs.writeFile(input,bytes);const {stdout}=await runFile('pdftotext',['-layout','-enc','UTF-8',input,'-'],{maxBuffer:8_000_000});return stdout;}
+  try{const input=path.join(temp,'source.pdf');await fs.writeFile(input,bytes);const {stdout}=await runFile(toolCommand('pdftotext'),['-layout','-enc','UTF-8',input,'-'],{maxBuffer:8_000_000});return stdout;}
   finally{await fs.rm(temp,{recursive:true,force:true});}
 }
 const RANK={low:0,normal:1,high:2};
@@ -138,7 +139,7 @@ export function rebaseline(state,ids,note,now=new Date().toISOString()){
  * `hostIgnore` (see hostRules) applies to the compared text and the alarm lines; when the stored text, with the same rules applied,
  * equals the new text, the hash moves without a task (noted in baselineHistory). A v1 baseline stays on v1 outside the parser pass.
  */
-export async function runMonitor({sources,state,fetchImpl=fetch,now=new Date().toISOString(),force=false,ids=null,snapshot=async()=>{},snapshotFailed=async()=>{},record=async()=>{},hasRecord=async()=>true,max=Infinity,hostDelayMs=0,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,now=new Date().toISOString(),force=false,ids=null,snapshot=async()=>{},snapshotFailed=async()=>{},record=async()=>{},hasRecord=async()=>true,max=Infinity,hostDelayMs=0,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),
   records=[],readVersion=async()=>null,rebaselineParser=null,spreadDays=0,alarmFuse=Infinity,outageFuse=Infinity,outageMin=1,hostIgnore={}}){
   state??={schema:1,sources:{},queue:[]};
   state.sources??={};state.queue??=[];
@@ -189,7 +190,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,now=new Date().t
       if(source.type==='html'&&!/html|text\/plain/i.test(type))throw Error(`unexpected content type: ${type}`);
       if(source.type==='ics'&&!/calendar|text\/plain/i.test(type))throw Error(`unexpected content type: ${type}`);
       const bytes=await responseBytes(response,source.maxBytes??(source.type==='pdf'?6_000_000:2_000_000));
-      const raw=source.type==='pdf'?await pdfText(bytes):decodeBytes(bytes,type);
+      const raw=source.type==='pdf'?await pdfImpl(bytes):decodeBytes(bytes,type);
       failedRaw=raw;
       if(source.type!=='pdf'&&isChallenge(source.type==='html'?htmlTextV1(raw):raw,''))throw Error('source challenge page');
       // The final URL moves only with a real page: a challenge or error page leaves it, so the recovery raises no redirect.
@@ -274,6 +275,8 @@ export async function runMonitor({sources,state,fetchImpl=fetch,now=new Date().t
       succeed();
       results.push({id:source.id,result:!previousHash?'baseline':hash===previousHash||ignoredOnly?'unchanged':'changed',chars:text.length,...(alarmNote?{alarm:alarmNote}:{}),...(recordError?{recordError}:{})});
     }catch(error){
+      // The reader of this Mac did not start: that is no answer about the source, so the run stops instead of filing an outage.
+      if(localToolFailure(error))throw Object.assign(Error(`${source.id} was not read: ${String(error.message??error)}. Nothing was recorded for this run.`),{code:'LOCAL_TOOL_MISSING'});
       entry.errorCount=(entry.errorCount??0)+1;entry.error=String(error.message??error);
       const code=entry.httpStatus;
       const kind=/missing start marker|required marker missing|extracted text too short|unexpected content type|invalid calendar feed|unsupported calendar datetime/.test(entry.error)?'parser-failed':'source-unavailable';
@@ -386,6 +389,7 @@ export async function main(args,baseDir=here,{records}={}){
   return out;
 }
 async function cli(){
+  requireSourceTools();
   const out=await main(process.argv.slice(2));
   console.log(JSON.stringify(out,null,2));
   if(out.fuse?.tripped){console.error(`alarm fuse: ${out.fuse.count} alarm tasks exceed --alarm-fuse=${out.fuse.limit}; none were issued (listed under "fuse"); those sources stay due and are read again at the next run, so raise the limit or fix the cause and run again.`);process.exitCode=2;}

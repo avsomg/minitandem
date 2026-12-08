@@ -783,3 +783,42 @@ test('the worker contracts name the rules the validators enforce',()=>{
     assert.doesNotMatch(full(kind),/general opening hours into play-area/,kind);
   }
 });
+test('an outage note older than the monitor\'s recovery does not send a parked card round in a circle',t=>{
+  // 30 November - 4 December 2026: the PDF reader was missing, the monitor had already recovered, and each parked job carried the old
+  // outage note. Every pass took the earlier success for news, queued new fact work, and that work parked on the same note again.
+  const f=fixture(t);registerCaptured(f.queue,evidence);
+  const outage={id:'task-source-unavailable',sourceId:'source',kind:'source-unavailable',status:'open',details:{error:'spawn pdftotext ENOENT',url:evidence.url}};
+  const other={id:'task-other-unavailable',sourceId:'other',kind:'source-unavailable',status:'open',details:{error:'HTTP 503'}};
+  const changed={id:'task-source-changed',sourceId:'source',kind:'content-changed',status:'open',details:{}};
+  const monitor={sources:{source:{hash:'v1',error:null,lastSuccess:'2026-09-30T09:04:24.825Z'},other:{hash:'o1',error:'HTTP 503',lastSuccess:'2026-09-01T00:00:00.000Z'}},queue:[]};
+  const park=(revision,sourceIssues)=>{
+    f.queue.enqueue({kind:'verify-facts',cardId:'a',inputRevision:revision,payload:{card,cardRevision:digest(card),bundle,sourceVersions:[['source','v1']],sourceIssues}});
+    const job=f.queue.claim('verify','reader');
+    commitResult(f.queue,{jobId:job.id,token:job.token,role:'verify',result:{verdicts:[{key:'age',verdict:'await-source',reason:'The PDF could not be read.'}]}},f);
+    return f.queue.get(job.id);
+  };
+  const first=park('stale-note',[outage,other,changed]);
+  assert.equal(first.state,'await-source');assert.equal(first.payload.resumeWhen.parkedAt,'2026-10-02T09:00:00.000Z');
+  assert.deepEqual(first.payload.resumeWhen.sources,[{id:'source',version:'v1',unavailable:true,lastSuccess:null}]);
+  // The monitor read the source before the job was parked: nothing new, however often the queue is synchronised.
+  for(let pass=0;pass<3;pass++)assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
+  // A parked job from before this fix has no park time of its own; the time of its last change stands in.
+  const payload=f.queue.get(first.id).payload;delete payload.resumeWhen.parkedAt;
+  f.queue.db.prepare('UPDATE jobs SET payload=? WHERE id=?').run(JSON.stringify(payload),first.id);
+  assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
+  // The monitor reads the source after the job was parked: one resume, and the ended outage is not handed on.
+  monitor.sources.source.lastSuccess='2026-10-02T09:30:00.000Z';
+  const ids=resumeAwaitingSources(f.queue,input,monitor);assert.equal(ids.length,1);
+  const fresh=f.queue.get(ids[0]);assert.equal(fresh.kind,'facts');
+  assert.deepEqual(fresh.payload.sourceIssues.map(issue=>issue.id),['task-other-unavailable','task-source-changed']);
+  assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
+  // The work that follows parks again without that note and stays parked.
+  const second=park('after-resume',fresh.payload.sourceIssues);
+  assert.equal(second.payload.resumeWhen.sources[0].unavailable,false);
+  for(let pass=0;pass<3;pass++)assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
+  // Even a note that did come along cannot start the circle: the success it would point at is older than the park time
+  // (the test queue's clock stands at 09:00, so the monitor's last success is put before it).
+  monitor.sources.source.lastSuccess='2026-10-02T08:30:00.000Z';
+  const third=park('note-again',[outage]);assert.equal(third.payload.resumeWhen.sources[0].unavailable,true);
+  for(let pass=0;pass<3;pass++)assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
+});

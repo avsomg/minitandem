@@ -29,7 +29,7 @@ test('image headers enforce MIME, format and pixel bounds before OCR',async()=>{
 test('OCR is bounded and cleans its temporary input after failure',async()=>{
   let input;
   await assert.rejects(recognizeImage(png,'image/png',{run:async(command,args,settings)=>{
-    assert.equal(command,'tesseract');assert.equal(settings.timeout,20000);assert.equal(settings.env.OMP_THREAD_LIMIT,'1');
+    assert.equal(path.basename(command),'tesseract');assert.equal(settings.timeout,20000);assert.equal(settings.env.OMP_THREAD_LIMIT,'1');
     input=args[0];assert.deepEqual(await fs.readFile(input),png);throw Error('OCR unavailable');
   }}),/OCR unavailable/);
   await assert.rejects(fs.stat(input),{code:'ENOENT'});

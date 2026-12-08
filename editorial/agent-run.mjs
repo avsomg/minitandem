@@ -21,6 +21,7 @@ import {PROJECT_ID} from './project-id.mjs';
 import {assertWorkerInput,workerInputSize,canClaimWorker,blockWorkerInput} from './worker-input.mjs';
 import {numberProblem} from './quote-numbers.mjs';
 import {SUMMARY_KINDS} from './summary-contract.mjs';
+import {requireSourceTools} from './local-tools.mjs';
 import {performance} from 'node:perf_hooks';
 
 import {promptFor,workerEvidenceFiles,CONTRACTS} from './worker-prompt.mjs';
@@ -606,6 +607,8 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
     console.log(JSON.stringify({provider:assertWorkerPolicy(policy),ready:modelPreflight(policy)}));
     process.exit(0);
   }
+  // Jobs read sources; without the readers every PDF and poster would look like a source that does not answer.
+  requireSourceTools();
   const role=process.argv.find(x=>x.startsWith('--role='))?.slice(7);
   const limit=Number(process.argv.find(x=>x.startsWith('--limit='))?.slice(8)||1);
   if(process.argv.includes('--request-qa')){

@@ -122,13 +122,17 @@ export function resumeCondition(payload,monitor=null,reviewDate=null){
     lastSuccess:monitor?.sources?.[id]?.lastSuccess||null}));
   return {sources,...(reviewDate&&reviewDate>today()?{date:reviewDate}:{}),...(!sources.length&&!reviewDate?{manual:'A new official source must be supplied after investigation.'}:{})};
 }
+const readable=entry=>Boolean(entry&&!entry.error&&entry.lastSuccess);
 export function resumeAwaitingSources(queue,input,monitor,date=today(),sources=[]){
   const resumed=[];
   for(const job of queue.list().filter(job=>job.state==='await-source'&&!job.payload.inputBudget&&!job.payload.resumeWhen?.resumedBy)){
     if(!job.payload.sourceVersions)job.payload.sourceVersions=sources.filter(source=>source.recordIds?.includes(job.card_id)).map(source=>[source.id,monitor?.sources?.[source.id]?.hash||null]);
     const condition=job.payload.resumeWhen||resumeCondition(job.payload,monitor),changed=condition.sources.filter(source=>{
       const current=monitor?.sources?.[source.id];
-      return current&&(current.hash!==source.version&&current.hash||source.unavailable&&!current.error&&current.lastSuccess&&current.lastSuccess!==source.lastSuccess);
+      // Restored means read after the job was parked. The job's own note of an outage can be older than the monitor's recovery; such a
+      // note once sent nine cards round in a circle (30 November - 4 December 2026), because any earlier success counted as news.
+      const since=source.lastSuccess||condition.parkedAt||job.updated_at;
+      return current&&(current.hash!==source.version&&current.hash||source.unavailable&&!current.error&&current.lastSuccess&&Date.parse(current.lastSuccess)>Date.parse(since));
     });
     const restored=(job.payload.sourceTasks||[]).some(source=>monitor?.queue?.some(task=>task.id===source.taskId&&task.status==='resolved'&&task.resolution?.decision==='source-restored'));
     const signals=(job.payload.sourceTasks||[]).map(source=>monitor?.queue?.find(task=>task.id===source.taskId)).filter(task=>task&&(job.payload.sourceTasks||[]).some(source=>source.taskId===task.id&&source.signal!==sourceSignal(task)));
@@ -141,7 +145,9 @@ export function resumeAwaitingSources(queue,input,monitor,date=today(),sources=[
         payload:{card,cardRevision:digest(card),date,triggerRevision,requestedReview:job.payload.requestedReview||'partial',resumeJob:true,resumedFrom:job.id,
           sourceVersions:versions,sourceTasks:(job.payload.sourceTasks||[]).map(row=>{const version=monitor?.sources?.[row.sourceId]?.hash||row.version;
             const task=monitor?.queue?.find(task=>task.id===row.taskId),signal=task?sourceSignal(task):row.signal;return {...row,version,signal,key:digest([card.id,row.sourceId,version,signal])};}),
-          sourceIssues:job.payload.sourceIssues||[],urgent:job.payload.urgent,...(job.payload.reportedIssue&&{reportedIssue:job.payload.reportedIssue})}});
+          // An outage the monitor has since seen end is not handed on: the next job would park on it again.
+          sourceIssues:(job.payload.sourceIssues||[]).filter(issue=>!(issue.kind==='source-unavailable'&&readable(monitor?.sources?.[issue.sourceId]))),
+          urgent:job.payload.urgent,...(job.payload.reportedIssue&&{reportedIssue:job.payload.reportedIssue})}});
       condition.resumedBy=next.id;queue.event(job.id,'source-work-resumed',{jobId:next.id,reason});resumed.push(next.id);
     }
     queue.db.prepare('UPDATE jobs SET payload=? WHERE id=?').run(JSON.stringify({...job.payload,resumeWhen:condition}),job.id);
@@ -618,7 +624,7 @@ export function commitResult(queue,{jobId,token,role,result},{getInputs=currentI
       }else state='attention';
     }else throw Error('Use the deterministic QA/release command for this job');
     if(state==='await-source'){
-      const resumeWhen=resumeCondition(job.payload,null,result.decision?.reviewAfter);
+      const resumeWhen={...resumeCondition(job.payload,null,result.decision?.reviewAfter),parkedAt:queue.now()};
       queue.db.prepare('UPDATE jobs SET payload=? WHERE id=?').run(JSON.stringify({...job.payload,resumeWhen}),job.id);
     }
     return queue.finish(job.id,token,role,result,{writes,followups,state});
