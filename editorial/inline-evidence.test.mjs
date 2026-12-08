@@ -141,8 +141,20 @@ test('page text that imitates the block delimiter cannot close the block',()=>{
 });
 test('other verifier inputs keep their file layout and the instructions stay as before when nothing is inline',()=>{
   const none=promptFor(verifyJob([]));
-  assert.equal(stable(none),'9e202c58055a9265964508bfe79c0774a0cc325e28aa15351cb6582fc36427d8');
+  // The pin is the prompt before inline evidence; the one sentence on unknown claims (added with it, test below) is taken out first.
+  const unknownRule=" A claim whose status is unknown says that no source publishes the fact, and it is never approved: answer await-source when the captured sources do not state the fact, and reject when one of them does state it, quoting the passage in the reason.";
+  assert.equal(none.split(unknownRule).length,2);
+  assert.equal(stable(none.replace(unknownRule,'')),'9e202c58055a9265964508bfe79c0774a0cc325e28aa15351cb6582fc36427d8');
   assert.doesNotMatch(none,/INLINE EVIDENCE|inlineEvidence/);
   const review={...fixtures['review-patch'],kind:'review-patch'};
   assert.ok(workerEvidenceFiles(review).every(row=>!row.inline));
+});
+
+// 8 December 2026: after the editor's rules left the verifier's prompt, 2 of 21 verify-facts runs approved claims of status unknown
+// ("unknown is correct"), which the controller refuses (8 of 337 runs before). No sentence of the contract had said so outright.
+test('the fact verifier is told outright that an unknown claim is never approved, and only the verifier',async()=>{
+  const {CONTRACTS}=await import('./worker-prompt.mjs');
+  const rule=/A claim whose status is unknown says that no source publishes the fact, and it is never approved: answer await-source when the captured sources do not state the fact, and reject when one of them does state it/;
+  assert.match(CONTRACTS['verify-facts'],rule);
+  for(const [kind,text] of Object.entries(CONTRACTS))if(kind!=='verify-facts')assert.doesNotMatch(text,/never approved/,kind);
 });
