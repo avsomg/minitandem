@@ -351,11 +351,28 @@ test('editor and reviewer prompts carry full-review reference data, the stale-up
   }
   const stale=read({kind:'review-patch',payload:{...payload,staleApprovedUpdates:[{jobId:'old',draft:{snapshots:[first]}}]}});
   assert.match(stale.prompt,/If staleApprovedUpdates are supplied, reconcile EACH previous patch/);assert.match(stale.prompt,/checkedStaleUpdates\. No approval can supersede/);
-  // Extraction and claim verification are not at the limit and keep everything they had.
-  const verify=read({kind:'verify-facts',payload:{card,requestedReview:'full',bundle:payload.bundle}});
-  assert.match(verify.prompt,/"submittedKey":"price-free"/);assert.ok(verify.data.fieldDictionary.age.fullReviewUnknownText);assert.ok(Array.isArray(verify.data.fullReviewFields));
-  assert.ok(Array.isArray(read({kind:'facts',payload:{card}}).data.fullReviewFields));
-  for(const prompt of [verify.prompt,read({kind:'facts',payload:{card}}).prompt])assert.match(prompt,/covering EVERY fullReviewFields entry with its resulting value/);
+  // Extraction and claim verification keep every field's meaning and type, the list of fields a full review covers and the claims as submitted.
+  // The rules for the editor's draft and for the reviewer of that draft stay with those two roles (8 December 2026).
+  const verify=read({kind:'verify-facts',payload:{card,requestedReview:'full',bundle:payload.bundle}}),facts=read({kind:'facts',payload:{card,requestedReview:'full'}});
+  const allFields=Object.keys(read({kind:'integrate',payload:{...payload,primaryReviewStatus:'complete'}}).data.fieldDictionary);
+  assert.match(verify.prompt,/"submittedKey":"price-free"/);
+  for(const {prompt,data} of [verify,facts]){
+    assert.deepEqual(Object.keys(data.fieldDictionary),allFields);assert.ok(Array.isArray(data.fullReviewFields));
+    assert.match(data.fieldDictionary['practical.indoor'].meaning,/indoors/);assert.equal(data.fieldDictionary.min.type,'number');
+    assert.match(prompt,/If requestedReview is full, inspect all relevant primary sources and cover every fullReviewFields entry/);
+    assert.match(prompt,/normalizes Unicode NFC and collapses whitespace/);assert.match(prompt,/reviewAfter is an internal future target/);
+    assert.match(prompt,/Before marking every field unknown, try the organizer homepage/);
+    assert.doesNotMatch(prompt,/"fullReviewUnknownText"|"existingFindings"|reviewCoverage:\{mode|A partial review preserves checked|partial supported draft is allowed|The editor may renew checked/);
+    assert.doesNotMatch(prompt,/existingFindings entries refer|An editor draft MUST|Editor drafts require evidence bindings|A binding with claimKey must|Combining events:|Read the supplied verdicts/);
+  }
+  // A rule about data the job does not carry is not sent: no full-review rule without a requested full review, no verdict rule without verdicts.
+  assert.doesNotMatch(read({kind:'facts',payload:{card}}).prompt,/If requestedReview is full/);
+  for(const kind of ['integrate','review-patch']){
+    const plain=read({kind,payload}),full=read({kind,payload:{...payload,requestedReview:'full',verdicts:[{key:'price-free',verdict:'approve',reason:'quoted'}]}});
+    assert.doesNotMatch(plain.prompt,/If requestedReview is full|Read the supplied verdicts/);assert.ok(Array.isArray(plain.data.existingFindings));
+    assert.match(full.prompt,/If requestedReview is full, inspect all relevant primary sources/);assert.match(full.prompt,/Read the supplied verdicts and their reasons before clearing a field/);
+    for(const prompt of [plain.prompt,full.prompt])assert.match(prompt,/existingFindings entries refer[^]*An editor draft MUST[^]*Editor drafts require evidence bindings[^]*A binding with claimKey must[^]*Combining events:/);
+  }
 });
 test('rejected draft context retains bindings and snapshot hashes without duplicating whole source texts',()=>{
   const rejectedDraft={patch:{age:'To be confirmed'},bindings:[{field:'age',quote:'Exact excerpt'}],snapshots:[{...first,text:'Long repeated body '.repeat(3000)}]};

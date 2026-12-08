@@ -12,8 +12,8 @@ test('field meanings distinguish money, attendance, accompaniment and schedule h
   assert.match(FIELD_CONTRACT.scheduleValidThrough.meaning,/NOT a closure/);
   assert.match(FIELD_CONTRACT.status.meaning,/future event date alone does not imply future status/);
   assert.ok(!CLAIM_FIELDS.has('checked'));assert.ok(!CLAIM_FIELDS.has('reviewAfter'));
-  const prompt=promptFor({id:'j',kind:'facts',input_revision:'r',payload:{card:{format:'event'}}});
-  assert.match(prompt,/mandatory FINANCIAL/);assert.match(prompt,/reviewCoverage/);
+  const prompt=promptFor({id:'j',kind:'facts',input_revision:'r',payload:{card:{format:'event'},requestedReview:'full'}});
+  assert.match(prompt,/mandatory FINANCIAL/);assert.match(prompt,/cover every fullReviewFields entry/);
 });
 test('published programme bounds do not require an explicit admission prohibition',()=>{
   assert.match(FIELD_CONTRACT.min.meaning,/Explicit published lower age/);
