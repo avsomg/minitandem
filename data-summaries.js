@@ -23,6 +23,31 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-16"
  },
+ "aef-centre": {
+  "kind": "Parent-child café, children play while adults talk",
+  "when": "Thursdays 9:00–11:00",
+  "price": null,
+  "priceNote": null,
+  "age": null,
+  "verdict": "Dated sessions are listed only to 17 Dec 2026. Price, age and registration are not published, so ask the organiser before going.",
+  "action": "ask",
+  "good": [
+   "A meeting for adults and children together, not supervision without a parent. Held in the Coop restaurant, level 4, Fribourg Centre.",
+   "A children's corner is in the Coop restaurant on level 4, where the café is held.",
+   "Visitor toilets are on levels 2 and -1 of the centre.",
+   "Paid covered underground car park, 120 spaces, first hour CHF 1.50."
+  ],
+  "ask": [
+   "What age is the meeting intended for?",
+   "How much does participation cost?",
+   "Is advance registration required?",
+   "In what language is the meeting held, and is a German-speaking leader available?",
+   "Must an adult stay with the child throughout the meeting?",
+   "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
+   "Are there sessions after 17 December 2026, which dates are confirmed, and until when does the weekly café run?"
+  ],
+  "until": "2026-12-17"
+ },
  "aef-mpe": {
   "kind": "Parent-child café with coffee and snack",
   "when": "09:00–11:00 on listed dates; next listed 15 December 2026",
@@ -48,6 +73,49 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
   ],
   "until": "2026-12-15"
+ },
+ "aef-passerelles": {
+  "kind": "Parent-child café with coffee and a snack",
+  "when": "16 December 2026, 15:00–17:00",
+  "price": null,
+  "priceNote": null,
+  "age": "Age to be confirmed",
+  "verdict": "Next published session is 16 December, 15:00–17:00. Ask about cost, registration, age and language before going.",
+  "action": "ask",
+  "good": [
+   "Adults and children attend together; this is not supervision without a parent.",
+   "Conversation between adults on the theme of education.",
+   "Whether adults take an active part or only sit alongside is not published.",
+   "A place in the group has not been checked. The 18 November session has passed."
+  ],
+  "ask": [
+   "What does it cost, if anything, and is registration needed?",
+   "Which ages of children is the café meant for, and in which language is it held? Is there a German-speaking leader? The French card does not guarantee German."
+  ],
+  "until": "2026-12-16"
+ },
+ "aef-schonberg": {
+  "kind": "Parent-child café with coffee and a snack",
+  "when": "Wednesdays 09:00–11:00, to 16 December 2026",
+  "price": null,
+  "priceNote": "Price not published",
+  "age": "Age to be confirmed",
+  "verdict": "Two sessions left: 9 and 16 December. Ask about age, price and registration before going.",
+  "action": "ask",
+  "good": [
+   "Not childcare without a parent: adults and children attend together.",
+   "A French-language card does not guarantee German.",
+   "A place in the group has not been checked."
+  ],
+  "ask": [
+   "What age is the session intended for?",
+   "How much does it cost to take part?",
+   "Is advance registration required?",
+   "In what language is the session held?",
+   "Must an adult accompany each child, and stay for the whole session, or may they leave?",
+   "Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed."
+  ],
+  "until": "2026-12-16"
  },
  "aef-villars": {
   "kind": "Parent-child play café with a staff member",
@@ -323,6 +391,29 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2027-06-10"
  },
+ "krabbeltreff-meyriez": {
+  "kind": "Monthly baby and toddler meet-up for parents",
+  "when": "Wed 16 Dec 2026, 9:00–11:00",
+  "price": null,
+  "priceNote": "Price not published",
+  "age": "Babies and toddlers, no age range published",
+  "verdict": "No registration needed. Price and address for 16 December are unconfirmed, so check the venue before you go.",
+  "action": "go",
+  "good": [
+   "Parents stay with their children; there is time to chat and meet other parents.",
+   "A snack (Znüni) is offered.",
+   "The meeting runs once a month and lasts 2 hours.",
+   "The WhatsApp group sign-up on the page is separate from attending."
+  ],
+  "ask": [
+   "What does a visit cost, if anything?",
+   "Is there an upper or lower age limit, and what are the conditions for young children?",
+   "Which language is used at the meeting, and what is the leader's language?",
+   "Will further dates after 16 December 2026 be published?",
+   "Where exactly does the meeting on 16 December 2026 take place? The calendar listing shows no address."
+  ],
+  "until": "2026-12-16"
+ },
  "lire-marly": {
   "kind": "Monthly stories and rhymes for toddlers with an adult",
   "when": "2nd Friday monthly, 09:30–10:30",
@@ -385,6 +476,28 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "MEMO's event page gives ages 0 to 5, but the national register lists 0 to 3. If in doubt about a child's age, contact MEMO before coming."
   ],
   "until": "2027-03-23"
+ },
+ "memo-saint-nicolas-family-day-2026-12-06": {
+  "kind": "Saint Nicholas family day, one-off event",
+  "when": "Sun 6 Dec 2026, 10:00–16:00",
+  "price": "Free",
+  "priceNote": null,
+  "age": "Whole family, no age range given",
+  "verdict": "Free, no registration needed. The full programme was due online at the end of November, so check activities and ages before you go.",
+  "action": "go",
+  "good": [
+   "Adults and children attend the family activities together. Whether an adult must stay with the child is not confirmed.",
+   "Activities in German and French, in the Bourg quarter and at L’Atelier.",
+   "MEMO is open to the public all day.",
+   "MEMO has a changing table and toilets on the first floor, and a breastfeeding cushion. These are at MEMO only."
+  ],
+  "ask": [
+   "What activities and numerical age recommendations will the full 2026 programme give, and what age range, if any, is recommended?",
+   "Which activities take place indoors or outdoors, and how long does each last?",
+   "May or must an adult stay with the child at the activities?",
+   "Where exactly is the entrance for each activity in the Bourg quarter, at MEMO and at L'Atelier?"
+  ],
+  "until": "2026-12-06"
  },
  "minimove-jura": {
   "kind": "Sunday sports hall for play, with an adult",
@@ -450,6 +563,29 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is there a changing table, toilet or breastfeeding space for visitors?"
   ],
   "until": "2027-03-02"
+ },
+ "santiklous": {
+  "kind": "Saint Nicholas procession through the village",
+  "when": "Sun 6 Dec 2026, procession about 17:30",
+  "price": null,
+  "priceNote": "Price not published; no admission fee is stated",
+  "age": "Age to be confirmed",
+  "verdict": "Sunday 6 Dec, Dorfplatz. Stands from 16:30 (or about 16:45, sources differ), procession about 17:30. Age, cost, registration unconfirmed.",
+  "action": "ask",
+  "good": [
+   "Noisy street festival with Trychler and Gysler, plus animals, shepherds, angels, dwarfs and Schmutzlis.",
+   "After the procession, Santiklous speaks from the Hirschen balcony; children may greet him and recite verses.",
+   "Every child receives a gingerbread.",
+   "Food and drink stands of the three organising clubs serve until about 20:00."
+  ],
+  "ask": [
+   "Which ages is the procession suitable for?",
+   "Can parents accompany children during the procession?",
+   "In which language is the event held?",
+   "Is there any cost to attend, and is registration needed?",
+   "The duration, any overlap with other events and a good place to watch with young children are not yet confirmed."
+  ],
+  "until": "2026-12-06"
  },
  "sellenhof-wednesday": {
   "kind": "Children's horse afternoon: grooming, led riding",
