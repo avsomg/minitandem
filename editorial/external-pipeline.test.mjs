@@ -96,6 +96,18 @@ test('a card without an address keeps its empty address in the candidate; an emp
   assert.throws(()=>validateCandidate({...blank,address:'   '},unaddressed[0],venueGroups(unaddressed,alone)),/Invalid external candidate/);
 });
 
+test('a card whose address is an unknown wording of the contract keeps an empty candidate valid; a real address still does not',()=>{
+  // 11 December 2026: an approval wrote 'Visit address not published' on ludo-events after its search had stored an empty address,
+  // and every queue sync stopped on 'Invalid external candidate: ludo-events'.
+  const alone={schema:1,groups:[]},blank={...candidate,address:''};
+  for(const wording of ['Visit address not published','Address to be confirmed']){
+    const placeholder=records.map(record=>({...record,address:wording}));
+    assert.doesNotThrow(()=>validateCandidate(blank,placeholder[0],venueGroups(placeholder,alone)),wording);
+  }
+  const near=records.map(record=>({...record,address:'Visit address not published, Fribourg'}));
+  assert.throws(()=>validateCandidate(blank,near[0],venueGroups(near,alone)),/Invalid external candidate/);
+});
+
 test('address wording needs a sourced equivalence assessment, not exact string equality',()=>{
   const variant={...candidate,address:'Main Street 1, Fribourg'};
   assert.throws(()=>report([receipt],new Map([['a',variant]])),/Unreviewed candidate address/);

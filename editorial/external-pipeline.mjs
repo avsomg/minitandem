@@ -72,8 +72,11 @@ export function venueGroups(records,registry){
 
 // A candidate carries an address, or the card's own empty address copied as it is. The owner decided on 30 November 2026 that a search
 // which cannot establish a visitor address returns the card's address unchanged instead of no candidate (nine cards without a published
-// address had stopped there); any other address still needs the verifier's address review.
-const candidateAddress=(candidate,record)=>nonempty(candidate.address)||candidate.address===''&&!nonempty(record?.address);
+// address had stopped there); any other address still needs the verifier's address review. A card whose address is one of the
+// contract's own unknown wordings ('Visit address not published') has no address either: an approved update that writes that wording
+// after the search must not turn the stored empty candidate into an error that stops every queue sync.
+const unaddressed=record=>!nonempty(record?.address)||FULL_REVIEW_UNKNOWN_TEXT.address.includes(record.address.trim());
+const candidateAddress=(candidate,record)=>nonempty(candidate.address)||candidate.address===''&&unaddressed(record);
 export function validateCandidate(candidate,record,groups){
   if(candidate?.schema!==1||candidate.id!==record?.id||
     !nonempty(candidate.revision)||
