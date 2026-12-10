@@ -134,14 +134,15 @@ test('the real cards: which are affected on 17 October 2026, in all three langua
   // L’île aux trésors left this list with its approved update of 7 November 2026: the closure of 3–10 October gave way to one on 7 November.
   assert.deepEqual(affected.en,['krabbel-ursen','sentier-botanique-vully']);
   assert.deepEqual(affected.de,affected.en,'German');assert.deepEqual(affected.fr,affected.en,'French');
-  const closureAhead={en:/^Closed on Saturday 7 November 2026$/,de:/7\. November 2026/,fr:/7 novembre 2026/};
+  // Since its approved update of 9 December 2026 the first warning is the closure on Saturday 12 December 2026.
+  const closureAhead={en:/^Closed on Saturday 12 December 2026 \(replaced by a board game and figurine swap\)\.$/,de:/12\. Dezember 2026/,fr:/12 décembre 2026/};
   const nextMeeting={en:/next published meeting/,de:/nächste veröffentlichte Treffen/,fr:/prochaine rencontre publiée/};
   for(const lang of ['en','de','fr']){
     const S=loadStack({today,lang}),CI=S.window.MinitandemCatalogueI18n;
     const shown=lang==='en'?null:CI.overlay(S.records,files[lang],S.window.MinitandemViews.PRACTICAL_ORDER);
     const V=shown?S.window.MinitandemViews.create({t:S.t,C:S.C,P:S.P,X:S.X,F:S.F,store:S.store,state:()=>S.state,shown:shown.card,inEnglish:a=>!shown.translated(a)}):S.V;
     const ile=V.detail(S.byId.get('ile')),krabbel=V.detail(S.byId.get('krabbel-ursen'));
-    // A closure that has not ended yet stays: L’île aux trésors is closed on 7 November 2026.
+    // A closure that has not ended yet stays: L’île aux trésors is closed on 12 December 2026.
     const warning=(shown?shown.card(S.byId.get('ile')):S.byId.get('ile')).practical.warnings[0];
     assert.match(warning,closureAhead[lang],lang+': the closure ahead, in this language');
     assert.ok(ile.includes(V.esc(warning))&&/class="warns"/.test(ile),lang+': an open closure stays on the card of L’île aux trésors');
@@ -151,16 +152,24 @@ test('the real cards: which are affected on 17 October 2026, in all three langua
 });
 
 test('the plain page of a card follows the same rule, by the date it is built on',()=>{
-  // L’île aux trésors announces a closure on Saturday 7 November 2026 since its approved update of that day. A closure written without
+  // L’île aux trésors announces a closure on Saturday 12 December 2026 since its approved update of 9 December 2026. A closure written without
   // a year, which may be a yearly one, is pinned in the first test of this file.
-  const {byId,window:W}=loadStack({today:'2026-11-07'}),ile=byId.get('ile'),regions=W.CATALOG_REGIONS;
-  assert.ok(placePage(ile,regions,'2026-11-07').includes('Closed on Saturday 7 November 2026'),'on the day of the closure');
-  const later=placePage(ile,regions,'2026-11-08');
-  assert.ok(!later.includes('Closed on Saturday 7 November 2026')&&!later.includes('visit-warnings'),'the plaque is gone, and with it the empty list');
-  assert.ok(later.includes('Monday 9:00-18:00, Wednesday 9:00-18:00 and Saturday 14:00-18:00'),'the schedule keeps its hours');
+  const {byId,window:W}=loadStack({today:'2026-12-12'}),ile=byId.get('ile'),regions=W.CATALOG_REGIONS;
+  assert.ok(placePage(ile,regions,'2026-12-12').includes('Closed on Saturday 12 December 2026'),'on the day of the closure');
+  const later=placePage(ile,regions,'2026-12-13');
+  assert.ok(!later.includes('Closed on Saturday 12 December 2026'),'the plaque is gone');
+  assert.ok(later.includes('Monday 09:00-18:00; Wednesday 09:00-18:00; Saturday 14:00-18:00'),'the schedule keeps its hours');
   const vully=placePage(byId.get('sentier-botanique-vully'),regions,'2026-10-17');
   assert.ok(!vully.includes('unavailability due to works')&&vully.includes('Check for new restrictions before the trip.'),'a note keeps its other sentence');
-  assert.equal(ile.practical.warnings[0],'Closed on Saturday 7 November 2026','the data are not changed');
+  assert.equal(ile.practical.warnings[0],'Closed on Saturday 12 December 2026 (replaced by a board game and figurine swap).','the data are not changed');
+  // Since 9 December 2026 L’île aux trésors has a second warning without a year ("Closed from 24 December to 3 January ..."), which
+  // stays, and no other real card has a warning that ends. The list going once its last warning is over is shown on a copy of the
+  // card that keeps only its dated warning.
+  const onlyDated=JSON.parse(JSON.stringify(ile));
+  onlyDated.practical.warnings=ile.practical.warnings.filter(w=>w.includes('12 December 2026'));
+  assert.equal(onlyDated.practical.warnings.length,1,'the copy keeps the one dated warning');
+  assert.ok(placePage(onlyDated,regions,'2026-12-12').includes('visit-warnings'),'the copy has the list on the day of the closure');
+  assert.ok(!placePage(onlyDated,regions,'2026-12-13').includes('visit-warnings'),'and with the plaque the empty list');
 });
 
 test('the files the visitor downloads follow the same rule: no obsolete closure or "next meeting" in the calendar entry, the catalogue or the address list',()=>{

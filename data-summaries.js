@@ -139,32 +139,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-18"
  },
- "alice-marly": {
-  "kind": "Café with a play area (play on your own)",
-  "when": "Café: Mon–Fri 8:00–20:00, Sat 9:00–20:00, Sun 9:00–19:00",
-  "price": "Coffee CHF 4.20; sweet pancake from CHF 5",
-  "priceNote": "Coffee plus sugar pancake CHF 9.20 at menu prices; play-area fee not known",
-  "age": "Not published; check the play area's age range",
-  "verdict": "Ask first about play-area ages, any fee or required order, and whether an adult must stay; none of this is published.",
-  "action": "ask",
-  "good": [
-   "Café hours, not play-area hours; none are published for the play area. Check hours on public holidays.",
-   "According to the complex's description, the play area is over 120 m². Play on your own, not a class. Staff supervision and leaving a child are not confirmed.",
-   "Parking: first 3 hours free at the market car park, also bus No. 8; check parking conditions on site. Menu and website are in French.",
-   "Official address is number 4; Google Maps shows number 2.",
-   "One visitor's review mentions a wait of over 20 minutes for an order; a single visit, not a constant problem. Other reviews praise the staff."
-  ],
-  "ask": [
-   "Which ages is the play area meant for, and may or must an adult stay with the child inside the structure?",
-   "Is there a fee for the play area, a compulsory order or a time limit? Free access is not confirmed.",
-   "Can the whole play area be seen from an adult's seat?",
-   "Is the play area indoors, and is the route to it stroller-accessible?",
-   "Is a booking needed to use the play area?",
-   "Menu prices could not be re-checked because the menu PDFs were unavailable.",
-   "What is the language of service?"
-  ],
-  "until": null
- },
  "broc-outdoor-pool": {
   "kind": "Outdoor pool with children's paddling pool",
   "when": null,
@@ -210,25 +184,24 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2026-12-16"
  },
  "christmas-plaffeien": {
-  "kind": "Short storytelling sessions at a Christmas market",
-  "when": "Sat 12 Dec 2026, starting between 15:00 and 19:15",
+  "kind": "Short story hour for young children",
+  "when": "Sat 12 Dec, starting between 15:00 and 19:15",
   "price": "Free",
   "priceNote": null,
   "age": "Age to be confirmed",
-  "verdict": "Age, language, session length and registration are not published. Ask the organiser before going, and check whether a parent may stay with the child.",
+  "verdict": "Free stories at the Christmas market on Sat 12 Dec. Age, language, booking and parent rules aren't published, so ask the organiser first.",
   "action": "ask",
   "good": [
-   "No end times are published. All sessions are at Dorfplatz Plaffeien.",
-   "Run by the parents' association, which has organised the stories at this Christmas market for years.",
-   "Short stories are told by the organiser's storytellers, called \"Vorlese-Feen\"."
+   "No end times or session length are published, so allow for an unknown length.",
+   "Conditions for an adult staying with the child are not published; supervision is not confirmed.",
+   "The organiser's page was rechecked on 8 Dec 2026 and still lists this date."
   ],
   "ask": [
-   "How long does one session last?",
-   "Does it take place indoors or outdoors?",
-   "What is the minimum age, and from what age are the stories suited?",
+   "How long does one session last, and does it take place indoors or outdoors?",
+   "From what age are the stories suited (minimum age)?",
    "What language are the stories told in?",
    "Is registration needed?",
-   "May a parent stay with the child, or sit next to the child?"
+   "May a parent stay with the child, or sit next to them?"
   ],
   "until": "2026-12-12"
  },
@@ -275,25 +248,23 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": null
  },
  "familienkonzert-kerzers-2026": {
-  "kind": "Family concert in a church",
+  "kind": "One-off family Christmas concert in a church",
   "when": "Sat 12 Dec 2026, 16:00–17:00",
-  "price": null,
-  "priceNote": "Price not published; entry fee or donation not confirmed",
+  "price": "Free admission",
+  "priceNote": "Homepage mentions no collection or donation",
   "age": null,
-  "verdict": "Ask before going: the parish page gives no price, age range, language or registration info (last checked 30 Nov).",
+  "verdict": "Single concert on 12 December. Registration, language and age advice are not published, so ask before going.",
   "action": "ask",
   "good": [
-   "Meant for families to attend together; no audience age is given.",
-   "Religion classes 1H to 6H and the KUW children take part; this is not an audience age range.",
-   "Indoors in the church, about 60 minutes.",
-   "Parish page still listed it on 30 Nov, with no cancellation notice."
+   "Held indoors, in the church.",
+   "Children from religion classes 1H to 6H and KUW children take part; that is not an age range for visitors.",
+   "Still listed on the parish page on 9 December; no cancellation notice seen on 30 November."
   ],
   "ask": [
-   "Is there an entrance fee or a donation collection?",
    "Which language is used, and is there an age recommendation for the audience?",
-   "Is registration needed?",
-   "Can families step out with a child during the concert?",
-   "What is the street address of the church entrance?"
+   "Is registration needed, and can families step out with a child during the concert?",
+   "What is the street address of the church entrance?",
+   "Is a donation collected during or after the concert?"
   ],
   "until": "2026-12-12"
  },
@@ -322,29 +293,29 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2026-12-09"
  },
  "krabbel-kerzers": {
-  "kind": "Weekly playgroup for babies and toddlers",
-  "when": "Mondays, 09:00 to 11:00",
+  "kind": "Weekly playgroup for young children",
+  "when": "Mondays 09:00–11:00, school term only",
   "price": null,
-  "priceNote": "Price not published",
-  "age": "0 to 4 years",
-  "verdict": "Registration is requested with the co-leaders, but the card does not say it is required. Cost is not published, so ask before your first visit.",
+  "priceNote": "Not published; to confirm at first contact",
+  "age": "0–4 years",
+  "verdict": "Registration is wanted but not stated as required, and the price isn't published. Ask the secretariat before your first visit.",
   "action": "ask",
   "good": [
-   "Parents or grandparents are present during play and snack time; whether they must stay is not published.",
-   "No group during the Kerzers summer and Christmas school holidays. Listed dates run to 1 March 2027.",
-   "Short-notice changes are announced in a WhatsApp chat.",
-   "Once a month a family support team member is there for informal parenting questions.",
-   "The Saturday 5 December 2026 Chlouser Krabbelgruppe at 08:00 is a separate offer."
+   "Parents or grandparents are present during play and snack time.",
+   "No group in the Kerzers summer and Christmas school holidays. Short-notice changes are announced in a WhatsApp chat.",
+   "Once a month a family support team member is there for parenting questions, as an informal offer.",
+   "Listed on Mondays in the parish hall (Kirchgemeindehaus) until 20 December 2027."
   ],
   "ask": [
-   "What does it cost, and in which language is the group run?",
-   "Which room in the church house does the group use, is it accessible with a pushchair, and which entrance do families use?",
-   "On which dates does the monthly family-support visit take place?",
+   "What does it cost, and in which language is the group run? Cost to be confirmed at first contact.",
+   "Which room in the church house does the group use (to confirm at first contact), and is it accessible with a pushchair?",
    "Is registration required, or only welcome?",
    "Does an adult stay with the child for the whole session?",
-   "Is the group held indoors for the whole session?"
+   "Which entrance of the church house do families use for the group?",
+   "Is the group held indoors for the whole session?",
+   "On which dates does the monthly family-support visit take place?"
   ],
-  "until": "2027-03-01"
+  "until": "2027-12-20"
  },
  "krabbel-plaffeien": {
   "kind": "Monthly parent-and-baby meetup",
@@ -458,46 +429,24 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": null
  },
  "memo-buchstart": {
-  "kind": "Bilingual rhymes and picture-book morning",
-  "when": "Listed Tuesdays, 09:30–11:00",
-  "price": null,
-  "priceNote": null,
-  "age": "0–5 years (national register: 0–3)",
-  "verdict": "Next listed date is 15 December. Registration and price are not published, so ask MEMO first. Check your child's age if unsure.",
+  "kind": "Rhymes, picture books and games, French-German",
+  "when": "Selected Tuesdays, 09:30–11:00",
+  "price": "Free",
+  "priceNote": "MEMO says all its programme events are free of charge",
+  "age": "0–5 (national register: 0–3)",
+  "verdict": "Next session Tue 15 December 2026. Not known if registration is needed, so ask first. Sources differ on age (0–5 or 0–3).",
   "action": "ask",
   "good": [
-   "Rhymes, picture books and play in French and German, with a parent or other trusted adult.",
-   "Families may arrive and leave whenever they like, but a child may not be left alone.",
-   "Changing table and toilets on the first floor; a cushion and a comfortable space for breastfeeding.",
-   "Whether the adult must take an active part is not stated."
+   "Dates: 15 December 2026, then 26 January, 23 February and 23 March 2027.",
+   "Come and go as you like, but a child may not be left alone.",
+   "Children come with a parent or trusted adult; whether the adult must take an active part is not stated.",
+   "Changing table and toilets on the first floor; a breastfeeding cushion and space are available.",
+   "MEMO has a room set up for toddlers; it is a venue facility, not an admission rule."
   ],
   "ask": [
-   "Is registration required for this meeting, and is it free of charge?",
-   "MEMO's event page gives ages 0 to 5, but the national register lists 0 to 3. If in doubt about a child's age, contact MEMO before coming."
+   "Is advance registration required for this meeting?"
   ],
   "until": "2027-03-23"
- },
- "memo-saint-nicolas-family-day-2026-12-06": {
-  "kind": "Saint Nicholas family day, one-off event",
-  "when": "Sun 6 Dec 2026, 10:00–16:00",
-  "price": "Free",
-  "priceNote": null,
-  "age": "Whole family, no age range given",
-  "verdict": "Free, no registration needed. The full programme was due online at the end of November, so check activities and ages before you go.",
-  "action": "go",
-  "good": [
-   "Adults and children attend the family activities together. Whether an adult must stay with the child is not confirmed.",
-   "Activities in German and French, in the Bourg quarter and at L’Atelier.",
-   "MEMO is open to the public all day.",
-   "MEMO has a changing table and toilets on the first floor, and a breastfeeding cushion. These are at MEMO only."
-  ],
-  "ask": [
-   "What activities and numerical age recommendations will the full 2026 programme give, and what age range, if any, is recommended?",
-   "Which activities take place indoors or outdoors, and how long does each last?",
-   "May or must an adult stay with the child at the activities?",
-   "Where exactly is the entrance for each activity in the Bourg quarter, at MEMO and at L'Atelier?"
-  ],
-  "until": "2026-12-06"
  },
  "minimove-jura": {
   "kind": "Sunday sports hall for play, with an adult",
@@ -649,28 +598,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read."
   ],
   "until": "2026-12-18"
- },
- "verrerie-tire-ailes": {
-  "kind": "Forest play trail, 2 km loop",
-  "when": null,
-  "price": null,
-  "priceNote": null,
-  "age": null,
-  "verdict": "Hours and price are not published; check both before going. Not suitable for reduced mobility.",
-  "action": "ask",
-  "good": [
-   "About 1 hour loop with bird panels, giant play and observation installations, and a picnic area.",
-   "From 1 December to 31 January: winter advent-calendar theme, a small cabin opened each day.",
-   "Parking at the trailhead shared with the peat bog; free or paid is not stated.",
-   "By bus (TPF 455 or 496) about 20 minutes on foot; from La Verrerie station about 45 minutes."
-  ],
-  "ask": [
-   "Is the route suitable for pushchairs?",
-   "What are the opening hours, and is the trail open all year?",
-   "Is access free or is there an admission price?",
-   "Is there a visitor toilet or changing table at the trailhead?"
-  ],
-  "until": "2027-01-31"
  }
 });
 (window.ACTIVITIES || []).forEach(a => { if (Object.hasOwn(window.MINITANDEM_SUMMARIES, a.id)) a.summary = structuredClone(window.MINITANDEM_SUMMARIES[a.id]); });

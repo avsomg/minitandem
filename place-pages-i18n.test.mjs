@@ -221,14 +221,30 @@ test('a card whose English changed since it was translated is shown in English w
 });
 
 test('notices that are over are hidden on German and French pages as in the app, by the date the page is built on', () => {
-  // L’île aux trésors: closed on Saturday 7 November 2026, since its approved update of that day.
+  // L’île aux trésors: closed on Saturday 12 December 2026, since its approved update of 9 December 2026.
   const ile = records.find(a => a.id === 'ile');
   for (const lang of ['de', 'fr']) {
     const cards = languageLayer(lang).cards(records), warning = cards.shown(ile).practical.warnings[0];
     assert.ok(warning && warning !== ile.practical.warnings[0], lang + ': the closure notice is translated');
-    assert.ok(placePage(ile, regions, '2026-11-07', lang, cards).includes(esc(warning)), lang + ': on the day of the closure');
-    const later = placePage(ile, regions, '2026-11-08', lang, cards);
-    assert.ok(!later.includes(esc(warning)) && !later.includes('visit-warnings'), lang + ': gone afterwards, and with it the empty list');
+    assert.ok(placePage(ile, regions, '2026-12-12', lang, cards).includes(esc(warning)), lang + ': on the day of the closure');
+    const later = placePage(ile, regions, '2026-12-13', lang, cards);
+    assert.ok(!later.includes(esc(warning)), lang + ': gone afterwards');
+  }
+  // Since 9 December 2026 L’île aux trésors has a second warning without a year (24 December to 3 January), which stays, and no
+  // other real card has a warning that ends. The list going once its last warning is over is shown on a copy of the card that keeps
+  // only its dated warning, in English and in its real translation, given to the same page builder as the cards of the language.
+  const dated = ile.practical.warnings.findIndex(w => w.includes('12 December 2026'));
+  assert.ok(dated >= 0, 'the real card has the dated closure');
+  const onlyDated = structuredClone(ile);
+  onlyDated.practical.warnings = [ile.practical.warnings[dated]];
+  for (const lang of ['de', 'fr']) {
+    const cards = languageLayer(lang).cards(records), translated = structuredClone(cards.shown(ile));
+    assert.ok(cards.fallback(ile) === false, lang + ': the real card is translated');
+    translated.practical.warnings = [cards.shown(ile).practical.warnings[dated]];
+    Object.defineProperty(translated, 'english', {value: onlyDated});
+    const text = {shown: card => card === onlyDated ? translated : cards.shown(card), fallback: card => card === onlyDated ? false : cards.fallback(card)};
+    assert.ok(placePage(onlyDated, regions, '2026-12-12', lang, text).includes('visit-warnings'), lang + ': the copy has the list on the day of the closure');
+    assert.ok(!placePage(onlyDated, regions, '2026-12-13', lang, text).includes('visit-warnings'), lang + ': and with it the empty list');
   }
 });
 

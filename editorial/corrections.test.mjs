@@ -81,7 +81,7 @@ test('address fixes retain programme and access uncertainty',()=>{
   assert.equal(byId.get('montsalvens-lakeside-walk').status,'check');
   assert.match(byId.get('montsalvens-lakeside-walk').notes.join(' '),/left bank.*detour/);
   assert.match(byId.get('montsalvens-lakeside-walk').practical.warnings[0],/left bank.*detour/);
-  assert.equal(byId.get('montsalvens-lakeside-walk').practical.indoor.checked,'2026-11-07'); // re-checked by the approved update of 7 November 2026
+  assert.equal(byId.get('montsalvens-lakeside-walk').practical.indoor.checked,'2026-12-08'); // re-checked by the full review approved on 8 December 2026
 });
 
 test('Kerzers concert uses its own event source and retains its published end time',()=>{
@@ -91,5 +91,8 @@ test('Kerzers concert uses its own event source and retains its published end ti
   assert.equal(card.events[0].date,'2026-12-12');
   assert.equal(card.events[0].end,'17:00');
   assert.equal(card.min,null);
-  assert.equal(card.priceKind,'unknown');
+  // Free since the approved updates of 9 December 2026: the organiser homepage states 'Eintritt frei'; no CHF amount is published.
+  assert.equal(card.priceKind,'free');
+  assert.equal(card.amount,null);
+  assert.ok(card.sources.some(s=>s.url===card.practical.costNote.source));
 });

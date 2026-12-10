@@ -7269,5 +7269,78 @@
         "lon": 7.147415637969971
       }
     ]
+  },
+  "Hof Lengisried 5, 1716 Oberschrot": {
+    "query": "Hof Lengisried 5 1716 Oberschrot",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Hof+Lengisried+5+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-10",
+    "results": [
+      {
+        "label": "Lengisried 5 1716 Oberschrot",
+        "lat": 46.742958068847656,
+        "lon": 7.267961502075195
+      },
+      {
+        "label": "Lengisried 5n 1716 Oberschrot",
+        "lat": 46.74298095703125,
+        "lon": 7.268212795257568
+      },
+      {
+        "label": "Lengisried 5p 1716 Oberschrot",
+        "lat": 46.74248504638672,
+        "lon": 7.265373229980469
+      },
+      {
+        "label": "Lengisried 5o 1716 Oberschrot",
+        "lat": 46.74285888671875,
+        "lon": 7.268284797668457
+      },
+      {
+        "label": "Lengisried 5a 1716 Oberschrot",
+        "lat": 46.74281311035156,
+        "lon": 7.267821788787842
+      }
+    ]
+  },
+  "Espace AEF (Maison des Associations), Boulevard de Pérolles 40, 1700 Fribourg": {
+    "query": "Boulevard de Pérolles 40 1700 Fribourg",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Boulevard+de+P%C3%A9rolles+40+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-10",
+    "results": [
+      {
+        "label": "Boulevard de Pérolles 40 1700 Fribourg",
+        "lat": 46.79724884033203,
+        "lon": 7.1547064781188965
+      }
+    ]
+  },
+  "Route du Lac 12, CH-1763 Granges-Paccot": {
+    "query": "Route du Lac 12 CH-1763 Granges-Paccot",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+Lac+12+CH-1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-10",
+    "results": [
+      {
+        "label": "Route du Lac 12 1763 Granges-Paccot",
+        "lat": 46.824466705322266,
+        "lon": 7.153327465057373
+      },
+      {
+        "label": "Route du Lac 12a 1763 Granges-Paccot",
+        "lat": 46.82437515258789,
+        "lon": 7.152215480804443
+      }
+    ]
+  },
+  "Moléson-sur-Gruyères village (playground entrance not published)": {
+    "query": "Moléson-sur-Gruyères village playground entrance not published",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Mol%C3%A9son-sur-Gruy%C3%A8res+village+playground+entrance+not+published&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-10",
+    "results": []
+  },
+  "Route de Moudon 5, 1670 Ursy; drop-off at the entrance on the football-pitch side of the administration building": {
+    "query": "Route de Moudon 5 1670 Ursy; drop-off at the entrance",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Moudon+5+1670+Ursy%3B+drop-off+at+the+entrance&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-10",
+    "results": []
   }
 }

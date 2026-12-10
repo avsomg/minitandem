@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T07:47:15.346Z",
+  "generatedAt": "2026-12-10T09:24:27.555Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -430,6 +430,20 @@
       ],
       "labels": [
         "Official source"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-63934d8021d2",
+      "url": "https://www.giffers.ch/sportanlagen/26845",
+      "recordIds": [
+        "bewegungsinsel"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: Address"
       ],
       "monitoring": "not-configured"
     },
@@ -2155,6 +2169,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-32166f3a620e",
+      "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription",
+      "recordIds": [
+        "jolimont"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Registration"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-45bb62fe95ae",
       "url": "https://www.fr.ch/mhnf/ateliers-parents-enfants",
       "recordIds": [
@@ -2309,34 +2337,6 @@
       ],
       "labels": [
         "Official source"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-640f666bd168",
-      "url": "https://elternverein-plaffeien.ch/aktivitaeten/kerzenziehen/",
-      "recordIds": [
-        "candles-plaffeien"
-      ],
-      "regions": [
-        "sense"
-      ],
-      "labels": [
-        "Official source"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-838b3a737b75",
-      "url": "https://elternverein-plaffeien.ch/wp-content/uploads/2026/01/Jahresprogramm_2026_V2.pdf",
-      "recordIds": [
-        "candles-plaffeien"
-      ],
-      "regions": [
-        "sense"
-      ],
-      "labels": [
-        "Annual programme"
       ],
       "monitoring": "not-configured"
     },
@@ -2561,6 +2561,20 @@
       ],
       "labels": [
         "Official source"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-653404264d14",
+      "url": "https://laruche.fun/infos/",
+      "recordIds": [
+        "laruche"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Opening hours"
       ],
       "monitoring": "not-configured"
     },
@@ -3643,6 +3657,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-8aa007341e51",
+      "url": "https://www.refkirche-kerzers.ch/",
+      "recordIds": [
+        "familienkonzert-kerzers-2026"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: Admission"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-a88a002257c4",
       "url": "https://familybloom.ch/de/unsere-kurse/andere-kurse/family-yoga-eltern-kind-ab-2-jahren",
       "recordIds": [
@@ -4518,6 +4546,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-0001c93205d6",
+      "url": "https://www.charmey.ch/activites/la-saison-dalpage/",
+      "recordIds": [
+        "saison-alpage-charmey"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: status"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-5f4f61a1dcc2",
       "url": "https://fribourg.ch/fr/romontregion/agritourisme/ferme-verte-vallee/",
       "recordIds": [
@@ -4850,6 +4892,20 @@
       ],
       "labels": [
         "Large playground, address and opening hours"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-7c5b8b76e86a",
+      "url": "https://www.picvertgrandvillard.ch/",
+      "recordIds": [
+        "pic-vert-grandvillard"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Closure notice"
       ],
       "monitoring": "not-configured"
     },
@@ -5495,6 +5551,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-e258b8282f61",
+      "url": "https://www.lepaquier.ch/fr/Visiter/Village/Situation-du-village/Situation-du-village.html",
+      "recordIds": [
+        "sautaux-le-paquier"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Availability and format"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-d9f25f99d230",
       "url": "https://fribourg.ch/fr/la-gruyere/places-de-pique-nique/chapelle-thusy/",
       "recordIds": [
@@ -5577,6 +5647,20 @@
       ],
       "labels": [
         "Tourism: playground, address and hours 2026"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-cf0c33584c98",
+      "url": "https://www.la-tomate.ch/",
+      "recordIds": [
+        "la-tomate-matran"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: schedule"
       ],
       "monitoring": "not-configured"
     },
@@ -5873,6 +5957,34 @@
       ],
       "labels": [
         "Public page of the ELKI Schmitten group"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-dc938bf5ce10",
+      "url": "https://www.schmitten.ch/de/vereine/vereinsliste/welcome.php?action=showverein&verein_id=39515",
+      "recordIds": [
+        "elki-schmitten-treff"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: Event format and conditions"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-76fa677ecd02",
+      "url": "https://www.schmitten.ch/vereinsliste/39515",
+      "recordIds": [
+        "elki-schmitten-treff"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: schedule"
       ],
       "monitoring": "not-configured"
     },
@@ -6237,6 +6349,20 @@
       ],
       "labels": [
         "Additional check: status"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-ae39a158de8c",
+      "url": "https://www.chlaetter-fuechs.ch/kontakt/",
+      "recordIds": [
+        "bruenisried-forest-playgroup"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: address"
       ],
       "monitoring": "not-configured"
     },
@@ -7305,6 +7431,20 @@
       ],
       "labels": [
         "Additional check: Price and registration"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-d00a83885dc2",
+      "url": "https://www.ville-fribourg.ch/de/familientag-am-nikolaustag-2026",
+      "recordIds": [
+        "memo-saint-nicolas-family-day-2026-12-06"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Programme"
       ],
       "monitoring": "not-configured"
     }

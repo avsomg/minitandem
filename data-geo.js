@@ -39,13 +39,13 @@
   },
   {
     "id": "pferde-oberschrot",
-    "address": "Lengisried 5, 1716 Oberschrot",
+    "address": "Hof Lengisried 5, 1716 Oberschrot",
     "geo": {
       "label": "Lengisried 5 1716 Oberschrot",
       "lat": 46.742958068847656,
       "lon": 7.267961502075195,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Lengisried+5+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Hof+Lengisried+5+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-10",
       "precision": "address"
     }
   },
@@ -471,13 +471,13 @@
   },
   {
     "id": "creer-aef",
-    "address": "Maison des Associations, Boulevard de Pérolles 40, Fribourg",
+    "address": "Espace AEF (Maison des Associations), Boulevard de Pérolles 40, 1700 Fribourg",
     "geo": {
       "label": "Boulevard de Pérolles 40 1700 Fribourg",
       "lat": 46.79724884033203,
       "lon": 7.1547064781188965,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Boulevard+de+P%C3%A9rolles+40+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Boulevard+de+P%C3%A9rolles+40+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-10",
       "precision": "address"
     }
   },
@@ -566,18 +566,6 @@
     }
   },
   {
-    "id": "candles-plaffeien",
-    "address": "neben Jugendraum, Seeliweg 5, Plaffeien",
-    "geo": {
-      "label": "Seeliweg 5 1716 Plaffeien",
-      "lat": 46.74283981323242,
-      "lon": 7.288978576660156,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Seeliweg+5&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-11-01",
-      "precision": "address"
-    }
-  },
-  {
     "id": "biblio-tafers",
     "address": "Juchstrasse 9, OS, Tafers",
     "geo": {
@@ -627,13 +615,13 @@
   },
   {
     "id": "laruche",
-    "address": "Route du Lac 12, Granges-Paccot",
+    "address": "Route du Lac 12, CH-1763 Granges-Paccot",
     "geo": {
       "label": "Route du Lac 12 1763 Granges-Paccot",
       "lat": 46.824466705322266,
       "lon": 7.153327465057373,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+Lac+12+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+Lac+12+CH-1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-10",
       "precision": "address"
     }
   },
@@ -1082,18 +1070,6 @@
     }
   },
   {
-    "id": "saison-alpage-charmey",
-    "address": "TéléCharmey, Les Charrières 3, 1637 Charmey",
-    "geo": {
-      "label": "Les Charrières 3 1637 Charmey (Gruyère)",
-      "lat": 46.618621826171875,
-      "lon": 7.168689727783203,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=T%C3%A9l%C3%A9Charmey+Les+Charri%C3%A8res+3+1637+Charmey&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
-      "precision": "address"
-    }
-  },
-  {
     "id": "ferme-verte-vallee-vuisternens",
     "address": "Route de Bulle 101, 1687 Vuisternens-devant-Romont",
     "geo": {
@@ -1293,30 +1269,6 @@
       "lat": 46.78673553466797,
       "lon": 7.099462032318115,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+l%E2%80%99Ecole+16+1753+Matran&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
-      "precision": "address"
-    }
-  },
-  {
-    "id": "moleson-village-play",
-    "address": "Place de l’Aigle 6, 1663 Moléson-sur-Gruyères",
-    "geo": {
-      "label": "Place de l'Aigle 6 1663 Moléson-sur-Gruyères",
-      "lat": 46.562713623046875,
-      "lon": 7.0357770919799805,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Place+de+l%E2%80%99Aigle+6+1663+Mol%C3%A9son-sur-Gruy%C3%A8res&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
-      "precision": "address"
-    }
-  },
-  {
-    "id": "ursy-maternelle",
-    "address": "Route de Moudon 5, 1670 Ursy",
-    "geo": {
-      "label": "Route de Moudon 5 1670 Ursy",
-      "lat": 46.63532257080078,
-      "lon": 6.832971572875977,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Moudon+5+1670+Ursy&type=locations&origins=address&limit=5&sr=4326",
       "checked": "2026-09-28",
       "precision": "address"
     }

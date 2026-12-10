@@ -96,7 +96,10 @@ test('rows show the distance only once a point is set, and say when it is approx
   const {C,V,state,byId,t}=loadStack();
   const exact=C.activities.find(a=>!C.isArchive(a)&&a.geo&&!a.events.some(e=>e.address&&e.address!==a.address));
   // In another town, so the distance is at least a kilometre (since 7 November 2026 an approximate card also sits in Plaffeien).
-  const approximate=C.activities.find(a=>!C.isArchive(a)&&!a.geo&&C.townCentre(a.town)&&a.town!==exact.town);
+  // A named card since 8 December 2026: the approved update of pferde-oberschrot changed its address and it lost its point, and the
+  // centre of Oberschrot is under a kilometre from the Plaffeien card above. krabbel-ursen (St. Ursen) has no point of its own.
+  const approximate=byId.get('krabbel-ursen');
+  assert.ok(approximate&&!C.isArchive(approximate)&&!approximate.geo&&C.townCentre(approximate.town)&&approximate.town!==exact.town);
   assert.ok(!V.row(exact).includes('r-dist'),'no point, no distance');
   state.near={kind:'geo',...exact.geo};
   assert.match(V.row(exact),/<span class="r-dist">≈ 0\.1 km<\/span>/);
@@ -226,10 +229,23 @@ test('restrictedOn reads one weekday of a schedule: restricted only when that we
     ['Wed–Sun 13:00–17:00 according to the published 2026 calendar',3]])assert.equal(r(text,day),false,String(text)+' '+day);
 });
 
-test('the real Ludothek Plaffeien is not offered for the third Tuesday, nor the first, but stays in the Saturday and weekday results',()=>{
-  const at=(today,nowHm='17:35')=>{const stack=loadStack({today,nowHm});return {C:stack.C,K:stack.K,card:stack.byId.get('ludo-plaffeien')};};
+// Ludothek Plaffeien as the app knows it, or (withoutEvent) a copy of the real card without the one-off event of 12 December 2026 and
+// without the end date that came with it: its real days and schedule text, in a catalogue built like the app's from all other real cards.
+const ludoAt=(today,nowHm='17:35',withoutEvent=false)=>{
+  const stack=loadStack({today,nowHm});
+  if(!withoutEvent)return {C:stack.C,K:stack.K,card:stack.byId.get('ludo-plaffeien')};
+  const W=stack.window,real=W.ACTIVITIES.find(a=>a.id==='ludo-plaffeien'),copy=plain(real);
+  copy.events=[];delete copy.scheduleValidThrough;
+  const C=stack.K.create({activities:W.ACTIVITIES.map(a=>a===real?copy:a),venues:W.ACTIVITY_VENUES||[],regions:W.CATALOG_REGIONS,towns:W.CATALOG_TOWNS,coverage:W.CATALOG_COVERAGE,
+    planning:stack.P,clock:{today:()=>today,nowHm:()=>nowHm},t:stack.t,holidays:W.MINITANDEM_HOLIDAYS});
+  return {C,K:stack.K,card:C.byId.get('ludo-plaffeien')};
+};
+
+test('Ludothek Plaffeien without its one-off event is not offered for the third Tuesday, nor the first, but stays in the Saturday and weekday results',()=>{
+  // The real card since the approval of 9 December 2026 has a one-off event and an end date (see the todo test below); this copy has neither.
+  const at=(today,nowHm='17:35')=>ludoAt(today,nowHm,true);
   const third=at('2026-10-20');
-  assert.match(third.card.schedule,/Sat 09:30–11:00 · first Tue 17:30–18:30/);
+  assert.match(third.card.schedule,/First Tuesday of each month 17:30–18:30 and every Saturday 09:30–11:00/);
   assert.deepEqual(plain(third.card.days),[2,6]);assert.deepEqual(plain(third.card.events),[]);
   // Tuesday 20 October is the third Tuesday: not "Today", and not a repeating place that day.
   assert.equal(third.K.weekdayOf('2026-10-20'),2);
@@ -249,6 +265,14 @@ test('the real Ludothek Plaffeien is not offered for the third Tuesday, nor the 
   // On a Saturday the weekly slot is offered.
   const saturday=at('2026-10-24','10:00');
   assert.deepEqual(plain(saturday.C.whenInfo(saturday.card,{when:'today'})),{date:'2026-10-24',kind:'place'});
+});
+
+test('the real Ludothek Plaffeien is offered on a Saturday after 12 December 2026',
+  {todo:'ludo-plaffeien: the approval of 9 December 2026 put a one-off event and an end date on a card with regular hours; correction filed on 10 December 2026'},()=>{
+  // Saturday 19 December 2026 is before the Christmas school holidays (21 December to 1 January, data-holidays.js).
+  const saturday=ludoAt('2026-12-19','10:00');
+  assert.equal(saturday.K.weekdayOf('2026-12-19'),6);
+  assert.deepEqual(plain(saturday.C.whenInfo(saturday.card,{when:'today'})),{date:'2026-12-19',kind:'place'});
 });
 
 test('this week follows the weekday and "when" filters by leaving other days out, and the other filters through the list',()=>{

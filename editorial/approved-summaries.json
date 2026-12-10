@@ -283,34 +283,33 @@
     },
     {
       "cardId": "christmas-plaffeien",
-      "sourceRevision": "b70a27ad83d885ee18ac146255aea544fd01ce54cfb6a09f79f3f7445446a6eb",
+      "sourceRevision": "dabbcf5aabb751dc8cc9c049c0f4d875b324b724e731be5c9a01be97f4a5b144",
       "summary": {
-        "kind": "Short storytelling sessions at a Christmas market",
-        "when": "Sat 12 Dec 2026, starting between 15:00 and 19:15",
+        "kind": "Short story hour for young children",
+        "when": "Sat 12 Dec, starting between 15:00 and 19:15",
         "price": "Free",
         "priceNote": null,
         "age": "Age to be confirmed",
-        "verdict": "Age, language, session length and registration are not published. Ask the organiser before going, and check whether a parent may stay with the child.",
+        "verdict": "Free stories at the Christmas market on Sat 12 Dec. Age, language, booking and parent rules aren't published, so ask the organiser first.",
         "action": "ask",
         "good": [
-          "No end times are published. All sessions are at Dorfplatz Plaffeien.",
-          "Run by the parents' association, which has organised the stories at this Christmas market for years.",
-          "Short stories are told by the organiser's storytellers, called \"Vorlese-Feen\"."
+          "No end times or session length are published, so allow for an unknown length.",
+          "Conditions for an adult staying with the child are not published; supervision is not confirmed.",
+          "The organiser's page was rechecked on 8 Dec 2026 and still lists this date."
         ],
         "ask": [
-          "How long does one session last?",
-          "Does it take place indoors or outdoors?",
-          "What is the minimum age, and from what age are the stories suited?",
+          "How long does one session last, and does it take place indoors or outdoors?",
+          "From what age are the stories suited (minimum age)?",
           "What language are the stories told in?",
           "Is registration needed?",
-          "May a parent stay with the child, or sit next to the child?"
+          "May a parent stay with the child, or sit next to them?"
         ],
         "until": "2026-12-12"
       },
-      "editorJobId": "bbb931d1-aca9-4747-a9c7-aeaa158a63d5",
-      "reviewJobId": "d9e8bf5a-5c52-4e4a-8649-8375f5c54d6f",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "b9157bf6e4065395ef84c46bf4fd05a7bcd26149458e62ad58b25158e7beef42"
+      "editorJobId": "66db0484-248f-4d9d-b885-a8724795c45f",
+      "reviewJobId": "3b29f449-e7c9-430c-a46d-18b935d7ded5",
+      "approvedOn": "2026-12-08",
+      "approvalArtifact": "b50c6d87acbbf9786054bc9fa43b6bfe7e43cc82057f5793ce2725c4abdf4074"
     },
     {
       "cardId": "conservatoire",
@@ -372,34 +371,32 @@
     },
     {
       "cardId": "familienkonzert-kerzers-2026",
-      "sourceRevision": "f34bca27ec9b8dfc4d151824bbd903291beaab044188ecbcc6ae19ae6e1e6414",
+      "sourceRevision": "1e983dc77216cbc3b3cbceec3927d12986d0b45959c6cb62a0b26c49c52976ac",
       "summary": {
-        "kind": "Family concert in a church",
+        "kind": "One-off family Christmas concert in a church",
         "when": "Sat 12 Dec 2026, 16:00–17:00",
-        "price": null,
-        "priceNote": "Price not published; entry fee or donation not confirmed",
+        "price": "Free admission",
+        "priceNote": "Homepage mentions no collection or donation",
         "age": null,
-        "verdict": "Ask before going: the parish page gives no price, age range, language or registration info (last checked 30 Nov).",
+        "verdict": "Single concert on 12 December. Registration, language and age advice are not published, so ask before going.",
         "action": "ask",
         "good": [
-          "Meant for families to attend together; no audience age is given.",
-          "Religion classes 1H to 6H and the KUW children take part; this is not an audience age range.",
-          "Indoors in the church, about 60 minutes.",
-          "Parish page still listed it on 30 Nov, with no cancellation notice."
+          "Held indoors, in the church.",
+          "Children from religion classes 1H to 6H and KUW children take part; that is not an age range for visitors.",
+          "Still listed on the parish page on 9 December; no cancellation notice seen on 30 November."
         ],
         "ask": [
-          "Is there an entrance fee or a donation collection?",
           "Which language is used, and is there an age recommendation for the audience?",
-          "Is registration needed?",
-          "Can families step out with a child during the concert?",
-          "What is the street address of the church entrance?"
+          "Is registration needed, and can families step out with a child during the concert?",
+          "What is the street address of the church entrance?",
+          "Is a donation collected during or after the concert?"
         ],
         "until": "2026-12-12"
       },
-      "editorJobId": "6319d52a-8290-43a8-9999-1f590f9cb039",
-      "reviewJobId": "07b74c22-353d-4274-a245-684e7d83470a",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "70e58fe4e47508357c3380fcf95c7e6be920f515b7a126cb4c1d9201508695ca"
+      "editorJobId": "b72981f1-ef62-4eb0-b335-1ad5188eec77",
+      "reviewJobId": "e435b6e8-90b4-408d-8243-50281ff7d034",
+      "approvedOn": "2026-12-09",
+      "approvalArtifact": "2d76cfe5f9c3f5c6c7966b0f2090d165dd7b5282cbcf2e2acbe127cbe9c5aa50"
     },
     {
       "cardId": "family-cafe-murten",
@@ -435,36 +432,36 @@
     },
     {
       "cardId": "krabbel-kerzers",
-      "sourceRevision": "54db839955d67fd38a3b3c47740370a8976f542269c45962ffb50ac53c739133",
+      "sourceRevision": "538583993b880d2f5aa24a35a9ce76abce2f231b2888a4c4226df75aa31180a6",
       "summary": {
-        "kind": "Weekly playgroup for babies and toddlers",
-        "when": "Mondays, 09:00 to 11:00",
+        "kind": "Weekly playgroup for young children",
+        "when": "Mondays 09:00–11:00, school term only",
         "price": null,
-        "priceNote": "Price not published",
-        "age": "0 to 4 years",
-        "verdict": "Registration is requested with the co-leaders, but the card does not say it is required. Cost is not published, so ask before your first visit.",
+        "priceNote": "Not published; to confirm at first contact",
+        "age": "0–4 years",
+        "verdict": "Registration is wanted but not stated as required, and the price isn't published. Ask the secretariat before your first visit.",
         "action": "ask",
         "good": [
-          "Parents or grandparents are present during play and snack time; whether they must stay is not published.",
-          "No group during the Kerzers summer and Christmas school holidays. Listed dates run to 1 March 2027.",
-          "Short-notice changes are announced in a WhatsApp chat.",
-          "Once a month a family support team member is there for informal parenting questions.",
-          "The Saturday 5 December 2026 Chlouser Krabbelgruppe at 08:00 is a separate offer."
+          "Parents or grandparents are present during play and snack time.",
+          "No group in the Kerzers summer and Christmas school holidays. Short-notice changes are announced in a WhatsApp chat.",
+          "Once a month a family support team member is there for parenting questions, as an informal offer.",
+          "Listed on Mondays in the parish hall (Kirchgemeindehaus) until 20 December 2027."
         ],
         "ask": [
-          "What does it cost, and in which language is the group run?",
-          "Which room in the church house does the group use, is it accessible with a pushchair, and which entrance do families use?",
-          "On which dates does the monthly family-support visit take place?",
+          "What does it cost, and in which language is the group run? Cost to be confirmed at first contact.",
+          "Which room in the church house does the group use (to confirm at first contact), and is it accessible with a pushchair?",
           "Is registration required, or only welcome?",
           "Does an adult stay with the child for the whole session?",
-          "Is the group held indoors for the whole session?"
+          "Which entrance of the church house do families use for the group?",
+          "Is the group held indoors for the whole session?",
+          "On which dates does the monthly family-support visit take place?"
         ],
-        "until": "2027-03-01"
+        "until": "2027-12-20"
       },
-      "editorJobId": "5234bd88-d6f2-4bfe-acb8-0b9d2643ba0b",
-      "reviewJobId": "15557195-65a9-43e1-ba6e-1cb36c024f1a",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "a0b440d56ba71ab61f9800c6434bb95590b4fa48d9da8bbafea96e8633beb948"
+      "editorJobId": "66018e03-b4ab-40d7-bc9c-1e64bb647ae9",
+      "reviewJobId": "17648190-f258-4667-949b-e90a4356c070",
+      "approvedOn": "2026-12-08",
+      "approvalArtifact": "74d27927550cf784c86b771269935fce82311062f4f5eec08d1f315db2d336ff"
     },
     {
       "cardId": "krabbel-plaffeien",
@@ -619,31 +616,31 @@
     },
     {
       "cardId": "memo-buchstart",
-      "sourceRevision": "5f8ddab4a66162ef2692bb068a4d94e67531490b501a793e401edc572af6bad5",
+      "sourceRevision": "80c304b06b4b07827f6e80992aa8d5b0327017a20ad85b0a0f7e01f122286210",
       "summary": {
-        "kind": "Bilingual rhymes and picture-book morning",
-        "when": "Listed Tuesdays, 09:30–11:00",
-        "price": null,
-        "priceNote": null,
-        "age": "0–5 years (national register: 0–3)",
-        "verdict": "Next listed date is 15 December. Registration and price are not published, so ask MEMO first. Check your child's age if unsure.",
+        "kind": "Rhymes, picture books and games, French-German",
+        "when": "Selected Tuesdays, 09:30–11:00",
+        "price": "Free",
+        "priceNote": "MEMO says all its programme events are free of charge",
+        "age": "0–5 (national register: 0–3)",
+        "verdict": "Next session Tue 15 December 2026. Not known if registration is needed, so ask first. Sources differ on age (0–5 or 0–3).",
         "action": "ask",
         "good": [
-          "Rhymes, picture books and play in French and German, with a parent or other trusted adult.",
-          "Families may arrive and leave whenever they like, but a child may not be left alone.",
-          "Changing table and toilets on the first floor; a cushion and a comfortable space for breastfeeding.",
-          "Whether the adult must take an active part is not stated."
+          "Dates: 15 December 2026, then 26 January, 23 February and 23 March 2027.",
+          "Come and go as you like, but a child may not be left alone.",
+          "Children come with a parent or trusted adult; whether the adult must take an active part is not stated.",
+          "Changing table and toilets on the first floor; a breastfeeding cushion and space are available.",
+          "MEMO has a room set up for toddlers; it is a venue facility, not an admission rule."
         ],
         "ask": [
-          "Is registration required for this meeting, and is it free of charge?",
-          "MEMO's event page gives ages 0 to 5, but the national register lists 0 to 3. If in doubt about a child's age, contact MEMO before coming."
+          "Is advance registration required for this meeting?"
         ],
         "until": "2027-03-23"
       },
-      "editorJobId": "05357b9f-bfaf-4344-ba80-108d76b59886",
-      "reviewJobId": "6caf4055-b177-4157-859a-e4c109573e73",
-      "approvedOn": "2026-12-02",
-      "approvalArtifact": "9c1666a7a532e6836742b0a65505b314cd82cb4131a3a9aee94ee7a4a6704c68"
+      "editorJobId": "85b7a517-8e8e-4d03-8436-abee8802a00e",
+      "reviewJobId": "933a238f-aee4-42a2-bb8b-8be02bbc77b5",
+      "approvedOn": "2026-12-08",
+      "approvalArtifact": "4b1e1b7af2fa83021e26f52e43d6545105435096980edb10a7aacc5e4c8a85e1"
     },
     {
       "cardId": "memo-saint-nicolas-family-day-2026-12-06",

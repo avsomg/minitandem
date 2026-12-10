@@ -303,7 +303,9 @@ test('unknown ages, languages and admission fees remain unknown for original din
   assert.equal(list().length,dining,'unknown ages remain discoverable without becoming confirmed');
   state.f.includeUnknownAge=false;
   // gros-chaumiaux-cerniat: its full review of 25 November 2026 found no published age ("Age not published"), so it is only found with unknown ages.
-  assert.deepEqual(ids(list()).sort(),['buvette-sapins-epagny']);
+  // buvette-sapins-epagny: its review of 8 December 2026 set min to unknown (the play area's age range is not published), so no dining card
+  // has a known age any more and none is left once unknown ages are excluded.
+  assert.deepEqual(ids(list()).sort(),[]);
   store.personal.age=null;state.f.price='free';
   assert.equal(list().length,0);
 });
@@ -315,9 +317,10 @@ test('district and parent filters compose with dining, obsolete routes are ignor
   state.f.place='d:sense';
   assert.ok(ids(list()).includes('seepark-schiffenen'));
   assert.ok(!ids(list()).includes('fein-sein-schwarzsee'));
-  // kafi8-kerzers: adult conditions not published since its full review of 7 November 2026.
+  // kafi8-kerzers: adult conditions not published since its full review of 7 November 2026; clubcafe-kerzers: the same since its
+  // review of 8 December 2026 (parent set to unknown).
   state.f.place='d:see';
-  assert.deepEqual(ids(list()).sort(),['beachhouse-muntelier','clubcafe-kerzers','jardin-muntelier']);
+  assert.deepEqual(ids(list()).sort(),['beachhouse-muntelier','jardin-muntelier']);
   // The old route filter is gone: a saved session that still has it is not a filter.
   const obsolete=load({filters:{routes:['schwarzsee']}});
   assert.equal(obsolete.list().length,COUNTS.catalog);
@@ -449,18 +452,22 @@ test('follow-up preserves dated caveats, closures and price units',()=>{
   // are the card's; the note still says that the playground has no hours of its own. The full review of 20 November 2026 writes them as 09:00–18:30.
   assert.match(byId.get('laferme-murten').schedule,/09:00–18:30/);
   assert.deepEqual(Array.from(byId.get('laferme-murten').days),[1,2,3,4,5,6]);
-  assert.match(byId.get('laferme-murten').notes.join(' '),/general opening hours/);
+  // Since the full review of 8 December 2026 the note reads "No separate playground hours are published on the farm's pages."
+  assert.match(byId.get('laferme-murten').notes.join(' '),/No separate playground hours are published/);
   assert.match(byId.get('seepark-schiffenen').schedule,/09:30–22:00/);
   assert.match(byId.get('leset-villars').price,/spring 2026/);
   assert.match(byId.get('beachhouse-muntelier').price,/Summer menu 2026/);
   assert.equal(byId.get('sarrazin-lossy').amount,null,'free empty plate is not free admission');
   // Since the approved update of 25 November 2026 the note on the CHF 0 empty plate reads "This says nothing about entry to the games."
-  assert.match(byId.get('sarrazin-lossy').notes.join(' '),/empty plate at CHF 0.*says nothing about entry to the games/);
+  // The full review of 8 December 2026 dropped the menu notes; the note now keeps meal prices apart from entry to the games this way.
+  assert.match(byId.get('sarrazin-lossy').notes.join(' '),/No play-area age limit or admission fee is published\. The children's dish ages apply to meals only\./);
   // beo-funpark: the approved update of 25 November 2026 read the prices page, which publishes no regular daily hours, and dropped the note
   // from the park rules on staff supervision. Both stay open questions; an editors' report of the same day asks the queue to settle them
-  // from the rules the card lists.
+  // from the rules the card lists. The approved update of 8 December 2026 settled supervision from the park rules (ReglementAGB.pdf):
+  // the note says so, with the rules among the card's sources. The daily hours stay an open question.
   assert.match(byId.get('beo-funpark').schedule,/Open 365 days a year/);
-  assert.ok(byId.get('beo-funpark').research.remaining.some(question=>/supervision/.test(question)));
+  assert.match(byId.get('beo-funpark').notes.join(' '),/Staff do not supervise the children: under the park rules the accompanying adult/);
+  assert.ok(byId.get('beo-funpark').sources.some(s=>s.url==='https://beo-funpark.ch/wp-content/uploads/2022/09/ReglementAGB.pdf'));
   assert.ok(byId.get('beo-funpark').research.remaining.some(question=>/regular .*opening hours|opening and closing times/.test(question)));
 });
 
@@ -502,12 +509,15 @@ test('deep review covers active cards and preserves receipts for ended events',(
   // A new full review turns an enriched card into a rechecked one; the full reviews approved on 3 and 7 November 2026 resolved twelve unresolved cards,
   // the approved update of 21 November 2026 resolved maison-petits-villarlod, the full reviews of 24 November 2026 chez-betty-massonnens
   // and vaulruz-football-play, that of 25 November 2026 entrepot-mini-bulle, and those of 30 November 2026 broc-outdoor-pool and
-  // chateau-neuf-jaun (released on 2 December 2026).
-  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=19);
+  // chateau-neuf-jaun (released on 2 December 2026). The full reviews approved on 8 December 2026 resolved three more
+  // (sales-sport-playground, urquier-albeuve, gym-parents-misery): 19 → 16; two more full reviews of 8 December 2026 resolved
+  // sautaux-le-paquier and elki-schmitten-treff: 16 → 14.
+  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=14);
   // memo-rat-mission-2026-09-30 and herbstbasteln were closed by approved updates on 26 October and 3 November 2026, once their only
   // date (30 September) had passed; memo-valise-magique-2026-11-04 and rabel-giffers by those of 21 November 2026, once their only
-  // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November).
-  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
+  // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November);
+  // candles-plaffeien by its full review of 8 December 2026 (14 and 15 November).
+  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','candles-plaffeien','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
   // swim-duedingen has published Saturdays again since the approved update of 31 October 2026.
   assert.deepEqual(Array.from(byId.get('swim-duedingen').days),[6]);
   assert.deepEqual(Array.from(byId.get('elki-kerzers').days),[],'elki-kerzers: stale schedule must not appear as a weekday');
@@ -547,7 +557,8 @@ test('all four expanded districts have sourced cards and participate in normal f
   assert.match(byId.get('epicentre-pataugeoire-romont').price,/child under 6 free/);
   assert.equal(byId.get('fsg-domdidier-parent').status,'check');
   assert.equal(byId.get('fsg-domdidier-parent').min,3);
-  assert.match(byId.get('fsg-domdidier-parent').schedule,/group is (?:currently )?full/);
+  // Since the approved update of 9 December 2026 the schedule ends "(group currently full)."
+  assert.match(byId.get('fsg-domdidier-parent').schedule,/\(group currently full\)/);
   assert.match(byId.get('fsg-chatel-parent-remaufens').practical.trial.text,/Three trial sessions/);
 });
 
@@ -556,12 +567,16 @@ test('canton follow-up preserves uncertainty and filters across every district',
   const followup=records.filter(a=>a.research?.findings.some(f=>FOLLOWUP_FIELDS.includes(f.field)));
   // 105 since 1 November 2026: approved updates replaced follow-up findings with newer ones, arconciel-arche-play among them.
   // 103 since the full reviews of lion-or-siviriez and leflon-bouloz-playground (7 and 8 November 2026) replaced theirs; 102 since the
-  // full review of jeuss-animal-park (25 November 2026); 101 since that of broc-outdoor-pool (30 November 2026).
-  assert.equal(followup.length,101);
+  // full review of jeuss-animal-park (25 November 2026); 101 since that of broc-outdoor-pool (30 November 2026); 100 since the approved
+  // update of sales-sport-playground (8 December 2026) replaced its follow-up finding with a 'Facilities' finding from the same regulation;
+  // 97 since the approved updates of 9 December 2026 replaced those of corminboeuf-fauna-walk, murten-family-pool and cugy-forest-play.
+  assert.equal(followup.length,97);
   assert.deepEqual([...new Set(followup.map(a=>a.region))].sort(),['broye','glane','gruyere','sarine','see','sense','veveyse']);
   for(const a of followup){
     assert.ok(a.address&&a.sources.length&&a.notes.length,a.id); // a card may have no contact since 14 October 2026, and one note since 31 October
     if(a.id==='trip-trap-marly')assert.deepEqual(Array.from(a.languages),['DE/FR']);
+    // pflueck-kerzers: a self-guided pick-your-own garden, 'none' (language-independent visit) since its approved update of 8 December 2026.
+    else if(a.id==='pflueck-kerzers')assert.deepEqual(Array.from(a.languages),['none']);
     else assert.equal(a.languages.length,0,a.id);
     if(a.min!==null)assert.ok(a.age && a.sources.length,a.id);
     assert.ok(a.research.remaining.length&&a.practical.warnings.length,a.id);
@@ -620,7 +635,10 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.equal(byId.get('suniai-family-yoga').events.length,3);
   assert.equal(byId.get('jeux-apav-vully-2026').events[0].start,'');
   assert.equal(byId.get('familybloom-yoga').amount,null);
-  for(const id of ['stimm-family','baby-bade-murten','gym-parents-misery'])assert.equal(byId.get(id).min,null,`${id}: historical age must remain unconfirmed`);
+  for(const id of ['stimm-family','baby-bade-murten'])assert.equal(byId.get(id).min,null,`${id}: historical age must remain unconfirmed`);
+  const gym=byId.get('gym-parents-misery');
+  assert.equal(gym.status,'check','gym-parents-misery: the undated brochure keeps the card on check');
+  assert.ok(gym.notes.some(note=>/does not confirm the current season/.test(note)),'gym-parents-misery: the card says the source does not confirm the season');
 });
 
 test('uncertain sources do not become current eligibility or invented calendar dates',()=>{
@@ -716,13 +734,14 @@ test('list rows and card pages show the status label from the dictionary',()=>{
   assert.equal(C.statusOf({...sample,reviewAfter:'2026-10-13'},AGE),'check');
   assert.equal(C.statusOf({...sample,scheduleValidThrough:'2026-10-13'},AGE),'check');
   assert.equal(C.statusOf({...sample,events:[{date:'2026-10-13',start:'09:00',end:'10:00'}]},AGE),'check');
-  // A card for older children is 'for later' only while the chosen age is below its minimum.
-  const pony=byId.get('pony-entdecken');
-  assert.equal(C.statusOf(pony,AGE),'future');
-  assert.equal(C.statusOf(pony,5),'check');
-  assert.equal(C.statusOf(pony,null),'future','with no age chosen the card is flagged for later');
-  assert.ok(V.detail(pony).includes(V.esc(t('status.future.long'))));
-  assert.ok(V.row(pony).includes(V.esc(t('status.future.short'))));
+  // A card for older children is 'for later' only while the chosen age is below its minimum. pony-entdecken was the example until the
+  // approved update of 8 December 2026 made it 6–9 and check; rodelbahn (from 2 years, status future) is the example since.
+  const later=byId.get('rodelbahn'),young=load({age:1});
+  assert.equal(C.statusOf(later,1),'future');
+  assert.equal(C.statusOf(later,AGE),'check');
+  assert.equal(C.statusOf(later,null),'future','with no age chosen the card is flagged for later');
+  assert.ok(young.V.detail(later).includes(young.V.esc(young.t('status.future.long'))));
+  assert.ok(young.V.row(later).includes(young.V.esc(young.t('status.future.short'))));
   // Archived cards keep their own status whatever the age.
   const closed=byId.get('memo-musik-entdecken-2026-09-29'),excluded=byId.get('chocolat');
   assert.ok(V.row(closed).includes(`${V.esc(t('status.closed.short'))}</span>`));
@@ -768,9 +787,10 @@ test('age selection separates confirmed and unknown and excludes known mismatche
   assert.equal(C.ageSummary(list(),AGE).unknown,0);
   assert.equal(list().length,summary.fits);
   // The age handed to the filter decides; the stored profile is not touched by asking about another age.
-  assert.ok(ids(list({age:4})).includes('pony-entdecken'));
-  assert.ok(ids(list({age:6})).includes('pony-entdecken'),'the published maximum is inclusive');
-  assert.ok(!ids(list({age:7})).includes('pony-entdecken'));
+  // pony-entdecken publishes 6–9 years since the approved update of 8 December 2026 (4–6 before).
+  assert.ok(ids(list({age:6})).includes('pony-entdecken'));
+  assert.ok(ids(list({age:9})).includes('pony-entdecken'),'the published maximum is inclusive');
+  assert.ok(!ids(list({age:10})).includes('pony-entdecken'));
   assert.equal(store.personal.age,AGE);
 });
 
@@ -817,18 +837,31 @@ test('detail presentation preserves every note, finding, question, price and sou
     const {records,V,t,P,C}=load({age,summaries,...(summaries?{today:'2026-12-02'}:{})});
     // Whatever is not a notice that is over (past-notices.test.mjs) is shown: a text keeps all its clauses but the obsolete ones.
     const kept=text=>P.withoutPastNotices(text,C.today());
+    // The renderer's own key in detail() (views.js, take()): a text whose key was already shown is shown once.
+    const key=text=>C.norm(text).replace(/\s+/g,' ').trim();
     for(const a of records){
       const html=V.detail(a);
-      const texts=[...a.notes,a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),...(a.research?.remaining||[]),
+      const questions=a.research?.remaining||[];
+      const texts=[...a.notes,a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
         ...Object.values(a.practical||{}).map(f=>f?.text).filter(Boolean),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
       // An address that differs by date is shown with each date instead of once at the top.
       if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(a.address);
       for(const text of texts)assert.ok(!kept(text)||html.includes(V.esc(kept(text))),a.id+': '+text);
+      // A question is on the page itself or as a text with the same key (another question, a note, a finding) that is on the page.
+      const shownKeys=new Set([...texts,...questions].filter(x=>kept(x)&&html.includes(V.esc(kept(x)))).map(x=>key(kept(x))));
+      for(const q of questions)assert.ok(!kept(q)||shownKeys.has(key(kept(q))),a.id+': '+q);
       for(const source of a.sources)assert.ok(html.includes(V.esc(source.url)),a.id+': '+source.url);
       assert.match(html,/class="d-actions"/);
       assert.match(html,/data-close/);
       assert.ok(html.includes(V.esc(t('card.back'))),a.id);
       assert.doesNotMatch(html,/undefined|NaN/,a.id);
+    }
+    // Why the question check folds: these two cards hold questions that differ only in letter case. When the data is cleaned
+    // this fails, and the question check can go back to the exact comparison used for the other texts.
+    const byId=new Map(records.map(a=>[a.id,a]));
+    for(const id of ['familybloom-mini-move','grand-places-play']){
+      const questions=byId.get(id).research.remaining;
+      assert.ok(new Set(questions.map(key)).size<questions.length,id+': questions no longer collapse under the renderer key');
     }
   }
 });
