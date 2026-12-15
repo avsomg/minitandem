@@ -222,6 +222,11 @@ test('restrictedOn reads one weekday of a schedule: restricted only when that we
   assert.equal(r('Thu 09:30–11:00; check dates and school holidays against the programme',4),false);
   assert.equal(r('Autumn dates are not confirmed. The last published session is 22.08.2026',6),true);
   assert.equal(r('Wed 09:00–11:00 · on the listed dates from 7 October to 16 December 2026',3),true);
+  assert.equal(r('Wednesdays 09:00–10:00 (training); season and holiday dates not published on the offer page',3),true,'the season stays unconfirmed');
+  // A part about what happens in the holidays is an exception to the regular hours, not a sign that they are unconfirmed.
+  assert.equal(r('Every Saturday 09:30–11:00. Closed during school holidays; open in the summer holidays only on specially published dates',6),false);
+  assert.equal(r('Every Saturday 09:30–11:00. During the autumn holidays only on the published dates',6),false);
+  assert.equal(r('Saturdays on the published dates. Closed during school holidays',6),true,'the regular part itself is unconfirmed');
   // Not restricted: a weekly slot, a plain mention beside a restricted one, no mention at all, ranges of dates, times written with a dot.
   for(const [text,day] of [['Wed 09:00–11:00',3],['Mon–Fri 09–22, Sat–Sun 09–20',6],['Wed 09:00–11:00 · 1st Wed 14:00–16:00',3],['Daily 10–18 until 31.10; last entry one hour before closing',2],
     ['Open playground; opening hours are not published',4],['',1],[null,1],['Sat 03.10.–28.11.2026 09:30–11:30',6],['Mon 26.10–07.12.2026: 17:30',1],['Sat 09.10–11.00',6],
@@ -229,24 +234,20 @@ test('restrictedOn reads one weekday of a schedule: restricted only when that we
     ['Wed–Sun 13:00–17:00 according to the published 2026 calendar',3]])assert.equal(r(text,day),false,String(text)+' '+day);
 });
 
-// Ludothek Plaffeien as the app knows it, or (withoutEvent) a copy of the real card without the one-off event of 12 December 2026 and
-// without the end date that came with it: its real days and schedule text, in a catalogue built like the app's from all other real cards.
-const ludoAt=(today,nowHm='17:35',withoutEvent=false)=>{
+// Ludothek Plaffeien as the app knows it.
+const ludoAt=(today,nowHm='17:35')=>{
   const stack=loadStack({today,nowHm});
-  if(!withoutEvent)return {C:stack.C,K:stack.K,card:stack.byId.get('ludo-plaffeien')};
-  const W=stack.window,real=W.ACTIVITIES.find(a=>a.id==='ludo-plaffeien'),copy=plain(real);
-  copy.events=[];delete copy.scheduleValidThrough;
-  const C=stack.K.create({activities:W.ACTIVITIES.map(a=>a===real?copy:a),venues:W.ACTIVITY_VENUES||[],regions:W.CATALOG_REGIONS,towns:W.CATALOG_TOWNS,coverage:W.CATALOG_COVERAGE,
-    planning:stack.P,clock:{today:()=>today,nowHm:()=>nowHm},t:stack.t,holidays:W.MINITANDEM_HOLIDAYS});
-  return {C,K:stack.K,card:C.byId.get('ludo-plaffeien')};
+  return {C:stack.C,K:stack.K,card:stack.byId.get('ludo-plaffeien')};
 };
 
-test('Ludothek Plaffeien without its one-off event is not offered for the third Tuesday, nor the first, but stays in the Saturday and weekday results',()=>{
-  // The real card since the approval of 9 December 2026 has a one-off event and an end date (see the todo test below); this copy has neither.
-  const at=(today,nowHm='17:35')=>ludoAt(today,nowHm,true);
+test('the real Ludothek Plaffeien is not offered for the third Tuesday, nor the first, but stays in the Saturday and weekday results',()=>{
+  const at=ludoAt;
   const third=at('2026-10-20');
-  assert.match(third.card.schedule,/First Tuesday of each month 17:30–18:30 and every Saturday 09:30–11:00/);
-  assert.deepEqual(plain(third.card.days),[2,6]);assert.deepEqual(plain(third.card.events),[]);
+  assert.match(third.card.schedule,/first Tuesday of each month 17:30–18:30 and every Saturday 09:30–11:00/);
+  // Its exception for the summer holidays ("open in the summer holidays only on specially published dates") does not make the
+  // regular hours unconfirmed (catalogue.js, restrictedOn).
+  assert.match(third.card.schedule,/open in the summer holidays only on specially published dates/);
+  assert.deepEqual(plain(third.card.days),[2,6]);assert.deepEqual(plain(third.card.events),[]);assert.equal(third.card.scheduleValidThrough??null,null);
   // Tuesday 20 October is the third Tuesday: not "Today", and not a repeating place that day.
   assert.equal(third.K.weekdayOf('2026-10-20'),2);
   assert.equal(third.C.whenInfo(third.card,{when:'today'}),null);
@@ -267,9 +268,9 @@ test('Ludothek Plaffeien without its one-off event is not offered for the third 
   assert.deepEqual(plain(saturday.C.whenInfo(saturday.card,{when:'today'})),{date:'2026-10-24',kind:'place'});
 });
 
-test('the real Ludothek Plaffeien is offered on a Saturday after 12 December 2026',
-  {todo:'ludo-plaffeien: the approval of 9 December 2026 put a one-off event and an end date on a card with regular hours; correction filed on 10 December 2026'},()=>{
-  // Saturday 19 December 2026 is before the Christmas school holidays (21 December to 1 January, data-holidays.js).
+test('the real Ludothek Plaffeien is offered on a Saturday after 12 December 2026',()=>{
+  // The approval of 9 December 2026 had put a one-off event (12 December) and an end date on this card; the correction approved on
+  // 10 December 2026 removed both. Saturday 19 December 2026 is before the Christmas school holidays (21 December to 1 January, data-holidays.js).
   const saturday=ludoAt('2026-12-19','10:00');
   assert.equal(saturday.K.weekdayOf('2026-12-19'),6);
   assert.deepEqual(plain(saturday.C.whenInfo(saturday.card,{when:'today'})),{date:'2026-12-19',kind:'place'});

@@ -129,10 +129,14 @@
   const datedDays = clause => [...clause.matchAll(DATED_DAY)].filter(m => +m[2] >= 1 && +m[2] <= 31 && +m[3] >= 1 && +m[3] <= 12 && !/^\s*[–-]\s*\d/.test(clause.slice(m.index + m[0].length))).map(m => dayOfWord(m[1]));
   const OTHER_RHYTHM = /\b(?:every (?:other|second|2nd|two weeks|2 weeks)|alternate|alternating|fortnightly|bi-?weekly|monthly|(?:once|twice) (?:a|per) month)\b/i;
   const DATES_UNCONFIRMED = /\b(?:(?:on )?(?:the )?(?:published|listed|announced) dates|dates?\b[^.;·]{0,30}?\b(?:not (?:yet )?(?:confirmed|published|set|known)|to be (?:confirmed|announced)|have not been published))\b/i;
+  // A part about the holidays ("open in the summer holidays only on specially published dates") is an exception to the regular hours,
+  // like a weekly course that pauses in the school holidays, so its date wording does not make the whole schedule unconfirmed. Only a part
+  // that speaks of what happens in or during the holidays: "season and holiday dates not published" still leaves the season unconfirmed.
+  const HOLIDAY_PART = /\b(?:in|during) (?:the )?(?:[a-z-]+ )?holidays\b/i;
   // true: the schedule gives this weekday only in such wording (or says its dates are unconfirmed), so it is no weekly opening.
   // false: a weekly slot, or the weekday is not mentioned at all (open places keep all seven days). A plain mention beats a restricted one.
   function restrictedOn(schedule, weekday) {
-    if (DATES_UNCONFIRMED.test(String(schedule || ''))) return true;
+    if (clausesOf(schedule).some(clause => !HOLIDAY_PART.test(clause) && DATES_UNCONFIRMED.test(clause))) return true;
     let named = false, plain = false;
     for (const clause of clausesOf(schedule)) {
       if (!clauseDays(clause).has(weekday)) continue;
