@@ -176,8 +176,9 @@ test('new AEF cafes keep exact dated sessions, and an unknown age is never a mat
 test('Estavayer reading workshop has dated bookable sessions for ages 0 to 4',()=>{
   const {list,state,byId}=load({age:AGE});
   const workshop=byId.get('ne-pour-lire-estavayer');
-  // The approved update of 21 November 2026 lists the four sessions the library now publishes, 10 December 2026 to 2 March 2027.
-  assert.deepEqual(Array.from(workshop.events,e=>e.date),['2026-12-10','2027-01-08','2027-02-04','2027-03-02']);
+  // The approved update of 11 December 2026 lists the three sessions the library still publishes, 8 January to 2 March 2027
+  // (the 10 December 2026 session is no longer listed).
+  assert.deepEqual(Array.from(workshop.events,e=>e.date),['2027-01-08','2027-02-04','2027-03-02']);
   assert.equal(workshop.practical.booking.value,true);
   assert.equal(workshop.max,4);
   assert.equal(workshop.priceKind,'unknown');
@@ -318,9 +319,10 @@ test('district and parent filters compose with dining, obsolete routes are ignor
   assert.ok(ids(list()).includes('seepark-schiffenen'));
   assert.ok(!ids(list()).includes('fein-sein-schwarzsee'));
   // kafi8-kerzers: adult conditions not published since its full review of 7 November 2026; clubcafe-kerzers: the same since its
-  // review of 8 December 2026 (parent set to unknown).
+  // review of 8 December 2026 (parent set to unknown); beachhouse-muntelier: the same since its review of 10 December 2026 (parent set to
+  // unknown, adult participation not published).
   state.f.place='d:see';
-  assert.deepEqual(ids(list()).sort(),['beachhouse-muntelier','jardin-muntelier']);
+  assert.deepEqual(ids(list()).sort(),['jardin-muntelier']);
   // The old route filter is gone: a saved session that still has it is not a filter.
   const obsolete=load({filters:{routes:['schwarzsee']}});
   assert.equal(obsolete.list().length,COUNTS.catalog);
@@ -456,7 +458,9 @@ test('follow-up preserves dated caveats, closures and price units',()=>{
   assert.match(byId.get('laferme-murten').notes.join(' '),/No separate playground hours are published/);
   assert.match(byId.get('seepark-schiffenen').schedule,/09:30–22:00/);
   assert.match(byId.get('leset-villars').price,/spring 2026/);
-  assert.match(byId.get('beachhouse-muntelier').price,/Summer menu 2026/);
+  // beachhouse-muntelier no longer carries its summer 2026 menu prices: its review of 10 December 2026 found the winter lounge page
+  // without prices ("Price not published"). jardin-muntelier keeps the year of its menu prices.
+  assert.match(byId.get('jardin-muntelier').price,/According to the 2026 menu/);
   assert.equal(byId.get('sarrazin-lossy').amount,null,'free empty plate is not free admission');
   // Since the approved update of 25 November 2026 the note on the CHF 0 empty plate reads "This says nothing about entry to the games."
   // The full review of 8 December 2026 dropped the menu notes; the note now keeps meal prices apart from entry to the games this way.
@@ -516,8 +520,9 @@ test('deep review covers active cards and preserves receipts for ended events',(
   // memo-rat-mission-2026-09-30 and herbstbasteln were closed by approved updates on 26 October and 3 November 2026, once their only
   // date (30 September) had passed; memo-valise-magique-2026-11-04 and rabel-giffers by those of 21 November 2026, once their only
   // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November);
-  // candles-plaffeien by its full review of 8 December 2026 (14 and 15 November).
-  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','candles-plaffeien','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
+  // candles-plaffeien by its full review of 8 December 2026 (14 and 15 November); memo-saint-nicolas-family-day-2026-12-06 by its full
+  // review of 10 December 2026 (6 December).
+  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','candles-plaffeien','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-saint-nicolas-family-day-2026-12-06','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
   // swim-duedingen has published Saturdays again since the approved update of 31 October 2026.
   assert.deepEqual(Array.from(byId.get('swim-duedingen').days),[6]);
   assert.deepEqual(Array.from(byId.get('elki-kerzers').days),[],'elki-kerzers: stale schedule must not appear as a weekday');
@@ -638,7 +643,8 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   for(const id of ['stimm-family','baby-bade-murten'])assert.equal(byId.get(id).min,null,`${id}: historical age must remain unconfirmed`);
   const gym=byId.get('gym-parents-misery');
   assert.equal(gym.status,'check','gym-parents-misery: the undated brochure keeps the card on check');
-  assert.ok(gym.notes.some(note=>/does not confirm the current season/.test(note)),'gym-parents-misery: the card says the source does not confirm the season');
+  // Since the review of 10 December 2026 the note reads "... and it does not give the current season."
+  assert.ok(gym.notes.some(note=>/does not give the current season/.test(note)),'gym-parents-misery: the card says the source does not confirm the season');
 });
 
 test('uncertain sources do not become current eligibility or invented calendar dates',()=>{
@@ -660,7 +666,7 @@ test('uncertain sources do not become current eligibility or invented calendar d
 });
 
 test('corrected schedules and price units reach real app data',()=>{
-  const {byId}=load();
+  const {byId,EX}=load();
   // The cantonal library register, rechecked by an approved update on 21 October 2026, splits Thursday into two opening periods.
   assert.match(byId.get('biblio-tafers').schedule,/Thu 15:00–17:00 and 18:00–19:30/);
   assert.match(byId.get('ludo-giffers').schedule,/1st and 3rd/);
@@ -678,7 +684,16 @@ test('corrected schedules and price units reach real app data',()=>{
   assert.equal(byId.get('christmas-plaffeien').events.length,7);
   assert.ok(byId.get('christmas-plaffeien').events.every(e=>e.date==='2026-12-12'));
   assert.equal(byId.get('kinderfeier').parent,'yes');
-  assert.ok(byId.get('kinderfeier').events.every(e=>e.date.startsWith('2026-')),'different 2027 venues stay in source-linked details, not misleading ICS locations');
+  // Since the approved updates of 10 December 2026 the card lists the three 2027 sessions too, and its address says that the venue varies
+  // by session (parish church, Pfarreizentrum, Grotte Maggenberg): no 2027 calendar entry names the parish church as its place.
+  const kinderfeier=byId.get('kinderfeier');
+  assert.equal(kinderfeier.addressPrecision,'area');
+  const later=Array.from(kinderfeier.events,(e,i)=>[e,i]).filter(([e])=>e.date.startsWith('2027-'));
+  assert.deepEqual(later.map(([e])=>e.date),['2027-02-28','2027-04-24','2027-06-27']);
+  for(const [e,i] of later){
+    assert.ok(!e.address,e.date);
+    assert.match(EX.eventFile('kinderfeier',i).text,/\r\nLOCATION:Tafers\\; venue varies by session/,'different 2027 venues stay in source-linked details, not misleading ICS locations');
+  }
   assert.equal(byId.get('familienkonzert-kerzers-2026').events[0].end,'17:00');
   // Since the approved update of 1 November 2026 the card lists all three published 2026 dates.
   assert.deepEqual(Array.from(byId.get('spielkafi-kerzers-2026').events,e=>e.date),['2026-09-20','2026-10-25','2026-11-22']);

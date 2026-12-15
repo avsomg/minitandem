@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T09:24:27.555Z",
+  "generatedAt": "2026-12-15T12:45:11.862Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -2106,8 +2106,7 @@
         "memo-grands-signes-2026-11-10",
         "memo-eveil-musical-2027-02-16",
         "memo-musik-entdecken-2027-03-16",
-        "memo-est-ce-que-ca-joue",
-        "memo-saint-nicolas-family-day-2026-12-06"
+        "memo-est-ce-que-ca-joue"
       ],
       "regions": [
         "sarine"
@@ -2115,8 +2114,7 @@
       "labels": [
         "Programme PDF: age and dates",
         "PDF with the exact date and age",
-        "MEMO programme November 2026–March 2027 (PDF)",
-        "MEMO November 2026–March 2027 programme"
+        "MEMO programme November 2026–March 2027 (PDF)"
       ],
       "monitoring": "not-configured"
     },
@@ -2126,8 +2124,7 @@
       "recordIds": [
         "memo-buchstart",
         "memo-library",
-        "memo-est-ce-que-ca-joue",
-        "memo-saint-nicolas-family-day-2026-12-06"
+        "memo-est-ce-que-ca-joue"
       ],
       "regions": [
         "sarine"
@@ -2135,8 +2132,7 @@
       "labels": [
         "MEMO",
         "Official source",
-        "MEMO address and contacts",
-        "MEMO contact and location"
+        "MEMO address and contacts"
       ],
       "monitoring": "not-configured"
     },
@@ -4374,6 +4370,20 @@
       ],
       "labels": [
         "Season, tariff, address and format"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-d16247dda74e",
+      "url": "https://www.village-lacustre.ch/informations",
+      "recordIds": [
+        "village-lacustre-gletterens"
+      ],
+      "regions": [
+        "broye"
+      ],
+      "labels": [
+        "Additional check: Address, tariff and parking"
       ],
       "monitoring": "not-configured"
     },
@@ -7281,6 +7291,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-8859eb203f0b",
+      "url": "https://www.officefamilial.ch/assets/uploads/files/1b610-programme-hiver-2026-2027.pdf",
+      "recordIds": [
+        "office-family-workshops"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Winter programme"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-1c42c591f072",
       "url": "https://www.artistfactory.ch/cours/eveil_musical",
       "recordIds": [
@@ -7403,48 +7427,6 @@
       ],
       "labels": [
         "City games listing"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-50e66c3fd6cd",
-      "url": "https://www.ville-fribourg.ch/agenda/journee-des-familles-de-la-saint-nicolas-familientag-am-nikolaustag-1",
-      "recordIds": [
-        "memo-saint-nicolas-family-day-2026-12-06"
-      ],
-      "regions": [
-        "sarine"
-      ],
-      "labels": [
-        "City calendar: 2026 family day"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-8b4cbad369ad",
-      "url": "https://st-nicolas.ch/fr/programme/",
-      "recordIds": [
-        "memo-saint-nicolas-family-day-2026-12-06"
-      ],
-      "regions": [
-        "sarine"
-      ],
-      "labels": [
-        "Additional check: Price and registration"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-d00a83885dc2",
-      "url": "https://www.ville-fribourg.ch/de/familientag-am-nikolaustag-2026",
-      "recordIds": [
-        "memo-saint-nicolas-family-day-2026-12-06"
-      ],
-      "regions": [
-        "sarine"
-      ],
-      "labels": [
-        "Additional check: Programme"
       ],
       "monitoring": "not-configured"
     }

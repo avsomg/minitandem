@@ -24,27 +24,26 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2026-12-16"
  },
  "aef-centre": {
-  "kind": "Parent-child café, children play while adults talk",
+  "kind": "Parent-child café with a children's corner",
   "when": "Thursdays 9:00–11:00",
   "price": null,
   "priceNote": null,
-  "age": null,
-  "verdict": "Dated sessions are listed only to 17 Dec 2026. Price, age and registration are not published, so ask the organiser before going.",
+  "age": "Age to be confirmed",
+  "verdict": "Price, age and registration are not published. Ask before going. Dates are listed only to 17 December 2026.",
   "action": "ask",
   "good": [
-   "A meeting for adults and children together, not supervision without a parent. Held in the Coop restaurant, level 4, Fribourg Centre.",
-   "A children's corner is in the Coop restaurant on level 4, where the café is held.",
-   "Visitor toilets are on levels 2 and -1 of the centre.",
-   "Paid covered underground car park, 120 spaces, first hour CHF 1.50."
+   "Adult and child attend together while the children play and the adults talk and exchange information. It is not supervision without a parent.",
+   "Held in the Coop restaurant, level 4, Fribourg Centre.",
+   "Paid covered car park with 120 spaces, first hour CHF 1.50. Visitor toilets are on levels 2 and -1."
   ],
   "ask": [
    "What age is the meeting intended for?",
    "How much does participation cost?",
    "Is advance registration required?",
-   "In what language is the meeting held, and is a German-speaking leader available?",
+   "In what language is the meeting held, and is German available?",
    "Must an adult stay with the child throughout the meeting?",
    "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
-   "Are there sessions after 17 December 2026, which dates are confirmed, and until when does the weekly café run?"
+   "Is there a published list of dated sessions after 17 December 2026, and until when does the weekly café run?"
   ],
   "until": "2026-12-17"
  },
@@ -119,22 +118,20 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
  },
  "aef-villars": {
   "kind": "Parent-child play café with a staff member",
-  "when": "Fridays 09:00–11:00, listed dates until 18 Dec 2026",
+  "when": "Fridays 09:00–11:00",
   "price": null,
-  "priceNote": null,
+  "priceNote": "Price not published",
   "age": null,
-  "verdict": "Ask Éducation Familiale first: the 2026 dates are not confirmed, and age, price, registration and language are not published.",
+  "verdict": "Check with Éducation Familiale before going: the 2026 dates are not confirmed, and the price, age and registration are not published.",
   "action": "ask",
   "good": [
-   "Parents or accompanying adults stay and play with the children. A staff member is present. Whether attendance is mandatory is not published.",
-   "Questions about children's upbringing can be shared over coffee and a snack.",
-   "Listed Fridays left: 4, 11 and 18 December 2026. School holidays are excluded.",
+   "Parents or accompanying adults play with their children and can talk over child-rearing questions over coffee and a snack.",
+   "Card lists Fridays up to 18 December 2026, next 11 December; school holidays are excluded.",
    "Not the same as the separate free Monday Tilou group in the same premises; its conditions may not apply."
   ],
   "ask": [
-   "Are the age limits, cost, registration and language for the Friday café published? They need checking separately; the Monday Tilou group's conditions do not necessarily apply.",
-   "Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year and excludes 20 and 27 October.",
-   "Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year.",
+   "Is the café running on the dates now listed for autumn 2026, and which Friday dates does it run? The commune page prints dates without a year and excludes 20 and 27 October; please confirm with Éducation Familiale.",
+   "What are the age limits, cost, registration and language for the Friday café? They are not published; the Monday Tilou conditions may not apply.",
    "Does the café take place indoors? The commune page names the centre but does not say."
   ],
   "until": "2026-12-18"
@@ -161,47 +158,50 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2027-09-14"
  },
  "cafe-marly": {
-  "kind": "Weekly parent-child café, play together",
-  "when": "Wednesday 09:00–11:00",
+  "kind": "Weekly parent-child café with play",
+  "when": "Wednesdays 09:00–11:00",
   "price": "Free",
   "priceNote": null,
-  "age": null,
-  "verdict": "No registration needed, but check dates with Marly pour tous before you travel: the calendar could not be opened and school holidays are unconfirmed.",
-  "action": "ask",
+  "age": "No child age range published",
+  "verdict": "Just come, no registration. Check dates with the organiser first, especially in school holidays.",
+  "action": "go",
   "good": [
-   "An early childhood professional is present and takes part in the play.",
+   "Parents and children spend time together in a space for play and exchange.",
+   "An early childhood professional is present.",
    "Open to all parents or anyone concerned with a child's upbringing, not only Marly residents.",
-   "No commitment needed.",
-   "Listed dates are Wednesdays up to 16 December 2026; the card says to check for changes."
+   "Run by the municipality with the Association Education familiale, at the Maison de quartier."
   ],
   "ask": [
-   "Are the individual dates confirmed, does it run during school holidays, and until what date is the schedule published? The calendar page could not be opened.",
+   "Does it take place during school holidays, and is a German-speaking staff member present at a chosen session? Not confirmed.",
    "What age range of children is the café meant for? The official page publishes none.",
-   "In which language is the café held, and is a German-speaking staff member present at a chosen session? Not confirmed.",
+   "In which language is the café held? The official page does not say.",
    "Is the café held indoors in the Maison de quartier? The official page only names the venue.",
+   "Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with the organiser before you travel.",
    "Is there a fixed length for one session? The official page gives only the 09:00–11:00 opening window."
   ],
   "until": "2026-12-16"
  },
  "christmas-plaffeien": {
-  "kind": "Short story hour for young children",
-  "when": "Sat 12 Dec, starting between 15:00 and 19:15",
+  "kind": "Short story sessions for young children",
+  "when": "Sat 12 Dec 2026, sessions starting between 15:00 and 19:15",
   "price": "Free",
   "priceNote": null,
   "age": "Age to be confirmed",
-  "verdict": "Free stories at the Christmas market on Sat 12 Dec. Age, language, booking and parent rules aren't published, so ask the organiser first.",
+  "verdict": "One day only: Sat 12 Dec at the Christmas market. Booking, age and parent rule are not published, so ask the organiser first.",
   "action": "ask",
   "good": [
-   "No end times or session length are published, so allow for an unknown length.",
-   "Conditions for an adult staying with the child are not published; supervision is not confirmed.",
-   "The organiser's page was rechecked on 8 Dec 2026 and still lists this date."
+   "Seven sessions starting at 15:00, 15:45, 16:30, 17:00, 17:45, 18:30 and 19:15; end times are not published",
+   "Told by storytellers of the parents' association at the Christmas market",
+   "Location is the village square, Dorfplatz Plaffeien (approximate area)",
+   "Parent participation rules are not published, so supervision and leaving a child are unconfirmed"
   ],
   "ask": [
-   "How long does one session last, and does it take place indoors or outdoors?",
-   "From what age are the stories suited (minimum age)?",
-   "What language are the stories told in?",
+   "How long does one session last?",
    "Is registration needed?",
-   "May a parent stay with the child, or sit next to them?"
+   "May a parent stay with the child, or sit next to the child?",
+   "What age are the stories suited to (minimum age)?",
+   "In what language are the stories told?",
+   "Do the sessions take place indoors or outdoors?"
   ],
   "until": "2026-12-12"
  },
@@ -248,17 +248,17 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": null
  },
  "familienkonzert-kerzers-2026": {
-  "kind": "One-off family Christmas concert in a church",
+  "kind": "Family Christmas concert in a church",
   "when": "Sat 12 Dec 2026, 16:00–17:00",
   "price": "Free admission",
-  "priceNote": "Homepage mentions no collection or donation",
+  "priceNote": "Homepage mentions no donation or collection",
   "age": null,
-  "verdict": "Single concert on 12 December. Registration, language and age advice are not published, so ask before going.",
+  "verdict": "One-off concert on 12 December. Registration, language and age advice are not published, so ask first if these matter.",
   "action": "ask",
   "good": [
-   "Held indoors, in the church.",
-   "Children from religion classes 1H to 6H and KUW children take part; that is not an age range for visitors.",
-   "Still listed on the parish page on 9 December; no cancellation notice seen on 30 November."
+   "Held indoors in the church, about 60 minutes.",
+   "Children from religion classes 1H to 6H and KUW take part; this is not an age range for the audience.",
+   "Still listed on the parish page as of 10 December 2026; no cancellation notice was seen on 30 November."
   ],
   "ask": [
    "Which language is used, and is there an age recommendation for the audience?",
@@ -268,52 +268,28 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-12"
  },
- "family-cafe-murten": {
-  "kind": "Family café with songs and stories",
-  "when": "Wednesdays 09:00–11:00, not in school holidays",
-  "price": null,
-  "priceNote": "Price not published; cost to be confirmed",
-  "age": "Babies and toddlers, no age range published",
-  "verdict": "Drop-in, no booking. Ask first where the 2 and 9 December sessions in Murten are held: the published address is from 30 September.",
-  "action": "ask",
-  "good": [
-   "Songs run 10:00–10:45 and stories 10:00–10:30. The café and play room are open 09:00–11:00.",
-   "Indoors, in a café with a play room. Small snacks for children and adults.",
-   "Families come together with their children. Whether adults join in or only watch is not published. Session leader to be confirmed.",
-   "Meetings alternate between Murten and Meyriez. The 16 December meeting is in Meyriez.",
-   "An optional WhatsApp group shares news about upcoming family events."
-  ],
-  "ask": [
-   "Cost, and can children just play and skip the shared part? To be confirmed. Is there a charge for the café or snacks?",
-   "In which language are the sessions held?",
-   "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
-   "Where do the November and the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
-   "How long does one session last? The 09:00–11:00 span is the café's opening time."
-  ],
-  "until": "2026-12-09"
- },
  "krabbel-kerzers": {
-  "kind": "Weekly playgroup for young children",
+  "kind": "Playgroup for babies and toddlers with parents",
   "when": "Mondays 09:00–11:00, school term only",
   "price": null,
-  "priceNote": "Not published; to confirm at first contact",
-  "age": "0–4 years",
-  "verdict": "Registration is wanted but not stated as required, and the price isn't published. Ask the secretariat before your first visit.",
+  "priceNote": null,
+  "age": "0 to 4 years",
+  "verdict": "Next session is Monday 14 December. Registration is desired but not stated as required; price is not published, so ask first.",
   "action": "ask",
   "good": [
    "Parents or grandparents are present during play and snack time.",
-   "No group in the Kerzers summer and Christmas school holidays. Short-notice changes are announced in a WhatsApp chat.",
-   "Once a month a family support team member is there for parenting questions, as an informal offer.",
-   "Listed on Mondays in the parish hall (Kirchgemeindehaus) until 20 December 2027."
+   "No group in the Kerzers summer and Christmas school holidays; short-notice changes come via a WhatsApp chat.",
+   "Once a month a family support team member is there for parenting questions, an informal offer.",
+   "Held in the parish hall (Kirchgemeindehaus)."
   ],
   "ask": [
-   "What does it cost, and in which language is the group run? Cost to be confirmed at first contact.",
-   "Which room in the church house does the group use (to confirm at first contact), and is it accessible with a pushchair?",
+   "What does it cost, and in which language is the group run? The cost is to be confirmed at first contact.",
+   "Which room in the church house does the group use (room number to confirm at first contact), and is it accessible with a pushchair?",
+   "On which dates does the monthly family-support visit take place?",
    "Is registration required, or only welcome?",
    "Does an adult stay with the child for the whole session?",
    "Which entrance of the church house do families use for the group?",
-   "Is the group held indoors for the whole session?",
-   "On which dates does the monthly family-support visit take place?"
+   "Is the group held indoors for the whole session?"
   ],
   "until": "2027-12-20"
  },
@@ -386,22 +362,21 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2026-12-16"
  },
  "lire-marly": {
-  "kind": "Monthly stories and rhymes for toddlers with an adult",
-  "when": "2nd Friday monthly, 09:30–10:30",
+  "kind": "Monthly library morning for toddlers with an adult",
+  "when": "2nd Friday of the month, 09:30–10:30",
   "price": null,
-  "priceNote": "Price not published; it was free in the past, which does not confirm the current price",
-  "age": "Toddlers, no age range published",
-  "verdict": "Next session is 11 Dec 2026. Ask about price and registration first, as neither is published for 2026/27.",
+  "priceNote": "Price not published; entry was free in the past, current price unconfirmed",
+  "age": "0–5 years, with an adult",
+  "verdict": "Next session is Friday 11 December, 09:30. Price and registration are not confirmed, so check with the library before going.",
   "action": "ask",
   "good": [
-   "Stories, nursery rhymes and play; a parent, grandparent or childminder comes with the child.",
-   "Open to everyone, with or without library membership.",
-   "Library is on the first floor of the La Jonction shopping centre, Route de Fribourg 15, Marly.",
-   "Remaining dates: 11 Dec 2026, 8 Jan, 12 Mar, 14 May and 11 Jun 2027. No sessions listed in February or April."
+   "Listed dates: 11 Dec 2026, 8 Jan, 12 Mar, 14 May and 11 Jun 2027. No sessions are listed in February or April.",
+   "Open to everyone, with or without a library membership.",
+   "A parent, grandparent or childminder comes with the child.",
+   "Held at the library on the first floor of the La Jonction shopping centre, Route de Fribourg 15. One session lasts 60 minutes."
   ],
   "ask": [
-   "Is registration required for the 2026/27 season, and is there a charge? Neither is published; admission was free in the past, which does not confirm the current price.",
-   "What ages is the session meant for? No age range is published.",
+   "Is registration required, and is there a charge for 2026/27? Neither is published; entry was free in the past, which does not confirm the current price.",
    "In which language is the session held?",
    "Does the adult take part in the activity, or may they step away? The listing does not say."
   ],
@@ -471,70 +446,24 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2027-03-21"
  },
  "minimove-schonberg": {
-  "kind": "Open sports hall for preschoolers with an adult",
-  "when": "Sundays 9:00–11:30, 6 Dec 2026 to 21 Mar 2027",
+  "kind": "Open sports hall for parent and child",
+  "when": "Sundays 09:00–11:30, on listed dates",
   "price": "Free",
-  "priceNote": "A free healthy snack is offered in the meeting area",
+  "priceNote": "Free healthy snack offered in the meeting area",
   "age": "From birth to end of kindergarten",
-  "verdict": "No registration needed, just come. No sessions are listed between 13 December 2026 and 10 January 2027.",
+  "verdict": "Next session Sunday 13 December, then none until 10 January. No registration needed; come with one adult reference person.",
   "action": "go",
   "good": [
-   "Indoors, in the hall of the Schönberg primary school; one adult reference person comes with the child.",
-   "Some dates have a theme: movement 6 Dec, resilience 24 Jan, family accompaniment 7 Feb, relaxation 7 Mar."
+   "Indoors, in the Schönberg school sports hall.",
+   "Special dates: 24 January resilience event, 7 February family accompaniment, 7 March relaxation event."
   ],
   "ask": [
-   "Which language is spoken in the sessions? The German listing does not guarantee a German-speaking leader, and the flyer's language and conditions could not be read.",
+   "Which language is spoken in the sessions? The city page only lists the flyer's information languages, and the German listing does not guarantee a German-speaking leader.",
    "Is quiet participation possible, and what are the photography rules?",
-   "Does the adult join in the activities or mainly watch?"
+   "Does the adult join in the activities or mainly watch?",
+   "Does the information flyer state the session language or any further conditions? It could not be read."
   ],
   "until": "2027-03-21"
- },
- "ne-pour-lire-estavayer": {
-  "kind": "Story and book workshop for toddlers with a parent",
-  "when": "Thu 10 Dec, Fri 8 Jan, Thu 4 Feb, Tue 2 Mar, 09:30–11:00",
-  "price": null,
-  "priceNote": "Fee not published. Free Né pour lire membership for ages 0–1 is not a workshop fee",
-  "age": "0–4 years",
-  "verdict": "Sign up on the library's form and pick one of four dates; the fee and the language are not published.",
-  "action": "book",
-  "good": [
-   "Parents attend with their toddler; the aim is to encourage parents and grandparents to talk, tell stories and read together.",
-   "Each session lasts about 90 minutes.",
-   "The sign-up form asks for the first name and age of the participants.",
-   "Whether the adult may leave during the session is not confirmed."
-  ],
-  "ask": [
-   "Are places still available, and is the workshop free or paid?",
-   "In which language is the session held?",
-   "Is the workshop indoors, and where exactly in the library is it held?",
-   "Which weekdays will future sessions fall on?",
-   "Does the adult join in the activity, only watch, or may they leave during the session?",
-   "Is there a changing table, toilet or breastfeeding space for visitors?"
-  ],
-  "until": "2027-03-02"
- },
- "santiklous": {
-  "kind": "Saint Nicholas procession through the village",
-  "when": "Sun 6 Dec 2026, procession about 17:30",
-  "price": null,
-  "priceNote": "Price not published; no admission fee is stated",
-  "age": "Age to be confirmed",
-  "verdict": "Sunday 6 Dec, Dorfplatz. Stands from 16:30 (or about 16:45, sources differ), procession about 17:30. Age, cost, registration unconfirmed.",
-  "action": "ask",
-  "good": [
-   "Noisy street festival with Trychler and Gysler, plus animals, shepherds, angels, dwarfs and Schmutzlis.",
-   "After the procession, Santiklous speaks from the Hirschen balcony; children may greet him and recite verses.",
-   "Every child receives a gingerbread.",
-   "Food and drink stands of the three organising clubs serve until about 20:00."
-  ],
-  "ask": [
-   "Which ages is the procession suitable for?",
-   "Can parents accompany children during the procession?",
-   "In which language is the event held?",
-   "Is there any cost to attend, and is registration needed?",
-   "The duration, any overlap with other events and a good place to watch with young children are not yet confirmed."
-  ],
-  "until": "2026-12-06"
  },
  "sellenhof-wednesday": {
   "kind": "Children's horse afternoon: grooming, led riding",
@@ -578,24 +507,24 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2026-12-09"
  },
  "swim-tentlingen": {
-  "kind": "Parent-and-toddler swimming course",
-  "when": "Fridays 17:30–18:00, until 18 Dec 2026",
-  "price": "CHF 375 for 15 sessions of 30 minutes",
-  "priceNote": "Works out at about CHF 25 per session; not a single-visit ticket",
+  "kind": "Swimming course with a parent in the water",
+  "when": "Fridays 17:30–18:00, 28 Aug–18 Dec 2026, to be confirmed",
+  "price": "CHF 375 for 15 sessions, to be confirmed",
+  "priceNote": "About CHF 25 per session, not a single ticket; group price to be confirmed",
   "age": "18–36 months, to be confirmed",
-  "verdict": "The school's booking page for this group showed only an error on 3 Dec. Confirm age, dates, price and places before booking.",
+  "verdict": "Ask the school before going: this Friday group's age, dates, price and places are unconfirmed, as its booking page could not be read.",
   "action": "ask",
   "good": [
-   "A parent or another adult is in the water with the child; a second parent joins only by arrangement.",
-   "The school's overview lists 3–36 months; 18–36 months for this Friday group was not found on a readable school page.",
-   "The leaflet describes groups of up to 6 children and a permanent instructor, with possible substitutes. The instructor is not named.",
-   "Instructors speak German and French; groups are not split by language. Standard German is not guaranteed.",
-   "Booking commits you to payment; late joining is paid proportionally; missed sessions are not compensated. No sessions on 16 and 23 October."
+   "A parent or another adult is in the water with the child. A second adult joins only by arrangement.",
+   "Groups of up to 6 children with a permanent instructor, with possible substitutes. The school says all instructors hold SLRG certificates; this group's instructor is not named.",
+   "Instructors speak German and French and groups are not split by language. Standard German is not guaranteed.",
+   "Booking commits you to payment. Joining late is charged proportionally and missed sessions are not compensated. No sessions on 16 and 23 October.",
+   "On 27 September the booking portal showed 2 places in this group; this was a snapshot, not a booking. The school's overview lists 3–36 months."
   ],
   "ask": [
    "Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.",
-   "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The school's booking page for this group showed only an error on 3 December 2026.",
-   "Is the Heim Linde pool indoors? The school's pool list does not say, and the Heim Linde leaflet could not be read."
+   "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The booking page showed only an error on 10 December 2026.",
+   "Is the Heim Linde pool indoors, and what are the visitor facilities (parking, toilet, changing table)? The pool list does not say."
   ],
   "until": "2026-12-18"
  }

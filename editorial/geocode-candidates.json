@@ -7342,5 +7342,69 @@
     "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Moudon+5+1670+Ursy%3B+drop-off+at+the+entrance&type=locations&origins=address&limit=5&sr=4326",
     "checked": "2026-12-10",
     "results": []
+  },
+  "Route des Grèves, Gletterens": {
+    "query": "Route des Grèves Gletterens",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+Gr%C3%A8ves+Gletterens&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-15",
+    "results": [
+      {
+        "label": "Route des Grèves 1a 1544 Gletterens",
+        "lat": 46.903629302978516,
+        "lon": 6.92793083190918
+      },
+      {
+        "label": "Route des Grèves 1b 1544 Gletterens",
+        "lat": 46.90335464477539,
+        "lon": 6.928476810455322
+      },
+      {
+        "label": "Route des Grèves 1n 1544 Gletterens",
+        "lat": 46.90354537963867,
+        "lon": 6.928136348724365
+      },
+      {
+        "label": "Route des Grèves 1 1544 Gletterens",
+        "lat": 46.90336227416992,
+        "lon": 6.928037643432617
+      },
+      {
+        "label": "Route des Grèves 3 1544 Gletterens",
+        "lat": 46.903953552246094,
+        "lon": 6.928403854370117
+      }
+    ]
+  },
+  "Avenue de la Gare 14, 3rd floor, 1700 Fribourg (Office familial)": {
+    "query": "Avenue de la Gare 14 1700 Fribourg Office familial",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Avenue+de+la+Gare+14+1700+Fribourg+Office+familial&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-15",
+    "results": [
+      {
+        "label": "Avenue de la Gare 14 1700 Fribourg",
+        "lat": 46.8033447265625,
+        "lon": 7.153006553649902
+      },
+      {
+        "label": "Avenue de la Gare 1a 1700 Fribourg",
+        "lat": 46.802364349365234,
+        "lon": 7.151051044464111
+      },
+      {
+        "label": "Avenue de la Gare 1 1700 Fribourg",
+        "lat": 46.802494049072266,
+        "lon": 7.150818824768066
+      },
+      {
+        "label": "Avenue de la Gare 1b 1700 Fribourg",
+        "lat": 46.802425384521484,
+        "lon": 7.151077747344971
+      },
+      {
+        "label": "Avenue de la Gare 2 1700 Fribourg",
+        "lat": 46.80256652832031,
+        "lon": 7.151514053344727
+      }
+    ]
   }
 }

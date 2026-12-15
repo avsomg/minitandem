@@ -998,18 +998,6 @@
     }
   },
   {
-    "id": "village-lacustre-gletterens",
-    "address": "Place du Tilleul 1, 1544 Gletterens",
-    "geo": {
-      "label": "Place du Tilleul 1 1544 Gletterens",
-      "lat": 46.89500045776367,
-      "lon": 6.9367899894714355,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Place+du+Tilleul+1+1544+Gletterens&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
-      "precision": "address"
-    }
-  },
-  {
     "id": "nouvelle-plage-estavayer",
     "address": "Chemin de la Grande Gouille 2, 1470 Estavayer-le-Lac",
     "geo": {
@@ -1443,13 +1431,13 @@
   },
   {
     "id": "office-family-workshops",
-    "address": "Avenue de la Gare 14, 1700 Fribourg",
+    "address": "Avenue de la Gare 14, 3rd floor, 1700 Fribourg (Office familial)",
     "geo": {
       "label": "Avenue de la Gare 14 1700 Fribourg",
       "lat": 46.8033447265625,
       "lon": 7.153006553649902,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Avenue+de+la+Gare+14+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Avenue+de+la+Gare+14+1700+Fribourg+Office+familial&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-15",
       "precision": "address"
     }
   },
@@ -1497,18 +1485,6 @@
       "lat": 46.805633544921875,
       "lon": 7.154872894287109,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-10-31",
-      "precision": "address"
-    }
-  },
-  {
-    "id": "memo-saint-nicolas-family-day-2026-12-06",
-    "address": "Bourg quarter and L’Atelier, Place Notre-Dame 16; MEMO, Rue de l’Hôpital 2, Fribourg",
-    "geo": {
-      "label": "Rue de l'Hôpital 2 1700 Fribourg",
-      "lat": 46.805633544921875,
-      "lon": 7.154872894287109,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2&type=locations&origins=address&limit=5&sr=4326",
       "checked": "2026-10-31",
       "precision": "address"
     }

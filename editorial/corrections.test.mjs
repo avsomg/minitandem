@@ -81,7 +81,7 @@ test('address fixes retain programme and access uncertainty',()=>{
   assert.equal(byId.get('montsalvens-lakeside-walk').status,'check');
   assert.match(byId.get('montsalvens-lakeside-walk').notes.join(' '),/left bank.*detour/);
   assert.match(byId.get('montsalvens-lakeside-walk').practical.warnings[0],/left bank.*detour/);
-  assert.equal(byId.get('montsalvens-lakeside-walk').practical.indoor.checked,'2026-12-08'); // re-checked by the full review approved on 8 December 2026
+  assert.equal(byId.get('montsalvens-lakeside-walk').practical.indoor.checked,'2026-12-10'); // re-checked by the full review approved on 10 December 2026
 });
 
 test('Kerzers concert uses its own event source and retains its published end time',()=>{
