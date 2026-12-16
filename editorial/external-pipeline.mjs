@@ -42,7 +42,11 @@ export function venueAddressSignature(address){
     .split(',').map(part=>part.trim().replace(/\s+/g,' '));
   const last=parts.length-1,postal=parts.length>1&&parts[last].match(/^(?:ch[- ])?([1-9]\d{3})\s+(.+)$/);
   if(postal)parts[last]=postal[2];
-  return {address:parts.join(', '),postalCode:postal?postal[1]:null};
+  // A venue name before the street ("MEMO, Rue de l'Hôpital 2, 1700 Fribourg") names the same place as the street alone; an approved
+  // address with that name stopped the night run of 15 December 2026. Only names before a numbered street part are dropped, so
+  // "Bahnhofplatz, 3280 Murten" keeps its square once the postcode is set aside.
+  const street=parts.findIndex(part=>/\d/.test(part));
+  return {address:parts.slice(Math.max(street,0)).join(', '),postalCode:postal?postal[1]:null};
 }
 export function venueGroups(records,registry){
   if(registry.schema!==1||!Array.isArray(registry.groups))throw Error('Invalid venue registry');

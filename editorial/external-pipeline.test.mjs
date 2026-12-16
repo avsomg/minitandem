@@ -167,6 +167,12 @@ test('venue address grouping tolerates typography and an added postcode, not a d
   const group={schema:1,groups:[{id:'memo',label:'MEMO',cardIds:['a','b']}]};
   const pair=address=>[{id:'a',address:'Rue de l’Hôpital 2, Fribourg'},{id:'b',address}];
   assert.equal(venueGroups(pair("Rue de l'Hôpital 2, 1700 Fribourg"),group).get('b'),'memo');
+  // The approved address of memo-grands-signes-2026-11-10 (15 December 2026) names the venue before the street.
+  assert.equal(venueGroups(pair("MEMO, Rue de l'Hôpital 2, 1700 Fribourg"),group).get('b'),'memo');
+  assert.throws(()=>venueGroups(pair("MEMO, Rue de l'Hôpital 4, 1700 Fribourg"),group),/spans addresses/);
+  const square={schema:1,groups:[{id:'square',label:'Square',cardIds:['a','b']}]};
+  assert.throws(()=>venueGroups([{id:'a',address:'Bahnhofplatz, 3280 Murten'},{id:'b',address:'Schlossplatz, 3280 Murten'}],square),
+    /spans addresses/,'a square without a number is the street itself, not a venue name');
   for(const address of ["Rue de l'Hôpital 4, Fribourg","Rue de l'Hôpital 2, Marly",'Spitalgasse 2, Freiburg',''])
     assert.throws(()=>venueGroups(pair(address),group),/spans addresses/);
   assert.throws(()=>venueGroups([{id:'a',address:"Rue de l'Hôpital 2, 1700 Fribourg"},
