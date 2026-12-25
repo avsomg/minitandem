@@ -1,4 +1,5 @@
 // The complete result stays in the CI artifact, including lower-impact and incomplete findings.
+import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 export const blockingViolations=result=>result.violations.filter(item=>['serious','critical'].includes(item.impact));
@@ -7,7 +8,8 @@ export function assertAccessible(reports){
   if(failures.length)throw Error('Accessibility violations:\n'+failures.join('\n'));
 }
 export async function scanPage(page,state){
-  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+  // Evaluated rather than added as a script: a page served with its real Content Security Policy refuses added scripts.
+  await page.evaluate(fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8')+';undefined');
   const result=await page.evaluate(async()=>window.axe.run(document));
   for(const violation of result.violations){
     console.log(`[axe] ${state}: ${violation.impact} ${violation.id}: ${violation.help}`);

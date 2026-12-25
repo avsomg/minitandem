@@ -1,0 +1,253 @@
+// Outings in the open air: when a place can be visited without published hours, which public point its forecast is for, and what the forecast
+// says for an hour (outdoor.js). No DOM and no request to anyone but this service. Used by the page (catalogue.js, views.js, app.js) and by the
+// service, which takes the same points from the same rules (weather.mjs), so a card and its forecast can never mean two places.
+(() => {
+  const ZONE = 'Europe/Zurich', HOUR = 3600000, DATE = /^\d{4}-\d{2}-\d{2}$/, HM = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+  /* ---------- time in Zurich ---------- */
+  // Moments are milliseconds; dates and clock times are always those of Zurich, whatever the visitor's own time zone. One formatter, made once.
+  let clockFormat = null;
+  function local(ms) {
+    clockFormat ||= new Intl.DateTimeFormat('en-CA', {timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+    const p = {}; for (const part of clockFormat.formatToParts(ms)) p[part.type] = part.value;
+    return {date: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`};
+  }
+  // The moment of a date and a clock time in Zurich. Of the hour that happens twice in October it is the first; a time that the night of
+  // March leaves out has no moment: null.
+  function moment(date, hm) {
+    const guess = Date.parse(`${date}T${hm === '24:00' ? '00:00' : hm}:00Z`) + (hm === '24:00' ? 24 * HOUR : 0);
+    if (!Number.isFinite(guess)) return null;
+    const wanted = hm === '24:00' ? {date: new Date(guess).toISOString().slice(0, 10), hm: '00:00'} : {date, hm};
+    for (const offset of [2, 1]) { const ms = guess - offset * HOUR, back = local(ms); if (back.date === wanted.date && back.hm === wanted.hm) return ms; }
+    return null;
+  }
+  const minutes = hm => +hm.slice(0, 2) * 60 + +hm.slice(3);
+  // Sunrise and sunset of a date at a point (NOAA's solar equations, the sun's upper edge on a flat horizon: within a minute or two at this
+  // latitude; a mountain to the south makes the real day shorter). Moments, or null where the input is no date or point.
+  function sun(date, point) {
+    if (!DATE.test(date) || !Number.isFinite(point?.lat) || !Number.isFinite(point?.lon)) return null;
+    const rad = Math.PI / 180, noon = Date.parse(date + 'T12:00:00Z');
+    const century = (noon / 86400000 + 2440587.5 - 2451545) / 36525;
+    const mean = (280.46646 + century * (36000.76983 + century * 0.0003032)) % 360, anomaly = 357.52911 + century * (35999.05029 - 0.0001537 * century);
+    const e = 0.016708634 - century * (0.000042037 + 0.0000001267 * century);
+    const centre = Math.sin(anomaly * rad) * (1.914602 - century * (0.004817 + 0.000014 * century)) + Math.sin(2 * anomaly * rad) * (0.019993 - 0.000101 * century) + Math.sin(3 * anomaly * rad) * 0.000289;
+    const omega = 125.04 - 1934.136 * century, long = mean + centre - 0.00569 - 0.00478 * Math.sin(omega * rad);
+    const tilt = 23 + (26 + (21.448 - century * (46.815 + century * (0.00059 - century * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(omega * rad);
+    const decl = Math.asin(Math.sin(tilt * rad) * Math.sin(long * rad)) / rad, y = Math.tan(tilt / 2 * rad) ** 2;
+    const equation = 4 / rad * (y * Math.sin(2 * mean * rad) - 2 * e * Math.sin(anomaly * rad) + 4 * e * y * Math.sin(anomaly * rad) * Math.cos(2 * mean * rad) - 0.5 * y * y * Math.sin(4 * mean * rad) - 1.25 * e * e * Math.sin(2 * anomaly * rad));
+    const cos = Math.cos(90.833 * rad) / (Math.cos(point.lat * rad) * Math.cos(decl * rad)) - Math.tan(point.lat * rad) * Math.tan(decl * rad);
+    if (Math.abs(cos) > 1) return null;
+    const half = Math.acos(cos) / rad * 4, midday = 720 - 4 * point.lon - equation, start = Date.parse(date + 'T00:00:00Z');
+    return {rise: start + Math.round(midday - half) * 60000, set: start + Math.round(midday + half) * 60000};
+  }
+
+  /* ---------- when a place can be visited without published hours ---------- */
+  // practical.openAccess of a card: a confirmed statement on access, never read out of its schedule text, an empty list of weekdays, the format
+  // or the price. {value, text, source, checked} like every practical fact, and:
+  //   value 'free' at any time · 'daylight' between sunrise and sunset · 'hours' within `hours` {start, end} · 'unknown' asked and not answered
+  //   days     [1..7]  only on these weekdays          season  {from: 'MM-DD', to: 'MM-DD'}  only then, every year (may run over New Year)
+  //   closed   [{from, to}] dates when it is shut      snow    true: the visit also works in snow (a sledging slope, a winter trail)
+  // All of them hold together. accessProblem says what is wrong with a fact, '' when nothing is; a fact with a problem counts as unknown.
+  // A confirmation older than a year counts as unknown.
+  const ACCESS_DAYS = 366;
+  const ACCESS_KEYS = ['free', 'daylight', 'hours', 'unknown'], MONTH_DAY = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  const validDate = d => typeof d === 'string' && DATE.test(d) && !Number.isNaN(Date.parse(d + 'T12:00:00Z')) && new Date(d + 'T12:00:00Z').toISOString().slice(0, 10) === d;
+  const ACCESS_FIELDS = ['value', 'text', 'source', 'checked', 'hours', 'days', 'season', 'closed', 'snow'];
+  function accessProblem(fact) {
+    if (!fact || typeof fact !== 'object' || Array.isArray(fact)) return 'not an object';
+    const extra = Object.keys(fact).find(key => !ACCESS_FIELDS.includes(key));
+    if (extra) return 'unknown field ' + extra;
+    if (!ACCESS_KEYS.includes(fact.value)) return 'unknown value';
+    if (typeof fact.text !== 'string' || !fact.text.trim()) return 'no text';
+    if (!/^https:\/\/[^\s"'<>]+$/.test(fact.source || '')) return 'no source';
+    if (!validDate(fact.checked)) return 'no date of the check';
+    if ((fact.value === 'hours') !== Boolean(fact.hours)) return 'hours do not go with the value';
+    if (fact.hours && !(HM.test(fact.hours.start) && (HM.test(fact.hours.end) || fact.hours.end === '24:00') && fact.hours.start < fact.hours.end)) return 'bad hours';
+    if (fact.days !== undefined && !(Array.isArray(fact.days) && fact.days.length && fact.days.every((d, i) => Number.isInteger(d) && d >= 1 && d <= 7 && fact.days.indexOf(d) === i))) return 'bad weekdays';
+    if (fact.season !== undefined && !(MONTH_DAY.test(fact.season?.from || '') && MONTH_DAY.test(fact.season?.to || ''))) return 'bad season';
+    if (fact.closed !== undefined && !(Array.isArray(fact.closed) && fact.closed.every(c => validDate(c?.from) && validDate(c?.to) && c.from <= c.to))) return 'bad closure';
+    if (fact.snow !== undefined && typeof fact.snow !== 'boolean') return 'bad snow';
+    return '';
+  }
+  // What the fact says for a date: {state, start, end}. state: 'free', 'daylight', 'hours' (it can be visited, between the moments start and
+  // end; both null when they cannot be told, as for daylight without a point), 'season' or 'closed' (it cannot), 'unknown' (nobody confirmed it).
+  function accessOn(fact, date, point) {
+    if (!fact || accessProblem(fact) || fact.value === 'unknown' || !validDate(date) || Math.abs(Date.parse(date) - Date.parse(fact.checked)) > ACCESS_DAYS * 86400000) return {state: 'unknown', start: null, end: null};
+    const no = state => ({state, start: null, end: null}), day = date.slice(5), {season} = fact;
+    if (season && !(season.from <= season.to ? season.from <= day && day <= season.to : day >= season.from || day <= season.to)) return no('season');
+    if ((fact.closed || []).some(c => c.from <= date && date <= c.to)) return no('closed');
+    if (fact.days && !fact.days.includes(new Date(date + 'T12:00:00Z').getUTCDay() || 7)) return no('closed');
+    if (fact.value === 'hours') return {state: 'hours', start: moment(date, fact.hours.start), end: moment(date, fact.hours.end)};
+    if (fact.value === 'free') return {state: 'free', start: moment(date, '00:00'), end: moment(date, '24:00')};
+    const light = sun(date, point);
+    return {state: 'daylight', start: light?.rise ?? null, end: light?.set ?? null};
+  }
+
+  /* ---------- the point a forecast is for ---------- */
+  // Public points only: the centres of the towns in the catalogue (data-towns.js) and the confirmed address points of outdoor cards. The id is
+  // made from the place, so cards at one address share a point and a changed address gets another.
+  const round3 = value => Math.round(value * 1000) / 1000;
+  const slug = name => name.replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const centreOf = (towns, name) => { const c = Object.hasOwn(towns || {}, name) ? towns[name] : null; return c && Number.isFinite(c.lat) && Number.isFinite(c.lon) ? c : null; };
+  const townPoint = (towns, name) => { const c = centreOf(towns, name); return c && {id: 't-' + slug(name), name, exact: false, lat: round3(c.lat), lon: round3(c.lon)}; };
+  // Cards whose own place lies far above or beside their town, where the town's weather would mislead. Kept by hand, each with its reason.
+  const NO_POINT = {
+    riggli: 'the top station of the chairlift, about 450 m above Schwarzsee'
+  };
+  // The point for a card, or for one of its dated sessions when that is held elsewhere; null when there is none to rely on. Only what is
+  // confirmed to be outdoors (indoor false) has one: not known is not outdoors. The town of a moved session is the one its address ends with.
+  function pointFor(card, towns, event = null) {
+    if (card.practical?.indoor?.value !== false || Object.hasOwn(NO_POINT, card.id)) return null;
+    const moved = event?.address && event.address !== card.address;
+    if (moved) {
+      const name = String(event.address).split(',').pop().trim().replace(/^(?:CH-)?\d{4}\s+/, '');
+      return townPoint(towns, name);
+    }
+    const geo = card.addressPrecision !== 'area' ? card.geo : null;
+    if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lon)) {
+      const lat = round3(geo.lat), lon = round3(geo.lon);
+      return {id: `p-${lat.toFixed(3)}-${lon.toFixed(3)}`, name: card.town, exact: true, lat, lon};
+    }
+    // 'Giffers / Tentlingen' is two places: neither is chosen.
+    return townPoint(towns, card.town);
+  }
+  // Every point a forecast is fetched for, in a fixed order.
+  function points(cards, towns) {
+    const all = new Map(Object.keys(towns).map(name => townPoint(towns, name)).filter(Boolean).map(p => [p.id, p]));
+    for (const card of cards) if (!['closed', 'excluded'].includes(card.status)) for (const event of [null, ...(card.events || [])]) { const p = pointFor(card, towns, event); if (p && !all.has(p.id)) all.set(p.id, p); }
+    return [...all.values()].sort((a, b) => a.id < b.id ? -1 : 1);
+  }
+
+  /* ---------- the forecast as the page keeps it ---------- */
+  // The WMO weather codes (https://open-meteo.com/en/docs). A code that is not in the table has no kind: nothing is drawn for it.
+  const KIND = new Map([[0, 'clear'], [1, 'clear'], [2, 'partly'], [3, 'cloudy'], [45, 'fog'], [48, 'fog'],
+    ...[51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].map(c => [c, 'rain']), ...[71, 73, 75, 77, 85, 86].map(c => [c, 'snow']), ...[95, 96, 97, 99].map(c => [c, 'storm'])]);
+  // Freezing rain and drizzle (56, 57, 66, 67) make every path dangerous.
+  const ICY = new Set([56, 57, 66, 67]), WET = new Set(['rain', 'snow', 'storm']);
+  const kindOf = code => KIND.get(code) || '';
+  const FRESH = 90 * 60000, STALE = 6 * HOUR;
+  // fresh: advice may be given; old: shown with the time it is from, no advice; '': not shown any more (or it claims to be from the future).
+  const age = (updated, now) => { const a = now - updated; return !(a >= -10 * 60000) || a > STALE ? '' : a <= FRESH ? 'fresh' : 'old'; };
+  const temp = v => typeof v === 'number' && Number.isFinite(v) && v >= -60 && v <= 60;
+  const series = (list, n, ok) => Array.isArray(list) && list.length === n && list.every(v => v === null || ok(v));
+  const number = (low, high) => v => typeof v === 'number' && Number.isFinite(v) && v >= low && v <= high;
+  const VERSION = 2;
+  // Both answers of the service (weather.mjs) are a list of blocks, each with its own time of retrieval. Read into {points: Map(id → …)}; a block
+  // or a point that is not well formed is left out, never guessed; an answer of another version is null.
+  function readBlocks(raw, readPoint) {
+    if (raw?.version !== VERSION || typeof raw.source !== 'string' || !Array.isArray(raw.blocks)) return null;
+    const found = new Map();
+    for (const block of raw.blocks) {
+      const updated = Date.parse(block?.updated);
+      if (!Number.isFinite(updated) || !Array.isArray(block.points)) continue;
+      for (const p of block.points) if (typeof p?.id === 'string' && !found.has(p.id)) { const value = readPoint(block, p); if (value) found.set(p.id, {...value, updated}); }
+    }
+    return found.size ? {points: found} : null;
+  }
+  function readDays(raw) {
+    return readBlocks(raw, (block, p) => {
+      const n = block.dates?.length;
+      if (!n || !block.dates.every(validDate) || !series(p.code, n, Number.isInteger) || !series(p.min, n, temp) || !series(p.max, n, temp)) return null;
+      return {name: String(p.name || ''), days: new Map(block.dates.map((date, i) => [date, {kind: kindOf(p.code[i]), min: p.min[i], max: p.max[i]}]))};
+    });
+  }
+  // Hour by hour. Open-Meteo gives temperature and sky for the full hour, but precipitation (amount, probability and a code of rain, snow or
+  // storm) for the hour before it. So the hour from 14:00 to 15:00 takes its temperature from 14:00 and its rain from 15:00.
+  // [{at, temp, kind, icy, prob, mm}]; kind '' and null: not known. The last hour given has no rain to go with it and is left out.
+  function readHours(raw) {
+    return readBlocks(raw, (block, p) => {
+      const at = block.hours, n = at?.length;
+      if (!n || !at.every((v, i) => Number.isInteger(v) && (i === 0 || v > at[i - 1])) || !series(p.code, n, Number.isInteger) || !series(p.temp, n, temp) || !series(p.prob, n, number(0, 100)) || !series(p.mm, n, number(0, 500))) return null;
+      const hours = [];
+      for (let i = 0; i + 1 < n; i++) {
+        if (at[i + 1] - at[i] !== 3600) continue;
+        const next = kindOf(p.code[i + 1]), sky = kindOf(p.code[i]);
+        hours.push({at: at[i] * 1000, temp: p.temp[i], kind: p.code[i + 1] === null ? '' : WET.has(next) ? next : WET.has(sky) ? next : sky, icy: ICY.has(p.code[i + 1]), prob: p.prob[i + 1], mm: p.mm[i + 1]});
+      }
+      return {hours};
+    });
+  }
+  // How likely rain or snow is in an hour, in three words: 'none', 'possible', 'likely'; '' when the forecast does not say.
+  const wetness = h => h.prob === null || h.mm === null ? '' : h.prob >= 60 ? 'likely' : h.prob >= 20 || h.mm >= 0.1 || WET.has(h.kind) ? 'possible' : 'none';
+  const hoursOn = (list, date, from = 0) => (list || []).filter(h => h.at + HOUR > from && local(h.at).date === date);
+
+  // Hours put together: the range of temperatures, the most serious sky and the greatest chance of rain or snow. An hour without a statement on
+  // rain makes the whole unknown ('' in wet): a gap is not a dry hour. null without hours or with a temperature missing.
+  const SERIOUS = ['clear', 'partly', 'cloudy', 'fog', 'rain', 'snow', 'storm'], WET_ORDER = ['none', 'possible', 'likely'];
+  function together(hours) {
+    if (!hours.length || hours.some(h => h.temp === null)) return null;
+    const wet = hours.map(wetness), temps = hours.map(h => h.temp), kinds = hours.map(h => h.kind);
+    return {min: Math.min(...temps), max: Math.max(...temps), kind: kinds.includes('') ? '' : SERIOUS[Math.max(...kinds.map(k => SERIOUS.indexOf(k)))], wet: wet.includes('') ? '' : WET_ORDER[Math.max(...wet.map(w => WET_ORDER.indexOf(w)))]};
+  }
+  // The hours that cover [start, end) without a gap, or [] when one is missing.
+  function covering(list, start, end) {
+    const found = (list || []).filter(h => h.at < end && h.at + HOUR > start);
+    return found.length && found[0].at <= start && found[found.length - 1].at + HOUR >= end && found.every((h, i) => i === 0 || h.at === found[i - 1].at + HOUR) ? found : [];
+  }
+  // The one line of forecast for a visit on a date: {mode, start, end, min, max, kind, wet, updated, age}, or null.
+  //   'visit'  spans: when it takes place (a session, a group): the forecast for the part of it still to come
+  //   'next'   free: when it can be visited at one's own time: the next full hour without rain expected, only from a fresh forecast
+  //   'day'    otherwise the range of the whole day; wet is then 'possible' where the day has rain or snow in it at all
+  function glance({id, date, spans = [], free = [], forecast, now = forecast.now()}) {
+    const hourly = forecast.hours(id), day = forecast.day(id, date);
+    const span = spans.find(s => s.end > now);
+    if (hourly && span) {
+      const start = Math.max(span.start, now), sum = together(covering(hourly.hours, start, span.end));
+      if (sum) return {mode: 'visit', start: span.start, end: span.end, ...sum, updated: hourly.updated, age: hourly.age};
+    }
+    if (hourly?.age === 'fresh' && !span) {
+      const next = hourly.hours.find(h => h.at >= now && h.temp !== null && wetness(h) === 'none' && ['clear', 'partly', 'cloudy'].includes(h.kind) && free.some(f => f.start <= h.at && h.at + HOUR <= f.end));
+      if (next) return {mode: 'next', start: next.at, end: next.at + HOUR, ...together([next]), updated: hourly.updated, age: 'fresh'};
+    }
+    return day && day.max !== null ? {mode: 'day', start: null, end: null, min: day.min, max: day.max, kind: day.kind, wet: WET.has(day.kind) ? 'possible' : '', updated: day.updated, age: day.age} : null;
+  }
+
+  // Asks the service for one of its two answers when it is needed. The request is the same for everyone: no place, no card, no age is in it.
+  // One request at a time; a good answer is asked for again after ten minutes at the earliest and only once its oldest block is an hour old;
+  // after a failure the page waits a minute. The copy in sessionStorage keeps the time the service got the forecast, so it never looks newer.
+  const RETRY = 60000, AGAIN = 10 * 60000;
+  function client({url, key, read, fetch, enabled, storage = null, now = Date.now}) {
+    let data = null, asked = null, failed = null, pending = null, looked = false;
+    const oldest = d => Math.min(...[...d.points.values()].map(p => p.updated));
+    const due = () => !data || (now() - oldest(data) >= HOUR && !(asked !== null && now() - asked >= 0 && now() - asked < AGAIN));
+    function stored() {
+      looked = true;
+      try { const saved = JSON.parse(storage?.getItem(key) || 'null'), found = saved && read(saved.body); if (found && now() - oldest(found) <= STALE) { data = found; asked = Number.isFinite(saved.at) ? saved.at : null; } } catch {}
+    }
+    // Resolves to true when there is something new to show.
+    function load() {
+      if (!enabled() || typeof fetch !== 'function') return Promise.resolve(false);
+      const had = data;
+      if (!looked) stored();
+      if (!due()) return Promise.resolve(data !== had);
+      if (pending) return pending;
+      if (failed !== null && now() - failed >= 0 && now() - failed < RETRY) return Promise.resolve(false);
+      pending = Promise.resolve().then(() => fetch(url, {credentials: 'omit', headers: {accept: 'application/json'}}))
+        .then(r => r && r.ok && /application\/json/i.test(r.headers?.get?.('content-type') || '') ? r.json() : null).catch(() => null)
+        .then(body => {
+          pending = null;
+          let found = null; try { found = read(body); } catch {}
+          if (!found) { failed = now(); return data !== had; }
+          data = found; asked = now(); failed = null;
+          try { storage?.setItem(key, JSON.stringify({at: asked, body})); } catch {}
+          return true;
+        });
+      return pending;
+    }
+    // What is known of a point, with how old it is ('fresh' or 'old'); null when there is nothing, or nothing recent enough.
+    const at = id => { const p = enabled() && data?.points.get(id), a = p && age(p.updated, now()); return a ? {...p, age: a} : null; };
+    return {load, at, pending: () => Boolean(pending)};
+  }
+  const DAYS_URL = '/api/v1/weather/days', HOURS_URL = '/api/v1/weather/hours';
+  function forecast({fetch, enabled, storage = null, now = Date.now}) {
+    const days = client({url: DAYS_URL, key: 'minitandem-weather-days-v2', read: readDays, fetch, enabled, storage, now});
+    const hours = client({url: HOURS_URL, key: 'minitandem-weather-hours-v2', read: readHours, fetch, enabled, storage, now});
+    return {enabled, now, loadDays: days.load, loadHours: hours.load,
+      pending: () => days.pending() || hours.pending(),
+      day: (id, date) => { const p = days.at(id), d = p?.days.get(date); return d ? {...d, updated: p.updated, age: p.age} : null; },
+      hours: id => hours.at(id)};
+  }
+
+  window.MinitandemOutdoor = {ZONE, HOUR, VERSION, DAYS_URL, HOURS_URL, FRESH, STALE, ACCESS_KEYS, NO_POINT, local, moment, minutes, sun, accessProblem, accessOn, slug, townPoint, pointFor, points,
+    kindOf, age, readDays, readHours, wetness, hoursOn, together, covering, glance, forecast};
+})();

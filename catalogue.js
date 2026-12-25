@@ -479,58 +479,6 @@
     return {state: !hoursCertain(text, date) ? 'unsure' : holiday || noted.some(Boolean) ? 'usual' : 'stated', slot};
   }
 
-  // ---- Today: the weather line ----
-  // The service's forecast (GET /api/v1/weather, server.mjs) for a few towns of the canton. Only a well-formed answer counts; anything else is
-  // as if there were none, and nothing is logged. One request at a time, kept in memory and in sessionStorage for 30 minutes; after a failure
-  // the next request waits a minute, so an outage neither locks the page nor is asked about at every click.
-  const WEATHER_KINDS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm'];
-  const WEATHER_KEY = 'minitandem-weather-v1', WEATHER_MAX_AGE = 30 * 60 * 1000, WEATHER_RETRY = 60 * 1000;
-  function cleanWeather(body) {
-    if (!body || typeof body !== 'object' || !Array.isArray(body.points)) return null;
-    const points = body.points.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim() && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Array.isArray(p.days))
-      .map(p => ({id: p.id, name: p.name.trim().slice(0, 60), lat: p.lat, lon: p.lon,
-        days: p.days.filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && WEATHER_KINDS.includes(d.kind) && Number.isFinite(d.tmax)).map(d => ({date: d.date, kind: d.kind, tmax: d.tmax, tmin: Number.isFinite(d.tmin) ? d.tmin : null}))}))
-      .filter(p => p.days.length);
-    return points.length ? {source: typeof body.source === 'string' ? body.source : '', points} : null;
-  }
-  // enabled(): the feature flag; fetch: the browser's (or a test's); now(): milliseconds, for the stored copy's age.
-  function weatherClient({fetch, enabled, storage = null, now = Date.now, url = '/api/v1/weather'}) {
-    let data = null, at = 0, pending = null, failedAt = null;
-    const young = time => { const age = now() - time; return age >= 0 && age < WEATHER_MAX_AGE; };
-    function stored() {
-      if (!storage) return null;
-      try { const saved = JSON.parse(storage.getItem(WEATHER_KEY) || 'null'); if (!saved || !young(saved.at)) return null; const found = cleanWeather(saved.data); if (found) at = saved.at; return found; } catch { return null; }
-    }
-    const current = () => data && young(at) ? data : null;
-    function load() {
-      if (!enabled() || typeof fetch !== 'function') return Promise.resolve(null);
-      if (current()) return Promise.resolve(data);
-      if (pending) return pending;
-      data = stored();
-      if (data) return Promise.resolve(data);
-      if (failedAt !== null && now() - failedAt >= 0 && now() - failedAt < WEATHER_RETRY) return Promise.resolve(null);
-      pending = Promise.resolve().then(() => fetch(url, {credentials: 'omit', headers: {accept: 'application/json'}}))
-        .then(response => response && response.ok && /application\/json/i.test(response.headers?.get?.('content-type') || '') ? response.json() : null)
-        .then(body => cleanWeather(body), () => null)
-        .then(found => {
-          pending = null;
-          if (!found) { failedAt = now(); return null; }
-          data = found; at = now(); failedAt = null;
-          if (storage) { try { storage.setItem(WEATHER_KEY, JSON.stringify({at, data})); } catch {} }
-          return data;
-        });
-      return pending;
-    }
-    return {load, current};
-  }
-  // The forecast of one day for the town the visitor starts from: {name, tmin, tmax, kind}, or null. Only the forecast of that very town
-  // counts: another town's, however near, may lie 500 m lower, and no town is assumed when none was chosen. The day is found by its date,
-  // never by its position (a stored copy may start with yesterday).
-  function weatherLine(data, near, date) {
-    const day = near?.kind === 'town' && data?.points?.find(p => p.name === near.name)?.days.find(d => d.date === date);
-    return day ? {name: near.name, tmin: day.tmin === null ? null : Math.round(day.tmin) + 0, tmax: Math.round(day.tmax) + 0, kind: day.kind} : null;
-  }
-
   // Canton Fribourg's school and public holidays (data-holidays.js), for the week view and the day filters. Nothing is known outside
   // coversFrom..coversUntil, nor without the data: then every answer is null and the interface keeps its general wording.
   // A town is matched by its exact name only (or a spelling the data lists as the same commune); anything else counts as the canton's
@@ -598,6 +546,7 @@
   }
 
   function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null}) {
+    const O = window.MinitandemOutdoor;
     const byId = new Map(activities.map(a => [a.id, a]));
     const localities = [...new Map(activities.flatMap(a => placeNames(a).map(name => {
       const key = placeKey(a.region, name);
@@ -627,6 +576,22 @@
       const day = !H ? null : a.region !== 'outside' ? H.forDay(placeNames(a), date) : H.known(date) ? {public: H.everywhere(date), school: ''} : {unknown: true}, source = a.english || a;
       if (!OWN.has(source)) OWN.set(source, ownWords(source));
       return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked, own: OWN.get(source)});
+    }
+    // The moment the clock of this catalogue shows, in milliseconds.
+    const nowMs = () => O.moment(today(), clock.nowHm());
+    // The public point a card's (or a session's) forecast is for, and the one of the town the visitor starts from (outdoor.js). A position from
+    // the browser has none: it has no name, and it never leaves the page.
+    const forecastPoint = (a, event = null) => O.pointFor(a.english || a, towns, event);
+    const startPoint = near => near?.kind === 'town' ? O.townPoint(towns, near.name) : null;
+    // Whether a place visited on one's own can be visited on a date by its confirmed access (practical.openAccess): outdoor.js accessOn, with
+    // the card's own limits on top. null for a card without a confirmed statement: nothing is concluded from what it leaves out.
+    function accessOn(a, date) {
+      const fact = (a.english || a).practical?.openAccess;
+      if (a.format !== 'self' || isArchive(a) || !fact) return null;
+      const point = forecastPoint(a) || (exactPoint(a) || townCentre(a.town)), access = O.accessOn(fact, date, point);
+      if (access.state === 'unknown') return null;
+      if ((a.scheduleValidThrough && a.scheduleValidThrough < date) || hoursOn(a, date).state === 'closed') return {state: 'closed', start: null, end: null};
+      return access;
     }
     // Whether a card with weekly hours is closed today: on one of its weekdays, or by a closure with dates whatever the weekday.
     function closedToday(a) {
@@ -809,7 +774,8 @@
     // filters play no part; only the child's age and the point distances are measured from. Left out: archived cards, cards for older
     // children (status 'future'), courses with enrolment (admission 'course'), places without published hours for that day (they are only
     // counted), and on the current day what is over. A candidate is a dated session not over yet, a regular group or individual offer
-    // that meets on that weekday (repeatsOn), or a place visited on one's own whose hours give a time for that day (scheduleSlot).
+    // that meets on that weekday (repeatsOn), a place visited on one's own whose hours give a time for that day (scheduleSlot), or one whose
+    // access without hours is confirmed for the date (accessOn; kind 'open').
     // Usual hours (hoursOn: a holiday, or a closure notice) are offered as such, after what is stated for the day.
     // Order: with a time for that day and walk-in confirmed, or a dated session with a time and no required booking; then the rest with
     // a time; then what has no time for the day (it may be over, nobody can tell); what needs booking last. Within that: with a point to measure from, what lies within 10 km, then within 25 km, then the rest (a museum 45 km away is not a
@@ -823,7 +789,7 @@
     // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
     function dayPicks(date, {age = null, near = null, limit = 5} = {}) {
       const now = date === today() ? clock.nowHm() : '', byAge = Number.isFinite(age), candidates = [];
-      const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
+      const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : kind === 'open' ? 1 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
       const band = d => !near ? 0 : !d ? 2 : d.km <= 10 ? 0 : d.km <= 25 ? 1 : 2;
       for (const a of activities) {
         if (isArchive(a) || a.status === 'future' || P.admission(a) === 'course' || (byAge && ageFit(a, age) === false)) continue;
@@ -836,8 +802,16 @@
           candidates.push({card: a, kind, ranges, start: ranges[0]?.start || '', end: ranges[ranges.length - 1]?.end || '', timing: when, usual, ...extra,
             key: [rank(a, kind, ranges.length > 0), usual ? 1 : 0, band(d), a.status === 'active' ? 0 : 1, byAge ? ageRank(a, age) : 0, d ? (d.km < 1 ? 0 : Math.round(d.km)) : Infinity, ranges[0]?.start || '99:99']});
         };
+        const access = accessOn(a, date);
         for (const e of sessionsOn(a, date)) add('session', e.start ? [{start: e.start, end: e.end || ''}] : [], {event: e, eventIndex: a.events.indexOf(e), slot: ''});
-        if (!repeatsOn(a, date)) continue;
+        // A confirmed closure or season counts for places with weekly hours as well.
+        if (access && ['closed', 'season'].includes(access.state)) continue;
+        if (!repeatsOn(a, date) || (access && !hoursOn(a, date).slot)) {
+          // No hours for the day, but access confirmed for it ('open'). Without known bounds (daylight, no point) nobody can tell whether the
+          // current day is over: it is then left out.
+          if (access && !a.events.length && (!now || access.end > nowMs())) add('open', [], {event: null, eventIndex: -1, slot: '', access});
+          continue;
+        }
         const {state, slot} = hoursOn(a, date);
         if ((a.format === 'self' && !slot) || state === 'unsure') continue;
         add(a.format === 'self' ? 'place' : 'regular', slotRanges(slot), {event: null, eventIndex: -1, slot, hours: state});
@@ -856,8 +830,8 @@
       const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
       const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => repeatsOn(a, date));
       const places = repeating.filter(a => a.format === 'self').length, others = sessions + repeating.length - places;
-      const shownPlaces = picks.filter(p => p.kind === 'place').length;
-      return {date, picks, count: unique.length, more: Math.max(0, others - (picks.length - shownPlaces)), places: Math.max(0, places - shownPlaces)};
+      const shownPlaces = picks.filter(p => p.kind === 'place').length, shownOthers = picks.filter(p => ['session', 'regular'].includes(p.kind)).length;
+      return {date, picks, count: unique.length, more: Math.max(0, others - shownOthers), places: Math.max(0, places - shownPlaces)};
     }
     // Holidays. The data is the canton's, so a card outside canton Fribourg gets a mark only on the canton-wide public holidays; a dated session gets none either (callers ask only
     // for rows that come from weekly hours). holidaysKnown: every one of the dates lies inside the data.
@@ -911,9 +885,9 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
-    slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
+    slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

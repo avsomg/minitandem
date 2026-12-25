@@ -1,239 +1,204 @@
-// The weather cache: GET /api/v1/weather (server.mjs, weather.mjs). The page asks only this service; the service asks Open-Meteo at most once
-// an hour, the same fixed request whoever asks, and answers from memory. Every test gives its own fetch and clock: nothing here leaves the process.
-// weather-fixture.json is a real Open-Meteo answer to UPSTREAM_URL, fetched on 3 December 2026 (only generationtime_ms removed).
+// The forecast service (weather.mjs, server.mjs): the page asks only this service; the service asks Open-Meteo at most once an hour, the same
+// fixed requests whoever asks, and answers from memory. Every test gives its own fetch and clock (weather-fixture.mjs): nothing leaves the process.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
 import test from 'node:test';
-import {weatherCache, weatherKind, parseForecast, UPSTREAM_URL, WEATHER_POINTS, WEATHER_PATH, WEATHER_USER_AGENT,
-  REFRESH_MS, RETRY_MS, STALE_MS, MAX_UPSTREAM_PER_DAY} from './weather.mjs';
+import {weatherCache, weatherKind, weatherPoints, blocksOf, upstreamUrl, parseForecast, WEATHER_PATH, WEATHER_DAYS_PATH, WEATHER_HOURS_PATH, WEATHER_USER_AGENT,
+  REFRESH_MS, RETRY_MS, STALE_MS, BLOCK_POINTS, MAX_LOCATIONS_PER_DAY, MAX_ANSWER_BYTES} from './weather.mjs';
+import {answerFor, upstreamFetch, rain, dry} from './weather-fixture.mjs';
+import {loadStack} from './test-support.mjs';
 
 delete process.env.MINITANDEM_FAMILY_SYNC;
-const FIXTURE = fs.readFileSync(new URL('weather-fixture.json', import.meta.url), 'utf8');
-const fixture = () => JSON.parse(FIXTURE);
-const START = Date.parse('2026-12-03T14:00:00Z');
-const MIN = 60_000;
-
-// A clock the test moves by hand.
+const START = Date.parse('2026-12-25T08:20:00Z'), MIN = 60_000, HOUR = 60 * MIN;
+const {window: W, records} = loadStack(), O = W.MinitandemOutdoor, TOWNS = W.CATALOG_TOWNS;
+const POINTS = weatherPoints(records), FEW = POINTS.slice(0, 9);
 function clock(start = START) { let time = start; const now = () => time; now.advance = ms => { time += ms; }; now.set = value => { time = value; }; return now; }
-// A fetch that records each call and answers what the test says: a value (sent as JSON), a Response, an Error to throw, or a function of the call.
-function upstream(answer = fixture) {
-  const calls = [];
-  const fetch = async (url, options = {}) => {
-    calls.push({url: String(url), options});
-    const value = typeof fetch.answer === 'function' ? await fetch.answer(url, options) : fetch.answer;
-    if (value instanceof Error) throw value;
-    if (value instanceof Response) return value;
-    return new Response(typeof value === 'string' ? value : JSON.stringify(value), {status: 200, headers: {'Content-Type': 'application/json'}});
-  };
-  fetch.answer = answer; fetch.calls = calls;
-  return fetch;
-}
 const quiet = () => { const lines = []; const log = (...line) => lines.push(line.join(' ')); log.lines = lines; return log; };
-const cacheWith = (fetch, now = clock(), log = quiet(), timeoutMs = 200) => ({cache: weatherCache({fetch, now, log, timeoutMs}), now, log, fetch});
+const cacheWith = ({points = FEW, now = clock(), log = quiet(), timeoutMs = 300, sky} = {}) => { const fetch = upstreamFetch({now, sky}); return {cache: weatherCache({points, fetch, now, log, timeoutMs}), now, log, fetch}; };
+const settle = (ms = 5) => new Promise(resolve => setTimeout(resolve, ms));
+const kindAt = (body, id) => O.readDays(body).points.get(id);
 
-test('the points: one main town per district, coordinates from data-towns.js, and an upstream address made of nothing else', () => {
-  const context = {window: {}};
-  vm.runInNewContext(fs.readFileSync(new URL('data-towns.js', import.meta.url), 'utf8'), context);
-  const towns = context.window.CATALOG_TOWNS;
-  assert.deepEqual(WEATHER_POINTS.map(p => p.id), ['fribourg', 'tafers', 'murten', 'bulle', 'romont', 'estavayer', 'chatel-st-denis']);
-  assert.deepEqual(WEATHER_POINTS.map(p => p.name), ['Fribourg', 'Tafers', 'Murten', 'Bulle', 'Romont', 'Estavayer-le-Lac', 'Châtel-St-Denis']);
-  for (const p of WEATHER_POINTS) {
-    assert.ok(Math.abs(p.lat - towns[p.name].lat) <= 0.0005 && Math.abs(p.lon - towns[p.name].lon) <= 0.0005, p.name);
-  }
-  const url = new URL(UPSTREAM_URL);
-  assert.equal(url.origin + url.pathname, 'https://api.open-meteo.com/v1/forecast');
-  assert.deepEqual([...url.searchParams.keys()].sort(), ['daily', 'forecast_days', 'latitude', 'longitude', 'timezone']);
-  assert.equal(url.searchParams.get('latitude'), WEATHER_POINTS.map(p => p.lat).join(','));
-  assert.equal(url.searchParams.get('longitude'), WEATHER_POINTS.map(p => p.lon).join(','));
-  assert.equal(url.searchParams.get('daily'), 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max');
-  assert.equal(url.searchParams.get('timezone'), 'Europe/Zurich');
-  assert.equal(url.searchParams.get('forecast_days'), '7');
-  assert.equal(MAX_UPSTREAM_PER_DAY, 48);
+test('the points: every town of the catalogue once, the address points of outdoor cards, one point per place, stable ids', () => {
+  const ids = Array.from(POINTS, p => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids, Array.from(weatherPoints(records), p => p.id), 'the same list every time');
+  assert.deepEqual([...ids.slice(0, 7)], ['t-fribourg', 't-tafers', 't-murten', 't-bulle', 't-romont', 't-estavayer-le-lac', 't-chatel-st-denis']);
+  assert.ok(ids.every(id => /^[a-z0-9.-]+$/.test(id)));
+  for (const p of POINTS.filter(p => !p.exact)) { const c = TOWNS[p.name]; assert.ok(Math.abs(p.lat - c.lat) <= 0.0005 && Math.abs(p.lon - c.lon) <= 0.0005, p.name); }
+  // Whatever the page looks up is fetched: the points of all cards and sessions, and of every town a visitor can choose.
+  const known = new Set(ids);
+  for (const card of records) for (const event of [null, ...card.events]) { const p = O.pointFor(card, TOWNS, event); if (p && !['closed', 'excluded'].includes(card.status)) assert.ok(known.has(p.id), card.id); }
+  assert.notEqual(ids.indexOf('t-schwarzsee'), -1); assert.notEqual(ids.indexOf('t-plaffeien'), -1);
 });
 
-test('WMO code to kind: the documented table, and an unknown code is cloudy', () => {
+test('the quota: a refresh every hour of the day, and the worst day, stay under the free tier; the address stays short', () => {
+  const blocks = blocksOf(POINTS);
+  assert.ok(blocks.every(b => b.length <= BLOCK_POINTS));
+  assert.ok(24 * POINTS.length <= MAX_LOCATIONS_PER_DAY, 'the hourly refresh fits: ' + 24 * POINTS.length);
+  assert.ok(MAX_LOCATIONS_PER_DAY < 10_000);
+  assert.ok(60 / (RETRY_MS / MIN) * POINTS.length < 5_000, 'retries stay under the hourly limit');
+  assert.ok(POINTS.length < 600, 'one refresh stays under the limit per minute');
+  for (const block of blocks) {
+    const url = new URL(upstreamUrl(block));
+    assert.equal(url.origin + url.pathname, 'https://api.open-meteo.com/v1/forecast');
+    assert.ok(url.href.length < 2_000, 'length ' + url.href.length);
+    assert.deepEqual([...url.searchParams.keys()].sort(), ['daily', 'forecast_days', 'forecast_hours', 'hourly', 'latitude', 'longitude', 'timeformat', 'timezone']);
+    assert.ok((url.searchParams.get('daily') + ',' + url.searchParams.get('hourly')).split(',').length <= 10, 'more than ten variables would count as more than one call');
+    assert.ok(Buffer.byteLength(JSON.stringify(answerFor(url.href, START))) < MAX_ANSWER_BYTES);
+  }
+});
+
+test('WMO code to kind: the documented table; an unknown code is cloudy in the first version and nothing in the second', () => {
   const table = {clear: [0, 1], cloudy: [2, 3], fog: [45, 48], rain: [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82], snow: [71, 73, 75, 77, 85, 86], storm: [95, 96, 97, 99]};
-  for (const [kind, codes] of Object.entries(table)) for (const code of codes) assert.equal(weatherKind(code), kind, String(code));
-  for (const code of [4, 10, 44, 50, 70, 90, 98, 100, -1, null, undefined, '0']) assert.equal(weatherKind(code), 'cloudy', String(code));
+  for (const [kind, codes] of Object.entries(table)) for (const code of codes) { assert.equal(weatherKind(code), kind, String(code)); assert.equal(O.kindOf(code), code === 2 ? 'partly' : kind, String(code)); }
+  for (const code of [4, 10, 44, 50, 70, 90, 98, 100, -1, null, undefined, '0']) { assert.equal(weatherKind(code), 'cloudy', String(code)); assert.equal(O.kindOf(code), '', String(code)); }
 });
 
-test('a good upstream answer gives the contract exactly: 7 points of 7 days, keys, types and rounding', async () => {
-  const {cache} = cacheWith(upstream());
-  const body = JSON.parse(await cache.current());
+test('the answers: days and hours carry the version, the source, when each block was fetched, and are read back by the page', async () => {
+  const {cache} = cacheWith({sky: point => point.lat > 46.8 ? rain : {temp: -0.4}});
+  const days = JSON.parse(await cache.days()), hours = JSON.parse(await cache.hours());
+  assert.equal(days.version, 2); assert.equal(days.source, 'Open-Meteo'); assert.equal(days.blocks[0].updated, '2026-12-25T08:20:00Z');
+  assert.deepEqual(days.blocks[0].dates, ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']);
+  assert.deepEqual(Object.keys(days.blocks[0].points[0]), ['id', 'name', 'exact', 'code', 'min', 'max']);
+  assert.equal(hours.blocks[0].hours.length, 48); assert.equal(hours.blocks[0].hours[0] * 1000, Date.parse('2026-12-25T08:00:00Z'));
+  assert.equal(kindAt(days, 't-fribourg').days.get('2026-12-25').kind, 'rain');
+  const bulle = kindAt(days, 't-bulle').days.get('2026-12-26');
+  assert.equal(bulle.kind, 'clear'); assert.ok(Object.is(bulle.min, 0), 'zero is a temperature, and not -0');
+  assert.equal(O.readHours(hours).points.get('t-bulle').hours.length, 47, 'the last hour has no precipitation to go with it');
+});
+
+test('the first version is still answered for pages loaded before: seven towns, seven days, the same fields', async () => {
+  const {cache, fetch} = cacheWith({points: POINTS, sky: () => ({temp: 2.6, prob: null})}), body = JSON.parse(await cache.first());
   assert.deepEqual(Object.keys(body), ['updated', 'source', 'points']);
-  assert.equal(body.updated, '2026-12-03T14:00:00Z');
-  assert.equal(body.source, 'Open-Meteo');
-  assert.equal(body.points.length, 7);
-  const raw = fixture();
-  for (const [index, point] of body.points.entries()) {
-    assert.deepEqual(Object.keys(point), ['id', 'name', 'lat', 'lon', 'days']);
-    assert.deepEqual({id: point.id, name: point.name, lat: point.lat, lon: point.lon}, {...WEATHER_POINTS[index]});
-    assert.equal(point.days.length, 7);
-    for (const [d, day] of point.days.entries()) {
-      assert.deepEqual(Object.keys(day), ['date', 'kind', 'code', 'tmin', 'tmax', 'precipMm', 'precipProb']);
-      assert.match(day.date, /^\d{4}-\d{2}-\d{2}$/);
-      assert.ok(['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm'].includes(day.kind));
-      assert.ok(Number.isInteger(day.code) && Number.isInteger(day.tmin) && Number.isInteger(day.tmax));
-      assert.equal(day.precipMm, Math.round(day.precipMm * 10) / 10);
-      assert.ok(day.precipProb === null || Number.isInteger(day.precipProb));
-      const daily = raw[index].daily;
-      assert.equal(day.date, daily.time[d]);
-      assert.equal(day.code, daily.weather_code[d]); assert.equal(day.kind, weatherKind(daily.weather_code[d]));
-      assert.equal(day.tmax, Math.round(daily.temperature_2m_max[d]) + 0); assert.equal(day.tmin, Math.round(daily.temperature_2m_min[d]) + 0);
-    }
-  }
-  assert.equal(body.points[0].days[0].date, '2026-12-03', 'local date in Zurich');
-  // Rounding and a missing probability, on a copy of the real answer.
-  const edited = fixture();
-  Object.assign(edited[0].daily, {temperature_2m_min: [-2.6, -0.4, -2.5, 0.49, -0.2, 1.5, 0], precipitation_sum: [3.24, 0.05, 0, 12.96, 0, 0, 1.1], precipitation_probability_max: [80.4, null, 0, 100, 3, 3, 35]});
-  const day = parseForecast(edited)[0].days;
-  assert.deepEqual(day.map(d => d.tmin), [-3, 0, -2, 0, 0, 2, 0]);
-  assert.ok(day.every(d => !Object.is(d.tmin, -0)), 'no -0');
-  assert.deepEqual(day.map(d => d.precipMm), [3.2, 0.1, 0, 13, 0, 0, 1.1]);
-  assert.deepEqual(day.map(d => d.precipProb), [80, null, 0, 100, 3, 3, 35]);
+  assert.deepEqual(body.points.map(p => p.name), ['Fribourg', 'Tafers', 'Murten', 'Bulle', 'Romont', 'Estavayer-le-Lac', 'Châtel-St-Denis']);
+  assert.deepEqual(body.points.map(p => p.id), ['fribourg', 'tafers', 'murten', 'bulle', 'romont', 'estavayer', 'chatel-st-denis']);
+  for (const p of body.points) { assert.deepEqual(Object.keys(p), ['id', 'name', 'lat', 'lon', 'days']); assert.equal(p.days.length, 7); for (const d of p.days) assert.deepEqual(Object.keys(d), ['date', 'kind', 'code', 'tmin', 'tmax', 'precipMm', 'precipProb']); }
+  assert.equal(fetch.calls.length, 1, 'its towns are in the first block');
+  assert.equal(W.MinitandemOutdoor.readDays(body), null, 'the new page does not read it as its own');
 });
 
-test('a second request within the hour makes no upstream call; after the hour one refresh, which concurrent requests share', async () => {
-  const fetch = upstream(), {cache, now} = cacheWith(fetch);
-  const first = await cache.current();
-  assert.equal(fetch.calls.length, 1);
-  now.advance(59 * MIN);
-  assert.equal(await cache.current(), first);
-  assert.equal(fetch.calls.length, 1, 'no call inside the hour');
+test('within the hour no upstream request; after it one per block, which concurrent visitors share', async () => {
+  const {cache, now, fetch} = cacheWith({points: POINTS}), blocks = blocksOf(POINTS).length;
+  const first = await Promise.all([cache.days(), cache.days(), cache.hours(), cache.hours()]);
+  assert.equal(fetch.calls.length, blocks, 'all of the first requests wait for one refresh');
+  assert.equal(first[0], first[1]);
+  now.advance(59 * MIN); assert.equal(await cache.days(), first[0]); assert.equal(fetch.calls.length, blocks);
   now.advance(MIN);
-  // The refresh is slow: the requests meanwhile get the old copy at once and do not start another.
   let release; const gate = new Promise(resolve => { release = resolve; });
-  fetch.answer = async () => { await gate; const next = fixture(); next[0].daily.temperature_2m_max[0] = 9.4; return next; };
-  const answers = await Promise.all(Array.from({length: 10}, () => cache.current()));
-  assert.ok(answers.every(text => text === first), 'stale copy while the refresh runs');
-  assert.equal(fetch.calls.length, 2, 'one refresh for ten requests');
-  release(); await new Promise(resolve => setTimeout(resolve, 5));
-  const fresh = JSON.parse(await cache.current());
-  assert.equal(fresh.points[0].days[0].tmax, 9);
-  assert.equal(fresh.updated, new Date(START + 60 * MIN).toISOString().replace(/\.\d{3}Z$/, 'Z'));
-  assert.equal(fetch.calls.length, 2);
+  fetch.answer = async url => { await gate; return answerFor(url, now(), () => rain); };
+  const answers = await Promise.all(Array.from({length: 20}, (_, i) => i % 2 ? cache.days() : cache.hours()));
+  assert.ok(answers.every((text, i) => text === first[i % 2 ? 0 : 2]), 'the old copy at once while the refresh runs');
+  assert.equal(fetch.calls.length, 2 * blocks);
+  release(); await settle();
+  assert.equal(kindAt(JSON.parse(await cache.days()), 't-bulle').days.get('2026-12-25').kind, 'rain');
+  assert.equal(fetch.calls.length, 2 * blocks);
 });
 
-test('the very first requests wait for one shared refresh', async () => {
-  let release; const gate = new Promise(resolve => { release = resolve; });
-  const fetch = upstream(async () => { await gate; return fixture(); }), {cache} = cacheWith(fetch, clock(), quiet(), 1000);
-  const pending = Promise.all(Array.from({length: 5}, () => cache.current()));
-  release();
-  const texts = await pending;
-  assert.equal(fetch.calls.length, 1);
-  assert.ok(texts.every(text => text && text === texts[0]));
+test('a block that fails keeps its old copy and its old time; no point ever gets the forecast of another', async () => {
+  const cold = p => ({temp: Math.round(p.lat * 1000) % 50 - 20});
+  const {cache, now, fetch, log} = cacheWith({points: POINTS, sky: cold}), urls = blocksOf(POINTS).map(upstreamUrl);
+  await cache.days(); now.advance(REFRESH_MS);
+  fetch.answer = url => url === urls[1] ? new Response('SECRET', {status: 429}) : answerFor(url, now(), p => ({temp: cold(p).temp + 1}));
+  await cache.days(); await settle();
+  const body = JSON.parse(await cache.days());
+  assert.deepEqual(body.blocks.map(b => b.updated.slice(11, 16)), urls.map((_, i) => i === 1 ? '08:20' : '09:20'));
+  const read = O.readDays(body);
+  for (const [i, block] of blocksOf(POINTS).entries()) for (const p of block) assert.equal(read.points.get(p.id).days.get('2026-12-26').max, cold(p).temp + (i === 1 ? 0 : 1), p.id);
+  assert.deepEqual(log.lines, ['Weather refresh failed HTTP 429'], 'and the log says so without the body');
+  // Six hours later the failed block is gone from the answer, the others are not.
+  now.advance(STALE_MS - REFRESH_MS + MIN); await cache.days(); await settle();
+  const later = O.readDays(JSON.parse(await cache.days()));
+  assert.ok(later.points.has(blocksOf(POINTS)[0][0].id)); assert.ok(!later.points.has(blocksOf(POINTS)[1][0].id));
 });
 
-test('a failed refresh: the stale copy is served, no retry inside 5 minutes, then one retry; the log line carries no body', async () => {
-  const fetch = upstream(), {cache, now, log} = cacheWith(fetch);
-  const good = await cache.current();
-  now.advance(REFRESH_MS);
-  fetch.answer = new Response('{"error":true,"reason":"SECRET-BODY-TEXT"}', {status: 429});
-  assert.equal(await cache.current(), good, 'stale copy at once');
-  await new Promise(resolve => setTimeout(resolve, 5));
-  assert.equal(fetch.calls.length, 2);
-  assert.deepEqual(log.lines, ['Weather refresh failed HTTP 429']);
-  for (const step of [1, 2, 2]) { now.advance(step * MIN - (step === 2 ? 1 : 0)); assert.equal(await cache.current(), good); }
-  assert.equal(fetch.calls.length, 2, 'no retry inside 5 minutes');
-  now.advance(2);
-  fetch.answer = new TypeError('fetch failed');
-  assert.equal(await cache.current(), good);
-  await new Promise(resolve => setTimeout(resolve, 5));
-  assert.equal(fetch.calls.length, 3, 'one retry after 5 minutes');
-  assert.equal(log.lines[1], 'Weather refresh failed network error');
-  assert.ok(log.lines.every(line => !line.includes('SECRET')));
-});
-
-test('a copy older than 6 hours is not served (null, which the route answers with 503), even while upstream keeps failing', async () => {
-  const fetch = upstream(), {cache, now} = cacheWith(fetch);
-  const good = await cache.current();
-  fetch.answer = new Response('down', {status: 500});
-  now.advance(STALE_MS);
-  assert.equal(await cache.current(), good, 'exactly 6 hours is still served');
-  now.advance(RETRY_MS);
-  assert.equal(await cache.current(), null, 'older than 6 hours');
-  // And once upstream answers again, the next request after the pause gets a fresh copy.
-  fetch.answer = fixture;
-  now.advance(RETRY_MS);
-  assert.ok(await cache.current());
+test('a failed refresh waits five minutes; a copy older than six hours is not served; then a good answer is', async () => {
+  const {cache, now, fetch, log} = cacheWith(), good = await cache.days();
+  now.advance(REFRESH_MS); fetch.answer = () => new TypeError('fetch failed');
+  assert.equal(await cache.days(), good); await settle(); assert.equal(fetch.calls.length, 2);
+  now.advance(RETRY_MS - 1); await cache.days(); assert.equal(fetch.calls.length, 2, 'no retry yet');
+  now.advance(1); await cache.days(); await settle(); assert.equal(fetch.calls.length, 3);
+  assert.deepEqual(log.lines, Array(2).fill('Weather refresh failed network error'));
+  now.set(START + STALE_MS); assert.equal(await cache.days(), good, 'exactly six hours');
+  now.advance(RETRY_MS); assert.equal(await cache.days(), null, 'older'); assert.equal(await cache.first(), null);
+  fetch.answer = null; now.advance(RETRY_MS); assert.ok(await cache.days());
 });
 
 test('a malformed answer counts as a failure and keeps the good copy', async () => {
+  const change = edit => url => { const a = answerFor(url, START + REFRESH_MS); return edit(a) ?? a; };
   const broken = {
-    'one point short': () => fixture().slice(0, 6),
-    'one point too many': () => [...fixture(), fixture()[0]],
-    'NaN temperature (as text)': () => FIXTURE.replace('"temperature_2m_max":[2.6', '"temperature_2m_max":[NaN'),
-    'null temperature': () => { const a = fixture(); a[2].daily.temperature_2m_min[3] = null; return a; },
-    'string temperature': () => { const a = fixture(); a[2].daily.temperature_2m_min[3] = '3'; return a; },
-    'missing array': () => { const a = fixture(); delete a[4].daily.precipitation_sum; return a; },
-    'missing probability array': () => { const a = fixture(); delete a[4].daily.precipitation_probability_max; return a; },
-    'six days': () => { const a = fixture(); a[1].daily.weather_code.pop(); return a; },
-    'dates out of order': () => { const a = fixture(); a[0].daily.time.reverse(); return a; },
-    'a day missing between dates': () => { const a = fixture(); a[0].daily.time[3] = '2026-12-07'; return a; },
-    'locations swapped': () => { const a = fixture(); [a[1], a[2]] = [a[2], a[1]]; return a; },
-    'wrong time zone': () => { const a = fixture(); a[3].timezone = 'GMT'; return a; },
-    'probability over 100': () => { const a = fixture(); a[6].daily.precipitation_probability_max[2] = 140; return a; },
-    'negative precipitation': () => { const a = fixture(); a[6].daily.precipitation_sum[2] = -1; return a; },
-    'fractional code': () => { const a = fixture(); a[0].daily.weather_code[0] = 1.5; return a; },
-    'an object, not a list': () => fixture()[0],
-    'an error object': () => ({error: true, reason: 'x'}),
-    'not JSON': () => '<html>',
-    'empty body': () => '',
-    'null': () => 'null',
+    'one point short': change(a => a.slice(0, -1)), 'one point too many': change(a => [...a, a[0]]),
+    'locations swapped, with their numbers': change(a => { [a[1], a[2]] = [a[2], a[1]]; }),
+    'locations swapped, numbers and all': change(a => { [a[3], a[5]] = [{...a[5], location_id: 3}, {...a[3], location_id: 5}]; }),
+    'the first location again in place of its neighbour, without a number': change(a => { a[1] = structuredClone(a[0]); }),
+    'a numbered location twice': change(a => { a[2] = structuredClone(a[1]); }), 'a number missing': change(a => { delete a[4].location_id; }), 'a wrong number on the first': change(a => { a[0].location_id = 1; }),
+    'null day temperature': change(a => { a[2].daily.temperature_2m_min[3] = null; }), 'string temperature': change(a => { a[2].hourly.temperature_2m[3] = '3'; }),
+    'minimum above maximum': change(a => { a[2].daily.temperature_2m_min[3] = 30; }),
+    'missing series': change(a => { delete a[4].hourly.precipitation; }), 'short series': change(a => { a[1].hourly.weather_code.pop(); }), 'six days': change(a => { a[1].daily.weather_code.pop(); }),
+    'days out of order': change(a => { a[0].daily.time.reverse(); }), 'an hour missing': change(a => { a[0].hourly.time[3] += 3600; }), 'clock times': change(a => { a[0].hourly.time[0] = '2026-12-25T09:00'; }),
+    'wrong time zone': change(a => { a[3].timezone = 'GMT'; }), 'probability over 100': change(a => { a[6].hourly.precipitation_probability[2] = 140; }),
+    'negative precipitation': change(a => { a[6].hourly.precipitation[2] = -1; }), 'fractional code': change(a => { a[0].hourly.weather_code[0] = 1.5; }),
+    'an object, not a list': change(a => a[0]), 'an error object': () => ({error: true, reason: 'x'}), 'not JSON': () => '<html>', 'empty body': () => '', 'null': () => 'null',
+    'far too large': change(a => { a[0].padding = 'x'.repeat(MAX_ANSWER_BYTES); }),
   };
-  for (const [name, make] of Object.entries(broken)) {
-    const fetch = upstream(), {cache, now, log} = cacheWith(fetch);
-    const good = await cache.current();
-    now.advance(REFRESH_MS);
-    fetch.answer = make();
-    assert.equal(await cache.current(), good, name);
-    await new Promise(resolve => setTimeout(resolve, 2));
-    assert.equal(fetch.calls.length, 2, name);
-    assert.equal(await cache.current(), good, name + ': good copy kept');
+  await Promise.all(Object.entries(broken).map(async ([name, answer]) => {
+    const {cache, now, fetch, log} = cacheWith(), good = await cache.days();
+    now.advance(REFRESH_MS); fetch.answer = answer;
+    await cache.days(); await settle();
+    assert.equal(await cache.days(), good, name); assert.equal(fetch.calls.length, 2, name);
     assert.match(log.lines.at(-1) || '', /^Weather refresh failed malformed answer: /, name);
-    // The failure counts: no new call inside five minutes.
-    now.advance(MIN); await cache.current(); assert.equal(fetch.calls.length, 2, name + ': no retry');
-  }
-  // Without any copy, a malformed first answer is "no weather".
-  const fresh = cacheWith(upstream(() => fixture().slice(0, 3)));
-  assert.equal(await fresh.cache.current(), null);
+  }));
+  // An hour may lack a value: it stays unknown, the rest is used.
+  const url = upstreamUrl(FEW), gap = answerFor(url, START); gap[1].hourly.precipitation[5] = null;
+  assert.equal(parseForecast(gap, FEW).points[1].hour.mm[5], null);
+  assert.throws(() => parseForecast(answerFor(url, START).slice(0, 1), FEW), /wrong number/);
 });
 
-test('an upstream that never answers is cut off by the timeout; the first request gets null, a later one the stale copy', async () => {
-  const hang = (url, options) => new Promise((_, reject) => options.signal?.addEventListener('abort', () => reject(options.signal.reason)));
-  // A fetch that honours the abort signal.
-  const fetch = upstream(hang), {cache, log} = cacheWith(fetch, clock(), quiet(), 50);
-  const started = Date.now();
-  assert.equal(await cache.current(), null);
-  assert.ok(Date.now() - started < 2000);
-  assert.deepEqual(log.lines, ['Weather refresh failed timeout']);
-  // A fetch that ignores the signal is cut off by the timer all the same.
-  const deaf = upstream(() => new Promise(() => {})), second = cacheWith(deaf, clock(), quiet(), 50);
-  assert.equal(await second.cache.current(), null);
-  assert.deepEqual(second.log.lines, ['Weather refresh failed timeout']);
-  // With a copy: the slow refresh does not hold the answer back.
-  const slow = upstream(), third = cacheWith(slow, clock(), quiet(), 50);
-  const good = await third.cache.current();
-  third.now.advance(REFRESH_MS); slow.answer = hang;
-  assert.equal(await third.cache.current(), good);
-  await new Promise(resolve => setTimeout(resolve, 120));
-  assert.deepEqual(third.log.lines, ['Weather refresh failed timeout']);
-  assert.equal(await third.cache.current(), good);
+test('an upstream that never answers is cut off, also when it ignores the signal; an old copy is not held back', async () => {
+  const one = cacheWith({timeoutMs: 40}); one.fetch.answer = () => new Promise(() => {});
+  assert.equal(await one.cache.days(), null); assert.deepEqual(one.log.lines, ['Weather refresh failed timeout']);
+  const two = cacheWith({timeoutMs: 40}), good = await two.cache.days();
+  two.now.advance(REFRESH_MS); two.fetch.answer = () => new Promise(() => {});
+  assert.equal(await two.cache.days(), good); await settle(80); assert.deepEqual(two.log.lines, ['Weather refresh failed timeout']);
 });
 
-test('at most 48 upstream calls per UTC day, whatever fails; the count starts again the next day', async () => {
-  const fetch = upstream(new Response('busy', {status: 503})), now = clock(Date.parse('2026-12-03T00:00:00Z'));
-  const {cache} = cacheWith(fetch, now);
+test('at most MAX_LOCATIONS_PER_DAY locations a UTC day, whatever fails; the count starts again the next day', async () => {
+  const now = clock(Date.parse('2026-12-03T00:00:00Z')), {cache, fetch} = cacheWith({points: POINTS, now}), blocks = blocksOf(POINTS);
   fetch.answer = () => new Response('busy', {status: 503});
-  // Every five minutes for the whole day (288 chances), each failing.
-  while (now() < Date.parse('2026-12-04T00:00:00Z')) { await cache.current(); await new Promise(resolve => setTimeout(resolve, 1)); now.advance(RETRY_MS); }
-  // 24 hours of a retry every 5 minutes would be 288 calls; the cap stops at 48.
-  assert.equal(fetch.calls.length, MAX_UPSTREAM_PER_DAY);
-  now.set(Date.parse('2026-12-04T00:00:30Z'));
-  fetch.answer = fixture;
-  assert.ok(await cache.current(), 'a new UTC day allows calls again');
-  assert.equal(fetch.calls.length, MAX_UPSTREAM_PER_DAY + 1);
+  while (now() < Date.parse('2026-12-04T00:00:00Z')) { await cache.days(); await new Promise(setImmediate); now.advance(RETRY_MS); }
+  const asked = fetch.calls.reduce((n, c) => n + new URL(c.url).searchParams.get('latitude').split(',').length, 0);
+  assert.ok(asked <= MAX_LOCATIONS_PER_DAY && asked > MAX_LOCATIONS_PER_DAY - BLOCK_POINTS, String(asked));
+  now.set(Date.parse('2026-12-04T00:00:30Z')); fetch.answer = null;
+  const before = fetch.calls.length; assert.ok(await cache.days()); assert.equal(fetch.calls.length, before + blocks.length);
+});
+
+test('the limits per minute and per hour hold with a visitor every second: a normal hour, an hour of failures, and restarts', async () => {
+  const count = url => new URL(url).searchParams.get('latitude').split(',').length;
+  // restartEvery: a new process (an empty cache, a new count) every so many minutes.
+  const worst = async ({fail, restartEvery = Infinity, hours = 2}) => {
+    const now = clock(Date.parse('2026-12-03T00:00:00Z')), start = now(), spent = [], fetch = upstreamFetch({now});
+    fetch.answer = url => { spent.push([now(), count(url)]); return fail ? new Response('busy', {status: 429}) : answerFor(url, now()); };
+    let cache = null, born = -Infinity;
+    for (; now() < start + hours * HOUR; now.advance(1000)) {
+      if (!cache || now() - born >= restartEvery * MIN) { cache = weatherCache({points: POINTS, fetch, now, log: () => {}}); born = now(); }
+      const asked = spent.length, answer = cache.days(); if (spent.length > asked) { await answer; await settle(0); }
+    }
+    const inAny = span => Math.max(...spent.map(([t]) => spent.reduce((n, [u, c]) => n + (u >= t && u < t + span ? c : 0), 0)));
+    return {minute: inAny(MIN), hour: inAny(HOUR)};
+  };
+  const all = POINTS.length;
+  assert.deepEqual(await worst({fail: false}), {minute: all, hour: all});
+  assert.deepEqual(await worst({fail: true}), {minute: all, hour: 12 * all});
+  // Failures and a restart every ten minutes; then one every two minutes, far more than any deployment.
+  for (const [restartEvery, hours] of [[10, 2], [2, 1]]) { const {minute, hour} = await worst({fail: true, restartEvery, hours}); assert.ok(minute < 600, 'minute ' + minute); assert.ok(hour < 5_000, 'hour ' + hour); }
+});
+
+test('the nights the clocks change: days stay whole, hours stay moments', () => {
+  for (const [now, dates] of [['2026-03-28T10:00:00Z', ['2026-03-28', '2026-03-29', '2026-03-30']], ['2026-10-24T10:00:00Z', ['2026-10-24', '2026-10-25', '2026-10-26']]]) {
+    const read = parseForecast(answerFor(upstreamUrl(FEW), Date.parse(now)), FEW);
+    assert.deepEqual(read.dates.slice(0, 3), dates);
+    const local = read.hours.map(h => O.local(h * 1000)).filter(h => h.date === dates[1]).map(h => h.hm);
+    assert.equal(local.length, dates[1] === '2026-03-29' ? 23 : 25);
+    assert.equal(local.includes('02:00'), dates[1] !== '2026-03-29'); assert.equal(new Set(read.hours).size, 48);
+  }
 });
 
 // The service, with the cache's fetch and clock given through createServer.
@@ -242,69 +207,47 @@ async function serve(t, weather) {
   const server = createServer({weather});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => { server.closeAllConnections(); return new Promise(resolve => server.close(resolve)); });
-  return 'http://127.0.0.1:' + server.address().port + WEATHER_PATH;
+  return 'http://127.0.0.1:' + server.address().port;
 }
 
-test('the route: JSON, half an hour of caching, the security headers, HEAD without a body, 405 with Allow, family sync off', async t => {
-  const fetch = upstream(), route = await serve(t, {fetch, now: clock(), log: quiet()});
-  const response = await globalThis.fetch(route);
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get('content-type'), 'application/json; charset=utf-8');
-  assert.equal(response.headers.get('cache-control'), 'public, max-age=1800');
-  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
-  assert.equal(response.headers.get('set-cookie'), null);
-  const text = await response.text();
-  assert.equal(Number(response.headers.get('content-length')), Buffer.byteLength(text));
-  assert.equal(JSON.parse(text).points.length, 7);
-  const head = await globalThis.fetch(route, {method: 'HEAD'});
-  assert.equal(head.status, 200); assert.equal(await head.text(), '');
-  assert.equal(head.headers.get('content-length'), String(Buffer.byteLength(text)));
-  for (const method of ['POST', 'PUT', 'DELETE', 'PATCH']) {
-    const refused = await globalThis.fetch(route, {method});
-    assert.equal(refused.status, 405, method); assert.equal(refused.headers.get('allow'), 'GET, HEAD');
+test('the routes: JSON, short caching, the security headers, HEAD without a body, 405 with Allow, family sync off', async t => {
+  const now = clock(), upstream = upstreamFetch({now}), origin = await serve(t, {fetch: upstream, now, log: quiet()});
+  for (const [route, age] of [[WEATHER_PATH, 1800], [WEATHER_DAYS_PATH, 600], [WEATHER_HOURS_PATH, 600]]) {
+    const response = await fetch(origin + route), text = await response.text();
+    assert.equal(response.status, 200); assert.equal(response.headers.get('content-type'), 'application/json; charset=utf-8');
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=' + age);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff'); assert.equal(response.headers.get('referrer-policy'), 'no-referrer'); assert.equal(response.headers.get('set-cookie'), null);
+    assert.equal(Number(response.headers.get('content-length')), Buffer.byteLength(text));
+    const head = await fetch(origin + route, {method: 'HEAD'});
+    assert.equal(head.status, 200); assert.equal(await head.text(), ''); assert.equal(head.headers.get('content-length'), String(Buffer.byteLength(text)));
+    for (const method of ['POST', 'PUT', 'DELETE', 'PATCH']) { const refused = await fetch(origin + route, {method}); assert.equal(refused.status, 405, method); assert.equal(refused.headers.get('allow'), 'GET, HEAD'); }
+    assert.equal((await fetch(origin + route, {headers: {Origin: 'https://evil.example'}})).status, 403);
   }
-  assert.equal(fetch.calls.length, 1, 'GET, HEAD and the refused methods share one upstream call');
-  assert.equal((await globalThis.fetch(route, {headers: {Origin: 'https://evil.example'}})).status, 403);
+  assert.equal(upstream.calls.length, blocksOf(POINTS).length, 'one refresh for all of it');
+  assert.equal((await fetch(origin + WEATHER_PATH + '/points')).status, 404, 'no other address below it');
 });
 
 test('no weather to give: 503 with a small JSON body and no-store', async t => {
-  const route = await serve(t, {fetch: upstream(new Response('x', {status: 500})), now: clock(), log: quiet(), timeoutMs: 50});
-  const response = await fetch(route);
-  assert.equal(response.status, 503);
-  assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.match(response.headers.get('content-type'), /^application\/json/);
-  const body = await response.json();
-  assert.deepEqual(body, {error: 'Weather is not available', code: 'weather.unavailable'});
-  const head = await fetch(route, {method: 'HEAD'});
-  assert.equal(head.status, 503);
-  // A copy older than six hours is answered the same way.
-  const now = clock(), good = upstream();
-  const route2 = await serve(t, {fetch: good, now, log: quiet()});
-  assert.equal((await fetch(route2)).status, 200);
-  good.answer = new Response('x', {status: 500});
-  now.advance(STALE_MS + 1);
-  const old = await fetch(route2);
-  assert.equal(old.status, 503); assert.equal(old.headers.get('cache-control'), 'no-store');
+  const now = clock(), upstream = upstreamFetch({now}); upstream.answer = () => new Response('x', {status: 500});
+  const origin = await serve(t, {fetch: upstream, now, log: quiet(), timeoutMs: 50});
+  for (const route of [WEATHER_PATH, WEATHER_DAYS_PATH, WEATHER_HOURS_PATH]) {
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 503); assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), {error: 'Weather is not available', code: 'weather.unavailable'});
+  }
 });
 
 test('nothing of the visitor reaches upstream: not the query, not the headers, not the address; the answer does not vary on the query', async t => {
-  const fetch = upstream(), route = await serve(t, {fetch, now: clock(), log: quiet()});
+  const now = clock(), upstream = upstreamFetch({now}), origin = await serve(t, {fetch: upstream, now, log: quiet()});
   const marks = {'X-Forwarded-For': '203.0.113.77', 'User-Agent': 'VisitorBrowser/1.0 marker-ua', 'Accept-Language': 'xx-MARKER', Cookie: 'session=marker-cookie', Referer: 'https://referer.example/marker-ref'};
-  const a = await (await globalThis.fetch(route + '?lat=1&lon=2&ip=marker-query&latitude=0', {headers: marks})).text();
-  const b = await (await globalThis.fetch(route + '?other=marker-two')).text();
-  const c = await (await globalThis.fetch(route)).text();
-  assert.equal(a, b); assert.equal(b, c);
-  assert.equal(fetch.calls.length, 1);
-  const [{url, options}] = fetch.calls;
-  assert.equal(url, UPSTREAM_URL, 'the fixed address, nothing added');
-  const seen = JSON.stringify({url, headers: options.headers, method: options.method, body: options.body});
-  for (const mark of ['203.0.113.77', '127.0.0.1', 'marker', 'MARKER', 'session', 'referer.example', 'lat=1', 'ip=']) assert.ok(!seen.includes(mark), mark);
-  assert.deepEqual(options.headers, {'User-Agent': WEATHER_USER_AGENT, Accept: 'application/json'});
-  assert.equal(options.body, undefined);
+  const a = await (await fetch(origin + WEATHER_DAYS_PATH + '?lat=1&lon=2&ip=marker-query&latitude=0', {headers: marks})).text();
+  const b = await (await fetch(origin + WEATHER_DAYS_PATH + '?other=marker-two')).text();
+  assert.equal(a, b);
+  assert.deepEqual(upstream.calls.map(c => c.url), blocksOf(POINTS).map(upstreamUrl), 'the fixed addresses, nothing added');
+  for (const {url, options} of upstream.calls) {
+    const seen = JSON.stringify({url, headers: options.headers, method: options.method, body: options.body});
+    for (const mark of ['203.0.113.77', '127.0.0.1', 'marker', 'MARKER', 'session', 'referer.example', 'lat=1', 'ip=']) assert.ok(!seen.includes(mark), mark);
+    assert.deepEqual(options.headers, {'User-Agent': WEATHER_USER_AGENT, Accept: 'application/json'}); assert.equal(options.body, undefined);
+  }
   assert.doesNotMatch(WEATHER_USER_AGENT, /@|mailto/);
-  // The coordinates in the upstream address are the fixed points and nothing else.
-  const params = new URL(url).searchParams;
-  assert.deepEqual(params.get('latitude').split(',').map(Number), WEATHER_POINTS.map(p => p.lat));
-  assert.deepEqual(params.get('longitude').split(',').map(Number), WEATHER_POINTS.map(p => p.lon));
 });

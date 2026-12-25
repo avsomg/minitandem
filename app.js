@@ -70,7 +70,7 @@
   const state = {view: 'catalog', venueId: '', sharedIds: [], f: K.defaultFilters(), limit: 24, openId: null, outingDate: '', opener: null, returnId: null,
     near: null, nearStatus: '', weekOpen: new Set(), cf: CHM.defaultFilters(), cview: 'list', cLimit: 24, placeId: null, returnPlace: null, pendingPlace: '',
     // The start screen: the day chosen in its strip ('' is the current day) and the pick a card was opened from (focus returns to it).
-    todayDate: '', noticeOpen: '', returnPick: null};
+    todayDate: '', openDate: '', noticeOpen: '', returnPick: null};
   const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config)});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
@@ -145,7 +145,7 @@
   // Everything that shows card text, again: after a language switch and when a language's card texts arrive.
   function refreshCards() {
     render();
-    if (state.openId && els.detail.open) { const body = $('.d-body', els.detail), top = body?.scrollTop || 0; els.detail.innerHTML = V.detail(C.byId.get(state.openId)); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
+    if (state.openId && els.detail.open) { const body = $('.d-body', els.detail), top = body?.scrollTop || 0; els.detail.innerHTML = detailHtml(C.byId.get(state.openId)); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
     if (state.placeId && els.detail.open && CH.byId.has(state.placeId)) { const top = $('.d-body', els.detail)?.scrollTop || 0; els.detail.innerHTML = CV.detail(CH.byId.get(state.placeId)); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
     if (els.utility.open && utilityRebuild) utilityRebuild();
   }
@@ -283,7 +283,7 @@
   }
   /* ---------- Today, the start screen ---------- */
   // The forecast comes from the service only where the build turns it on (features.js weather); otherwise no request is made.
-  const weather = K.weatherClient({fetch: typeof W.fetch === 'function' ? (...args) => W.fetch(...args) : null, enabled: () => W.MINITANDEM_FEATURES?.weather === true,
+  const weather = W.MinitandemOutdoor.forecast({fetch: typeof W.fetch === 'function' ? (...args) => W.fetch(...args) : null, enabled: () => W.MINITANDEM_FEATURES?.weather === true,
     storage: session, now: () => Date.now()});
   // The chosen day, kept inside the seven days from the current one.
   function todayDate() {
@@ -302,17 +302,29 @@
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
     els.sheetDone.textContent = t('today.sheetDone');
-    if (!weather.current()) weather.load().then(answer => { if (answer) paintWeather(); });
+    askWeather();
     els.todayBox.innerHTML = todayHtml(); els.todayBox.hidden = false;
+    askWeather(els.todayBox);
     syncPanel();
   }
-  const todayHtml = () => V.today({date: todayDate(), weather: weather.current(), noticeOpen: state.noticeOpen === todayDate()});
-  // The forecast has arrived: only what shows it is replaced (data-wx), for the day, the town and the language on the screen now. The chosen
-  // day, the focus, an open note and the place on the page stay as they are.
+  const todayHtml = () => V.today({date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate()});
+  const detailHtml = a => V.detail(a, {date: state.openDate || V.visitDate(a), weather});
+  // Asks for the days, and for the hours where something on the screen wants them (data-hours). Nothing says which place: both answers hold
+  // all of them. Without the flag nothing is asked.
+  function askWeather(box = null) {
+    if (!weather.enabled()) return;
+    const wanted = !box ? [weather.loadDays()] : box.querySelector('[data-hours]') ? [weather.loadHours()] : [];
+    for (const asked of wanted) asked.then(paintWeather);
+  }
+  // The forecast has arrived, or is known not to: only what shows it is replaced (data-wx), for the day, the card, the town and the language on
+  // the screen now, never for those it was asked for. The chosen day, the focus, an open note and the place on the page stay as they are.
   function paintWeather() {
-    if (state.view !== 'today' || els.todayBox.hidden) return;
-    const next = document.createElement('template'); next.innerHTML = todayHtml();
-    for (const el of $$('[data-wx]', els.todayBox)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`); if (now && now.innerHTML !== el.innerHTML) el.innerHTML = now.innerHTML; }
+    if (state.openId && els.detail.open) paintIn(els.detail, detailHtml(C.byId.get(state.openId)));
+    if (state.view === 'today' && !els.todayBox.hidden) paintIn(els.todayBox, todayHtml());
+  }
+  function paintIn(box, html) {
+    const next = document.createElement('template'); next.innerHTML = html;
+    for (const el of $$('[data-wx]', box)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`); if (now && now.innerHTML !== el.innerHTML) el.innerHTML = now.innerHTML; }
   }
   // A day of the strip, or a block's heading: the screen for that day. From the strip the focus stays on the day; from a block it goes to the heading.
   function chooseDay(date, fromStrip) {
@@ -616,12 +628,15 @@
   }
 
   /* ---------- card page ---------- */
-  function openDetail(id, push = true) {
+  // date: the day of the row or pick it is opened from, for the forecast; '' (a direct link, the map) is the card's next session or today.
+  function openDetail(id, push = true, date = '') {
     const a = C.byId.get(id); if (!a) return;
     if (!els.detail.open) { state.opener = document.activeElement; state.returnId = id; state.returnPlace = null; state.returnPick = null; }
     if (push) setHash(id, !state.openId);
-    state.openId = id; state.placeId = null;
-    els.detail.innerHTML = V.detail(a);
+    state.openId = id; state.placeId = null; state.openDate = date;
+    askWeather();
+    els.detail.innerHTML = detailHtml(a);
+    askWeather(els.detail);
     if (!els.detail.open) els.detail.showModal();
     $('.d-body', els.detail).scrollTop = 0;
   }
@@ -732,7 +747,7 @@
   let syncLast = '';
   sync = W.MinitandemSync.create({store, onStatus: code => { syncLast = code; syncLabel(code); },
     onConflict: remote => utility(V.conflict(remote), () => utility(V.conflict(remote))),
-    onApplied: () => { render(); if (state.openId) els.detail.innerHTML = V.detail(C.byId.get(state.openId)); },
+    onApplied: () => { render(); if (state.openId) els.detail.innerHTML = detailHtml(C.byId.get(state.openId)); },
     onCorrectionsSent: n => toast(t('sync.correctionsSent', {n}))});
   function submitReport(form) {
     const a = C.byId.get(form.dataset.id), message = $('#report-text').value.trim();
@@ -848,12 +863,12 @@
   const dataDialog = () => V.data(sync.config, store.personal.favorites.length > 0, store.storageAvailable);
   for (const box of [els.list, els.weekBox]) box.addEventListener('click', e => {
     const a = e.target.closest('a.row'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); openDetail(a.dataset.id, true);
+    e.preventDefault(); openDetail(a.dataset.id, true, a.closest('.wday')?.querySelector('h3')?.id.slice(3) || '');
   });
   // A pick of the start screen opens the card like a row; closing it returns the focus to the same pick.
   els.todayBox.addEventListener('click', e => {
     const a = e.target.closest('a[data-id]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); const opening = !els.detail.open; openDetail(a.dataset.id, true); if (opening) state.returnPick = a.dataset.pick || null;
+    e.preventDefault(); const opening = !els.detail.open; openDetail(a.dataset.id, true, a.dataset.date || ''); if (opening) state.returnPick = a.dataset.pick || null;
   });
   // The note on holidays stays open while its day is chosen (another language, a saved card), and is closed on another day.
   els.todayBox.addEventListener('toggle', e => { const day = e.target.dataset?.notice; if (day && e.target.isConnected) state.noticeOpen = e.target.open ? day : ''; }, true);
@@ -998,7 +1013,14 @@
     if (document.hidden) return;
     sync.now();
     if (C.today() !== shownDay) { shownDay = C.today(); if (state.view === 'today' && !els.detail.open && !els.sheet.open) render(); }
+    freshWeather();
   });
+  // A page left open: what has become too old disappears, and a newer forecast is asked for, only while the page is looked at.
+  function freshWeather() {
+    if (document.hidden || !weather.enabled() || !document.querySelector('[data-wx]')) return;
+    paintWeather(); askWeather(); askWeather(els.detail.open ? els.detail : els.todayBox);
+  }
+  setInterval(freshWeather, 10 * 60000);
 
   cardLanguage(I.lang());
   // The variant of the category icons (category-icons.js, VARIANT) for styles.css.

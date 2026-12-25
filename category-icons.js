@@ -97,6 +97,8 @@
   };
   // The kinds of weather (weather.mjs), on a 32 x 32 grid, in the style of the same set. aria-hidden: the kind is always written as a word too.
   const SKY = {
+    // A clear sky after sunset.
+    night: '<path d="M20.5 4.5a11.5 11.5 0 1 0 7 17A10 10 0 0 1 20.5 4.5Z" fill="#7f97b5"/><path d="M20.5 4.5a11.5 11.5 0 0 0-11.9 17.8 11.5 11.5 0 0 0 9.4 4.2A12.5 12.5 0 0 1 20.5 4.5Z" fill="#5c7596"/>',
     clear: '<circle cx="16" cy="16" r="8.6" fill="#f7b537"/><path d="M16 1.5v3M16 27.5v3M1.5 16h3m23 0h3M5.7 5.7l2.1 2.1m16.4 16.4 2.1 2.1M5.7 26.3l2.1-2.1M24.2 7.8l2.1-2.1" fill="none" stroke="#df831c" stroke-width="2.8" stroke-linecap="round"/>',
     partly: '<circle cx="21" cy="11" r="8.5" fill="#efad32"/><path d="M7 27a6 6 0 0 1 .4-12 8.7 8.7 0 0 1 16.9 1.1A5.45 5.45 0 1 1 25 27Z" fill="#88abc0"/><path d="M7 27a6 6 0 0 1 0-12q6 0 8 6 8-4 10 6Z" fill="#5c879f"/>',
     cloudy: '<g transform="translate(0 3)"><path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#9fb4c1"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#7691a2"/></g>',

@@ -135,7 +135,7 @@ test('one switch selects the icon variant: G by default (geometry in its own col
   assert.deepEqual(plain(icons.VARIANTS),{A:{weight:'duotone',tile:true,word:false},B:{weight:'fill',tile:false,word:false},C:{weight:'regular',tile:true,word:false},
     D:{weight:'duotone',tile:true,word:true},E:{weight:'fill',tile:false,word:true},G:{geometry:true,tile:false,word:true}});
   assert.deepEqual(Object.keys(icons.GEOMETRY).sort(),[...K.CATEGORY_KEYS].sort(),'one geometry icon per category');
-  assert.deepEqual(Object.keys(icons.SKY).sort(),['clear','cloudy','fog','partly','rain','snow','storm']);
+  assert.deepEqual(Object.keys(icons.SKY).sort(),['clear','cloudy','fog','night','partly','rain','snow','storm']);
   for(const art of [...Object.values(icons.GEOMETRY),...Object.values(icons.SKY)])assert.ok(!/<script|href|url\(|style=| on\w+=/i.test(art),'plain shapes: nothing the CSP would have to allow');
   const row=V.row(a);
   assert.match(row,new RegExp(`<a class="row c-${a.category}" [^>]*><span class="cat-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">`));

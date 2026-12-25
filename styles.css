@@ -245,7 +245,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); }
 
 /* Card detail */
 .d-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 12px; }
-.d-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 4px 20px 32px; }
+.d-body { position: relative; flex: 1; overflow: auto; overscroll-behavior: contain; padding: 4px 20px 32px; }
 .d-body:focus { outline: none; }
 .d-kicker { margin: 4px 0 0; font-size: 13.5px; color: var(--d); }
 .d-name { margin: 6px 0 0; font-size: 28px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; overflow-wrap: anywhere; text-wrap: balance; }
@@ -786,6 +786,22 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .p-sub { font-size: 14px; color: var(--t); overflow-wrap: break-word; }
 .p-where { font-size: 14px; color: var(--d); overflow-wrap: break-word; }
 .p-dist { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.p-wx { display: flex; gap: 5px; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--d); }
+.p-wx b { color: var(--t); font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-wx .sky { flex: none; }
+/* While the forecast is on its way its line is kept free, so that nothing moves when it arrives. */
+.p-wx.wait { min-height: 1.45em; }
+.p-wx:empty:not(.wait) { display: none; }
+.d-wx .wx-for { font-weight: 500; }
+.d-wx .hint { font-size: 14px; margin-top: 8px; }
+.wx-line { display: flex; align-items: center; gap: 8px; margin-top: 6px !important; }
+.wx-line .sky { flex: none; }
+.wx-line b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wx-hours { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.wx-hours li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px; border: 1px solid var(--r); border-radius: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wx-hours li.on { border-color: var(--t); }
+.wx-hours b { font-weight: 600; }
+.wx-hours span:first-child, .wx-hours small { color: var(--d); font-size: 13px; }
 .pick:focus-visible, .trow:focus-visible { outline-offset: -3px; }
 .t-more, .t-foot .ghost { width: 100%; min-height: 48px; text-align: center; }
 .t-block { display: grid; gap: 8px; margin-top: 10px; }
@@ -804,4 +820,3 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .week-back .linkbtn { display: inline-flex; align-items: center; gap: 4px; padding-left: 0; }
 @media (hover: hover) { .pick:hover, .trow:hover { background: var(--raised); } .t-pill:hover::before { background: rgb(0 0 0 / 0.04); } .t-day:not([aria-pressed="true"]):hover .t-cell { background: var(--surface); } }
 @media (min-width: 1200px) { .pick .r-marks { display: flex; } }
-
