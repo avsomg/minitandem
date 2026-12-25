@@ -135,3 +135,21 @@ test('a minimum of 0 that nobody published is not a match, and an ended schedule
     assert.ok(row.includes(`<span class="r-mark ask">${ended}</span>`)&&row.includes(`<span class="r-ended">${ended}. </span>`),lang);
   }
 });
+
+test('an upper limit that is published in words only ("until kindergarten") is uncertain from 4 on, never confirmed',()=>{
+  const {byId,C,P}=loadStack();
+  for(const id of ['elki-plaffeien','elki-alterswil','saint-martin-besencens-atelier']){
+    const a=byId.get(id);
+    assert.equal(a.max,null,id);
+    assert.equal(C.ageFit(a,3),true,id+' 3');
+    for(const age of [4,5,6]){
+      assert.equal(C.ageFit(a,age),null,id+' '+age);
+      assert.ok(P.matchReasons(a,age,false,false,null).includes('ageToConfirm'),id+' '+age);
+    }
+  }
+  // "To the end of kindergarten" covers these years; a published number still wins over the words.
+  assert.equal(C.ageFit(byId.get('minimove-schonberg'),5),true);
+  assert.equal(C.ageFit({...byId.get('elki-plaffeien'),max:5},5),true);
+  // The German and French cards follow the same English text.
+  for(const lang of ['de','fr']){const S=loadStack({lang});assert.equal(S.C.ageFit(S.byId.get('elki-plaffeien'),6),null,lang);}
+});

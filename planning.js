@@ -108,7 +108,10 @@
   }
   // From this age on, suitability is uncertain (not excluded). Only a real number is a bound: a missing field and null (how an editor clears it)
   // mean there is none, and 0 is a bound like any other. One rule for the match (catalogue.js ageFit) and for the reasons below.
-  const ageUncertain=(a,age)=>Number.isFinite(a.ageUpperUncertainFrom)&&age>=a.ageUpperUncertainFrom;
+  // A limit in words only ("until the first year of Kindergarten") is a limit too, though no number is published: kindergarten starts at 4 in
+  // the canton, so from 4 on it has to be asked. "To the end of kindergarten" covers those years and is left alone. The English text decides.
+  const untilKindergarten=a=>a.max===null&&/\b(?:until|up to|to|before)\b(?![^.;,(]*\bend of\b)[^.;,(]*\bkindergarten\b/i.test((a.english||a).age||'');
+  const ageUncertain=(a,age)=>Number.isFinite(a.ageUpperUncertainFrom)?age>=a.ageUpperUncertainFrom:age>=4&&untilKindergarten(a);
   // The chosen age is a year of life: 0 is 0-11 months, 1 is 12-23 months. A minimum is reached when some part of that year is (a card from 4
   // months for 0, from 18 months for 1). No minimum published: false (the caller decides what that means).
   // An age that is not whole (2.5) is that age itself.
