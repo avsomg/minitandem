@@ -388,7 +388,7 @@ export function recordRejectedOutput(queue,job,role,workerOutput,error,outputRoo
   return hash;
 }
 export async function runJobs({role=null,limit=4,chain=false,holdQa=false,queue=null,worker=runModel,cardId=null,pilot=false,fullReview=false,sources=[],preflight,preflightRetryMs=60000,sleep,
-  monotonic=()=>performance.now(),syncImpl=syncQueue,prepareImpl=prepareEvidence,commitImpl=commitResult,reportFile=path.join(here,'workflow-report.json'),leaseOptions={}}={}){
+  monotonic=()=>performance.now(),syncImpl=syncQueue,prepareImpl=prepareEvidence,commitImpl=commitResult,qaImpl=qaRun,reportFile=path.join(here,'workflow-report.json'),leaseOptions={}}={}){
   assertRuntimeCurrent(loadedRuntimeRevision);
   sources=normalizePilotSources(sources,{pilot});
   const policy=JSON.parse(fs.readFileSync(path.join(here,'agent-policy.json'),'utf8'));
@@ -449,7 +449,7 @@ export async function runJobs({role=null,limit=4,chain=false,holdQa=false,queue=
       let workerOutput=null;
       try{
         const result=await withJobLease(queue,job,assignedRole,async active=>{
-          if(assignedRole==='qa')return qaRun(queue,job,active);
+          if(assignedRole==='qa')return qaImpl(queue,job,active);
           const evidenceOptions={queue,signal:active.signal,assertActive:active.check};
           const prepared=await prepareImpl(job,evidenceOptions);active.check();
           const inputSize=workerInputSize(prepared,policy);
