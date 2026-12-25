@@ -100,14 +100,20 @@
   // From this age on, suitability is uncertain (not excluded). Only a real number is a bound: a missing field and null (how an editor clears it)
   // mean there is none, and 0 is a bound like any other. One rule for the match (catalogue.js ageFit) and for the reasons below.
   const ageUncertain=(a,age)=>Number.isFinite(a.ageUpperUncertainFrom)&&age>=a.ageUpperUncertainFrom;
-  // The age has reached the card's minimum. A whole age stands for that birthday, except 0: the first year, 0-11 months, so every minimum
-  // under 1 year (4 or 6 months) is reached. No minimum published: false (the caller decides what that means).
-  const ageFrom=(a,age)=>a.min!==null&&(age===0?a.min<1:age>=a.min);
+  // The chosen age is a year of life: 0 is 0-11 months, 1 is 12-23 months. A minimum is reached when some part of that year is (a card from 4
+  // months for 0, from 18 months for 1). No minimum published: false (the caller decides what that means).
+  // An age that is not whole (2.5) is that age itself.
+  const ageFrom=(a,age)=>a.min!==null&&(a.min<=age||Number.isInteger(age)&&a.min<age+1);
+  // The search covers a whole year of life, the card only a part of it: {from} or {upTo} is the limit that a child of that age may be on the
+  // wrong side of. Then the card is found, but nothing says that it fits. null: the whole year is inside the limits.
+  const agePart=(a,age)=>!Number.isInteger(age)?null:a.min!==null&&a.min>age&&a.min<age+1?{from:a.min}:a.max!==null&&!Number.isInteger(a.max)&&a.max>=age&&a.max<age+1?{upTo:a.max}:null;
+  // The organiser's age text also names a weight ("start at a weight of 6 kg"): the English text decides, a translated card keeps it.
+  const ageWeight=a=>/\bkg\b/i.test((a.english||a).age||'');
   // Reasons are codes; the interface words them.
   function matchReasons(a,age,parentRequired,walkinRequired,date) {
     const reasons=[];
     if(age!==null){
-      if(ageFrom(a,age)&&(a.max===null||age<=a.max)&&!ageUncertain(a,age))reasons.push('ageInRange');
+      if(ageFrom(a,age)&&(a.max===null||age<=a.max)&&!ageUncertain(a,age)&&!agePart(a,age))reasons.push('ageInRange');
       else reasons.push('ageToConfirm');
     }
     if(parentRequired&&a.parent==='yes')reasons.push('adultJoins');
@@ -258,5 +264,5 @@
     const current=snapshot(a,previous.date);
     return trackedFieldKeys.filter(key=>previous.fields[key]!==current.fields[key]).map(key=>({key,before:previous.fields[key],after:current.fields[key]}));
   }
-  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

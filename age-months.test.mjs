@@ -35,7 +35,7 @@ test('age 0 is the first year: an offer that starts below 1 year fits, one that 
   assert.equal(C.ageFit(C.byId.get('m033'),null),null);
   // The reasons the page gives agree with the filter.
   const reasons=id=>Array.from(P.matchReasons(C.byId.get(id),0,false,false,null));
-  assert.deepEqual(['m033','m05','m0','m1','uncertain'].map(reasons),[['ageInRange'],['ageInRange'],['ageInRange'],['ageToConfirm'],['ageToConfirm']]);
+  assert.deepEqual(['m033','m05','m0','m1','uncertain'].map(reasons),[['ageToConfirm'],['ageToConfirm'],['ageInRange'],['ageToConfirm'],['ageToConfirm']]);
   // A card for older children stays "for later" until the age reaches its minimum; age 0 reaches a minimum below 1.
   const later=[card('later05',{status:'future',min:0.5}),card('later1',{status:'future',min:1})];
   const L=over(later).C;
@@ -69,9 +69,10 @@ test('with age 0 a minimum in months is a match of the age filter, not a promise
     const S=loadStack({...clock,lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age:0}}}),a=S.byId.get('swim-courtepin-babies');
     assert.ok(a.min>0&&a.min<1&&S.C.ageFit(a,0)===true,lang);
     const html=S.V.detail(a),note=html.match(/id="detail-age-fit">(?:<svg[\s\S]*?<\/svg>)?([^<]*)</)[1];
-    assert.equal(note,S.V.esc(S.t('fit.yes',{age:S.F.ageBare(0)})),lang);
+    assert.equal(note,S.V.esc(S.t('fit.part',{limit:S.t('age.fromMonths',{n:4}),age:S.F.ageBare(0)})+' '+S.t('fit.weight')),lang);
     assert.ok(html.includes(S.V.esc(S.F.ageShort(a))),lang+': the minimum in months is on the page');
-    assert.ok(S.V.row(a).includes(S.V.esc(S.t('fit.sr',{age:S.F.ageBare(0)}))),lang+': the row says the same to a screen reader');
+    const row=S.V.row(a);
+    assert.ok(row.includes(S.V.esc(S.F.ageShort(a)))&&!row.includes(S.V.esc(S.t('fit.sr',{age:S.F.ageBare(0)}))),lang+': the row gives the months and no tick');
   }
   const en=loadStack(clock).t;
   assert.equal(en('fit.yes',{age:'0 (under 1)'}),'Matches age filter: 0 (under 1)');
@@ -95,4 +96,26 @@ test('the three dictionaries hold the same month keys, each with both plural for
   const {window:W}=loadStack(clock),keys=lang=>Object.keys(W.MINITANDEM_STRINGS[lang]).filter(k=>/^age\.(?:from|upTo|range)Months/.test(k)).sort();
   assert.deepEqual(keys('en'),['age.fromMonths_one','age.fromMonths_other','age.rangeMonthsYears_one','age.rangeMonthsYears_other','age.rangeMonths_one','age.rangeMonths_other','age.upToMonths_one','age.upToMonths_other'].sort());
   assert.deepEqual(keys('de'),keys('en'));assert.deepEqual(keys('fr'),keys('en'));
+});
+
+test('found by the year is not "fits the child": months, a weight and an unknown minimum, in three languages',()=>{
+  // The search takes whole years. A child of 0-3 or 4 or 11 months searches with 0, one of 18 months with 1: the card is found and the limit named.
+  const cards=[card('from4m',{min:0.33,max:4}),card('from18m',{min:1.5,max:3}),card('to6m',{min:0,max:0.5}),card('from1',{min:1,max:4}),card('to45',{min:2,max:4.5}),
+    card('kg',{min:0,max:4,age:'From birth; start at a weight of 6 kg'}),card('unknown'),card('half2',{min:2.5,max:5})];
+  const S=over(cards),fit=(id,age)=>[S.C.ageFit(S.C.byId.get(id),age),S.C.ageSure(S.C.byId.get(id),age)];
+  assert.deepEqual([0,1].map(age=>fit('from4m',age)),[[true,false],[true,true]]);
+  assert.deepEqual([0,1,2].map(age=>fit('from18m',age)),[[false,false],[true,false],[true,true]]);
+  assert.deepEqual([0,1].map(age=>fit('to6m',age)),[[true,false],[false,false]]);
+  assert.deepEqual([0,1].map(age=>fit('from1',age)),[[false,false],[true,true]]);
+  assert.deepEqual([3,4].map(age=>fit('to45',age)),[[true,true],[true,false]]);
+  assert.deepEqual([1,2,3].map(age=>fit('half2',age)),[[false,false],[true,false],[true,true]]);
+  assert.deepEqual(fit('kg',2),[true,false]);assert.deepEqual(fit('unknown',0),[null,false]);
+  assert.deepEqual(S.ids(1).sort(),['from18m','from1','from4m','kg','unknown'].sort());
+  for(const lang of ['en','de','fr'])for(const [id,age,limit] of [['swim-courtepin-babies',0,['age.fromMonths',4]],['swim-tentlingen',1,['age.fromMonths',18]],['fsg-elki-lully',2,['age.from',2.5]]]){
+    const L=loadStack({...clock,lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age}}}),a=L.byId.get(id),html=L.V.detail(a);
+    assert.ok(L.list().includes(a),`${lang} ${id} is found`);
+    const note=html.match(/<span class="fitnote unknown" id="detail-age-fit">([^<]*)</)?.[1]||'';
+    assert.ok(note.includes(L.V.esc(L.t(limit[0],{n:limit[1]}))),`${lang} ${id}: ${note}`);
+    assert.ok(!html.includes(L.V.esc(L.t('fit.yes',{age:L.F.ageBare(age)}))),`${lang} ${id}`);
+  }
 });
