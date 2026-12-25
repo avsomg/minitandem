@@ -30,6 +30,7 @@ test('the search query starts at the street, without the venue name, floor or co
     ['Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg','Route des Arsenaux 23A 1700 Fribourg'],
     ['Conservatoire Fribourg, Route Louis-Braille 8, 1763 Granges-Paccot, hall B1.10','Route Louis-Braille 8 1763 Granges-Paccot'],
     ['Avenue de la Gare 12, 1701 Fribourg','Avenue de la Gare 12 1701 Fribourg'],
+    ['Chemin des Crêts 11 (1st floor), 1618 Châtel-St-Denis','Chemin des Crêts 11 1618 Châtel-St-Denis'],
     // Without a house number the earlier rule still applies: only known venue prefixes are dropped.
     ['Turnhalle Dorf, Plaffeien','Plaffeien'],['Dorfplatz, 1716 Plaffeien','Dorfplatz 1716 Plaffeien']
   ])assert.equal(addressQuery(address),query);

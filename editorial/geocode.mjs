@@ -8,7 +8,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 // and keeps only the postcode part after it; the map generator still accepts nothing
 // but a single exact match.
 export function addressQuery(address){
-  const parts=address.split(',').map(part=>part.trim()),street=parts.findIndex(part=>/\s\d+\s?[a-z]?$/i.test(part));
+  // A remark in brackets behind the house number ("11 (1st floor)") is no part of the address.
+  const parts=address.replace(/(\s\d+\s?[a-z]?)\s*\([^)]*\)/gi,'$1').split(',').map(part=>part.trim()),street=parts.findIndex(part=>/\s\d+\s?[a-z]?$/i.test(part));
   const chosen=street>=0?parts.slice(street).filter((part,index)=>index===0||/^(?:CH[- ])?\d{4}\s/i.test(part)):
     parts.filter(part=>!/^(Primarschulhaus|Maison de|Centre |Sport|Hallenbad|Bibliothek|Gemeinde|OS |Aloha |Turnhalle|Halle de|Salle polyvalente)/i.test(part));
   return chosen.join(' ').replace(/[()]/g,' ').split(/\s+/).filter(Boolean).slice(0,10).join(' ');
