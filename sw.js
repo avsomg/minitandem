@@ -1,9 +1,9 @@
-const CACHE = 'minitandem-shell-2026-12-25-today';
+const CACHE = 'minitandem-shell-2026-12-25-outdoor';
 const SHELL = [
   '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/boot.js',
   '/features.js', '/strings-en.js', '/strings-de.js', '/strings-fr.js', '/i18n.js',
   '/data.js', '/data-reviewed.js', '/data-practical.js', '/regions.js', '/data-geo.js', '/data-towns.js', '/data-summaries.js', '/data-links.js', '/data-holidays.js',
-  '/planning.js', '/exchange.js', '/storage-migration.js', '/catalogue.js', '/catalogue-i18n.js', '/childcare.js', '/format.js', '/store.js', '/sync.js', '/exports.js', '/category-icons.js', '/views.js', '/childcare-views.js',
+  '/planning.js', '/exchange.js', '/storage-migration.js', '/outdoor.js', '/catalogue.js', '/catalogue-i18n.js', '/childcare.js', '/format.js', '/store.js', '/sync.js', '/exports.js', '/category-icons.js', '/views.js', '/childcare-views.js',
   '/toast.js', '/map.js', '/app.js',
   '/assets/favicon.svg', '/assets/icon-512.png', '/assets/apple-touch-icon.png',
   '/assets/leaflet.js', '/assets/leaflet.css', '/assets/leaflet.markercluster.js', '/assets/MarkerCluster.css'

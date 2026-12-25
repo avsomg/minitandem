@@ -5,6 +5,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import {loadStack,root} from './test-support.mjs';
+import {forecastFor,rain,dry} from './weather-fixture.mjs';
 
 const S=loadStack();
 const {K,P}=S;
@@ -153,7 +154,7 @@ test('the markup: day strip with a holiday named, heading, picks that open a car
   assert.match(html,/data-pick-day="2026-12-03" aria-pressed="true" aria-current="date"/);
   // 8 December is a public holiday in most of the canton: the button's name says so, and the dot is hollow without a town.
   assert.match(html,/class="t-day public" data-pick-day="2026-12-08" aria-pressed="false" title="Tuesday 8 December: Immaculate Conception, public holiday[^"]*"><span class="t-cell"><small>Tue<\/small> <b>8<\/b><i class="t-dot part" aria-hidden="true"><\/i><\/span><span class="sr">: Tuesday 8 December: Immaculate Conception, public holiday/);
-  assert.match(html,/<a class="pick c-\w+" href="#view=catalog&amp;activity=[a-z0-9-]+" data-id="[a-z0-9-]+" data-pick="main:0">/);
+  assert.match(html,/<a class="pick c-\w+" href="#view=catalog&amp;activity=[a-z0-9-]+" data-id="[a-z0-9-]+" data-pick="main:0" data-date="2026-12-03">/);
   assert.match(html,/id="tb-tomorrow"><button type="button" data-pick-day="2026-12-04">Tomorrow · Fri 4 Dec/);
   assert.match(html,/id="tb-weekend"><button type="button" data-pick-day="2026-12-05">This weekend/);
   assert.match(html,/data-week-day="2026-12-03">\d+ more for today/);
@@ -184,95 +185,30 @@ test('a day with nothing to come to: a plain empty state with the week and the w
   assert.match(html,/data-view="week">See the whole week<\/button><button type="button" class="ghost" data-view="catalog">Browse all<\/button>/);
 });
 
-// ---- weather ----
-const FORECAST={updated:'2026-12-03T14:00:00Z',source:'Open-Meteo',points:[
-  {id:'fribourg',name:'Fribourg',lat:46.806,lon:7.158,days:[{date:'2026-12-02',kind:'rain',code:61,tmax:4,precipMm:5,precipProb:90},{date:'2026-12-03',kind:'snow',code:77,tmin:-2.2,tmax:3.4,precipMm:0,precipProb:8},{date:'2026-12-04',kind:'snow',code:71,tmin:-6,tmax:-1,precipMm:3.2,precipProb:80}]},
-  {id:'plaffeien',name:'Plaffeien',lat:46.742,lon:7.287,days:[{date:'2026-12-03',kind:'rain',code:63,tmin:-0.4,tmax:1,precipMm:0.4,precipProb:60}]},
-  {id:'bulle',name:'Bulle',lat:46.619,lon:7.057,days:[{date:'2026-12-03',kind:'clear',code:0,tmax:6,precipMm:0,precipProb:0}]}]};
-const json=(body,{status=200,type='application/json'}={})=>({ok:status>=200&&status<300,status,headers:{get:name=>name.toLowerCase()==='content-type'?type:null},json:async()=>typeof body==='string'?JSON.parse(body):body});
-function client({flag=true,answer=()=>json(FORECAST),storage=null,now=()=>Date.parse('2026-12-03T14:05:00Z')}={}){
-  const calls=[];
-  const W=K.weatherClient({fetch:async(...args)=>{calls.push(args);return answer();},enabled:()=>flag,storage,now});
-  return {W,calls};
-}
-
-test('weather: with the flag off no request is made and there is no line',async()=>{
-  const {W,calls}=client({flag:false});
-  assert.equal(await W.load(),null);
-  assert.equal(calls.length,0);
-  assert.equal(W.current(),null);
+// ---- weather (the rest of it: outdoor.test.mjs) ----
+test('weather in the header: only the chosen town and its own forecast; a range only with both ends; the source beside it',async()=>{
+  const now=()=>Date.parse('2026-12-03T08:00:00Z');
+  const show=async(name,date,lang='en',near=null)=>{const st=loadStack({today:'2026-12-03',nowHm:'09:00',lang});
+    if(name||near)st.state.near=near||{...st.C.townCentre(name),kind:'town',name};
+    const f=await forecastFor(st,{now,sky:(p,t)=>p.lat>46.79?{code:77,temp:t%7200000?-2.2:3.4}:p.lat>46.7?{code:63,temp:t%7200000?-0.4:1}:{code:0,temp:6}});
+    return st.V.today({date,weather:f}).match(/<div class="t-wx" data-wx="start">([^]*?)<\/div>/)[1];};
+  assert.match(await show('Fribourg','2026-12-04'),/<b>−2° \/ 3°<\/b><\/span><small>Fribourg · snow<\/small>/);
+  assert.match(await show('Plaffeien','2026-12-04','de'),/<b>0–1°<\/b><\/span><small>Plaffeien · Regen<\/small>/,'zero is a temperature');
+  assert.match(await show('Bulle','2026-12-04'),/<b>6°<\/b>/);
+  assert.equal(await show('','2026-12-04'),'','no departure: no city is assumed');
+  assert.equal(await show('','2026-12-04','en',{kind:'geo',lat:46.806,lon:7.158}),'','a position has no name and no forecast');
+  assert.equal(await show('Fribourg','2026-12-10'),'','a date beyond the answer');
 });
 
-test('weather: one request per page session, same origin, no credentials; kept for 30 minutes in sessionStorage',async()=>{
-  const storage=S.sessionStorage,{W,calls}=client({storage});
-  const [a,b]=await Promise.all([W.load(),W.load()]);
-  assert.equal(a,b);await W.load();
-  assert.equal(calls.length,1);
-  assert.equal(calls[0][0],'/api/v1/weather');
-  assert.equal(calls[0][1].credentials,'omit');
-  // A new page within 30 minutes reads the stored copy; after that it asks again.
-  const again=client({storage,now:()=>Date.parse('2026-12-03T14:30:00Z')});
-  assert.equal((await again.W.load()).points.length,3);assert.equal(again.calls.length,0);
-  const stale=client({storage,now:()=>Date.parse('2026-12-03T14:40:00Z')});
-  await stale.W.load();assert.equal(stale.calls.length,1);
-});
-
-test('weather: any other answer means no line, without an error',async()=>{
-  const answers={'404':()=>json({error:'Not found'},{status:404}),'503':()=>json({error:'Unavailable',code:'weather.unavailable'},{status:503}),
-    'network error':()=>{throw new TypeError('Failed to fetch');},'malformed body':()=>json('{"points":[',{}),'not JSON':()=>json('<html>',{type:'text/html'}),
-    'no points':()=>json({points:[]}),'wrong shape':()=>json({points:[{id:'x',name:'X',lat:'46',lon:7,days:[{date:'2026-12-03',kind:'snow',tmax:1}]}]}),
-    'unknown kind':()=>json({points:[{id:'fribourg',name:'Fribourg',lat:46.8,lon:7.16,days:[{date:'2026-12-03',kind:'hail',tmax:1}]}]})};
-  for(const [name,answer] of Object.entries(answers)){
-    const {W,calls}=client({answer});
-    assert.equal(await W.load(),null,name);
-    assert.equal(K.weatherLine(W.current(),null,'2026-12-03'),null,name);
-    await W.load();assert.equal(calls.length,1,name+': not asked again at once');
-  }
-});
-
-test('weather: a failure is asked about again after a minute, and a good answer then stays',async()=>{
-  let time=Date.parse('2026-12-03T14:05:00Z'),up=false;
-  const {W,calls}=client({now:()=>time,answer:()=>up?json(FORECAST):json({},{status:503})});
-  assert.equal(await W.load(),null);
-  time+=59e3;await W.load();assert.equal(calls.length,1,'within a minute: no second request');
-  time+=2e3;up=true;assert.equal((await W.load()).points.length,3);assert.equal(calls.length,2);
-  time+=20*60e3;await W.load();assert.equal(calls.length,2,'kept');
-  time+=11*60e3;assert.equal(W.current(),null,'after 30 minutes the page no longer shows it as current');await W.load();assert.equal(calls.length,3);
-});
-
-test('weather: only the chosen town and its own forecast; no town, no neighbour, no default',()=>{
-  const data=K.cleanWeather(FORECAST),town=name=>({...S.C.townCentre(name),kind:'town',name});
-  assert.equal(K.weatherLine(data,null,'2026-12-03'),null,'no departure: no city is assumed');
-  assert.equal(K.weatherLine(data,{kind:'geo',lat:46.806,lon:7.158},'2026-12-03'),null,'a position has no name to show');
-  assert.equal(K.weatherLine(data,town('Marly'),'2026-12-03'),null,'the next town is another town');
-  assert.deepEqual({...K.weatherLine(data,town('Fribourg'),'2026-12-03')},{name:'Fribourg',tmin:-2,tmax:3,kind:'snow'});
-  assert.equal(K.weatherLine(data,town('Fribourg'),'2026-12-05'),null,'a date not in the answer: no line');
-  assert.equal(K.weatherLine(data,town('Fribourg'),'2026-12-02').kind,'rain','found by date, whatever its position');
-  assert.equal(Object.is(K.weatherLine(data,town('Plaffeien'),'2026-12-03').tmin,0),true,'-0.4 rounds to 0, not to -0');
-  assert.equal(K.weatherLine(data,town('Bulle'),'2026-12-03').tmin,null,'an old answer without a minimum');
-});
-
-test('weather on the screen: temperature, town and kind; a range only with both ends; the source beside it',()=>{
-  const data=K.cleanWeather(FORECAST);
-  const show=(name,date,lang='en')=>{const st=loadStack({today:'2026-12-03',nowHm:'09:00',lang});if(name)st.state.near={...st.C.townCentre(name),kind:'town',name};return st.V.today({date,weather:data});};
-  assert.match(show('Fribourg','2026-12-03'),/<b>−2° \/ 3°<\/b><\/span><small>Fribourg · snow<\/small>/);
-  assert.match(show('Fribourg','2026-12-04'),/<b>−6° \/ −1°<\/b>/);
-  assert.match(show('Bulle','2026-12-03'),/<b>max\. 6°<\/b><\/span><small>Bulle · /,'a maximum alone is called one');
-  assert.match(show('Plaffeien','2026-12-03','de'),/<b>0–1°<\/b><\/span><small>Plaffeien · Regen<\/small>/);
-  assert.match(show('Plaffeien','2026-12-03'),/Weather data: <a class="inline-link" href="https:\/\/open-meteo.com\/"[^>]*>Open-Meteo.com<\/a>/);
-  const none=show('','2026-12-03');
-  assert.ok(!/°/.test(none)&&!none.includes('open-meteo'),'no departure: no temperature, no source line');
-});
-
-test('weather changes neither the picks nor their order, on any day and with any forecast',()=>{
-  const st=loadStack({today:'2026-12-25',nowHm:'09:00'});
+test('weather changes neither the picks nor their order, on any day and with any forecast',async()=>{
+  const st=loadStack({today:'2026-12-25',nowHm:'09:00'}),now=()=>Date.parse('2026-12-25T08:00:00Z');
   st.state.near={...st.C.townCentre('Plaffeien'),kind:'town',name:'Plaffeien'};
   const ids=html=>[...html.matchAll(/data-id="([^"]+)"/g)].map(m=>m[1]);
-  const all=(kind,tmax)=>K.cleanWeather({points:[{id:'plaffeien',name:'Plaffeien',lat:46.742,lon:7.287,days:[0,1,2,3,4,5,6].map(n=>({date:K.addDays('2026-12-25',n),kind,tmin:0,tmax,precipMm:kind==='clear'?0:20,precipProb:kind==='clear'?0:100}))}]});
+  const skies=await Promise.all([rain,{code:95,temp:9,prob:100,mm:9},{code:73,temp:-3,prob:80,mm:1},dry].map(x=>forecastFor(st,{now,sky:()=>x})));
   for(let n=0;n<7;n++){
     const date=K.addDays('2026-12-25',n),none=ids(st.V.today({date}));
     assert.ok(none.length,date);
-    for(const [kind,tmax] of [['rain',8],['storm',9],['snow',1],['clear',20]])assert.deepEqual(ids(st.V.today({date,weather:all(kind,tmax)})),none,date+' '+kind);
+    for(const weather of skies)assert.deepEqual(ids(st.V.today({date,weather})),none,date);
   }
   assert.ok(!('wet' in st.C.dayPicks('2026-12-25')));
 });

@@ -11,7 +11,7 @@ import {operationsReport} from './editorial/operations-report.mjs';
 import {SITE_ORIGIN} from './site.mjs';
 import {BUILD_INFO} from './ui-files.mjs';
 import {FEED_PATH, feedQuery, calendarFeeds, zurichToday} from './calendar-feed.mjs';
-import {WEATHER_PATH, weatherCache} from './weather.mjs';
+import {WEATHER_PATH, WEATHER_DAYS_PATH, WEATHER_HOURS_PATH, weatherCache, weatherPoints} from './weather.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const stateDir=process.env.MINITANDEM_STATE_DIR||path.join(root,'server-state');
@@ -188,7 +188,7 @@ function preflight(req,res,pathname){
 // weather: the options of the weather cache (weather.mjs weatherCache: fetch, now, log, timeoutMs); tests give a fetch that never leaves the process.
 export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAliveTimeout=125_000,writesPerMinute=30,today=()=>zurichToday(),weather={}}={}){
   const writes=writeLimiter(writesPerMinute);
-  const forecast=weatherCache(weather);
+  const forecast=weatherCache({points:weatherPoints(catalog.ACTIVITIES),...weather});
   const tooMany=(res,wait)=>json(res,429,{error:'Too many writes, try again later',code:'rate.limit'},{'Retry-After':String(wait)});
   const handle=guard(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -221,13 +221,15 @@ export function createServer({requestTimeout=30_000,headersTimeout=10_000,keepAl
       res.writeHead(200,{'Content-Type':'text/calendar; charset=utf-8','Cache-Control':'public, max-age=3600','Content-Length':Buffer.byteLength(text)});
       return res.end(req.method==='HEAD'?undefined:text);
     }
-    // The forecast for the district towns (weather.mjs), from the copy in memory. Like the calendar it needs no state and no key. The query is
-    // ignored and nothing of the request reaches Open-Meteo: the upstream call is the same for everyone and starts at most once an hour.
-    if(pathname===WEATHER_PATH){
+    // The forecast for the public points of the catalogue (weather.mjs), from the copy in memory: a line per day, the next hours, and the first
+    // version of the answer for pages loaded before these two. Like the calendar it needs no state and no key. The query is ignored and nothing
+    // of the request reaches Open-Meteo: the upstream requests are the same for everyone and start at most once an hour.
+    const weatherAnswer={[WEATHER_PATH]:'first',[WEATHER_DAYS_PATH]:'days',[WEATHER_HOURS_PATH]:'hours'}[pathname];
+    if(weatherAnswer){
       if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:'Method not allowed'},{Allow:'GET, HEAD'});
-      const text=await forecast.current();
+      const text=await forecast[weatherAnswer]();
       if(!text)return json(res,503,{error:'Weather is not available',code:'weather.unavailable'});
-      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=1800','Content-Length':Buffer.byteLength(text)});
+      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age='+(weatherAnswer==='first'?1800:600),'Content-Length':Buffer.byteLength(text)});
       return res.end(req.method==='HEAD'?undefined:text);
     }
     if(!familySyncEnabled() && (pathname==='/api/v1/family'||pathname.startsWith('/api/v1/family/')||pathname==='/api/v1/corrections'))

@@ -21,6 +21,7 @@ screenshots.mjs
 prepare.mjs
 playwright-loader.mjs
 test-support.mjs
+weather-fixture.mjs
 demo
 scripts
 editorial/admin-session.test.mjs
