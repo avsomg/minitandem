@@ -98,8 +98,10 @@ test('a public holiday with each scope, and the towns of the reformed part match
   assert.equal(at('Ried bei Kerzers','2027-02-24',{region:'see'}),'school');
   assert.equal(at('Plaffeien','2027-02-24'),'');
   assert.equal(at('Plaffeien','2027-03-03'),'','an ordinary school day');
-  // Outside canton Fribourg the data says nothing.
-  assert.equal(at('Oleyres','2026-12-25',{region:'outside'}),'');
+  // Outside canton Fribourg only the holidays of the whole canton (Christmas) count: a neighbouring canton keeps them too or the row asks to check.
+  assert.equal(at('Oleyres','2026-12-25',{region:'outside'}),'public');
+  assert.equal(at('Oleyres','2026-12-08',{region:'outside'}),'');
+  assert.equal(at('Oleyres','2026-12-28',{region:'outside'}),'');
 });
 
 test('the week view: a line under the heading of a holiday, a mark on rows from weekly hours, none on a dated session or outside the canton',()=>{

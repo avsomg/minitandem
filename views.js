@@ -263,6 +263,8 @@
     const pickTime = p => p.kind === 'session' ? F.clockLabel(p.event) : p.ranges.length ? p.ranges.map(r => `${r.start}–${clock(r.end)}`).join(', ') : t('week.regularMark');
     function relative(p) {
       const w = p.timing;
+      // A holiday or a closure notice: the usual hours are shown as usual, not as a fact about the day (catalogue.js hoursOn).
+      if (p.usual) return t('today.usual');
       if (w.state === 'open') return t('today.openUntil', {time: clock(w.until)});
       if (w.state === 'soon') return w.minutes < 60 ? t('today.startsIn', {n: w.minutes}) : t('today.startsAt', {time: w.at});
       return '';
@@ -295,7 +297,7 @@
     }
     function shortRow(p, key, prefix = '') {
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', time = p.kind === 'session' ? (p.event.start || t('time.tbc')) : p.ranges[0]?.start || '';
-      const sub = [a.town, distanceText(a), oneMark(p)].filter(Boolean).join(' · ');
+      const sub = [a.town, distanceText(a), p.usual ? t('today.usualShort') : oneMark(p)].filter(Boolean).join(' · ');
       return `<li><a class="trow" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}"><span class="t-t">${esc([prefix, time || t('week.regularMark')].filter(Boolean).join(' '))}</span>` +
         `<span class="t-n"><span class="t-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span><span class="t-s">${esc(sub)}</span></span></a></li>`;
     }
@@ -481,6 +483,9 @@
       const verdict = (booking === true ? `<p class="verdict ask"><b>${esc(t('verdict.book'))}</b></p>` : booking === false ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
         (unknown.length ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
       const warnings = all.filter(w => !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+      // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
+      const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
+      if (todayHours === 'closed' || todayHours === 'usual') warnings.unshift({text: t(todayHours === 'closed' ? 'card.todayClosed' : 'card.todayUsual')});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : F.first(a.schedule).split(' · ')[0];
       const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);

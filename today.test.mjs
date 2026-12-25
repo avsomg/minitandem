@@ -13,7 +13,9 @@ const ids=r=>Array.from(r.picks,p=>p.card.id);
 // A made-up card that a parent can simply come to on Wednesdays; extra overrides.
 const card=(id,extra={})=>({id,name:id,town:'Testdorf',region:'sense',status:'active',events:[],days:[3],min:null,max:null,languages:[],category:'play',format:'self',
   priceKind:'free',parent:'yes',notes:[],sources:[],practical:{},checked:'2026-10-01',reviewAfter:'2026-12-31',address:'',schedule:'Wed 09:00–17:00',price:'',age:'',...extra});
-const catalogue=(activities,{now='10:00',towns={}}={})=>K.create({activities,regions:{sense:'Sense'},towns,planning:P,clock:{today:()=>'2026-10-14',nowHm:()=>now}});
+// The holiday data covers the day and names no holiday on it; without the data no hour would be promised (day-hours.test.mjs).
+const ORDINARY={coversFrom:'2026-09-01',coversUntil:'2027-12-31',school:[],publicHolidays:[]};
+const catalogue=(activities,{now='10:00',towns={}}={})=>K.create({activities,regions:{sense:'Sense'},towns,planning:P,holidays:ORDINARY,clock:{today:()=>'2026-10-14',nowHm:()=>now}});
 const WED='2026-10-14',THU='2026-10-15';
 const HOME={lat:46.8,lon:7.15},north=km=>({lat:HOME.lat+km/111.195,lon:HOME.lon});
 

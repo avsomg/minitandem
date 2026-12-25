@@ -308,7 +308,9 @@ test('this week follows the weekday and "when" filters by leaving other days out
   const all=loadStack();
   const listed=all.list(),wednesday=all.C.week(listed,all.state.f).find(d=>d.weekday===3);
   assert.ok(wednesday.places.length>wednesday.regular.length&&wednesday.regular.length>=10);
-  const expected=listed.filter(a=>!a.events.length&&a.days.includes(3)&&(!a.scheduleValidThrough||a.scheduleValidThrough>=wednesday.date)&&!all.K.restrictedOn(a.schedule,3));
+  // 14 October 2026 lies in the autumn holidays: these say themselves that they are closed then, or that their season is not on.
+  const closedNow=['kafi8-kerzers','biblio-tafers','family-cafe-murten','ludothek-murten','library-domdidier','broc-outdoor-pool','riaz-crosscountry-rental','rathvel-petit-oiseau'];
+  const expected=listed.filter(a=>!a.events.length&&a.days.includes(3)&&(!a.scheduleValidThrough||a.scheduleValidThrough>=wednesday.date)&&!all.K.restrictedOn(a.schedule,3)&&!closedNow.includes(a.id));
   assert.deepEqual(ids([...wednesday.regular,...wednesday.places]).sort(),ids(expected).sort());
   assert.ok(listed.some(a=>a.id==='ludo-trottinette-chatel')&&!ids(wednesday.regular).includes('ludo-trottinette-chatel'),'1st and 3rd Wednesday: in the list, not under every Wednesday');
   assert.ok(wednesday.regular.some(a=>all.C.statusOf(a,null)==='check'),'groups that need checking are shown');
