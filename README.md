@@ -63,9 +63,10 @@ npm run setup          # npm ci in editorial/ (needed once)
 npm test               # builds the site, then runs every test that can run on a clean clone
 npm run demo           # the pipeline rejecting a wrong result, offline, in about a second
 npm run build          # the site into .publish/
-npm run test:browser   # age, phone flow, axe, text spacing, plain pages and layout shift (Chromium only); BROWSER_ENGINE=chromium or the default webkit; TEXT_SPACING_WIDE_FONT=1 forces a wide font in the text spacing checks (the Linux runners' fonts are wider than the Mac's)
+npm run test:browser   # a slow cold start, age, phone flow, axe, text spacing, plain pages and layout shift (Chromium only); BROWSER_ENGINE=chromium or the default webkit; TEXT_SPACING_WIDE_FONT=1 forces a wide font in the text spacing checks (the Linux runners' fonts are wider than the Mac's)
 npm start              # the small service on http://127.0.0.1:8787 (site and health check; family sync is off)
 npm run audit:public   # no Cyrillic, no earlier working title, no personal wording, no private contacts; needs a built site (npm run build); CI runs it
+npm run links:check    # opens every link of the published cards and records the pages that are gone (editorial/link-status.json); needs the network
 npm run scan:public    # secrets, personal paths, contact data outside the catalogue; CI runs it
 ```
 
@@ -80,6 +81,8 @@ npm run scan:public    # secrets, personal paths, contact data outside the catal
 5. `editorial/external-pipeline.test.mjs`: the real receipts reconcile with the current published catalogue
 6. `editorial/external-review.test.mjs`: every published card enters the external evidence queue without fabricated completion
 7. `catalogue-i18n.test.mjs`: the unit and the digest are those of the translation records for every card in both languages
+
+One more test is skipped where no Caddy is installed, on CI as well: `edge-static.test.mjs`, real Caddy with the preview configuration. It runs with `MINITANDEM_CADDY_BIN`. So a clean clone reports eight skipped tests.
 
 Where a check could be split, the part that needs only tracked data stays in the clean-clone suite (for example: every current card is already covered by the tracked external-review baseline, so a build needs no receipts). The build runs with `--public` on a clean clone: the publication gates need the private receipts, so they are skipped and the build output says `publicationGates: skipped`. In the owner's workspace the same command still runs them.
 

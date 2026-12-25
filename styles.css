@@ -379,6 +379,8 @@ dialog .toast { position: absolute; top: 76px; bottom: auto; }
 .noscript { padding: 16px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .tab { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--raised); color: var(--chip); font-weight: 500; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+/* Pressed before the scripts have arrived (boot.js): seen as taken, carried out when they are there. */
+[data-pending] { opacity: .55; cursor: progress; }
 .tab[aria-pressed="true"] { background: var(--t); color: var(--inv); }
 .tabn { font-variant-numeric: tabular-nums; font-size: 12.5px; opacity: .8; }
 /* The icons of the views are for the phone's menu bar (below); the wide layout keeps the pills with their words. */

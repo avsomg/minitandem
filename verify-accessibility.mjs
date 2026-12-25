@@ -26,7 +26,8 @@ try{
       await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
       await audit('catalogue');
       // Keyboard access to search, a modal and the save action complements axe's DOM checks.
-      await page.keyboard.press('Tab');
+      // On a Mac, WebKit leaves links out of Tab, as Safari does by default; Option+Tab goes through them too.
+      await page.keyboard.press(engine==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');
       await expectFocus(page,'.skip','The first Tab reaches the skip link');
       await page.keyboard.press('Enter');
       await expectFocus(page,'#results','The skip link moves focus to the results');
