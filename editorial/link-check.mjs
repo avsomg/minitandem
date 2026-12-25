@@ -28,7 +28,8 @@ export function nextStatus(status,answers,today){
     const last=seen.at(-1),prior=status.links[url],dead=seen.length>1&&seen.every(answer=>DEAD_STATES.includes(answer.state));
     const instead=prior?.instead||calendarPage(url);
     if(dead)links[url]={state:last.state,why:last.why,since:prior?.since||today,...(instead?{instead}:{})};
-    else if(last.state==='ok'){if(instead)links[url]={state:'ok',instead};}
+    // A page that only says that a part of it is over is a page that is there; the part is for a person to read.
+    else if(['ok','partial'].includes(last.state)){if(instead)links[url]={state:'ok',instead};if(last.state==='partial')review.push({url,...last});}
     else{if(prior)links[url]=prior;review.push({url,...last});}
   }
   return {status:{schema:1,checkedOn:today,links:Object.fromEntries(Object.entries(links).sort(([a],[b])=>a.localeCompare(b)))},review};

@@ -89,3 +89,20 @@ test('the cards of the audit: the button leads to a page that is there, a dead p
   }
   assert.match(linksScript({links:{'https://x.example/':{since:'2026-12-25'}}},[]),/freeze\(\{\}\)/,'only links that a published card has');
 });
+
+test('a class that has ended does not take the page of the others away; a page whose own offer is gone is still found',async()=>{
+  const more='<p>Tuesday 09:00–10:00, sports hall, CHF 120 per term with one parent.</p>';
+  for(const body of ['<p>Monday classes are no longer available</p><p>Saturday classes available</p>','<h2>Monday classes are no longer available</h2>'+more,'<p>Der Kurs am Montag ist nicht mehr verfügbar.</p>'+more,
+    '<p>Le cours du lundi n’est plus disponible.</p>'+more,'<p>This course is no longer available.</p><p>Saturday classes available</p>'+more,'<ul><li>Kurs A: Kurs nicht mehr verfügbar</li><li>Kurs B: Samstag 09:00–10:00</li></ul>']){
+    const answer=pageState({status:200,html:page(body)});
+    assert.notEqual(answer.state,'offer-missing',body);
+    const url='https://a.example/x';
+    assert.deepEqual(nextStatus(emptyStatus(),new Map([[url,[answer,answer]]]),'2026-12-25').status.links,{},body);
+  }
+  // Said to a person instead of being dropped without a word.
+  const partial=pageState({status:200,html:page('<p>Monday classes are no longer available</p><p>Saturday classes available</p>')});
+  assert.deepEqual(partial,{state:'partial',why:'Monday classes are no longer available'});
+  assert.equal(nextStatus(emptyStatus(),new Map([['https://a.example/x',[partial]]]),'2026-12-25').review.length,1);
+  for(const body of ['<p>This course is no longer available.</p>','<p>Dieser Kurs ist nicht mehr verfügbar.</p>','<h1>Cette offre n’est plus disponible</h1>','<p>Angebot nicht gefunden</p>','<p>Die Seite existiert nicht mehr oder wurde nicht gefunden. Seite nicht gefunden</p>'])
+    assert.equal(pageState({status:200,html:page(body)}).state,'offer-missing',body);
+});
