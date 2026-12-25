@@ -107,13 +107,16 @@
   // The search covers a whole year of life, the card only a part of it: {from} or {upTo} is the limit that a child of that age may be on the
   // wrong side of. Then the card is found, but nothing says that it fits. null: the whole year is inside the limits.
   const agePart=(a,age)=>!Number.isInteger(age)?null:a.min!==null&&a.min>age&&a.min<age+1?{from:a.min}:a.max!==null&&!Number.isInteger(a.max)&&a.max>=age&&a.max<age+1?{upTo:a.max}:null;
+  // A card from 0 with no upper bound whose age text says nothing about the youngest ("Family beach; the age range for the playground is not
+  // stated", or only a price for children): 0 stands for "nobody is turned away by age", not for a published minimum.
+  const ageAssumed=a=>a.min===0&&a.max===null&&Boolean((a.english||a).age)&&!/birth|\b0\b|newborn|bab(?:y|ies)|months|(?:any|all|every) ages?|no (?:lower|minimum)/i.test((a.english||a).age);
   // The organiser's age text also names a weight ("start at a weight of 6 kg"): the English text decides, a translated card keeps it.
   const ageWeight=a=>/\bkg\b/i.test((a.english||a).age||'');
   // Reasons are codes; the interface words them.
   function matchReasons(a,age,parentRequired,walkinRequired,date) {
     const reasons=[];
     if(age!==null){
-      if(ageFrom(a,age)&&(a.max===null||age<=a.max)&&!ageUncertain(a,age)&&!agePart(a,age))reasons.push('ageInRange');
+      if(ageFrom(a,age)&&(a.max===null||age<=a.max)&&!ageUncertain(a,age)&&!agePart(a,age)&&!ageAssumed(a))reasons.push('ageInRange');
       else reasons.push('ageToConfirm');
     }
     if(parentRequired&&a.parent==='yes')reasons.push('adultJoins');
@@ -264,5 +267,5 @@
     const current=snapshot(a,previous.date);
     return trackedFieldKeys.filter(key=>previous.fields[key]!==current.fields[key]).map(key=>({key,before:previous.fields[key],after:current.fields[key]}));
   }
-  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

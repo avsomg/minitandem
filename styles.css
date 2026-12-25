@@ -636,7 +636,9 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
   .r-marks { flex-basis: 100%; }
   .r-price.own { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 }
-@media (min-width: 1200px) { .r-marks { display: none; } }
+/* The table has no marks: there the end of a schedule stands before it in the "When" column. */
+.r-ended { display: none; }
+@media (min-width: 1200px) { .r-marks { display: none; } .r-ended { display: inline; color: var(--t); } }
 @media (max-width: 699px) {
   .intro { padding-block: 12px 2px; }
   .intro h1 { font-size: 15px; letter-spacing: 0; line-height: 1.35; color: var(--d); }

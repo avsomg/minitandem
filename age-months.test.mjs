@@ -69,7 +69,7 @@ test('with age 0 a minimum in months is a match of the age filter, not a promise
     const S=loadStack({...clock,lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age:0}}}),a=S.byId.get('swim-courtepin-babies');
     assert.ok(a.min>0&&a.min<1&&S.C.ageFit(a,0)===true,lang);
     const html=S.V.detail(a),note=html.match(/id="detail-age-fit">(?:<svg[\s\S]*?<\/svg>)?([^<]*)</)[1];
-    assert.equal(note,S.V.esc(S.t('fit.part',{limit:S.t('age.fromMonths',{n:4}),age:S.F.ageBare(0)})+' '+S.t('fit.weight')),lang);
+    assert.equal(note,S.V.esc(S.t('fit.part',{limit:low(S.t('age.fromMonths',{n:4})),age:S.F.ageBare(0)})+' '+S.t('fit.weight')),lang);
     assert.ok(html.includes(S.V.esc(S.F.ageShort(a))),lang+': the minimum in months is on the page');
     const row=S.V.row(a);
     assert.ok(row.includes(S.V.esc(S.F.ageShort(a)))&&!row.includes(S.V.esc(S.t('fit.sr',{age:S.F.ageBare(0)}))),lang+': the row gives the months and no tick');
@@ -115,7 +115,23 @@ test('found by the year is not "fits the child": months, a weight and an unknown
     const L=loadStack({...clock,lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age}}}),a=L.byId.get(id),html=L.V.detail(a);
     assert.ok(L.list().includes(a),`${lang} ${id} is found`);
     const note=html.match(/<span class="fitnote unknown" id="detail-age-fit">([^<]*)</)?.[1]||'';
-    assert.ok(note.includes(L.V.esc(L.t(limit[0],{n:limit[1]}))),`${lang} ${id}: ${note}`);
+    assert.ok(note.includes(L.V.esc(low(L.t(limit[0],{n:limit[1]})))),`${lang} ${id}: ${note}`);
     assert.ok(!html.includes(L.V.esc(L.t('fit.yes',{age:L.F.ageBare(age)}))),`${lang} ${id}`);
+  }
+});
+const low=text=>text.charAt(0).toLowerCase()+text.slice(1);
+
+test('a minimum of 0 that nobody published is not a match, and an ended schedule is said in the list',()=>{
+  const S=over([card('beach',{min:0,age:'Family beach; the age range for the playground equipment is not stated'}),card('born',{min:0,age:'From birth, with an adult'})]);
+  assert.deepEqual(S.ids(0).sort(),['beach','born']);
+  assert.equal(S.C.ageSure(S.C.byId.get('beach'),0),false);assert.equal(S.C.ageSure(S.C.byId.get('born'),0),true);
+  for(const lang of ['en','de','fr']){
+    const L=loadStack({today:'2026-12-25',nowHm:'09:00',lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age:0}}}),yes=L.V.esc(L.t('fit.yes',{age:L.F.ageBare(0)}));
+    const assumed=L.byId.get('plage-portalban');
+    assert.ok(L.list().includes(assumed),lang);
+    assert.ok(!L.V.detail(assumed).includes(yes)&&!L.V.row(assumed).includes(yes),lang+': no match is claimed');
+    // First Flow has only an end date of its schedule: the phone row has a mark, the desktop table says it before the times.
+    const row=L.V.row(L.byId.get('firstflow-meyriez-2026')),ended=L.V.esc(L.t('warning.scheduleExpired'));
+    assert.ok(row.includes(`<span class="r-mark ask">${ended}</span>`)&&row.includes(`<span class="r-ended">${ended}. </span>`),lang);
   }
 });

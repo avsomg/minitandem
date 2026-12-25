@@ -160,13 +160,14 @@
       // The age slot holds an age: without a published bound it says so (or that the chosen age fits, "from birth" for example); the card
       // page keeps the organiser's wording.
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ageText = F.bounds(a) ? F.ageShort(a) : fits ? t('fit.yes', {age: F.ageBare(a0)}) : t('age.notPublished');
-      const ageMark = F.bounds(a) ? fitMark(a) : fits ? ICON.tick(14) : '';
+      const ageText = F.bounds(a) ? F.ageShort(a) : fits && C.ageSure(a, a0) ? t('fit.yes', {age: F.ageBare(a0)}) : t('age.notPublished');
+      const ageMark = F.bounds(a) ? fitMark(a) : fits && C.ageSure(a, a0) ? ICON.tick(14) : '';
       // The table's "Next date" column needs no "Next:" before each date; the phone line keeps it.
       const more = when === null && !next && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const marks = (C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? `<span class="r-mark ask">${esc(t('warning.scheduleExpired'))}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
+      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('warning.scheduleExpired')) : '';
+      const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
@@ -186,8 +187,8 @@
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
         `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(placeLine(a))}</span></span>` +
-        `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || fits ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
-        `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
+        `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
+        `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${ended ? `<span class="r-ended">${ended}. </span>` : ''}${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
     // time its schedule gives for the matching weekday when the text says it plainly (scheduleSlot), else its whole schedule, and with the
@@ -433,10 +434,10 @@
       // Found by the year, but not sure for every child of it: the limit in months, and a weight if one is asked for, instead of a tick.
       const part = fit === true && P.agePart(a, a0), weight = fit === true && P.ageWeight(a);
       if (part || weight) {
-        const limit = part ? F.ageShort({...a, min: part.from ?? null, max: part.upTo ?? null}) : '';
+        const short = part ? F.ageShort({...a, min: part.from ?? null, max: part.upTo ?? null}) : '', limit = short.charAt(0).toLowerCase() + short.slice(1);
         return `<span class="fitnote unknown" id="detail-age-fit">${esc([limit && t('fit.part', {limit, age: F.ageBare(a0)}), weight && t('fit.weight')].filter(Boolean).join(' '))}</span>`;
       }
-      if (fit === true) return `<span class="fitnote" id="detail-age-fit">${ICON.tick(14)}${esc(t('fit.yes', {age: F.ageBare(a0)}))}</span>`;
+      if (fit === true && !P.ageAssumed(a)) return `<span class="fitnote" id="detail-age-fit">${ICON.tick(14)}${esc(t('fit.yes', {age: F.ageBare(a0)}))}</span>`;
       if (fit === false) return `<span class="fitnote mismatch" id="detail-age-fit">${esc(t('fit.no', {age: F.ageBare(a0)}))}</span>`;
       return `<span class="fitnote unknown" id="detail-age-fit">${esc(t('fit.unknown', {age: F.ageBare(a0)}))}</span>`;
     }

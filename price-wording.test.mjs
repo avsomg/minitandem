@@ -80,11 +80,11 @@ test('the real catalogue: one phrase for the placeholder in every language, with
 test('"1 activity" and "2 activities": the counted sentences have a singular and a plural in every language',()=>{
   const en=loadStack({lang:'en'}).t,de=loadStack({lang:'de'}).t,fr=loadStack({lang:'fr'}).t;
   const note=(t,fits)=>t('note.age',{age:'2',fits,unknown:9,n:fits});
-  assert.equal(note(en,1),'Age 2: 1 activity with a matching age limit, 9 without a clear age limit.');
-  assert.equal(note(en,2),'Age 2: 2 activities with a matching age limit, 9 without a clear age limit.');
-  assert.equal(note(en,0),'Age 2: 0 activities with a matching age limit, 9 without a clear age limit.');
-  assert.equal(note(de,1),'Alter 2: 1 mit passender Altersgrenze, 9 ohne klare Altersgrenze.');
-  assert.equal(note(fr,1),'Âge 2\u00a0: 1 avec une limite d’âge compatible, 9 sans limite d’âge claire.');
+  assert.equal(note(en,1),'Age 2: 1 activity whose age range includes it, 9 without a clear age limit.');
+  assert.equal(note(en,2),'Age 2: 2 activities whose age range includes it, 9 without a clear age limit.');
+  assert.equal(note(en,0),'Age 2: 0 activities whose age range includes it, 9 without a clear age limit.');
+  assert.equal(note(de,1),'Alter 2: 1 mit einem Altersbereich, der es umfasst, 9 ohne klare Altersgrenze.');
+  assert.equal(note(fr,1),'Âge 2\u00a0: 1 dont la tranche d’âge le comprend, 9 sans limite d’âge claire.');
   // The map caption is a label with two numbers, so it needs no agreement with either of them.
   assert.equal(en('map.caption',{located:1,total:1,n:1}),'Activities on the map: 1 of 1. Several activities can be in one building.');
   assert.match(en('map.caption',{located:3,total:5,n:5}),/^Activities on the map: 3 of 5\./);
