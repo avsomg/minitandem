@@ -328,6 +328,8 @@
   function paintIn(box, html) {
     const next = document.createElement('template'); next.innerHTML = html;
     for (const el of $$('[data-wx]', box)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`);
+      // The room kept for the suggestions goes once the forecast is there.
+      if (now && el.dataset.wx === 'chips') el.className = now.className;
       if (!now || now.innerHTML === el.innerHTML) continue;
       // A focus inside what is replaced goes to the same card or button in the new content.
       const f = el.contains(document.activeElement) ? document.activeElement : null, again = f && (f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : f.dataset.advice !== undefined ? `[data-advice="${CSS.escape(f.dataset.advice)}"]` : f.id ? '#' + CSS.escape(f.id) : '');
