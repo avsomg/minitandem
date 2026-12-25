@@ -2,7 +2,7 @@
 export const regressionFixtures=';('+function(){
   const base=window.ACTIVITIES.find(a=>a.id==='mpe');
   const make=(id,name,extra={})=>{
-    const card={...structuredClone(base),id,name,age:'2–4',min:2,max:4,events:[],notes:[],...extra};
+    const card={...structuredClone(base),id,name,age:'2–4',min:2,max:4,events:[],notes:[],practical:{...structuredClone(base.practical||{}),warnings:[]},...extra};
     delete card.ageException;delete card.ageUpperUncertainFrom;
     return card;
   };
