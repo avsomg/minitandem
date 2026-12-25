@@ -29,7 +29,7 @@
     const rad = Math.PI / 180, noon = Date.parse(date + 'T12:00:00Z');
     const century = (noon / 86400000 + 2440587.5 - 2451545) / 36525;
     const mean = (280.46646 + century * (36000.76983 + century * 0.0003032)) % 360, anomaly = 357.52911 + century * (35999.05029 - 0.0001537 * century);
-    const e = 0.016708634 - century * (0.000042037 + 0.0000001267 * century);
+    const e = 0.016708634 - century * (4.2037e-5 + 1.267e-7 * century);
     const centre = Math.sin(anomaly * rad) * (1.914602 - century * (0.004817 + 0.000014 * century)) + Math.sin(2 * anomaly * rad) * (0.019993 - 0.000101 * century) + Math.sin(3 * anomaly * rad) * 0.000289;
     const omega = 125.04 - 1934.136 * century, long = mean + centre - 0.00569 - 0.00478 * Math.sin(omega * rad);
     const tilt = 23 + (26 + (21.448 - century * (46.815 + century * (0.00059 - century * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(omega * rad);
