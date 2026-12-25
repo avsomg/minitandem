@@ -70,7 +70,7 @@ test('the home page footer waits for the first list, stays in the page, and show
   assert.match(footer, /data-legal="datenschutz"/);
   // Hidden only where scripts run and only until app.js has rendered; the class is added even if rendering throws.
   assert.match(css, /@media \(scripting: enabled\)\s*\{\s*body:not\(\.ready\) \.foot\s*\{\s*display:\s*none;\s*\}\s*\}/);
-  assert.equal((css.match(/body:not\(\.ready\)/g) || []).length, 1);
+  assert.equal((css.match(/body:not\(\.ready\) \.foot/g) || []).length, 1);
   assert.match(app, /try \{ render\(\); \} finally \{ document\.body\.classList\.add\('ready'\); \}/);
   assert.doesNotMatch(footer, /\shidden\b|style=/);
   // Room kept for what the first render adds above the list, so nothing there moves either.

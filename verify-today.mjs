@@ -74,6 +74,17 @@ try{
       await page.locator('#todayBox .t-day[data-pick-day="2026-12-03"]').click();
       await page.waitForFunction(text=>document.querySelector('#todayTitle')?.textContent===text,heading);
 
+      // The strip: a day is a whole 44 px target, the marks of a day are in its name, the note on holidays opens and keeps its state.
+      const days=await page.locator('#todayBox .t-day').evaluateAll(list=>list.map(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,name:el.textContent};}));
+      assert.equal(days.length,7);for(const d of days)assert(d.w>=44&&d.h>=44,`${name}: a day is below 44 px (${d.w}x${d.h})`);
+      await page.locator('#todayBox .t-day[data-pick-day="2026-12-08"]').click();
+      await page.locator('#todayBox .t-notice summary').click();
+      assert.equal(await page.locator('#todayBox .t-notice').evaluate(el=>el.open),true,`${name}: the note does not open`);
+      assert.deepEqual(await clippedLabels(page),[],`${name}: a label of the open note is cut off`);
+      if(viewport.width===390)reports.push(await scanPage(page,name+' holiday'));
+      await page.locator('#todayBox .t-day[data-pick-day="2026-12-03"]').click();
+      await page.waitForFunction(text=>document.querySelector('#todayTitle')?.textContent===text,heading);
+
       // A pick opens its card, and closing it brings focus back to the pick.
       const pick=page.locator('#todayBox .pick').first(),id=await pick.getAttribute('data-id');
       await pick.click();

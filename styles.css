@@ -35,14 +35,22 @@ button { cursor: pointer; }
 
 /* Header */
 .topwrap { border-bottom: 1px solid var(--r); }
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; row-gap: 4px; padding-block: 8px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; row-gap: 4px; padding-block: 4px; }
 /* The language switch goes on its own line, still on the right, when the logo leaves no room (increased text spacing at 320 px). */
 .top .seg { margin-left: auto; }
 .mark { display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--t); text-decoration: none; }
 .mark span { font-weight: 400; color: var(--d); }
+.mark .logo { margin-right: 7px; }
+@media (max-width: 359px) { .top { column-gap: 4px; } .mark .logo { width: 30px; margin-right: 5px; } }
 
-/* Intro */
+/* Intro: the name and purpose of the page. While the interface loads it stands where the results will be, outside the flow, so nothing moves
+   when they come; from then on it is only read out (the About page says the same in full). Without scripts it stays. */
 .intro { display: grid; gap: 8px; padding-block: 20px 12px; }
+main { position: relative; }
+@media (scripting: enabled) {
+  body:not(.ready) .intro { position: absolute; left: 16px; right: 16px; pointer-events: none; }
+  body.ready .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; padding: 0; clip: rect(0 0 0 0); }
+}
 .nb { white-space: nowrap; }
 h1 { margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.032em; line-height: 1.14; text-wrap: balance; }
 .lead { margin: 0; color: var(--d); font-size: 15px; max-width: 58ch; text-wrap: pretty; }
@@ -147,7 +155,7 @@ body { --icon-col: 30px; }
 [data-icons="A"], [data-icons="C"], [data-icons="D"] { --icon-col: 40px; }
 .cat-icon { grid-area: tile; align-self: center; display: grid; place-items: center; color: var(--ink); }
 [data-icons="A"] .cat-icon, [data-icons="C"] .cat-icon, [data-icons="D"] .cat-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--tint); }
-[data-icons="D"] .r-catname, [data-icons="E"] .r-catname { color: var(--ink); font-weight: 500; }
+[data-icons="D"] .r-catname, [data-icons="E"] .r-catname, [data-icons="G"] .r-catname { color: var(--ink); font-weight: 500; }
 .c-play { --ink: #854d0e; --tint: #fef9c3; }
 .c-dining { --ink: #7c3f1d; --tint: #f5e9df; }
 .c-movement { --ink: #9a3412; --tint: #ffedd5; }
@@ -299,6 +307,8 @@ dialog .toast { position: absolute; top: 76px; bottom: auto; }
 }
 .chip:active, .ghost:active, .go:active, .fp:active { transform: translateY(1px); }
 
+/* Below the row of views, which can be pressed while the page loads. */
+@media (min-width: 700px) and (scripting: enabled) { body:not(.ready) .intro { top: 68px; } }
 /* Tablet: still one column, a little more room. */
 @media (min-width: 700px) {
   h1 { font-size: 36px; }
@@ -377,7 +387,7 @@ dialog .toast { position: absolute; top: 76px; bottom: auto; }
 .skip { position: absolute; left: -9999px; top: 0; }
 .skip:focus { left: 16px; top: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--t); color: var(--inv); text-decoration: none; }
 .noscript { padding: 16px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
 .tab { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--raised); color: var(--chip); font-weight: 500; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 /* Pressed before the scripts have arrived (boot.js): seen as taken, carried out when they are there. */
 [data-pending] { opacity: .55; cursor: progress; }
@@ -706,37 +716,76 @@ details.how > summary { font-weight: 600; text-decoration: none; min-height: 52p
 body[data-view="today"] .bar { display: none; }
 body[data-view="today"] .panel > :not(#g-near):not(#g-age), body[data-view="today"] #unkRow,
 body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"] #g-near .select:has(#nearRadius) { display: none !important; }
-.today { display: grid; gap: 12px; min-width: 0; }
-.t-top { display: grid; gap: 6px; }
-.t-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 14px; color: var(--d); }
-.t-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--raised); color: var(--t);
-  font-size: 14.5px; font-weight: 600; text-align: left; }
-.t-pill.on { background: var(--t); color: var(--inv); }
-.t-head { margin: 6px 0 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
+/* Colours of the days: the weekend in earth, the chosen day on mint, a public holiday as a red dot, school holidays as a thin line. Text on its
+   ground: earth on white 6.2:1, ink on mint 6.8:1; the dot on mint 3.6:1 and white 4.2:1. The line is soft: the button's name and the note say it too. */
+.today { --mint: #d9f1e8; --ink-day: #14594c; --earth: #a2482a; --redmark: #d94347; --break: #91bcb4; display: grid; gap: 10px; min-width: 0; }
+.t-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px; margin-top: 4px; }
+.t-head { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; overflow-wrap: break-word; }
+.t-head > * { display: block; }
+.t-head small { font-size: 15px; font-weight: 400; letter-spacing: -0.006em; line-height: 1.4; color: var(--d); }
 .t-head:focus { outline: none; }
-.t-wx { margin: 0; font-size: 14px; color: var(--d); }
-.t-wx b { color: var(--t); font-weight: 600; }
-.t-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.t-day { position: relative; min-height: 52px; padding: 4px 0 8px; border: 0; border-radius: 12px; background: var(--raised); color: var(--t); display: grid; place-items: center; line-height: 1.1; }
-.t-day small { font-size: 12px; color: var(--d); }
-.t-day b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.t-day[aria-pressed="true"] { background: var(--t); color: var(--inv); }
-.t-day[aria-pressed="true"] small { color: #d0d0d0; }
-/* A holiday: a bar under the date, a shape that the other days do not have; the button's name says which holiday. */
-.t-hol { position: absolute; left: 30%; right: 30%; bottom: 4px; height: 3px; border-radius: 2px; background: currentColor; }
-@media (max-width: 359px) { .t-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.today .wholiday { margin: 0; }
-.pick { display: grid; grid-template-columns: var(--icon-col) minmax(0, 1fr); grid-template-areas: "tile main" "tile marks"; column-gap: 12px; row-gap: 8px; align-items: start;
-  padding: 14px; color: inherit; text-decoration: none; }
-.pick .cat-icon { grid-area: tile; align-self: start; }
-.pick .r-main { grid-area: main; display: grid; gap: 2px; min-width: 0; }
-.pick .r-marks { grid-area: marks; display: flex; }
+.t-wx { text-align: right; margin-left: auto; }
+.t-wx:empty, .t-credit:empty { display: none; }
+.t-wx small { display: block; font-size: 14px; line-height: 1.4; color: var(--d); }
+.t-sky { display: inline-flex; align-items: center; gap: 7px; }
+.t-sky b { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.t-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; margin-inline: -2px; }
+.t-day { position: relative; min-width: 44px; padding: 0 2px 9px; border: 0; background: none; color: var(--t); border-radius: 15px; }
+.t-cell { position: relative; display: grid; justify-items: center; align-content: start; min-height: 59px; padding: 6px 0 12px; border-radius: 15px; line-height: 1.35; transition: background-color 150ms var(--ease); }
+.t-day small { font-size: 13px; color: var(--d); }
+.t-day b { font-size: 19px; font-weight: 550; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.t-day.weekend b { color: var(--earth); font-weight: 700; }
+.t-day.weekend small { color: var(--earth); font-weight: 600; }
+.t-day[aria-pressed="true"] .t-cell { background: var(--mint); }
+.t-day[aria-pressed="true"] b { color: var(--ink-day); font-weight: 700; }
+.t-day[aria-pressed="true"]:not(.weekend) small { color: var(--ink-day); font-weight: 600; }
+.t-day[aria-current="date"][aria-pressed="false"] b { text-decoration: underline; text-decoration-color: var(--ink-day); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.t-dot { position: absolute; bottom: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--redmark); }
+.t-dot.part { background: none; box-shadow: inset 0 0 0 2px var(--redmark); }
+/* The line runs on from day to day; at its first and last day it stops short, with a round end. */
+.t-break { position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; background: var(--break); }
+.t-break.part { background: repeating-linear-gradient(90deg, var(--break) 0 5px, transparent 5px 9px); }
+.t-break.starts { left: 7px; border-radius: 3px 0 0 3px; }
+.t-break.ends { right: 7px; border-radius: 0 3px 3px 0; }
+.t-break.starts.ends { border-radius: 3px; }
+/* Seven times 44 px do not fit between the page margins of a 320 px screen: the row runs a little into them. */
+@media (max-width: 359px) { .t-days { margin-inline: -10px; } }
+@media (max-width: 319px) { .t-days { margin-inline: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .t-dot, .t-break { background: CanvasText; forced-color-adjust: none; } .t-day[aria-pressed="true"] .t-cell { outline: 2px solid Highlight; } }
+.t-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+/* The pill looks 38 px high; the space around it belongs to the button, so it is 44 px to the finger. */
+.t-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: 100%; padding: 0 14px; border: 0; background: none; color: var(--t); font-size: 14.5px; font-weight: 500; text-align: left; }
+.t-pill::before { content: ""; position: absolute; inset: 3px 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--field-edge); }
+.t-pill svg:last-child { transform: rotate(90deg); }
+.t-notice { border-radius: 12px; background: #f2f6f5; color: #32524b; font-size: 14px; line-height: 1.35; }
+.t-notice.public { background: #fff4e3; color: #773e18; }
+.t-notice summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 12px; cursor: pointer; list-style: none; }
+.t-notice summary::-webkit-details-marker { display: none; }
+.t-notice summary > span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.t-notice strong { font-weight: 600; }
+.t-notice.public strong { display: block; }
+.t-notice:not(.public) summary > span > span { display: none; }
+.t-notice summary svg:last-child { transform: rotate(90deg); }
+.t-notice[open] summary svg:last-child { transform: rotate(-90deg); }
+.t-notice > div { display: grid; gap: 6px; padding: 2px 14px 12px 41px; }
+.t-notice .wholiday { color: inherit; font-weight: 400; }
+.t-unknown { margin: 0; }
+.pick { display: grid; --icon-col: 38px; grid-template-columns: var(--icon-col) minmax(0, 1fr); grid-template-areas: ". time" "tile main" ". marks"; column-gap: 12px; row-gap: 3px;
+  padding: 12px 12px 13px 10px; color: inherit; text-decoration: none; }
+.pick .cat-icon { grid-area: tile; align-self: center; }
+.pick .r-main { grid-area: main; display: grid; gap: 1px; min-width: 0; }
+.pick .r-marks { grid-area: marks; display: flex; margin-top: 4px; }
+.pick .r-marks:empty { display: none; }
+.pick .r-mark.ok:has(svg) { display: inline-flex; align-items: center; gap: 4px; }
+.pick .r-mark svg { flex: none; }
+.pick .p-time { grid-area: time; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; position: relative; padding-right: 22px; }
+.p-time > svg { position: absolute; right: 0; top: 3px; color: var(--d); }
 .p-time { font-size: 13.5px; color: var(--d); }
 .p-time b { color: var(--t); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .p-name { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; overflow-wrap: break-word; }
 .p-sub { font-size: 14px; color: var(--t); overflow-wrap: break-word; }
-.p-where { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font-size: 14px; color: var(--d); }
-.p-where > span:first-child { flex: 1 1 8em; overflow-wrap: break-word; }
+.p-where { font-size: 14px; color: var(--d); overflow-wrap: break-word; }
+.p-dist { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pick:focus-visible, .trow:focus-visible { outline-offset: -3px; }
 .t-more, .t-foot .ghost { width: 100%; min-height: 48px; text-align: center; }
 .t-block { display: grid; gap: 8px; margin-top: 10px; }
@@ -753,6 +802,6 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .t-credit a { color: var(--t); }
 .week-back { margin: 0; }
 .week-back .linkbtn { display: inline-flex; align-items: center; gap: 4px; padding-left: 0; }
-@media (hover: hover) { .pick:hover, .trow:hover { background: var(--raised); } .t-pill:not(.on):hover { background: #e2e2e2; } .t-day:not([aria-pressed="true"]):hover { background: #e2e2e2; } }
+@media (hover: hover) { .pick:hover, .trow:hover { background: var(--raised); } .t-pill:hover::before { background: rgb(0 0 0 / 0.04); } .t-day:not([aria-pressed="true"]):hover .t-cell { background: var(--surface); } }
 @media (min-width: 1200px) { .pick .r-marks { display: flex; } }
-@media (min-width: 700px) { .t-head { font-size: 32px; } }
+

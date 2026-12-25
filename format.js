@@ -7,12 +7,14 @@
     const utc = {timeZone: 'UTC'};
     const at = d => new Date(`${d}T12:00:00Z`);
     const dateLabel = d => new Intl.DateTimeFormat(locale(), {...utc, day: 'numeric', month: 'short', year: 'numeric'}).format(at(d));
+    // French writes the first of a month as an ordinal: '1er janvier'.
+    const ordinal = text => locale().startsWith('fr') ? text.replace(/(^|\s)1(?=\s)/, '$11er') : text;
     const shortDate = d => new Intl.DateTimeFormat(locale(), {...utc, day: 'numeric', month: 'short'}).format(at(d));
     const dayDate = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'short', day: 'numeric', month: 'short'}).format(at(d));
     // 'Wednesday 14 October' for the day headings of the week view ('mercredi 14 octobre' in French).
-    const dayLong = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long', day: 'numeric', month: 'long'}).format(at(d));
-    // 'Thursday 3 Dec' for the heading of the start screen ('Donnerstag, 3. Dez.', 'jeudi 3 déc.'); 'Thursday' alone.
-    const dayMedium = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long', day: 'numeric', month: 'short'}).format(at(d));
+    const dayLong = d => ordinal(new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long', day: 'numeric', month: 'long'}).format(at(d)));
+    // '3 December' beside the weekday of the start screen's heading ('3. Dezember', '3 décembre'); 'Thursday' alone.
+    const dayMonth = d => ordinal(new Intl.DateTimeFormat(locale(), {...utc, day: 'numeric', month: 'long'}).format(at(d)));
     const weekdayLong = d => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'long'}).format(at(d));
     // 1 = Monday ... 7 = Sunday (1 January 2024 was a Monday).
     const weekdayName = n => new Intl.DateTimeFormat(locale(), {...utc, weekday: 'short'}).format(new Date(Date.UTC(2024, 0, n)));
@@ -61,7 +63,7 @@
     const NBSP = String.fromCharCode(160);
     const mark = sign => (/^fr\b/.test(locale()) ? NBSP : '') + sign;
     const colon = () => mark(':'), semicolon = () => mark(';');
-    return {dateLabel, shortDate, dayDate, dayLong, dayMedium, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
+    return {dateLabel, shortDate, dayDate, dayLong, dayMonth, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
   }
   window.MinitandemFormat = {create};
 })();

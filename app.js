@@ -70,7 +70,7 @@
   const state = {view: 'catalog', venueId: '', sharedIds: [], f: K.defaultFilters(), limit: 24, openId: null, outingDate: '', opener: null, returnId: null,
     near: null, nearStatus: '', weekOpen: new Set(), cf: CHM.defaultFilters(), cview: 'list', cLimit: 24, placeId: null, returnPlace: null, pendingPlace: '',
     // The start screen: the day chosen in its strip ('' is the current day) and the pick a card was opened from (focus returns to it).
-    todayDate: '', returnPick: null};
+    todayDate: '', noticeOpen: '', returnPick: null};
   const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config)});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
@@ -302,10 +302,17 @@
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
     els.sheetDone.textContent = t('today.sheetDone');
-    const data = weather.current();
-    if (!data) weather.load().then(answer => { if (answer && state.view === 'today') render(); });
-    els.todayBox.innerHTML = V.today({date: todayDate(), weather: data}); els.todayBox.hidden = false;
+    if (!weather.current()) weather.load().then(answer => { if (answer) paintWeather(); });
+    els.todayBox.innerHTML = todayHtml(); els.todayBox.hidden = false;
     syncPanel();
+  }
+  const todayHtml = () => V.today({date: todayDate(), weather: weather.current(), noticeOpen: state.noticeOpen === todayDate()});
+  // The forecast has arrived: only what shows it is replaced (data-wx), for the day, the town and the language on the screen now. The chosen
+  // day, the focus, an open note and the place on the page stay as they are.
+  function paintWeather() {
+    if (state.view !== 'today' || els.todayBox.hidden) return;
+    const next = document.createElement('template'); next.innerHTML = todayHtml();
+    for (const el of $$('[data-wx]', els.todayBox)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`); if (now && now.innerHTML !== el.innerHTML) el.innerHTML = now.innerHTML; }
   }
   // A day of the strip, or a block's heading: the screen for that day. From the strip the focus stays on the day; from a block it goes to the heading.
   function chooseDay(date, fromStrip) {
@@ -848,6 +855,8 @@
     const a = e.target.closest('a[data-id]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); const opening = !els.detail.open; openDetail(a.dataset.id, true); if (opening) state.returnPick = a.dataset.pick || null;
   });
+  // The note on holidays stays open while its day is chosen (another language, a saved card), and is closed on another day.
+  els.todayBox.addEventListener('toggle', e => { const day = e.target.dataset?.notice; if (day && e.target.isConnected) state.noticeOpen = e.target.open ? day : ''; }, true);
   // A phone's menu bar covers the bottom of the screen: an element that gets the focus under it is scrolled above it (WCAG 2.4.11), where
   // the browser's own scroll-padding (styles.css) has not done so already. Only focus the visitor can see moving (the keyboard): a tap that
   // focuses a whole section (Safari focuses the nearest focusable box, not the button) must not scroll the page under the finger. The top
@@ -983,7 +992,13 @@
     } catch { toast(t('storage.otherTab')); }
   });
   W.addEventListener('online', () => { sync.now(); if (cardText.failed.has(cardText.lang)) { cardText.triedAt = 0; retryCardText(); } });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync.now(); });
+  // Back on a page left open overnight: the start screen moves to the new day (its seven days are counted from today).
+  let shownDay = C.today();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    sync.now();
+    if (C.today() !== shownDay) { shownDay = C.today(); if (state.view === 'today' && !els.detail.open && !els.sheet.open) render(); }
+  });
 
   cardLanguage(I.lang());
   // The variant of the category icons (category-icons.js, VARIANT) for styles.css.

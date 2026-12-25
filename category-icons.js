@@ -1,12 +1,13 @@
 /* Category icons of the list rows: Phosphor Icons 2.1.1 (@phosphor-icons/core, MIT licence, Copyright (c) 2023 Phosphor Icons; the licence
    text is in assets/PHOSPHOR-LICENSE; https://phosphoricons.com/). The path data of the chosen icon of each category is copied here unchanged in
-   three weights (fill, duotone, regular), so that any of the five variants the owner compared (design/icon-options-phosphor.html) can be shown.
+   three weights (fill, duotone, regular), so that any of the variants the owner compared (design/icon-options-phosphor.html) can be shown.
    Every drawing uses currentColor on a 256 x 256 grid; the colour of a category (its ink and tint) is in styles.css, .c-<category>.
 
    THE SWITCH. VARIANT below picks the variant; app.js puts it on <body data-icons="..."> and styles.css draws each one:
      A  duotone icon on a tinted 40 px tile          B  fill icon, no tile
      C  regular (outline) icon on a tinted tile      D  duotone on a tile, category word in the ink
-     E  fill icon, no tile, category word in the ink (chosen by the owner on 15 October 2026)
+     E  fill icon, no tile, category word in the ink (the owner's choice of 15 October 2026)
+     G  geometry: flat shapes in their own colours, no tile, category word in the ink (the F4 start screen, December 2026)
    Change the one letter to switch; nothing else needs to change. */
 (() => {
   'use strict';
@@ -15,9 +16,23 @@
     B: {weight: 'fill', tile: false, word: false},
     C: {weight: 'regular', tile: true, word: false},
     D: {weight: 'duotone', tile: true, word: true},
-    E: {weight: 'fill', tile: false, word: true}
+    E: {weight: 'fill', tile: false, word: true},
+    G: {geometry: true, tile: false, word: true}
   };
-  const VARIANT = 'E';
+  const VARIANT = 'G';
+  // The set of the F4 start screen (variant G): flat shapes in fixed colours on a 48 x 48 grid, drawn for this project (MIT, see LICENSE).
+  const GEOMETRY = {
+    play: '<path fill="#ed7249" d="M2 21 13 3l11 18Z"/><rect x="3" y="23" width="20" height="20" rx="2" fill="#efb644"/><path fill="#1b8477" d="M25 43V32a10 10 0 0 1 20 0v11h-7V32a3 3 0 0 0-6 0v11Z"/><circle cx="35" cy="12" r="8.5" fill="#5268bc"/>',
+    dining: '<path d="M33 20h3a7 7 0 1 1 0 14h-8" fill="none" stroke="#994625" stroke-width="5"/><path d="M3 17h32v6a16 16 0 0 1-32 0Z" fill="#d07445"/><path d="M1 38h42q0 5-7 5H8q-7 0-7-5Z" fill="#754b36"/><path d="M9 13Q5 5 16 3q4 8-7 10m13 0Q18 5 29 3q4 8-7 10" fill="#e9ac57"/>',
+    movement: '<circle cx="24" cy="24" r="21" fill="#e76a39"/><path d="M4 18Q24 27 30 4M8 38Q25 23 42 34M10 8q25 10 19 36M42 13Q26 17 24 28T13 42" fill="none" stroke="#ffe7b8" stroke-width="3"/>',
+    water: '<circle cx="34" cy="11" r="6.7" fill="#f29745"/><path d="M3 16 15 6l18 16q-7 7-14 0l-5-5 3-2-2-2-8 7Z" fill="#204f94"/><path d="M2 28q5.5-5 11 0t11 0 11 0 11 0v6q-5.5 5-11 0t-11 0-11 0-11 0Z" fill="#2784bd"/><path d="M2 37q5.5-5 11 0t11 0 11 0 11 0v6q-5.5 5-11 0t-11 0-11 0-11 0Z" fill="#55b8c6"/>',
+    horses: '<path d="M19 6Q42 5 43 42H28Z" fill="#543e35"/><path d="m18 11 1-10 10 11 7 30H15l7-15-12 7-8-8Z" fill="#b9794e"/><path d="m12 16 8 13-5 3-7-12Z" fill="#f4c353"/><circle cx="22" cy="17" r="2.2" fill="#402d26"/>',
+    music: '<path d="M14 36V10l28-6v27h-5V15l-18 4v17Z" fill="#883f7d"/><ellipse cx="11" cy="36" rx="8.8" ry="6.8" fill="#c4578b" transform="rotate(-17 11 36)"/><ellipse cx="34" cy="31" rx="8.8" ry="6.8" fill="#e99b58" transform="rotate(-17 34 31)"/>',
+    creative: '<g transform="rotate(34 24 24)"><path d="M15 3h18v31H15Z" fill="#cf5475"/><path d="M15 3h7v31h-7Z" fill="#f5909c"/><path d="m15 34 9 12 9-12Z" fill="#eebd80"/><path d="m20 41 4 5 4-5Z" fill="#453946"/></g>',
+    nature: '<circle cx="35" cy="12" r="8" fill="#f0b946"/><path d="M15 20v24m18-15v15" stroke="#594c36" stroke-width="4"/><path d="M1 36 15 3l14 33Z" fill="#237b60"/><path d="M20 37 34 13l13 24Z" fill="#88a64f"/><path d="m20 36 5-9 4 9Z" fill="#1c5747"/>',
+    books: '<path d="M3 7q14-1 20 6v30q-6-7-20-6Z" fill="#5f54ae"/><path d="M45 7q-14-1-20 6v30q6-7 20-6Z" fill="#9691d6"/><path d="M32 5q4-2 8-2v21l-4-2-4 4Z" fill="#f6be55"/>',
+    events: '<path d="m4 44 8-30 22 22Z" fill="#d44463"/><path d="m9 25 2-7 18 19-7 2Zm-3 10 1-5 10 10-5 2Z" fill="#f7bd42"/><path d="M19 2Q32 14 20 17ZM27 26Q37 17 46 24Z" fill="#267975"/><circle cx="36" cy="11" r="6" fill="#7861b1"/>'
+  };
   const ICONS = {
     // puzzle-piece
     play: {
@@ -80,9 +95,21 @@
       regular: "<path d=\"M111.49,52.63a15.8,15.8,0,0,0-26,5.77L33,202.78A15.83,15.83,0,0,0,47.76,224a16,16,0,0,0,5.46-1l144.37-52.5a15.8,15.8,0,0,0,5.78-26Zm-8.33,135.21-35-35,13.16-36.21,58.05,58.05Zm-55,20,14-38.41,24.45,24.45ZM156,168.64,87.36,100l13-35.87,91.43,91.43ZM160,72a37.8,37.8,0,0,1,3.84-15.58C169.14,45.83,179.14,40,192,40c6.7,0,11-2.29,13.65-7.21A22,22,0,0,0,208,23.94,8,8,0,0,1,224,24c0,12.86-8.52,32-32,32-6.7,0-11,2.29-13.65,7.21A22,22,0,0,0,176,72.06,8,8,0,0,1,160,72ZM136,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm101.66,82.34a8,8,0,1,1-11.32,11.31l-16-16a8,8,0,0,1,11.32-11.32Zm4.87-42.75-24,8a8,8,0,0,1-5.06-15.18l24-8a8,8,0,0,1,5.06,15.18Z\"/>"
     }
   };
-  const module = {VARIANTS, VARIANT, ICONS, WEIGHTS: ['fill', 'duotone', 'regular'],
+  // The kinds of weather (weather.mjs), on a 32 x 32 grid, in the style of the same set. aria-hidden: the kind is always written as a word too.
+  const SKY = {
+    clear: '<circle cx="16" cy="16" r="8.6" fill="#f7b537"/><path d="M16 1.5v3M16 27.5v3M1.5 16h3m23 0h3M5.7 5.7l2.1 2.1m16.4 16.4 2.1 2.1M5.7 26.3l2.1-2.1M24.2 7.8l2.1-2.1" fill="none" stroke="#df831c" stroke-width="2.8" stroke-linecap="round"/>',
+    partly: '<circle cx="21" cy="11" r="8.5" fill="#efad32"/><path d="M7 27a6 6 0 0 1 .4-12 8.7 8.7 0 0 1 16.9 1.1A5.45 5.45 0 1 1 25 27Z" fill="#88abc0"/><path d="M7 27a6 6 0 0 1 0-12q6 0 8 6 8-4 10 6Z" fill="#5c879f"/>',
+    cloudy: '<g transform="translate(0 3)"><path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#9fb4c1"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#7691a2"/></g>',
+    fog: '<path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#b4c2ca"/><path d="M5 24.5h15M12 28.5h15M23.5 24.5H27M5 28.5h3.5" stroke="#7f97a5" stroke-width="2.6" stroke-linecap="round"/>',
+    rain: '<path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#799bb3"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#537c99"/><path d="m9.5 24-2 3.5m9-3.5-3 5.5m10-5.5-2 3.5" stroke="#3285bd" stroke-width="2.9" stroke-linecap="round"/>',
+    snow: '<path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#a3bccb"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#7d9eb2"/><g fill="#4f9bcb"><circle cx="8.5" cy="25.5" r="1.9"/><circle cx="16" cy="28.5" r="1.9"/><circle cx="23.5" cy="25.5" r="1.9"/></g>',
+    storm: '<path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#6d8294"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#4d6274"/><path d="M17.5 17 11 25h4.5l-2 6 8-9h-4.5l2.5-5Z" fill="#f2a71b"/>'
+  };
+  const sky = (kind, size = 28) => SKY[kind] ? `<svg class="sky" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${SKY[kind]}</svg>` : '';
+  const module = {VARIANTS, VARIANT, ICONS, GEOMETRY, SKY, sky, WEIGHTS: ['fill', 'duotone', 'regular'],
     // The icon of a category in the weight of a variant (default: the current one), as an SVG string; aria-hidden, since the word is written next to it.
-    svg(category, variant = module.VARIANT, size = VARIANTS[variant]?.tile ? 24 : 26) {
+    svg(category, variant = module.VARIANT, size = VARIANTS[variant]?.geometry ? 30 : VARIANTS[variant]?.tile ? 24 : 26) {
+      if (VARIANTS[variant]?.geometry) return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${GEOMETRY[category] || ''}</svg>`;
       const paths = ICONS[category]?.[(VARIANTS[variant] || VARIANTS[module.VARIANT]).weight] || '';
       return `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${paths}</svg>`;
     }

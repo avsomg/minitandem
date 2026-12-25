@@ -19,6 +19,7 @@ const catalogue=(activities,{now='10:00',towns={}}={})=>K.create({activities,reg
 const WED='2026-10-14',THU='2026-10-15';
 const HOME={lat:46.8,lon:7.15},north=km=>({lat:HOME.lat+km/111.195,lon:HOME.lon});
 
+const plain=value=>JSON.parse(JSON.stringify(value));
 test('courses with enrolment, archived cards and cards for older children are never picks',()=>{
   const C=catalogue([card('open'),card('course',{priceKind:'course'}),card('commitment',{practical:{commitment:{value:true}}}),card('closed',{status:'closed'}),card('later',{status:'future'}),
     card('dated-course',{format:'group',days:[],events:[{date:WED,start:'14:00',end:'15:00'}],priceKind:'course'})]);
@@ -53,7 +54,7 @@ test('with an age: a card that does not fit is left out, and a published fit ran
   assert.deepEqual(ids(C.dayPicks(WED)),['too-old','unknown-age','fits'],'without an age every card counts, by start time');
 });
 
-test('order: walk-in and dated sessions first, booking last; on a wet day indoors first; then nearest; then by start time',()=>{
+test('order: walk-in and dated sessions first, booking last; then nearest; then by start time',()=>{
   const towns={Nah:{...north(1)},Mittel:{...north(6)},Weit:{...north(20)}};
   const C=catalogue([
     card('booking',{schedule:'Wed 10:30–11:00',category:'events',format:'event',days:[],events:[{date:WED,start:'10:30',end:'11:30'}],practical:{booking:{value:true},scenario:'event'}}),
@@ -64,9 +65,9 @@ test('order: walk-in and dated sessions first, booking last; on a wet day indoor
   assert.equal(P.admission(C.byId.get('booking')),'reservation');
   const places=catalogue([card('outdoor-near',{town:'Nah',schedule:'Wed 10:00–17:00',practical:{indoor:{value:false}}}),card('indoor-far',{town:'Weit',schedule:'Wed 11:00–17:00',category:'music',practical:{indoor:{value:true}}}),
     card('mid',{town:'Mittel',schedule:'Wed 09:00–17:00',category:'books'})],{towns});
-  assert.deepEqual(ids(places.dayPicks(WED)),['mid','outdoor-near','indoor-far'],'no point, no rain: by start time');
+  assert.deepEqual(ids(places.dayPicks(WED)),['mid','outdoor-near','indoor-far'],'no point: by start time');
   assert.deepEqual(ids(places.dayPicks(WED,{near:HOME})),['outdoor-near','mid','indoor-far'],'nearest first');
-  assert.deepEqual(ids(places.dayPicks(WED,{near:HOME,wet:true})),['indoor-far','outdoor-near','mid'],'wet day: indoors first, then nearest');
+  assert.deepEqual(ids(places.dayPicks(WED,{near:HOME,wet:true})),['outdoor-near','mid','indoor-far'],'rain at home moves nothing: it may be dry where the outing is');
 });
 
 test('order: a time for the day before none; within 10 km, then within 25 km, then the rest; current information before cards to check',()=>{
@@ -147,29 +148,29 @@ test('the weekend block: the Saturday and Sunday of the seven days that are neit
 test('the markup: day strip with a holiday named, heading, picks that open a card, the tomorrow and weekend blocks',()=>{
   const st=loadStack({today:'2026-12-03',nowHm:'09:00'});
   const html=st.V.today({date:'2026-12-03'});
-  assert.match(html,/<h2 class="t-head" id="todayTitle" tabindex="-1">Today · Thursday 3 Dec<\/h2>/);
+  assert.match(html,/<h2 class="t-head" id="todayTitle" tabindex="-1"><span>Today<\/span> <small>Thursday 3 December<\/small><\/h2>/);
   assert.equal((html.match(/data-pick-day="2026-12-0\d" aria-pressed/g)||[]).length,7);
   assert.match(html,/data-pick-day="2026-12-03" aria-pressed="true" aria-current="date"/);
-  // 8 December is a public holiday in most of the canton: the button says so, and has a mark that is a shape.
-  assert.match(html,/class="t-day is-holiday" data-pick-day="2026-12-08" aria-pressed="false" title="Tuesday 8 December: public holiday"><small>Tue<\/small> <b>8<\/b><span class="sr">: Tuesday 8 December: public holiday<\/span><span class="t-hol" aria-hidden="true"><\/span>/);
-  assert.match(html,/data-pick-day="2026-12-08"[^>]*>.*?<span class="t-hol" aria-hidden="true"><\/span><\/button>/);
+  // 8 December is a public holiday in most of the canton: the button's name says so, and the dot is hollow without a town.
+  assert.match(html,/class="t-day public" data-pick-day="2026-12-08" aria-pressed="false" title="Tuesday 8 December: Immaculate Conception, public holiday[^"]*"><span class="t-cell"><small>Tue<\/small> <b>8<\/b><i class="t-dot part" aria-hidden="true"><\/i><\/span><span class="sr">: Tuesday 8 December: Immaculate Conception, public holiday/);
   assert.match(html,/<a class="pick c-\w+" href="#view=catalog&amp;activity=[a-z0-9-]+" data-id="[a-z0-9-]+" data-pick="main:0">/);
   assert.match(html,/id="tb-tomorrow"><button type="button" data-pick-day="2026-12-04">Tomorrow · Fri 4 Dec/);
   assert.match(html,/id="tb-weekend"><button type="button" data-pick-day="2026-12-05">This weekend/);
   assert.match(html,/data-week-day="2026-12-03">\d+ more for today/);
-  assert.ok(!html.includes('t-wx')&&!html.includes('open-meteo'),'no weather without a forecast');
+  assert.match(html,/<div class="t-wx" data-wx="start"><\/div>/,'no weather without a forecast');assert.ok(!html.includes('open-meteo'));
   // Another day: its heading, its holiday note, and no tomorrow or weekend blocks.
   const holiday=st.V.today({date:'2026-12-08'});
-  assert.match(holiday,/>Tuesday 8 Dec<\/h2>/);
+  assert.match(holiday,/<span>Tuesday<\/span> <small>8 December<\/small><\/h2>/);
+  assert.match(holiday,/<details class="t-notice public" data-notice="2026-12-08"><summary>/,'one folded note');
   assert.match(holiday,/<p class="wholiday">Public holiday in most communes of canton Fribourg/);
   assert.ok(!holiday.includes('tb-tomorrow')&&!holiday.includes('tb-weekend'));
   // Age and place: buttons that say what is set, or invite to set it.
-  assert.match(html,/data-today="age" aria-haspopup="dialog">any age<span class="sr">, change the child’s age<\/span>/);
-  assert.match(html,/data-today="near" aria-haspopup="dialog"><svg[^]*?<\/svg>set your town/);
+  assert.match(html,/data-today="age" aria-haspopup="dialog">All ages<span class="sr">, change the child’s age<\/span>/);
+  assert.match(html,/data-today="near" aria-haspopup="dialog"><svg[^]*?<\/svg>Choose a place<span/);
   st.store.personal.age=2;st.state.near={...st.C.townCentre('Plaffeien'),kind:'town',name:'Plaffeien'};
   const set=st.V.today({date:'2026-12-03'});
-  assert.match(set,/<p class="t-who"><span>For<\/span><button type="button" class="t-pill on" data-today="age" aria-haspopup="dialog">2 years<span/);
-  assert.match(set,/<span>near<\/span><button type="button" class="t-pill on" data-today="near" aria-haspopup="dialog">Plaffeien<span/);
+  assert.match(set,/<div class="t-who"><button type="button" class="t-pill on" data-today="age" aria-haspopup="dialog">2 years<span/);
+  assert.match(set,/<button type="button" class="t-pill on" data-today="near" aria-haspopup="dialog"><svg[^]*?<\/svg>Plaffeien<span/);
   assert.match(set,/≈\s\d+\skm/u);
 });
 
@@ -185,8 +186,8 @@ test('a day with nothing to come to: a plain empty state with the week and the w
 
 // ---- weather ----
 const FORECAST={updated:'2026-12-03T14:00:00Z',source:'Open-Meteo',points:[
-  {id:'fribourg',name:'Fribourg',lat:46.806,lon:7.158,days:[{date:'2026-12-02',kind:'rain',code:61,tmax:4,precipMm:5,precipProb:90},{date:'2026-12-03',kind:'snow',code:77,tmax:3.4,precipMm:0,precipProb:8},{date:'2026-12-04',kind:'snow',code:71,tmax:-1,precipMm:3.2,precipProb:80}]},
-  {id:'plaffeien',name:'Plaffeien',lat:46.742,lon:7.287,days:[{date:'2026-12-03',kind:'rain',code:63,tmax:1,precipMm:0.4,precipProb:60}]},
+  {id:'fribourg',name:'Fribourg',lat:46.806,lon:7.158,days:[{date:'2026-12-02',kind:'rain',code:61,tmax:4,precipMm:5,precipProb:90},{date:'2026-12-03',kind:'snow',code:77,tmin:-2.2,tmax:3.4,precipMm:0,precipProb:8},{date:'2026-12-04',kind:'snow',code:71,tmin:-6,tmax:-1,precipMm:3.2,precipProb:80}]},
+  {id:'plaffeien',name:'Plaffeien',lat:46.742,lon:7.287,days:[{date:'2026-12-03',kind:'rain',code:63,tmin:-0.4,tmax:1,precipMm:0.4,precipProb:60}]},
   {id:'bulle',name:'Bulle',lat:46.619,lon:7.057,days:[{date:'2026-12-03',kind:'clear',code:0,tmax:6,precipMm:0,precipProb:0}]}]};
 const json=(body,{status=200,type='application/json'}={})=>({ok:status>=200&&status<300,status,headers:{get:name=>name.toLowerCase()==='content-type'?type:null},json:async()=>typeof body==='string'?JSON.parse(body):body});
 function client({flag=true,answer=()=>json(FORECAST),storage=null,now=()=>Date.parse('2026-12-03T14:05:00Z')}={}){
@@ -225,38 +226,75 @@ test('weather: any other answer means no line, without an error',async()=>{
     const {W,calls}=client({answer});
     assert.equal(await W.load(),null,name);
     assert.equal(K.weatherLine(W.current(),null,'2026-12-03'),null,name);
-    await W.load();assert.equal(calls.length,1,name+': not asked again');
+    await W.load();assert.equal(calls.length,1,name+': not asked again at once');
   }
 });
 
-test('weather: the point nearest to the visitor, Fribourg without one; the day by its date; wet only with real precipitation',()=>{
+test('weather: a failure is asked about again after a minute, and a good answer then stays',async()=>{
+  let time=Date.parse('2026-12-03T14:05:00Z'),up=false;
+  const {W,calls}=client({now:()=>time,answer:()=>up?json(FORECAST):json({},{status:503})});
+  assert.equal(await W.load(),null);
+  time+=59e3;await W.load();assert.equal(calls.length,1,'within a minute: no second request');
+  time+=2e3;up=true;assert.equal((await W.load()).points.length,3);assert.equal(calls.length,2);
+  time+=20*60e3;await W.load();assert.equal(calls.length,2,'kept');
+  time+=11*60e3;assert.equal(W.current(),null,'after 30 minutes the page no longer shows it as current');await W.load();assert.equal(calls.length,3);
+});
+
+test('weather: only the chosen town and its own forecast; no town, no neighbour, no default',()=>{
+  const data=K.cleanWeather(FORECAST),town=name=>({...S.C.townCentre(name),kind:'town',name});
+  assert.equal(K.weatherLine(data,null,'2026-12-03'),null,'no departure: no city is assumed');
+  assert.equal(K.weatherLine(data,{kind:'geo',lat:46.806,lon:7.158},'2026-12-03'),null,'a position has no name to show');
+  assert.equal(K.weatherLine(data,town('Marly'),'2026-12-03'),null,'the next town is another town');
+  assert.deepEqual({...K.weatherLine(data,town('Fribourg'),'2026-12-03')},{name:'Fribourg',tmin:-2,tmax:3,kind:'snow'});
+  assert.equal(K.weatherLine(data,town('Fribourg'),'2026-12-05'),null,'a date not in the answer: no line');
+  assert.equal(K.weatherLine(data,town('Fribourg'),'2026-12-02').kind,'rain','found by date, whatever its position');
+  assert.equal(Object.is(K.weatherLine(data,town('Plaffeien'),'2026-12-03').tmin,0),true,'-0.4 rounds to 0, not to -0');
+  assert.equal(K.weatherLine(data,town('Bulle'),'2026-12-03').tmin,null,'an old answer without a minimum');
+});
+
+test('weather on the screen: temperature, town and kind; a range only with both ends; the source beside it',()=>{
   const data=K.cleanWeather(FORECAST);
-  assert.deepEqual({...K.weatherLine(data,null,'2026-12-03')},{name:'Fribourg',tmax:3,kind:'snow',wet:false},'snow grains with 0 mm and 8 % are not wet');
-  assert.deepEqual({...K.weatherLine(data,null,'2026-12-04')},{name:'Fribourg',tmax:-1,kind:'snow',wet:true});
-  assert.equal(K.weatherLine(data,null,'2026-12-05'),null,'a date not in the answer: no line');
-  assert.equal(K.weatherLine(data,null,'2026-12-02').kind,'rain','found by date, whatever its position');
-  const plaffeien=S.C.townCentre('Plaffeien'),bulle=S.C.townCentre('Bulle');
-  assert.deepEqual({...K.weatherLine(data,plaffeien,'2026-12-03')},{name:'Plaffeien',tmax:1,kind:'rain',wet:true},'60 % is wet');
-  assert.equal(K.weatherLine(data,bulle,'2026-12-03').name,'Bulle');
-  assert.equal(K.weatherLine(data,bulle,'2026-12-04'),null,'the nearest point has no forecast for the day');
-  assert.equal(K.weatherLine({points:[{id:'bulle',name:'Bulle',lat:1,lon:1,days:[{date:'2026-12-03',kind:'clear',tmax:1}]}]},null,'2026-12-03'),null,'no Fribourg point, no near: no line');
+  const show=(name,date,lang='en')=>{const st=loadStack({today:'2026-12-03',nowHm:'09:00',lang});if(name)st.state.near={...st.C.townCentre(name),kind:'town',name};return st.V.today({date,weather:data});};
+  assert.match(show('Fribourg','2026-12-03'),/<b>−2° \/ 3°<\/b><\/span><small>Fribourg · snow<\/small>/);
+  assert.match(show('Fribourg','2026-12-04'),/<b>−6° \/ −1°<\/b>/);
+  assert.match(show('Bulle','2026-12-03'),/<b>max\. 6°<\/b><\/span><small>Bulle · /,'a maximum alone is called one');
+  assert.match(show('Plaffeien','2026-12-03','de'),/<b>0–1°<\/b><\/span><small>Plaffeien · Regen<\/small>/);
+  assert.match(show('Plaffeien','2026-12-03'),/Weather data: <a class="inline-link" href="https:\/\/open-meteo.com\/"[^>]*>Open-Meteo.com<\/a>/);
+  const none=show('','2026-12-03');
+  assert.ok(!/°/.test(none)&&!none.includes('open-meteo'),'no departure: no temperature, no source line');
 });
 
-test('weather on the screen: the town named, the indoor words only on a wet day, the attribution, and indoors first',()=>{
-  const st=loadStack({today:'2026-12-03',nowHm:'09:00'}),data=K.cleanWeather(FORECAST);
-  const dry=st.V.today({date:'2026-12-03',weather:data});
-  assert.match(dry,/<p class="t-wx"><b>Fribourg: 3° · snow<\/b><\/p>/);
-  assert.match(dry,/Weather data: <a class="inline-link" href="https:\/\/open-meteo.com\/"[^>]*>Open-Meteo.com<\/a>/);
-  const wet=st.V.today({date:'2026-12-04',weather:data});
-  assert.match(wet,/<b>Fribourg: -1° · snow<\/b> indoor ideas come first<\/p>/);
-  // On the wet day, within one rank, no outdoor or unknown pick comes before an indoor one.
-  const picks=st.C.dayPicks('2026-12-04',{wet:true,limit:20}).picks;
-  for(let i=1;i<picks.length;i++)if(picks[i].key[0]===picks[i-1].key[0]&&picks[i].key[1]===picks[i-1].key[1])assert.ok(picks[i-1].key[2]<=picks[i].key[2],picks[i].card.id);
-  assert.ok(picks.some(p=>p.card.practical?.indoor?.value===true));
-  for(const lang of ['de','fr']){
-    const other=loadStack({today:'2026-12-03',lang}).V.today({date:'2026-12-04',weather:data});
-    assert.match(other,lang==='de'?/Wetter Fribourg: -1° · Schnee<\/b> Ideen für drinnen zuerst/:/Météo Fribourg : -1° · neige<\/b> les idées à l’intérieur d’abord/);
+test('weather changes neither the picks nor their order, on any day and with any forecast',()=>{
+  const st=loadStack({today:'2026-12-25',nowHm:'09:00'});
+  st.state.near={...st.C.townCentre('Plaffeien'),kind:'town',name:'Plaffeien'};
+  const ids=html=>[...html.matchAll(/data-id="([^"]+)"/g)].map(m=>m[1]);
+  const all=(kind,tmax)=>K.cleanWeather({points:[{id:'plaffeien',name:'Plaffeien',lat:46.742,lon:7.287,days:[0,1,2,3,4,5,6].map(n=>({date:K.addDays('2026-12-25',n),kind,tmin:0,tmax,precipMm:kind==='clear'?0:20,precipProb:kind==='clear'?0:100}))}]});
+  for(let n=0;n<7;n++){
+    const date=K.addDays('2026-12-25',n),none=ids(st.V.today({date}));
+    assert.ok(none.length,date);
+    for(const [kind,tmax] of [['rain',8],['storm',9],['snow',1],['clear',20]])assert.deepEqual(ids(st.V.today({date,weather:all(kind,tmax)})),none,date+' '+kind);
   }
+  assert.ok(!('wet' in st.C.dayPicks('2026-12-25')));
+});
+
+test('the marks of a day are kept apart and can stand together; the town decides what holds here',()=>{
+  const st=loadStack({today:'2026-12-25',nowHm:'09:00'}),{C}=st;
+  assert.deepEqual(plain(C.dayMarks('2026-12-25')),{known:true,publicDay:{key:'christmas',scope:'canton',here:true},school:{key:'christmas',to:'2027-01-01',single:false,here:true,starts:false,ends:false}});
+  assert.equal(C.dayMarks('2026-12-26','Kerzers').publicDay.here,true,'26 December: a holiday in the reformed communes');
+  assert.equal(C.dayMarks('2026-12-26','Plaffeien').publicDay.here,false);
+  assert.equal(C.dayMarks('2026-12-26').publicDay.here,false,'no town: only part of the canton');
+  assert.equal(C.dayMarks('2026-12-08','Plaffeien').publicDay.here,true);
+  assert.equal(C.dayMarks('2026-12-08','Kerzers').publicDay.here,false);
+  assert.equal(C.dayMarks('2026-12-21').school.starts,true);assert.equal(C.dayMarks('2027-01-01').school.ends,true);
+  assert.deepEqual(plain(C.dayMarks('2028-03-01')),{known:false,publicDay:null,school:null},'beyond the data nothing is claimed');
+  const html=st.V.today({date:'2026-12-26'}),button=html.match(/<button[^>]*data-pick-day="2026-12-26"[^]*?<\/button>/)[0];
+  assert.match(button,/class="t-day weekend public school"/);assert.match(button,/aria-pressed="true"/);
+  assert.match(button,/weekend; [^;<]*, public holiday [^;<]*; school holidays/i,'every state is in the name');
+  assert.equal((html.match(/class="t-break/g)||[]).length,7,'the line of the school holidays runs under all seven days');
+  // The school holidays alone: a calm note; a school day in term: none.
+  assert.match(st.V.today({date:'2026-12-29'}),/<details class="t-notice" data-notice="2026-12-29"><summary>[^]*?School holidays until 1 January/);
+  const term=loadStack({today:'2026-11-17'});assert.ok(!term.V.today({date:'2026-11-17'}).includes('t-notice'));
+  const beyond=loadStack({today:'2028-03-01'});const html2=beyond.V.today({date:'2028-03-01'});assert.ok(!html2.includes('t-notice')&&/t-unknown/.test(html2));
 });
 
 test('the menu: Today first, then the list, the map, Saved with its count and Daycare; the week view is not in it',()=>{
@@ -271,4 +309,12 @@ test('the menu: Today first, then the list, the map, Saved with its count and Da
   assert.match(S.V.viewTools('week',false,3),/data-view="today">[^]*Back to Today<\/button>/);
   for(const lang of ['en','de','fr'])assert.ok(S.window.MINITANDEM_STRINGS[lang]['tab.today']);
   assert.ok(!Object.values(S.window.MINITANDEM_STRINGS.de).some(v=>v.includes('ß')),'Swiss German: no sharp s');
+});
+
+test('a minimum of four months: three months do not fit, four do, and "0 years" is never called a sure fit',()=>{
+  const C=catalogue([card('from4m',{min:4/12,max:1,age:'4–12 months'})]),a=C.byId.get('from4m'),at=age=>ids(C.dayPicks(WED,{age}));
+  assert.equal(C.ageFit(a,3/12),false);assert.deepEqual(at(3/12),[]);
+  assert.equal(C.ageFit(a,4/12),true);assert.deepEqual(at(4/12),['from4m']);
+  // The whole first year, which is all the age field can say: offered, but not marked as fitting.
+  assert.equal(C.ageSure(a,0),false);
 });

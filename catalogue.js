@@ -481,52 +481,54 @@
 
   // ---- Today: the weather line ----
   // The service's forecast (GET /api/v1/weather, server.mjs) for a few towns of the canton. Only a well-formed answer counts; anything else is
-  // as if there were none, and nothing is logged. One request per page session, kept in memory and for 30 minutes in sessionStorage.
-  const WEATHER_KINDS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm'], WET_KINDS = ['rain', 'snow', 'storm'];
-  const WEATHER_KEY = 'minitandem-weather-v1', WEATHER_MAX_AGE = 30 * 60 * 1000;
+  // as if there were none, and nothing is logged. One request at a time, kept in memory and in sessionStorage for 30 minutes; after a failure
+  // the next request waits a minute, so an outage neither locks the page nor is asked about at every click.
+  const WEATHER_KINDS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm'];
+  const WEATHER_KEY = 'minitandem-weather-v1', WEATHER_MAX_AGE = 30 * 60 * 1000, WEATHER_RETRY = 60 * 1000;
   function cleanWeather(body) {
     if (!body || typeof body !== 'object' || !Array.isArray(body.points)) return null;
     const points = body.points.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim() && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Array.isArray(p.days))
       .map(p => ({id: p.id, name: p.name.trim().slice(0, 60), lat: p.lat, lon: p.lon,
-        days: p.days.filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && WEATHER_KINDS.includes(d.kind) && Number.isFinite(d.tmax)).map(d => ({date: d.date, kind: d.kind, tmax: d.tmax, precipMm: Number.isFinite(d.precipMm) ? d.precipMm : 0, precipProb: Number.isFinite(d.precipProb) ? d.precipProb : 0}))}))
+        days: p.days.filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && WEATHER_KINDS.includes(d.kind) && Number.isFinite(d.tmax)).map(d => ({date: d.date, kind: d.kind, tmax: d.tmax, tmin: Number.isFinite(d.tmin) ? d.tmin : null}))}))
       .filter(p => p.days.length);
     return points.length ? {source: typeof body.source === 'string' ? body.source : '', points} : null;
   }
   // enabled(): the feature flag; fetch: the browser's (or a test's); now(): milliseconds, for the stored copy's age.
-  function weatherClient({fetch, enabled, storage = null, now = null, url = '/api/v1/weather'}) {
-    let data = null, pending = null, done = false;
+  function weatherClient({fetch, enabled, storage = null, now = Date.now, url = '/api/v1/weather'}) {
+    let data = null, at = 0, pending = null, failedAt = null;
+    const young = time => { const age = now() - time; return age >= 0 && age < WEATHER_MAX_AGE; };
     function stored() {
-      if (!storage || !now) return null;
-      try { const saved = JSON.parse(storage.getItem(WEATHER_KEY) || 'null'); return saved && now() - saved.at >= 0 && now() - saved.at < WEATHER_MAX_AGE ? cleanWeather(saved.data) : null; } catch { return null; }
+      if (!storage) return null;
+      try { const saved = JSON.parse(storage.getItem(WEATHER_KEY) || 'null'); if (!saved || !young(saved.at)) return null; const found = cleanWeather(saved.data); if (found) at = saved.at; return found; } catch { return null; }
     }
+    const current = () => data && young(at) ? data : null;
     function load() {
       if (!enabled() || typeof fetch !== 'function') return Promise.resolve(null);
-      if (data || done) return Promise.resolve(data);
+      if (current()) return Promise.resolve(data);
       if (pending) return pending;
       data = stored();
-      if (data) { done = true; return Promise.resolve(data); }
+      if (data) return Promise.resolve(data);
+      if (failedAt !== null && now() - failedAt >= 0 && now() - failedAt < WEATHER_RETRY) return Promise.resolve(null);
       pending = Promise.resolve().then(() => fetch(url, {credentials: 'omit', headers: {accept: 'application/json'}}))
         .then(response => response && response.ok && /application\/json/i.test(response.headers?.get?.('content-type') || '') ? response.json() : null)
-        .then(body => {
-          data = cleanWeather(body);
-          if (data && storage && now) { try { storage.setItem(WEATHER_KEY, JSON.stringify({at: now(), data})); } catch {} }
+        .then(body => cleanWeather(body), () => null)
+        .then(found => {
+          pending = null;
+          if (!found) { failedAt = now(); return null; }
+          data = found; at = now(); failedAt = null;
+          if (storage) { try { storage.setItem(WEATHER_KEY, JSON.stringify({at, data})); } catch {} }
           return data;
-        }, () => null)
-        .then(result => { done = true; pending = null; return result; });
+        });
       return pending;
     }
-    return {load, current: () => data};
+    return {load, current};
   }
-  // The forecast of one day at the point nearest to `near` (the point 'fribourg' without one): {name, tmax, kind, wet}, or null. The day is found
-  // by its date, never by its position (a stored copy may start with yesterday). Wet: rain, snow or a storm that brings something, at least
-  // 1 mm or a chance of 50 % (snow grains with 0 mm are not a reason to stay in).
+  // The forecast of one day for the town the visitor starts from: {name, tmin, tmax, kind}, or null. Only the forecast of that very town
+  // counts: another town's, however near, may lie 500 m lower, and no town is assumed when none was chosen. The day is found by its date,
+  // never by its position (a stored copy may start with yesterday).
   function weatherLine(data, near, date) {
-    if (!data?.points?.length) return null;
-    const point = near && Number.isFinite(near.lat) && Number.isFinite(near.lon)
-      ? data.points.reduce((best, p) => distanceKm(near, p) < distanceKm(near, best) ? p : best)
-      : data.points.find(p => p.id === 'fribourg');
-    const day = point?.days.find(d => d.date === date);
-    return day ? {name: point.name, tmax: Math.round(day.tmax), kind: day.kind, wet: WET_KINDS.includes(day.kind) && (day.precipMm >= 1 || day.precipProb >= 50)} : null;
+    const day = near?.kind === 'town' && data?.points?.find(p => p.name === near.name)?.days.find(d => d.date === date);
+    return day ? {name: near.name, tmin: day.tmin === null ? null : Math.round(day.tmin) + 0, tmax: Math.round(day.tmax) + 0, kind: day.kind} : null;
   }
 
   // Canton Fribourg's school and public holidays (data-holidays.js), for the week view and the day filters. Nothing is known outside
@@ -576,8 +578,23 @@
       return {public: isPublic, school: period?.key || ''};
     }
     // Outside the canton only the holidays of the whole canton count (Christmas, New Year): its school calendars say nothing there.
+    // What the strip of days marks on a date, each on its own (a day can be both): publicDay and school are null or {here, ...}. here: it holds
+    // for the visitor's town, or for the whole canton when no town is chosen (or the town is not the canton's: region 'outside', unknown).
+    // here false: it holds in another part of the canton only. starts and ends: the first and the last day of the school holidays.
+    // known false: the data does not cover the date, which says nothing about holidays.
+    function marks(date, town = '') {
+      if (!known(date)) return {known: false, publicDay: null, school: null};
+      const isReformed = reformed.has(town), calendar = town ? calendarOf(town) : '';
+      const days = (data.publicHolidays || []).filter(h => h.date === date)
+        .map(h => ({key: h.key, scope: h.scope, here: h.scope === 'canton' || (Boolean(town) && (h.scope === 'reformed') === isReformed)}));
+      const periods = (data.school || []).filter(p => p.from <= date && date <= p.to);
+      const own = town ? periods.find(p => p.calendars.includes(calendar)) : null;
+      const day = on(date), whole = !town && day.school?.where === 'canton' ? periods[0] : null, period = own || whole || periods.find(p => p.calendars.includes('majority')) || periods[0];
+      return {known: true, publicDay: days.sort((x, y) => Number(y.here) - Number(x.here))[0] || null,
+        school: period ? {key: period.key, to: period.to, single: period.from === period.to, here: Boolean(own || whole), starts: period.from === date, ends: period.to === date} : null};
+    }
     const everywhere = date => known(date) && (data.publicHolidays || []).some(h => h.date === date && h.scope === 'canton');
-    return {on, forTown, forDay, everywhere, known, coversUntil: data.coversUntil, coversFrom: data.coversFrom};
+    return {on, forTown, forDay, everywhere, known, marks, coversUntil: data.coversUntil, coversFrom: data.coversFrom};
   }
 
   function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null}) {
@@ -795,15 +812,16 @@
     // that meets on that weekday (repeatsOn), or a place visited on one's own whose hours give a time for that day (scheduleSlot).
     // Usual hours (hoursOn: a holiday, or a closure notice) are offered as such, after what is stated for the day.
     // Order: with a time for that day and walk-in confirmed, or a dated session with a time and no required booking; then the rest with
-    // a time; then what has no time for the day (it may be over, nobody can tell); what needs booking last. Within that: indoors first
-    // on a wet day; with a point to measure from, what lies within 10 km, then within 25 km, then the rest (a museum 45 km away is not a
+    // a time; then what has no time for the day (it may be over, nobody can tell); what needs booking last. Within that: with a point to measure from, what lies within 10 km, then within 25 km, then the rest (a museum 45 km away is not a
     // plan for this morning, however well it fits); the published age fit before an age not published (with an age); nearest first;
     // then by start time. No more than two of one category and one café or restaurant (they are open all day, every day, and would fill the
     // screen); one entry per card. Weekly hours whose own wording makes them conditional are not offered as a plan (hoursCertain);
     // those cards stay in the week view and in the counts. Cards whose information is current (status 'active') come before those to check.
+    // The weather plays no part, neither in the order nor in what is left out: it may rain at home and be dry at the lake. Who wants to stay
+    // indoors has the list's own filter for it.
     // Returns {date, picks, count, more, places}: count is every candidate (one per card), more and places what the day lists beyond the
     // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
-    function dayPicks(date, {age = null, near = null, wet = false, limit = 5} = {}) {
+    function dayPicks(date, {age = null, near = null, limit = 5} = {}) {
       const now = date === today() ? clock.nowHm() : '', byAge = Number.isFinite(age), candidates = [];
       const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
       const band = d => !near ? 0 : !d ? 2 : d.km <= 10 ? 0 : d.km <= 25 ? 1 : 2;
@@ -816,7 +834,7 @@
           const when = usual ? {state: ''} : clockNow;
           const d = distanceOf(a, near);
           candidates.push({card: a, kind, ranges, start: ranges[0]?.start || '', end: ranges[ranges.length - 1]?.end || '', timing: when, usual, ...extra,
-            key: [rank(a, kind, ranges.length > 0), usual ? 1 : 0, wet && a.practical?.indoor?.value === true ? 0 : 1, band(d), a.status === 'active' ? 0 : 1, byAge ? ageRank(a, age) : 0, d ? (d.km < 1 ? 0 : Math.round(d.km)) : Infinity, ranges[0]?.start || '99:99']});
+            key: [rank(a, kind, ranges.length > 0), usual ? 1 : 0, band(d), a.status === 'active' ? 0 : 1, byAge ? ageRank(a, age) : 0, d ? (d.km < 1 ? 0 : Math.round(d.km)) : Infinity, ranges[0]?.start || '99:99']});
         };
         for (const e of sessionsOn(a, date)) add('session', e.start ? [{start: e.start, end: e.end || ''}] : [], {event: e, eventIndex: a.events.indexOf(e), slot: ''});
         if (!repeatsOn(a, date)) continue;
@@ -845,6 +863,9 @@
     // for rows that come from weekly hours). holidaysKnown: every one of the dates lies inside the data.
     const H = holidayCalendar(holidays);
     const holidaysOn = date => H ? H.on(date) : null;
+    // The marks of a day for a town of the canton (holidayCalendar marks); any other name, or none, is the canton as a whole.
+    const cantonTowns = new Set(activities.filter(a => a.region !== 'outside').flatMap(placeNames));
+    const dayMarks = (date, town = '') => H ? H.marks(date, cantonTowns.has(town) ? town : '') : {known: false, publicDay: null, school: null};
     const holidayMark = (a, date) => !H ? '' : a.region === 'outside' ? (H.everywhere(date) ? 'public' : '') : H.forTown(placeNames(a), date);
     const holidaysKnown = dates => Boolean(H) && dates.length > 0 && dates.every(H.known);
     // The cards a week lists, each once.
@@ -890,7 +911,7 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, closedToday, seasonHours, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,

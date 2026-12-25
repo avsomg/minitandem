@@ -129,24 +129,27 @@ test('every category has its Phosphor icon in three weights, its own ink, and th
   assert.ok(fs.readFileSync(path.join(root,'assets/PHOSPHOR-LICENSE'),'utf8').replace(/\r\n/g,'\n').startsWith('MIT License\n\nCopyright (c) 2023 Phosphor Icons'));
 });
 
-test('one switch selects the icon variant: E by default (fill, no tile, coloured word); A to E each render and have their CSS',()=>{
+test('one switch selects the icon variant: G by default (geometry in its own colours, coloured word); A to E each render and have their CSS',()=>{
   const {V,byId,t,window:W}=loadStack(),icons=W.MinitandemCategoryIcons,a=byId.get('aef-attalens');
-  assert.equal(icons.VARIANT,'E');
+  assert.equal(icons.VARIANT,'G');
   assert.deepEqual(plain(icons.VARIANTS),{A:{weight:'duotone',tile:true,word:false},B:{weight:'fill',tile:false,word:false},C:{weight:'regular',tile:true,word:false},
-    D:{weight:'duotone',tile:true,word:true},E:{weight:'fill',tile:false,word:true}});
+    D:{weight:'duotone',tile:true,word:true},E:{weight:'fill',tile:false,word:true},G:{geometry:true,tile:false,word:true}});
+  assert.deepEqual(Object.keys(icons.GEOMETRY).sort(),[...K.CATEGORY_KEYS].sort(),'one geometry icon per category');
+  assert.deepEqual(Object.keys(icons.SKY).sort(),['clear','cloudy','fog','partly','rain','snow','storm']);
+  for(const art of [...Object.values(icons.GEOMETRY),...Object.values(icons.SKY)])assert.ok(!/<script|href|url\(|style=| on\w+=/i.test(art),'plain shapes: nothing the CSP would have to allow');
   const row=V.row(a);
-  assert.match(row,new RegExp(`<a class="row c-${a.category}" [^>]*><span class="cat-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">`));
-  assert.ok(row.includes(icons.ICONS[a.category].fill),'E draws the fill weight');
+  assert.match(row,new RegExp(`<a class="row c-${a.category}" [^>]*><span class="cat-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">`));
+  assert.ok(row.includes(icons.GEOMETRY[a.category]),'G draws the geometry');
   assert.ok(row.includes(`<span class="r-catname">${V.esc(t('category.'+a.category))}</span>`),'the word stays');
-  for(const [variant,weight,size] of [['A','duotone',24],['B','fill',26],['C','regular',24],['D','duotone',24]]){
+  for(const [variant,weight,size] of [['A','duotone',24],['B','fill',26],['C','regular',24],['D','duotone',24],['E','fill',26]]){
     icons.VARIANT=variant;
     const html=V.row(a);
     assert.ok(html.includes(icons.ICONS[a.category][weight])&&html.includes(`width="${size}"`),variant);
   }
-  icons.VARIANT='E';
+  icons.VARIANT='G';
   const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
   assert.match(css,/\[data-icons="A"\] \.cat-icon, \[data-icons="C"\] \.cat-icon, \[data-icons="D"\] \.cat-icon \{[^}]*background: var\(--tint\)/,'A, C and D: the tile');
-  assert.match(css,/\[data-icons="D"\] \.r-catname, \[data-icons="E"\] \.r-catname \{ color: var\(--ink\)/,'D and E: the coloured word');
+  assert.match(css,/\[data-icons="D"\] \.r-catname, \[data-icons="E"\] \.r-catname, \[data-icons="G"\] \.r-catname \{ color: var\(--ink\)/,'D, E and G: the coloured word');
   assert.match(css,/\.cat-icon \{ grid-area: tile; align-self: center;/,'centred vertically on the row');
   assert.match(fs.readFileSync(path.join(root,'app.js'),'utf8'),/document\.body\.dataset\.icons = W\.MinitandemCategoryIcons\?\.VARIANT/);
 });

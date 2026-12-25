@@ -34,10 +34,12 @@
     mail: size => svg(size, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
     check: size => svg(size, '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
     refresh: size => svg(size, '<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>'),
+    info: size => svg(size, '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.1"/>'),
     umbrella: size => svg(size, '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>')
   };
   // The category icon of a row (category-icons.js: Phosphor, in the weight of the chosen variant). aria-hidden: the word is written next to it.
-  const categoryIcon = category => `<span class="cat-icon" aria-hidden="true">${window.MinitandemCategoryIcons ? window.MinitandemCategoryIcons.svg(category) : ''}</span>`;
+  const categoryIcon = (category, size) => `<span class="cat-icon" aria-hidden="true">${window.MinitandemCategoryIcons ? window.MinitandemCategoryIcons.svg(category, undefined, size) : ''}</span>`;
+  const skyIcon = (kind, size) => window.MinitandemCategoryIcons?.sky?.(kind, size) || '';
 
   // The practical facts in the order the card shows them. The translation of the cards (catalogue-i18n.js, and the translation pipeline,
   // which reads this line) uses the same order.
@@ -271,9 +273,10 @@
     }
 
     /* ---------- today (the start screen) ---------- */
-    // What a parent can simply come to on one of the seven days (catalogue.js dayPicks): who it is for, the day, the weather where the service
-    // has it, a strip of days, up to five picks, and on the current day short blocks for tomorrow and the weekend. Catalogue filters play no
-    // part. weather: the service's forecast (catalogue.js weatherClient), or null.
+    // What a parent can simply come to on one of the seven days (catalogue.js dayPicks): the day with, for a chosen town, its forecast, a strip
+    // of days, who it is for, one folded note on holidays, up to five picks, and on the current day short blocks for tomorrow and the weekend.
+    // Catalogue filters play no part, and neither does the weather. weather: the service's forecast (catalogue.js weatherClient), or null.
+    // What depends on it stands in elements with data-wx: when the forecast arrives, app.js replaces only their content.
     const capital = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
     const todayHeading = (date, offset, format = F.dayMedium) => offset === 0 ? t('week.today', {date: format(date)}) : offset === 1 ? t('week.tomorrow', {date: format(date)}) : capital(format(date));
     // The time of a pick: a session's clock time, a slot of the weekly hours, or the mark of a regular offer whose schedule gives no time.
@@ -308,10 +311,11 @@
     function pick(p, key) {
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', rel = relative(p), dist = distanceText(a);
       const title = p.kind === 'session' && a.events[p.eventIndex]?.title && !a.name.includes(a.events[p.eventIndex].title) ? a.events[p.eventIndex].title : '';
-      return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}">` + categoryIcon(a.category) +
-        `<span class="r-main"><span class="p-time"><b>${esc(pickTime(p))}</b>${rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}</span>` +
-        `<span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
-        `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
+      return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}">` +
+        `<span class="p-time"><b>${esc(pickTime(p))}</b>${p.usual ? ` <span class="p-rel p-check" aria-hidden="true">${esc(rel)}</span><span class="sr">${esc(t('today.usualFull'))}</span>` : rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}${ICON.chev(16)}</span>` +
+        // The icon stands beside the name and the place, whatever comes above or below them.
+        categoryIcon(a.category, 38) + `<span class="r-main"><span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
+        `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? ` <span class="p-dist">· ${esc(dist)}</span>` : ''}</span></span>` +
         `<span class="r-marks">${pickMarks(p)}</span></a></li>`;
     }
     function shortRow(p, key, prefix = '') {
@@ -320,23 +324,43 @@
       return `<li><a class="trow" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}"><span class="t-t">${esc([prefix, time || t('week.regularMark')].filter(Boolean).join(' '))}</span>` +
         `<span class="t-n"><span class="t-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span><span class="t-s">${esc(sub)}</span></span></a></li>`;
     }
-    function today({date, weather = null}) {
-      const K = window.MinitandemCatalogue, s = state(), near = s.near, a0 = age(), start = C.today();
+    // Degrees with a real minus sign; a range only when both ends are known: '3–8°', with a value below zero '−2° / 3°'.
+    const degrees = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
+    const tempRange = (min, max) => min === null ? t('today.max', {t: degrees(max)}) : min < 0 || max < 0 ? `${degrees(min)} / ${degrees(max)}` : min === max ? degrees(max) : `${min}–${degrees(max)}`;
+    // One day of the strip: every state is its own class, and all of them are written out in the button's name.
+    function dayButton(d, n, date, town) {
+      const K = window.MinitandemCatalogue, m = C.dayMarks(d, town), h = C.holidaysOn(d), weekend = K.weekdayOf(d) >= 6;
+      const where = scope => t('holiday.where.' + (PUBLIC_WHERE[scope] || 'some'));
+      const said = [weekend ? t('today.dayWeekend') : '', m.publicDay ? `${t('holiday.name.' + m.publicDay.key)}, ${t('today.dayPublic')}${m.publicDay.here ? '' : ' ' + where(m.publicDay.scope)}` : '',
+        m.school ? t('today.daySchool') + (m.school.here ? '' : ' ' + t('holiday.where.' + h.school.where)) : ''].filter(Boolean);
+      const label = todayHeading(d, n, F.dayLong) + (said.length ? F.colon() + ' ' + said.join(F.semicolon() + ' ') : '');
+      const line = !m.school ? '' : `<i class="t-break${m.school.here ? '' : ' part'}${m.school.starts ? ' starts' : ''}${m.school.ends ? ' ends' : ''}" aria-hidden="true"></i>`;
+      // The name begins with what the button shows ('Tue 8', WCAG 2.5.3) and goes on with the whole day: 'Tue 8: Tuesday 8 December: …, public holiday'.
+      return `<button type="button" class="t-day${weekend ? ' weekend' : ''}${m.publicDay ? ' public' : ''}${m.school ? ' school' : ''}" data-pick-day="${d}" aria-pressed="${d === date}"${n === 0 ? ' aria-current="date"' : ''}${said.length ? ` title="${esc(label)}"` : ''}>` +
+        `<span class="t-cell"><small>${esc(t('weekday.' + K.weekdayOf(d)))}</small> <b>${Number(d.slice(8))}</b>${m.publicDay ? `<i class="t-dot${m.publicDay.here ? '' : ' part'}" aria-hidden="true"></i>` : ''}</span><span class="sr">${F.colon()} ${esc(label)}</span>${line}</button>`;
+    }
+    // One folded note for the day: what it is and what to do; inside, where in the canton it holds, until when and what it may change.
+    function dayNotice(date, town, open) {
+      const m = C.dayMarks(date, town);
+      if (!m.known) return `<p class="hint t-unknown">${esc(t('today.holidaysUnknown'))}</p>`;
+      if (!m.publicDay && !m.school) return '';
+      const part = m.publicDay ? !m.publicDay.here : !m.school.here, some = part ? ` (${t('today.noticePart')})` : '';
+      const name = m.publicDay ? t('holiday.name.' + m.publicDay.key) + some : '';
+      const reason = m.publicDay ? t(m.school ? 'today.noticeBoth' : 'today.noticePublic', {name}) : (m.school.single ? t('today.noticeSchoolDay') : t('today.noticeSchool', {date: F.dayMonth(m.school.to)})) + some;
+      return `<details class="t-notice${m.publicDay ? ' public' : ''}" data-notice="${esc(date)}"${open ? ' open' : ''}><summary>${ICON.info(19)}<span><strong>${esc(reason)}</strong> <span>${esc(t('today.noticeCheck'))}</span></span>${ICON.chev(17)}</summary>` +
+        `<div>${holidayNotes(C.holidaysOn(date))}</div></details>`;
+    }
+    function today({date, weather = null, noticeOpen = false}) {
+      const K = window.MinitandemCatalogue, s = state(), near = s.near, a0 = age(), start = C.today(), town = near?.kind === 'town' ? near.name : '';
       const days = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(start, n)), offset = Math.max(0, days.indexOf(date));
-      const line = K.weatherLine(weather, near, date), wet = line?.wet === true;
-      const opts = (day, limit) => ({age: a0, near, wet: K.weatherLine(weather, near, day)?.wet === true, limit});
-      const main = C.dayPicks(date, {age: a0, near, wet, limit: 5});
+      const line = K.weatherLine(weather, near, date);
+      const opts = limit => ({age: a0, near, limit});
+      const main = C.dayPicks(date, opts(5));
       const ageText = Number.isFinite(a0) ? F.ageLabel(a0) : t('today.anyAge');
-      const placeText = near ? (near.kind === 'town' ? near.name : t('today.location')) : t('today.setTown');
-      const who = `<p class="t-who"><span>${esc(t('today.for'))}</span><button type="button" class="t-pill${Number.isFinite(a0) ? ' on' : ''}" data-today="age" aria-haspopup="dialog">${esc(ageText)}<span class="sr">, ${esc(t('today.changeAge'))}</span></button>` +
-        (near ? `<span>${esc(t('today.near'))}</span>` : '') + `<button type="button" class="t-pill${near ? ' on' : ''}" data-today="near" aria-haspopup="dialog">${near ? '' : ICON.pin(16)}${esc(placeText)}<span class="sr">, ${esc(t('today.changeNear'))}</span></button></p>`;
-      const holidayOf = h => !h ? '' : h.public.length ? 'public' : h.school ? 'school' : '';
-      const strip = `<div class="t-days" role="group" aria-label="${esc(t('today.days'))}">` + days.map((d, n) => {
-        // The name begins with what the button shows ('Tue 8', WCAG 2.5.3) and goes on with the whole day and a holiday: 'Tue 8: Tuesday 8 December: public holiday'.
-        const kind = holidayOf(C.holidaysOn(d)), label = todayHeading(d, n, F.dayLong) + (kind ? F.colon() + ' ' + t(kind === 'public' ? 'today.dayPublic' : 'today.daySchool') : '');
-        return `<button type="button" class="t-day${kind ? ' is-holiday' : ''}" data-pick-day="${d}" aria-pressed="${d === date}"${n === 0 ? ' aria-current="date"' : ''}${kind ? ` title="${esc(label)}"` : ''}>` +
-          `<small>${esc(t('weekday.' + K.weekdayOf(d)))}</small> <b>${Number(d.slice(8))}</b><span class="sr">${F.colon()} ${esc(label)}</span>${kind ? '<span class="t-hol" aria-hidden="true"></span>' : ''}</button>`;
-      }).join('') + '</div>';
+      const placeText = near ? (town || t('today.location')) : t('today.setTown');
+      const who = `<div class="t-who"><button type="button" class="t-pill${Number.isFinite(a0) ? ' on' : ''}" data-today="age" aria-haspopup="dialog">${esc(ageText)}<span class="sr">, ${esc(t('today.changeAge'))}</span>${ICON.chev(14)}</button>` +
+        `<button type="button" class="t-pill${near ? ' on' : ''}" data-today="near" aria-haspopup="dialog">${ICON.pin(16)}${esc(placeText)}<span class="sr">, ${esc(t('today.changeNear'))}</span>${ICON.chev(14)}</button></div>`;
+      const strip = `<div class="t-days" role="group" aria-label="${esc(t('today.days'))}">${days.map((d, n) => dayButton(d, n, date, town)).join('')}</div>`;
       const moreText = [main.more ? t(offset === 0 ? 'today.moreToday' : 'today.moreDay', {n: main.more, day: F.weekdayLong(date)}) : '', main.places ? t('today.places', {n: main.places}) : ''].filter(Boolean).join(' · ');
       const picks = main.picks.length
         ? `<ul class="list t-picks" aria-labelledby="todayTitle">${main.picks.map((p, i) => pick(p, 'main:' + i)).join('')}</ul>` + (moreText ? `<button type="button" class="ghost t-more" data-week-day="${date}">${esc(moreText)}</button>` : '')
@@ -344,10 +368,10 @@
       let blocks = '';
       if (offset === 0) {
         const head = (id, title, day, extra) => `<div class="t-bhead"><h3 id="${id}"><button type="button" data-pick-day="${day}">${esc(title)}${ICON.chev(16)}</button></h3>${extra}</div>`;
-        const next = C.dayPicks(days[1], opts(days[1], 3));
+        const next = C.dayPicks(days[1], opts(3));
         if (next.picks.length) blocks += `<section class="t-block" aria-labelledby="tb-tomorrow">` + head('tb-tomorrow', t('week.tomorrow', {date: F.dayDate(days[1])}), days[1],
           `<button type="button" class="linkbtn" data-pick-day="${days[1]}">${esc(t('today.options', {n: next.count}))}</button>`) + `<ul class="list t-short">${next.picks.map((p, i) => shortRow(p, 'tomorrow:' + i)).join('')}</ul></section>`;
-        const weekend = K.weekendAhead(start).map(d => ({d, r: C.dayPicks(d, opts(d, 3))})).filter(x => x.r.picks.length);
+        const weekend = K.weekendAhead(start).map(d => ({d, r: C.dayPicks(d, opts(3))})).filter(x => x.r.picks.length);
         if (weekend.length) {
           const mixed = [];
           for (let i = 0; mixed.length < 3 && weekend.some(x => x.r.picks[i]); i++) for (const x of weekend) if (x.r.picks[i] && mixed.length < 3) mixed.push({d: x.d, p: x.r.picks[i]});
@@ -357,11 +381,13 @@
             `<ul class="list t-short">${mixed.map((x, i) => shortRow(x.p, 'weekend:' + i, t('weekday.' + K.weekdayOf(x.d)))).join('')}</ul></section>`;
         }
       }
-      const weatherHtml = line ? `<p class="t-wx"><b>${esc(t('today.weather', {town: line.name, tmax: line.tmax, kind: t('weather.' + line.kind)}))}</b>${wet ? ' ' + esc(t('today.wetNote')) : ''}</p>` : '';
-      return `<div class="t-top">${who}<h2 class="t-head" id="todayTitle" tabindex="-1">${esc(todayHeading(date, offset))}</h2>${weatherHtml}</div>` + strip + holidayNotes(C.holidaysOn(date)) + picks + blocks +
+      const heading = `<h2 class="t-head" id="todayTitle" tabindex="-1"><span>${esc(offset === 0 ? t('today.name') : offset === 1 ? t('today.nextName') : capital(F.weekdayLong(date)))}</span> <small>${esc(offset < 2 ? capital(F.dayLong(date)) : F.dayMonth(date))}</small></h2>`;
+      const sky = !line ? '' : `<span class="t-sky">${skyIcon(line.kind, 28)}<b>${esc(tempRange(line.tmin, line.tmax))}</b></span><small>${esc(line.name)} · ${esc(t('weather.' + line.kind))}</small>`;
+      return `<div class="t-top">${heading}<div class="t-wx" data-wx="start">${sky}</div></div>` + strip + who + dayNotice(date, town, noticeOpen) + picks + blocks +
         `<div class="t-foot">${main.picks.length ? `<button type="button" class="ghost" data-view="week">${esc(t('today.week'))}</button>` : ''}` +
-        (line ? `<p class="hint t-credit">${esc(t('today.weatherCredit'))} <a class="inline-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p>` : '') + '</div>';
+        `<p class="hint t-credit" data-wx="credit">${line ? weatherCredit() : ''}</p></div>`;
     }
+    const weatherCredit = () => `${esc(t('today.weatherCredit'))} <a class="inline-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>`;
 
     /* ---------- filter panel ---------- */
     function placeOptionsHtml() {
