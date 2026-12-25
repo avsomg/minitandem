@@ -34,10 +34,17 @@
       return Boolean(field&&p[field]?.value===true);
     });
   }
+  // Whether something that ends at `end` is over at the clock time `now`: from the minute of its end on ("until 11:00" at 11:00). Without a
+  // published end nobody can tell, so it is not; "00:00" is the end of the day. The one rule for a session, a day's hours and the filters.
+  const clockMinutes=time=>{const m=String(time??'').trim().match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):null;};
+  function ended(end,now) {
+    const at=clockMinutes(end),time=clockMinutes(now);
+    return Boolean(at)&&time!==null&&at<=time;
+  }
   function matchesWhen(a,mode,date,time='00:00') {
     if(!mode)return true;
     const [from,to]=range(mode,date);
-    return a.events.some(e=>e.date>=from&&e.date<=to&&(e.date!==date||!e.end||e.end>=time));
+    return a.events.some(e=>e.date>=from&&e.date<=to&&(e.date!==date||!ended(e.end,time)));
   }
   const facilityKeys=['indoor','duration','access','changing','toilet','feeding','playArea','parking'];
   const attendanceKeys=['','went','missed'];
@@ -269,5 +276,5 @@
     const current=snapshot(a,previous.date);
     return trackedFieldKeys.filter(key=>previous.fields[key]!==current.fields[key]).map(key=>({key,before:previous.fields[key],after:current.fields[key]}));
   }
-  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

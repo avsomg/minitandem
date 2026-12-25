@@ -100,3 +100,32 @@ test('the last day of weekly hours ends with the hours; a session without an end
   const open={...base,id:'o',events:[{date:'2026-12-16',start:'09:00'}],days:[],schedule:''};
   assert.equal(over(open,'19:00'),false,'nobody published when it ends');
 });
+// Found by the independent check of b743e8a: in the minute of the end the clock said "over" while the filters still offered the session.
+test('a session is over from the minute it ends, by one rule in every view',()=>{
+  for(const [id,date,times] of [['krabbel-plaffeien','2026-12-16',['10:59','11:00','11:01']],['minimove-schonberg','2026-12-13',['11:29','11:30','11:31']]])times.forEach((nowHm,i)=>{
+    const s=loadStack({today:date,nowHm,summaries:true}),a=s.byId.get(id),on=i===0,where=`${id} ${nowHm}`,e=a.events.find(x=>x.date===date);
+    assert.equal(e.end,times[1]);
+    assert.equal(s.K.timing([{start:e.start,end:e.end}],nowHm).state,on?'open':'over',where);
+    assert.equal(s.C.inFuture(e),on,where+' inFuture');
+    assert.equal(s.C.upcoming(a).includes(e),on,where);assert.equal(s.C.past(a).includes(e),!on,where);
+    assert.equal(Boolean(s.C.whenInfo(a,{when:'today',days:new Set()})),on,where+' day filter');
+    assert.equal(s.P.matchesWhen(a,'today',date,nowHm),on,where+' matchesWhen');
+    assert.equal(s.C.week([a],s.K.defaultFilters())[0].sessions.length,on?1:0,where+' week');
+    assert.equal(s.C.doneToday(a),!on,where);assert.equal(s.C.isOver(a),!on&&id==='krabbel-plaffeien',where);
+    assert.equal(s.V.detail(a).includes(s.V.esc(s.window.MINITANDEM_SUMMARIES[id].verdict)),on,where+' advice');
+  });
+});
+test('no published end, or an end at midnight: the session lasts for its day; weekly hours end on their minute',()=>{
+  const s=loadStack(),base={name:'X',town:'Bulle',region:'gruyere',status:'active',min:null,max:null,languages:[],category:'play',format:'group',priceKind:'free',parent:'yes',notes:[],sources:[],practical:{},checked:'2026-12-01',address:'',price:'',age:''};
+  const at=(card,nowHm)=>s.K.create({activities:[card],regions:{gruyere:''},planning:s.P,holidays:s.window.MINITANDEM_HOLIDAYS,clock:{today:()=>'2026-12-16',nowHm:()=>nowHm}});
+  for(const end of [undefined,'','00:00'])for(const nowHm of ['08:59','09:00','23:59']){
+    const card={...base,id:'o',events:[{date:'2026-12-16',start:'09:00',end}],days:[],schedule:''},C=at(card,nowHm);
+    assert.equal(C.inFuture(card.events[0]),true,`${end} ${nowHm}`);assert.equal(C.isOver(card),false);assert.equal(s.P.matchesWhen(card,'today','2026-12-16',nowHm),true);
+  }
+  const weekly={...base,id:'w',events:[],days:[3],schedule:'Wed 09:00–11:00',scheduleValidThrough:'2026-12-16'};
+  for(const [nowHm,over] of [['10:59',false],['11:00',true],['11:01',true]])assert.equal(at(weekly,nowHm).isOver(weekly),over,nowHm);
+});
+test('the one rule: over from the minute of the end, never without a known end',()=>{
+  const {P}=loadStack();
+  for(const [end,now,over] of [['11:00','10:59',false],['11:00','11:00',true],['11:00','11:01',true],['9:30','10:00',true],['','23:59',false],[undefined,'23:59',false],['00:00','23:59',false],['24:00','23:59',false]])assert.equal(P.ended(end,now),over,`${end} ${now}`);
+});

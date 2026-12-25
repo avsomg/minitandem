@@ -178,11 +178,11 @@
   function timing(ranges, now) {
     if (!ranges.length || !hm(now)) return {state: ''};
     const n = minutesOf(hm(now));
-    const live = ranges.find(r => r.end && minutesOf(r.start) <= n && n < minutesOf(r.end));
+    const {ended} = window.MinitandemPlanning, live = ranges.find(r => r.end && minutesOf(r.start) <= n && !ended(r.end, now));
     if (live) return {state: 'open', until: live.end};
     const next = ranges.find(r => minutesOf(r.start) > n);
     if (next) { const minutes = minutesOf(next.start) - n; return minutes <= 120 ? {state: 'soon', at: next.start, minutes} : {state: 'later', at: next.start}; }
-    return ranges.every(r => r.end && minutesOf(r.end) <= n) ? {state: 'over'} : {state: ''};
+    return ranges.every(r => ended(r.end, now)) ? {state: 'over'} : {state: ''};
   }
   // The Saturday and Sunday inside the seven days from `date` that are neither that day nor the next: Thursday gives Saturday and Sunday,
   // Friday only Sunday, Saturday none, Sunday the next Saturday.
@@ -490,7 +490,7 @@
     }))).values()].sort((a, b) => a.name.localeCompare(b.name, 'de-CH'));
     const localityByKey = new Map(localities.map(place => [place.key, place]));
     const today = () => clock.today();
-    const inFuture = e => e.date > today() || (e.date === today() && (!e.end || e.end >= clock.nowHm()));
+    const inFuture = e => e.date > today() || (e.date === today() && !P.ended(e.end, clock.nowHm()));
     const upcoming = a => a.events.filter(inFuture).sort((x, y) => (x.date + (x.start || '')).localeCompare(y.date + (y.start || '')));
     const past = a => a.events.filter(e => !inFuture(e));
     const venueFor = a => venues.find(v => v.members.includes(a.id));
