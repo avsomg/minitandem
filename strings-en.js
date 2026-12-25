@@ -277,6 +277,7 @@
   'card.checkedOn': 'Additional check on {date}.',
   'card.toConfirm': 'Still to confirm',
   'card.copyQuestions': 'Copy these questions',
+  'row.ended': 'Schedule ended',
   'row.ask': 'Ask: {what}',
   'row.book': 'Book ahead',
   'row.noBooking': 'No booking',

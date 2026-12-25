@@ -277,6 +277,7 @@
   'card.checkedOn': 'Zusätzliche Prüfung am {date}.',
   'card.toConfirm': 'Noch zu klären',
   'card.copyQuestions': 'Diese Fragen kopieren',
+  'row.ended': 'Zeiten abgelaufen',
   'row.ask': 'Nachfragen: {what}',
   'row.book': 'Mit Anmeldung',
   'row.noBooking': 'Ohne Anmeldung',

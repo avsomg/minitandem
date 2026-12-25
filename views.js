@@ -166,7 +166,7 @@
       const more = when === null && !next && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('warning.scheduleExpired')) : '';
+      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : '';
       const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`

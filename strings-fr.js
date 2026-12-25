@@ -277,6 +277,7 @@
   'card.checkedOn': 'Vérification complémentaire le {date}.',
   'card.toConfirm': 'Encore à confirmer',
   'card.copyQuestions': 'Copier ces questions',
+  'row.ended': 'Horaires passés',
   'row.ask': 'À demander\u00a0: {what}',
   'row.book': 'Sur inscription',
   'row.noBooking': 'Sans inscription',

@@ -131,7 +131,7 @@ test('a minimum of 0 that nobody published is not a match, and an ended schedule
     assert.ok(L.list().includes(assumed),lang);
     assert.ok(!L.V.detail(assumed).includes(yes)&&!L.V.row(assumed).includes(yes),lang+': no match is claimed');
     // First Flow has only an end date of its schedule: the phone row has a mark, the desktop table says it before the times.
-    const row=L.V.row(L.byId.get('firstflow-meyriez-2026')),ended=L.V.esc(L.t('warning.scheduleExpired'));
+    const row=L.V.row(L.byId.get('firstflow-meyriez-2026')),ended=L.V.esc(L.t('row.ended'));
     assert.ok(row.includes(`<span class="r-mark ask">${ended}</span>`)&&row.includes(`<span class="r-ended">${ended}. </span>`),lang);
   }
 });

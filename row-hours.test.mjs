@@ -78,7 +78,7 @@ test('under a chosen weekday the row names the time of that day; what the text d
   assert.equal(line('monthly'),'Sat 09:30–11:00 + more times');
   state.f.days=new Set([7]);
   assert.equal(line('ended'),'Mon–Fri 09–18 + more times','a clause that ended before the day: not claimed');
-  assert.equal(line('seasonal'),'Mon–Fri 09:00–17:00 + more times','a schedule valid through an earlier date: not claimed');
+  assert.equal(line('seasonal'),'Schedule ended. Mon–Fri 09:00–17:00 + more times','a schedule valid through an earlier date: not claimed');
   // With the day filter "next 7 days" the date named is a chosen weekday, not the first day that matches.
   state.f.days=new Set();state.f.when='week';
   assert.ok(V.rows([cards[0]]).includes('<span>Sat 09:30–18:00</span>'),'today is a Saturday');
