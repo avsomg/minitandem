@@ -551,6 +551,7 @@
   'row.holiday.school': 'Schulferien: abklären',
   'row.holiday.public': 'Feiertag: abklären',
   'row.holiday.unsure': 'Zeiten: abklären',
+  'row.closedToday': 'Heute geschlossen',
   'holiday.school': 'Schulferien {where} (bis {date}): Regelmässige Gruppen pausieren oft. Bitte vorher abklären.',
   'holiday.schoolDay': 'Schulfrei {where} ({name}): Regelmässige Gruppen pausieren vielleicht. Bitte vorher abklären.',
   'holiday.public': 'Feiertag {where} ({name}): Öffnungszeiten können abweichen.',

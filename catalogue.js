@@ -356,14 +356,104 @@
         rows = rows.map(row => row !== kept ? row : {...row, text: (row.days.size ? '' : sortedDays(before.days) + ' ') + plain(row), days: row.days.size ? row.days : before.days, named: row.days.size ? row.named : before.days});
       }
     }
+    // "26–30 Dec 2026: Monday–Thursday and Sunday" begins on a Saturday it leaves out: a week that contradicts itself does not close the day.
+    const torn = rows.find(row => row.timed && row.days.size && !row.days.has(weekday) && row.periods.some(p => p.has && p.start && p.end < addDays(p.start, 7) && (p.start === date || p.end === date)));
+    if (torn && !rows.some(row => row.timed && row.days.has(weekday))) return {closed: false, text: torn.text, chosen: true, unsure: true};
     const gone = all.filter(row => row.timed && !rows.some(kept => kept.text === row.text));
     if (rows.length < all.length && all.some(row => row.days.has(weekday) && !rows.includes(row)) && !rows.some(row => row.days.has(weekday)) && rows.some(row => row.days.size)) return shut;
     return {closed: false, text: rows.length === all.length && !gone.length ? raw : rows.map(row => row.text).join('; '), chosen: gone.length > 0, unsure};
   }
-  // checked: the day the card's text was read, for a change of hours printed without a year.
-  function dayHours(schedule, date, {day = null, notices = [], checked = ''} = {}) {
+  // ---- Closures printed among the notes ----
+  // A note is free text: "The library is closed on Saturday 26 December 2026" closes the day, "The commune office is closed" does not. Answer:
+  //   closed   the note says, without reservation, that the place itself or its offer is closed on the date;
+  //   unclear  a closure falls on the date, but of something the card does not name as its own (a shop, the house a group meets in), for part
+  //            of the day, with an exception, or hedged ("usually", "not confirmed"): the usual hours stay, said as usual;
+  //   ''       nothing about the date.
+  // own: what the card is (ownWords). A date without a year is the next one after the note was read (checked), not every year's.
+  const CLOSING = /\b(?:closed|closes|closures?|not open)\b/i;
+  const NO_OFFER = /\bno (?:[\p{L}'’-]+ ){0,2}?(?:groups?|class(?:es)?|lessons?|sessions?|courses?|meetings?|afternoons?|mornings?|opening)\b/iu;
+  const HEDGED = /\b(?:usually|generally|normally|mostly|partly|partially|probably|possibly|may be|might|could|sometimes|some|certain|selected|if|unless|depending|(?:not|un)[ -]?confirmed|unclear|except|excluding|apart from)\b/i;
+  const PART_OF_DAY = /\d{1,2}:\d{2}|\b\d{1,2} ?h\b|\bat \d{1,2}\b|\b(?:mornings?|afternoons?|evenings?|noon|lunchtime)\b/i;
+  const PARTS_OF_PLACE = new Set('terrace garden shop boutique office administration kitchen cafeteria corner section room hall floor path road entrance park parking slide lift bank sauna wellness'.split(' '));
+  const SUBJECT_STOP = new Set(('the are was will has have had been also and but from until till that this its his her our says say said states stated according announces announced announce lists listed mentions published publishes gives '
+    + 'page homepage website official organiser organizer organisation holiday holidays christmas easter summer winter autumn spring new year end break annual yearly upcoming planned exceptional exceptionally due for with special temporarily '
+    + 'remains stays fully completely entirely whole all during between only then next following school public open opens opening weeks week dates date').split(' '));
+  const GENERIC_PLACE = new Set('venue place centre center premises house building facility establishment site group offer'.split(' '));
+  const SAME_WORD = {bibliotheque: 'library', bibliothek: 'library', stadtbibliothek: 'library', mediatheque: 'library', ludothek: 'ludotheque', ludothequ: 'ludotheque', musee: 'museum', piscine: 'pool', hallenbad: 'pool', schwimmbad: 'pool', ferme: 'farm'};
+  const wordsOf = text => String(text || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/['’]s\b/g, '').split(/[^\p{L}]+/u).filter(w => w.length > 2).map(w => SAME_WORD[w] || w.replace(/s$/, '')).map(w => SAME_WORD[w] || w);
+  // What a card calls itself: its name and town, what the first words of its description say it is ("Public library", not "with a terrace"),
+  // and whose hours its schedule gives ("these are the aquatic area hours").
+  function ownWords(card) {
+    const kind = String(card.intro || '').split(/\b(?:with|at|in|for|near|where|next to|beside|that|which|on)\b|[.,;:]/)[0];
+    const hours = statements(card.schedule).filter(s => /\bhours\b/i.test(s) && !/\bno\b|\bnot\b|\bseparate/i.test(s)).map(s => s.split(/\d/)[0]);
+    return new Set([card.name, card.town, kind, ...hours].flatMap(wordsOf));
+  }
+  const MONTH_AHEAD = String.raw`(?:${MONTH_WORDS})\b`;
+  // The dates of a note in the forms the readers below know: no weekday before a date, a list or a range with its month (and year) on each day.
+  const plainDates = text => text.replace(new RegExp(String.raw`\b(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+(?=\d{1,2}(?:\.\d{1,2}\.|\s+${MONTH_AHEAD}))`, 'gi'), '')
+    .replace(new RegExp(String.raw`\b(?:the )?end of (?=${MONTH_AHEAD})`, 'gi'), '')
+    .replace(new RegExp(String.raw`(?<![\d.:])(\d{1,2})\s*(?:–|-|to|until)\s*(\d{1,2})\s+(${MONTH_WORDS})\b(\s+\d{4})?`, 'gi'), (m, a, b, month, year = '') => `${a} ${month}${year}–${b} ${month}${year}`)
+    .replace(new RegExp(String.raw`(?<![\d.:])(\d{1,2}(?:(?:,? and |, )\d{1,2})+)\s+(${MONTH_WORDS})\b(\s+\d{4})?`, 'gi'), (m, list, month, year = '') => list.match(/\d+/g).map(d => `${d} ${month}${year}`).join(', '))
+    .replace(/,? and (?=\d)/gi, ', ');
+  // Whether the dates of a clause contain the date: 'in', 'open' (from a day on, with no end given) or ''.
+  function datesHold(clause, date, checked) {
+    const near = !checked || date <= addDays(checked, 330), months = clause.match(IN_MONTHS);
+    let left = clause;
+    for (const p of periodsOf(clause, date).reverse()) {
+      const words = clause.slice(p.index, p.index + p.length);
+      if (p.has && (/\d{4}/.test(words) || near || !/\d/.test(words))) return 'in';
+      left = left.slice(0, p.index) + ' ' + left.slice(p.index + p.length);
+    }
+    const until = left.match(/\b(?:until|till|through)\s+(.*)$/i), from = /\b(?:from|since|as of|starting)\s+\d/i.test(left), days = singleDays(left);
+    if (until && days.length === 1) return date < days[0] && (!checked || date >= checked) ? 'in' : date === days[0] ? 'open' : '';
+    if (days.includes(date) || (near && yearlessDays(left).some(([day, month]) => day === +date.slice(8) && month === +date.slice(5, 7)))) return 'in';
+    if (from && days.length === 1 && date > days[0] && date <= addDays(days[0], 330)) return 'open';
+    return months && !/\d{4}/.test(clause) && namedMonths(months[1]).includes(+date.slice(5, 7)) ? 'in' : '';
+  }
+  // Whether what a clause closes is the card's own: true, or false for a part of it and for anything the card does not name.
+  function closesOwn(clause, at, word, own) {
+    if (NO_OFFER.test(clause)) return true;
+    const of = /^closure/i.test(word) && clause.slice(at + word.length).match(/^\s+of\s+([^:,(\d]+)/i);
+    const subject = wordsOf((clause.slice(0, at) + ' ' + (of ? of[1] : '')).replace(new RegExp(String.raw`\b${MONTH_AHEAD}`, 'gi'), ' ')).filter(w => !SUBJECT_STOP.has(w) && !SUBJECT_STOP.has(w + 's'));
+    return subject.every(w => own.has(w) || (GENERIC_PLACE.has(w) && !PARTS_OF_PLACE.has(w))) && !subject.some(w => PARTS_OF_PLACE.has(w) && !own.has(w));
+  }
+  function closedByNotice(note, date, {own = new Set(), checked = '', day = null} = {}) {
+    if (!CLOSING.test(note) && !NO_OFFER.test(note)) return '';
+    if (!Number.isFinite(Date.parse(checked))) checked = '';
+    const all = statements(plainDates(String(note || ''))), doubted = all.some(s => !CLOSING.test(s) && /\b(?:not|un)[ -]?confirmed\b/i.test(s));
+    let answer = '';
+    for (const statement of all) {
+      const text = statement.replace(/\bre-?open.*$/i, '');
+      if (/\b(?:not|never) closed\b|\bno closures?\b/i.test(text)) continue;
+      const found = [];
+      for (const clause of text.split(/,(?! ?\d)/)) {
+        const m = clause.match(CLOSING) || clause.match(NO_OFFER);
+        // "a closed section" describes something; "Mon–Wed closed" is the week, which the schedule tells.
+        if (!m || /\b(?:a|an) $/i.test(clause.slice(0, m.index)) || weekdaysClosed(clause, m.index)) continue;
+        const scope = /\bopen\b/i.test(clause.slice(0, m.index)) ? clause.slice(m.index) : clause, holds = datesHold(scope, date, checked);
+        const days = clauseDays(clause.slice(m.index)), whole = closesOwn(clause, m.index, m[0], own);
+        if (holds && (!days.size || days.has(weekdayOf(date)))) found.push(whole && holds === 'in' && !HEDGED.test(statement) && !PART_OF_DAY.test(clause.replace(NO_OFFER, '')) ? 'closed' : 'unclear');
+        // Holidays without dates: "Closed on public holidays, during school holidays, and in July and August." is one list; "from 24 December to 4 January for
+        // the Christmas holidays" has its dates and speaks of no other year.
+        const list = text.slice(text.indexOf(clause) + m.index);
+        if (!days.size && !holds && !/\d|\bopen\b|\bhours\b/i.test(list) && ((day?.public && OFF_PUBLIC.test(list)) || (day?.school && (OFF_SCHOOL.test(list) || (OFF_PERIOD[day.school] && !/\bweeks?\b/i.test(list) && /\bholidays\b/i.test(list) && OFF_PERIOD[day.school].test(list)))) || datesHold(list, date, checked) === 'in'))
+          found.push(whole && !HEDGED.test(statement) && !PART_OF_DAY.test(list) ? 'closed' : 'unclear');
+      }
+      if (found.includes('closed') && !doubted) return 'closed';
+      if (found.length) answer = 'unclear';
+    }
+    return answer;
+  }
+  // checked: the day the card's text was read, for a change of hours printed without a year. own: what the card calls itself (ownWords).
+  // by: 'date' when a dated closure decided, whatever the weekday.
+  function dayHours(schedule, date, {day = null, notices = [], checked = '', own = new Set()} = {}) {
     const raw = String(schedule || ''), weekday = weekdayOf(date), now = scheduleOn(raw, date, checked), shut = {state: 'closed', slot: ''};
-    if (closedByDate(raw, date) || now.closed) return shut;
+    const noted = notices.map(n => closedByNotice(n, date, {own, checked, day}));
+    // Hours the schedule prints for these very days speak against a note that closes them.
+    const printed = noted.includes('closed') && scheduleParts(raw, date).some(row => row.timed && row.periods.some(p => p.has && p.start && p.end <= addDays(p.start, 13)));
+    const dated = closedByDate(raw, date) || (!printed && notices.some(n => closedByNotice(n, date, {own, checked}) === 'closed'));
+    if (dated || (noted.includes('closed') && !printed)) return dated ? {...shut, by: 'date'} : shut;
+    if (now.closed) return shut;
     const text = now.text, parts = statements(text), usual = scheduleSlot(text, weekday, date) || '', holiday = !day || Boolean(day.unknown || day.public || day.school);
     if (day?.public && parts.some(s => OFF_PUBLIC.test(s))) return shut;
     let slot = usual;
@@ -374,13 +464,19 @@
       if (own.length) {
         if (!own.some(rest => clauseDays(rest).has(weekday))) return shut;
         slot = own.map(rest => scheduleSlot(rest.replace(/^[\s:,]+/, ''), weekday, date)).find(Boolean) || usual;
+      } else {
+        // The same printed among the notes: "During school holidays the library is open only Wed 18:00–20:00 and Sat 10:00–12:00". Without
+        // "only" a weekday it leaves out is not said to be closed: nobody can tell from here.
+        const noted = notices.flatMap(statements).filter(s => IN_SCHOOL.test(s) && !UNPUBLISHED.test(s) && !HEDGED.test(s) && !CLOSING.test(s)).map(s => s.slice(s.match(IN_SCHOOL).index).replace(IN_SCHOOL, '')).filter(rest => clauseDays(rest).size && rest.match(TIMES));
+        if (noted.length && !noted.some(rest => clauseDays(rest).has(weekday))) return noted.some(rest => /\bonly\b/i.test(rest)) ? shut : {state: 'unsure', slot: ''};
+        if (noted.length) slot = noted.map(rest => scheduleSlot(rest.replace(/^.*?(?=\b(?:mon|tue|wed|thu|fri|sat|sun))/i, ''), weekday, date)).find(Boolean) || '';
       }
     }
     // An hour printed for public holidays takes the place of the weekday's.
     if (day?.public) { const own = text.match(new RegExp(String.raw`\bpublic holidays:?\s+(${TIME})`, 'i')); if (own) slot = own[1].replace(/\s*(?:[–-]|\bto\b)\s*/, '–'); }
     // Which part holds is not clear: no hours are named for the day, the text itself is shown.
     if (now.unsure) return {state: 'unsure', slot: ''};
-    return {state: !hoursCertain(text, date) ? 'unsure' : holiday || notices.some(n => closedByDate(n, date)) ? 'usual' : 'stated', slot};
+    return {state: !hoursCertain(text, date) ? 'unsure' : holiday || noted.some(Boolean) ? 'usual' : 'stated', slot};
   }
 
   // ---- Today: the weather line ----
@@ -508,10 +604,18 @@
     const sessionsOn = (a, date) => a.events.filter(e => e.date === date && inFuture(e));
     const repeatsOn = (a, date) => !isArchive(a) && !a.events.length && a.days.includes(weekdayOf(date)) && (!a.scheduleValidThrough || a.scheduleValidThrough >= date)
       && !restrictedOn((a.english || a).schedule, weekdayOf(date)) && hoursOn(a, date).state !== 'closed';
+    const OWN = new WeakMap();
     // The weekly hours of a card on a date (dayHours): {state, slot}, with the holidays of its own town and the notices printed on it.
     function hoursOn(a, date) {
       const day = !H ? null : a.region !== 'outside' ? H.forDay(placeNames(a), date) : H.known(date) ? {public: H.everywhere(date), school: ''} : {unknown: true}, source = a.english || a;
-      return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked});
+      if (!OWN.has(source)) OWN.set(source, ownWords(source));
+      return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked, own: OWN.get(source)});
+    }
+    // Whether a card with weekly hours is closed today: on one of its weekdays, or by a closure with dates whatever the weekday.
+    function closedToday(a) {
+      if (isArchive(a) || a.events.length || !a.days.length || (a.scheduleValidThrough && a.scheduleValidThrough < today())) return false;
+      const {state, by} = hoursOn(a, today());
+      return state === 'closed' && (by === 'date' || a.days.includes(weekdayOf(today())));
     }
     // The part of the schedule that holds on a date, when the text holds others too: [{days, slot}] for the seven days from it, the days
     // with the same hours together; slot '' for days whose hours the text leaves open (state 'unsure' of hoursOn). One such day says nothing
@@ -786,9 +890,9 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, seasonHours, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, closedToday, seasonHours, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
-    slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
+    slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

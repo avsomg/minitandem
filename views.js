@@ -171,7 +171,8 @@
       const season = when === null && !next && seasonLine(a), more = when === null && !next && !season && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : '';
+      // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
+      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
       const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
@@ -187,7 +188,7 @@
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
           `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
           `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
-          `<span class="r-l3"><span class="r-marks">${chips}${act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
+          `<span class="r-l3"><span class="r-marks">${ended && !C.isOver(a) ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
       }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
@@ -515,7 +516,8 @@
       const warnings = all.filter(w => w !== over && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (['closed', 'usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({closed: 'card.todayClosed', usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
+      if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
+      else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : seasonLine(a) || F.first(a.schedule).split(' · ')[0];
       const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);

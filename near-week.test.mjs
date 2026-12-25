@@ -309,7 +309,7 @@ test('this week follows the weekday and "when" filters by leaving other days out
   const listed=all.list(),wednesday=all.C.week(listed,all.state.f).find(d=>d.weekday===3);
   assert.ok(wednesday.places.length>wednesday.regular.length&&wednesday.regular.length>=10);
   // 14 October 2026 lies in the autumn holidays: these say themselves that they are closed then, or that their season is not on.
-  const closedNow=['kafi8-kerzers','biblio-tafers','family-cafe-murten','ludothek-murten','library-domdidier','broc-outdoor-pool','riaz-crosscountry-rental','rathvel-petit-oiseau',
+  const closedNow=['mpe','kafi8-kerzers','biblio-tafers','family-cafe-murten','ludothek-murten','library-domdidier','broc-outdoor-pool','riaz-crosscountry-rental','rathvel-petit-oiseau',
     // Their approved updates of December 2026 list the hours from November 2026 on only.
     'maison-cailler-broc','maison-gruyere-pringy'];
   const expected=listed.filter(a=>!a.events.length&&a.days.includes(3)&&(!a.scheduleValidThrough||a.scheduleValidThrough>=wednesday.date)&&!all.K.restrictedOn(a.schedule,3)&&!closedNow.includes(a.id));

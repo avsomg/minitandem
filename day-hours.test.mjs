@@ -42,8 +42,9 @@ test('a season, a month and a dated closure rule a date out, over New Year too; 
     ['The 2026 season ended on 14 September; daily 10:00–18:00','2026-12-04','']];
   for(const [text,shut,open] of cases){assert.equal(hours(text,shut),'closed',text+' on '+shut);if(open)assert.notEqual(hours(text,open).split(' ')[0],'closed',text+' on '+open);}
   assert.equal(hours('Thu–Sat 11:00–22:00, Mon–Wed closed, for 1 Feb–30 Jun 2027','2027-05-15'),'stated 11:00–22:00');
-  // A closure printed among the notes makes the hours uncertain, it does not decide them.
-  assert.equal(hours('Fri 14:00–18:00','2027-01-15',ORDINARY,['Closed 11.01.2027–22.01.2027 for works.']),'usual 14:00–18:00');
+  // A closure printed among the notes closes the day like one in the schedule (closure-notes.test.mjs); one of something else makes the hours uncertain.
+  assert.equal(hours('Fri 14:00–18:00','2027-01-15',ORDINARY,['Closed 11.01.2027–22.01.2027 for works.']),'closed');
+  assert.equal(hours('Fri 14:00–18:00','2027-01-15',ORDINARY,['The kiosk is closed 11.01.2027–22.01.2027 for works.']),'usual 14:00–18:00');
 });
 
 test('"until 31.10" read in January is over, and what the text gives from 01.11 holds: a date without a year is the nearest one',()=>{
