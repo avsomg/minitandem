@@ -25,6 +25,8 @@ for(const lang of ['en','de','fr'])test(`${lang}: the wallpaper museum is open o
       s.state.f.when='today';assert.ok(rowOf(s,id).includes('13:30–17:00'),date+' row');
     }
   }
+  // The list names the hours of this time of the year also on a day the museum is closed.
+  const shut=on('2027-01-15',lang);assert.ok(rowOf(shut,id).includes(`${shut.t('weekday.6')}, ${shut.t('weekday.7')} 13:30–17:00`));
   // The weekday filter: Friday is not a day of the winter hours.
   const friday=date=>{const s=on(date,lang);s.state.f.days=new Set([5]);return s.list().some(a=>a.id===id);};
   assert.equal(friday('2027-01-13'),false);assert.equal(friday('2027-04-14'),true);

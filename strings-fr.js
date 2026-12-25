@@ -549,7 +549,7 @@
   'filter.whenHintKnown': 'Les activités régulières et les horaires d’ouverture comptent aussi ; les vacances scolaires et les jours fériés du canton de Fribourg y sont signalés. « Avec des dates à venir » ne retient que les dates publiées.',
   'row.holiday.school': 'Vacances scolaires : à vérifier',
   'row.holiday.public': 'Jour férié : à vérifier',
-  'row.holiday.unsure': 'Horaire : à vérifier',
+  'row.holiday.unsure': 'Horaire : à vérifier',
   'holiday.school': 'Vacances scolaires {where} (jusqu’au {date}) : les groupes réguliers font souvent une pause. Vérifiez avant de vous déplacer.',
   'holiday.schoolDay': 'Pas d’école {where} ({name}) : les groupes réguliers peuvent faire une pause. Vérifiez avant de vous déplacer.',
   'holiday.public': 'Jour férié {where} ({name}) : les horaires peuvent changer.',

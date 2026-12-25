@@ -496,16 +496,18 @@
     // with the same hours together. null when the whole text applies, or when a day's hours cannot be read: then the text itself is shown.
     const partOn = (a, date) => scheduleOn((a.english || a).schedule, date, a.checked);
     function seasonHours(a, from = today()) {
-      if (a.events.length || !partOn(a, from).chosen) return null;
+      if (a.events.length) return null;
       const groups = new Map();
+      let chosen = false;
       for (let n = 0; n < 7; n++) {
         const date = addDays(from, n), part = partOn(a, date), weekday = weekdayOf(date);
+        if (part.chosen) chosen = true;
         if (part.closed || !a.days.includes(weekday)) continue;
         const slot = !part.unsure && hoursCertain(part.text, date) && scheduleSlot(part.text, weekday, date);
         if (!slot) return null;
         groups.set(slot, [...(groups.get(slot) || []), weekday]);
       }
-      return groups.size ? [...groups].map(([slot, days]) => ({slot, days: days.sort((x, y) => x - y)})).sort((x, y) => x.days[0] - y.days[0]) : null;
+      return chosen && groups.size ? [...groups].map(([slot, days]) => ({slot, days: days.sort((x, y) => x - y)})).sort((x, y) => x.days[0] - y.days[0]) : null;
     }
     // The weekdays a card is found by: without those that belong to another part of the year, as long as it is open at all this week.
     function weekdaysNow(a) {
