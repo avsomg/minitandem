@@ -28,7 +28,7 @@ export function loadStack({today='2026-10-14',nowHm='10:00',lang='en',local={},s
   vm.createContext(context);
   const run=file=>vm.runInContext(read(file),context,{filename:file});
   // data-childcare.js is loaded by the page only with the Daycare tab; the tests have it from the start.
-  for(const file of ['strings-en.js','strings-de.js','strings-fr.js','i18n.js','data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-towns.js','data-summaries.js','data-holidays.js','data-childcare.js'])run(file);
+  for(const file of ['strings-en.js','strings-de.js','strings-fr.js','i18n.js','data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','data-towns.js','data-summaries.js','data-links.js','data-holidays.js','data-childcare.js'])run(file);
   // The short fields are part of a card's translation, so they stay on the cards; the tests of the full card show none unless they ask (summaries:true).
   if(!summaries)window.MINITANDEM_SUMMARIES=Object.freeze({});
   for(const file of LOGIC)run(file);

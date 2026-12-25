@@ -303,6 +303,8 @@
   'card.photoNote': 'Ein Foto zeigt nicht, wie die Stimmung heute ist, wie ruhig es ist und ob Sie Ihr Kind von Ihrem Platz aus sehen.',
   'card.sources': 'Quellen',
   'card.noSources': 'Keine Quellen angegeben.',
+  'card.allGone': 'Die Seite des Anbieters ist nicht mehr vorhanden. Bitte telefonisch oder per E-Mail nachfragen.',
+  'link.gone': 'Seite nicht mehr vorhanden, bemerkt am {date}',
   'card.sourceNote': 'Geprüft am {date}. Das bestätigt keine freien Plätze. Prüfen Sie vor dem Besuch die aktuellen Bedingungen.',
   'card.sourceNoteUndated': 'Das bestätigt keine freien Plätze. Prüfen Sie vor dem Besuch die aktuellen Bedingungen.',
   'card.reviewDue': 'Die Angaben müssen neu geprüft werden.',

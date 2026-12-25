@@ -1,0 +1,181 @@
+{
+ "schema": 1,
+ "checkedOn": "2026-12-25",
+ "links": {
+  "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58535/": {
+   "state": "offer-missing",
+   "why": "Kurs ist nicht selektiert oder falsch.",
+   "since": "2026-12-25"
+  },
+  "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/": {
+   "state": "offer-missing",
+   "why": "Kurs ist nicht selektiert oder falsch.",
+   "since": "2026-12-25"
+  },
+  "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58921/": {
+   "state": "offer-missing",
+   "why": "Kurs ist nicht selektiert oder falsch.",
+   "since": "2026-12-25"
+  },
+  "https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://fribourg.ch/fr/fribourg/evenements/marche-dautomne-a-grolley/": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://fribourg.ch/fr/romontregion/buvettes-alpage/buvette-du-defenant/?city=Fribourg&lang=fr": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://fribourg.ch/wp-content/uploads/2025/03/Info-guide-2026_web.pdf": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://haragati.com/acroyoga-2/": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://portail-jeunes.ch/ateliers-familles/": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://tockify.com/api/feeds/ics/educationfamiliale": {
+   "state": "ok",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/697/1791012600000/2": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/750/1791378000000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/750/1794038400000/1": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/751/1791356400000/2": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/751/1793174400000/3": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/754/1790838000000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/755/1790665200000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/756/1790751600000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/758/1790751600000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/777/1790407800000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/778/1790667000000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/779/1791185400000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/782/1790924400000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/783/1791633600000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://tockify.com/educationfamiliale/detail/790/1790773200000": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://tockify.com/educationfamiliale/agenda"
+  },
+  "https://torny.ch/images/A-2026/programme_2026.pdf": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://torny.ch/index.php/fritime": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://www.artistfactory.ch/doc/AF_horaires_15.pdf": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://www.bruenisried.ch/vorschulalter.php": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25",
+   "instead": "https://www.dylan-bebesnageurs.ch/tarifs"
+  },
+  "https://www.kerzers.ch/leben-kerzers/vereine": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  },
+  "https://www.restaurant-jardin.ch/images/menus/Menukarte%20ab%2011.02.2026.pdf": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-25"
+  }
+ }
+}

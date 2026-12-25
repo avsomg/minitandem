@@ -5,7 +5,7 @@
 //
 //   node ops/morning-release.mjs              run every step
 //   node ops/morning-release.mjs --dry-run    print the steps, run nothing
-//   node ops/morning-release.mjs --from=gates start at a step (build, translate, compile, gates, tests, browser), after fixing what stopped it
+//   node ops/morning-release.mjs --from=gates start at a step (links, build, translate, compile, gates, tests, browser), after fixing what stopped it
 //   node ops/morning-release.mjs --no-browser leave the browser checks to CI
 //   editorial/workflow-state/release/latest.json   what the last run did
 //
@@ -22,13 +22,13 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-export const STEPS=['build','translate','compile','gates','tests','browser'];
+export const STEPS=['links','build','translate','compile','gates','tests','browser'];
 export const LANGS=['de','fr'];
 // The publication gates, in the order the release has always run them.
 export const GATES=[['editorial/compile-review.mjs'],['maintain.mjs'],['editorial/profile.mjs'],['editorial/public-audit.mjs','--strict'],['scripts/scan-public.mjs']];
 // What a data release commits, if it changed. Anything else that changed is named apart, for a person to look at.
-export const RELEASE_FILES=['data-de.js','data-fr.js','data-reviewed.js','data-summaries.js','editorial/agent-policy.json','editorial/approved-summaries.json',
-  'editorial/approved-updates.json','editorial/profile.json','editorial/source-inventory.generated.json','research.md'];
+export const RELEASE_FILES=['data-de.js','data-fr.js','data-reviewed.js','data-summaries.js','data-links.js','editorial/agent-policy.json','editorial/approved-summaries.json',
+  'editorial/approved-updates.json','editorial/link-status.json','editorial/profile.json','editorial/source-inventory.generated.json','research.md'];
 const CARD_ID=/^[a-z0-9][a-z0-9-]{0,119}$/;
 
 // build.mjs prints one JSON object after whatever else it says.
@@ -88,7 +88,7 @@ const spawnStep=(cwd,args,{capture=false,env=process.env,command=process.execPat
 };
 
 export function runMorning({root=path.join(here,'..'),translationDir=process.env.MINITANDEM_TRANSLATION_DIR||path.join(os.homedir(),'Documents','New project 3','activities-app'),
-  codexFile=path.join(os.homedir(),'.codex','AGENTS.md'),from='build',dryRun=false,browser=true,now=()=>new Date(),say=line=>console.log(line),run=spawnStep}={}){
+  codexFile=path.join(os.homedir(),'.codex','AGENTS.md'),from='links',dryRun=false,browser=true,now=()=>new Date(),say=line=>console.log(line),run=spawnStep}={}){
   if(!STEPS.includes(from))throw Error('--from must be one of '+STEPS.join(', '));
   const state=path.join(root,'editorial','workflow-state'),dir=path.join(state,'release');
   const record={startedAt:now().toISOString(),from,dryRun,steps:[],stale:null,result:null,ok:false};
@@ -108,6 +108,8 @@ export function runMorning({root=path.join(here,'..'),translationDir=process.env
   // While the night run works, the queue and the approvals still move: a release made now would be made of half a night.
   if(!dryRun&&nightRunning(readJSON(path.join(state,'night','latest.json'))))return finish('the night run is still working (editorial/workflow-state/night/latest.json); run this after it has stopped',false);
 
+  // links: which links of the cards lead to a page that is gone. A network in trouble is no reason to stop a release: the last list stays.
+  if(active('links'))step('links','node editorial/link-check.mjs',()=>{must(root,['editorial/link-check.mjs'],{capture:true});});
   // build: always, because the later steps read its report.
   let report=null;
   const build=()=>{report=buildReport(must(root,['build.mjs','--public'],{capture:true}).stdout);record.stale=staleCards(report);return LANGS.map(lang=>`${lang}: ${record.stale[lang].length} stale`).join(', ');};

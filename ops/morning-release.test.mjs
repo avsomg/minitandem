@@ -98,11 +98,11 @@ function fixture(t,{builds=[translations([])],fail=()=>false,agents=null,recorde
 }
 const GATE_LINES=GATES.map(args=>'node '+args.join(' '));
 
-test('nothing stale: build, compile, a second build, the gates in order, the tests, the browser checks, then the files',t=>{
+test('nothing stale: the links, build, compile, a second build, the gates in order, the tests, the browser checks, then the files',t=>{
   const f=fixture(t);
   const record=f.go();
   assert.equal(record.ok,true);
-  assert.deepEqual(f.lines(),['node build.mjs --public','node scripts/compile-catalogue-i18n.mjs','node build.mjs --public',...GATE_LINES,'npm test','npm run test:browser','git status --porcelain']);
+  assert.deepEqual(f.lines(),['node editorial/link-check.mjs','node build.mjs --public','node scripts/compile-catalogue-i18n.mjs','node build.mjs --public',...GATE_LINES,'npm test','npm run test:browser','git status --porcelain']);
   assert.ok(f.calls.every(call=>call.where==='repo'));
   assert.deepEqual(record.release,['data-de.js']);assert.deepEqual(record.other,['?? editorial/cycle.pause']);
   assert.match(record.result,/commit and push are yours/);
@@ -116,8 +116,14 @@ test('stale cards are translated and cross-checked per language, in the translat
   assert.equal(record.ok,true);
   const translation=f.calls.filter(call=>call.where==='translation').map(call=>call.line);
   assert.deepEqual(translation,[...translationCommands('de',['a','b']),...translationCommands('fr',['b'])].map(args=>'node '+args.join(' ')));
-  assert.equal(f.lines().indexOf('node scripts/compile-catalogue-i18n.mjs'),1+translation.length);
+  assert.equal(f.lines().indexOf('node scripts/compile-catalogue-i18n.mjs'),2+translation.length);
   assert.ok(!f.lines().includes('npm run test:browser'));
+});
+
+test('a link check that fails does not stop the release: the last list stays',t=>{
+  const f=fixture(t,{fail:line=>line.includes('link-check')});
+  assert.equal(f.go().ok,true);
+  assert.equal(f.latest().steps[0].ok,false);
 });
 
 test('only the stale language is translated',t=>{
@@ -132,7 +138,7 @@ test('a changed or unrecorded ~/.codex/AGENTS.md stops before any translation co
     const f=fixture(t,{builds:[translations(['a'])],agents:'what is there now',recorded});
     const record=f.go();
     assert.equal(record.ok,false);assert.match(record.result,/translation was not started/);
-    assert.deepEqual(f.lines(),['node build.mjs --public']);
+    assert.deepEqual(f.lines(),['node editorial/link-check.mjs','node build.mjs --public']);
     assert.match(f.latest().steps.at(-1).error,/record its hash there by hand/);
   }
 });

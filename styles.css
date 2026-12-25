@@ -271,6 +271,7 @@ ul.plain li::before { content: ""; position: absolute; left: 1px; top: 0.62em; w
 .found p { font-size: 15px; }
 .srcs { margin: 0; padding: 0; list-style: none; display: grid; }
 .srcs li + li { border-top: 1px solid var(--r); }
+.srcs .gone { display: block; padding: 12px 2px; }
 .srcs a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 2px; color: var(--t); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 4px; font-size: 15px; }
 .d-foot { display: grid; gap: 6px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--r); background: var(--bg); }
 .d-foot .go { width: 100%; }

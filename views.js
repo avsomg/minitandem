@@ -70,7 +70,16 @@
     const personal = () => store.personal;
     const tick = size => ICON.tick(size);
     const keyed = (prefix, value) => t(prefix + '.' + (value === '' || value === undefined ? 'none' : value));
-    const link = (url, label, cls = '') => /^https:\/\//i.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+    // Where a link of a card leads now (data-links.js): the page itself, the page of the same publisher that took its place, or '' when the
+    // page is gone. A dead page is named without a link, never hidden: the fact came from there.
+    const goneSince = url => (window.MINITANDEM_LINKS || {})[url]?.gone || '';
+    const liveURL = url => { const known = (window.MINITANDEM_LINKS || {})[url]; return known?.instead || (known?.gone ? '' : url); };
+    const link = (address, label, cls = '') => {
+      if (!/^https:\/\//i.test(address)) return '';
+      const url = liveURL(address);
+      return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<span class="gone">${label.replace(/<svg[\s\S]*?<\/svg>/g, '')} <span class="np">(${esc(t('link.gone', {date: F.dateLabel(goneSince(address))}))})</span></span>`;
+    };
     // '+41 (0)26 …' and '(+41) 026 …' keep the trunk zero in print; the dialled number drops it.
     const phoneHref = phone => 'tel:' + phone.replace(/[^+\d]/g, '').replace(/^0(?=\d{9}$)/, '+41').replace(/^\+410(?=\d{9}$)/, '+41');
     /* The calendar subscription: the service writes the dated sessions of the cards named in the address (calendar-feed.mjs). Offered only
@@ -402,7 +411,11 @@
     })();
     const section = (title, body, cls = '') => `<section class="dsec ${cls}"><h3>${esc(title)}</h3>${body}</section>`;
     const bullets = (items, lang = '') => `<ul class="plain"${lang}>${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
-    const organiserURL = a => (a.sources.find(s => /^https:\/\//i.test(s.url)) || {}).url || '';
+    // The first source that still has a page; one that only stands in for a dead address comes after the others.
+    const organiserURL = a => {
+      const urls = a.sources.map(s => s.url).filter(url => /^https:\/\//i.test(url));
+      return urls.find(url => liveURL(url) === url) || urls.map(liveURL).find(Boolean) || '';
+    };
     const mapURL = a => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(en(a).address || en(a).town + ', Switzerland')}`;
     const routeURL = (a, address = en(a).address) => {
       const origin = personal().origin ? personal().origin + ', Switzerland' : '';
@@ -567,7 +580,7 @@
       // The bottom bar keeps the one primary action; directions, phone, e-mail and sharing sit under the facts and scroll with the page,
       // and right below them the way to report an error.
       out = out.replace('<!--second-->', `<div class="d-second">${secondary}</div><p class="d-report"><a class="linkbtn" href="${esc(reportMail(a))}">${ICON.flag(16)} ${esc(t('card.reportError'))}</a></p>`);
-      out += `<div class="d-foot">${url ? `<a class="go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('card.open'))}${ICON.out(18)}</a><p class="fine">${esc(t('card.openNote'))}</p>` : `<p class="fine">${esc(t('card.noSources'))}</p>`}</div>`;
+      out += `<div class="d-foot">${url ? `<a class="go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('card.open'))}${ICON.out(18)}</a><p class="fine">${esc(t('card.openNote'))}</p>` : `<p class="fine">${esc(t(a.sources.length ? 'card.allGone' : 'card.noSources'))}</p>`}</div>`;
       return out;
     }
 
@@ -703,7 +716,7 @@
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
     return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, today, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
-      importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
+      importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, liveURL, goneSince, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};
 })();

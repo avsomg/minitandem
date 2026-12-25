@@ -303,6 +303,8 @@
   'card.photoNote': 'A photo cannot show what the atmosphere is like today, how quiet it is or whether you can see your child from where you sit.',
   'card.sources': 'Sources',
   'card.noSources': 'No sources listed.',
+  'card.allGone': 'The organiser’s page is no longer there. Please ask by phone or e-mail.',
+  'link.gone': 'the page is no longer there, noticed {date}',
   'card.sourceNote': 'Checked {date}. This does not confirm that places are available. Check the current conditions before you go.',
   'card.sourceNoteUndated': 'This does not confirm that places are available. Check the current conditions before you go.',
   'card.reviewDue': 'The details are due for a new check.',

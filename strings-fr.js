@@ -303,6 +303,8 @@
   'card.photoNote': 'Une photo ne montre ni l’ambiance du jour, ni le calme, ni si vous voyez votre enfant depuis votre place.',
   'card.sources': 'Sources',
   'card.noSources': 'Aucune source indiquée.',
+  'card.allGone': 'La page de l’organisateur n’existe plus. Renseignez-vous par téléphone ou par e-mail.',
+  'link.gone': 'page introuvable, constaté le {date}',
   'card.sourceNote': 'Vérifié le {date}. Cela ne confirme pas l’existence de places libres. Vérifiez les conditions actuelles avant de partir.',
   'card.sourceNoteUndated': 'Cela ne confirme pas l’existence de places libres. Vérifiez les conditions actuelles avant de partir.',
   'card.reviewDue': 'Les détails doivent être vérifiés à nouveau.',

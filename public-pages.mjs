@@ -18,7 +18,12 @@ export const site=SITE_ORIGIN;
 // The app's own rule for notices that are over (planning.js current), so that a page does not show "Closed 3–10 October 2026" after the 10th.
 const planning=(()=>{const context={window:{}};vm.runInNewContext(fs.readFileSync(new URL('./planning.js',import.meta.url),'utf8'),context,{filename:'planning.js'});return context.window.MinitandemPlanning;})();
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link=(url,text)=>/^https:\/\//i.test(url)?`<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);
+// The links of the cards whose page is gone, and what takes their place (data-links.js, as the app has it).
+// Read at the first use, not at import: the build writes the file after it has loaded this module.
+let links=null;
+const LINKS=()=>links??=(()=>{const file=new URL('./data-links.js',import.meta.url),context={window:{}};vm.runInNewContext(fs.readFileSync(file,'utf8'),context);return context.window.MINITANDEM_LINKS;})();
+const liveURL=url=>LINKS()[url]?.instead||(LINKS()[url]?.gone?'':url);
+const link=(address,text)=>{const url=liveURL(address);return url&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);};
 const active=a=>!['closed','excluded'].includes(a.status);
 const NBSP=String.fromCharCode(160);
 // The colon after a label: French sets a no-break space before it.
@@ -132,7 +137,7 @@ export function catalogueData(records,regions,{date,revision,summaries={}}){
       sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.end,title:text(e.title),address:text(e.address)})),
       price:text(a.price),priceKind:a.priceKind,amount:Number.isFinite(a.amount)?a.amount:null,languages:a.languages,organiser:text(a.contacts?.[0]?.name),
       checked:a.checked,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
-      sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:s.url,label:text(s.label)})),summary});
+      sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
   });
   return {about:{site:site+'/',generated:date,revision,language:'en',cards:cards.length,
     note:'Facts on each card were checked against the organiser\'s own public pages on the date in "checked" and may have changed since. '+
@@ -224,7 +229,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
     +(future.length?`<section><h2>${esc(t('dates.title'))}</h2><p class="field-note">${esc(t('admission.'+admission)+(admission==='course'?'. '+t('admission.courseJoin'):''))}</p><ul class="public-dates">${datesMarkup}</ul></section>`:'')
     +(a.research?.remaining.length?`<section><h2>${esc(t('card.toConfirm'))}</h2><ul${en}>${a.research.remaining.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`:'')
     +`<section><h2>${esc(t('card.contacts'))}</h2>${a.contacts.length?a.contacts.map(c=>`<p>${c.name?own(c.name):''}${c.phone?`${c.name?'<br>':''}<a href="tel:${esc(c.phone.replace(/[^+\d]/g,'').replace(/^0(?=\d{9}$)/,'+41').replace(/^\+410(?=\d{9}$)/,'+41'))}">${esc(c.phone)}</a>`:''}${c.email?`<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`).join(''):`<p>${esc(t('card.noContact'))}</p>`}</section>`
-    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
+    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${liveURL(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(LINKS()[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
   const title=`${a.name} · ${a.town} | Minitandem`;
   return documentPage({lang,title,description,urls:versions(a.id),body,data:ldScript(structuredData({card,a,lang,url:site+placeURL(a.id,lang),title,future}))});
 }

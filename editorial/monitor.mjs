@@ -6,6 +6,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {newAlarms,significance,ALARM_PARSER} from './alarm.mjs';
+import {pageState,notFoundLine} from './page-state.mjs';
 import {writeRecord,hasRecord as hasPageRecord} from './page-record.mjs';
 import {toolCommand,requireSourceTools,localToolFailure} from './local-tools.mjs';
 import {compact,htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostOf,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes,pageAlarms,fullView} from './page-text.mjs';
@@ -193,6 +194,12 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
       const raw=source.type==='pdf'?await pdfImpl(bytes):decodeBytes(bytes,type);
       failedRaw=raw;
       if(source.type!=='pdf'&&isChallenge(source.type==='html'?htmlTextV1(raw):raw,''))throw Error('source challenge page');
+      // A page that answers 200 and says itself that it was not found (a booking system without the course): not a change of its text. The
+      // baseline stays, and the task says what happened. A page that said so in its baseline already is judged as before.
+      if(source.type==='html'){
+        const line=notFoundLine(raw),known=line&&entry.hash?await readOld(readVersion,source.id,entry.version):null;
+        if(line&&!known?.includes(line))throw Object.assign(Error(`the page says it is not there: ${line}`),{reason:'offer-missing'});
+      }
       // The final URL moves only with a real page: a challenge or error page leaves it, so the recovery raises no redirect.
       entry.finalUrl=finalUrl;
       let redirectNow=null;
@@ -279,13 +286,14 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
       if(localToolFailure(error))throw Object.assign(Error(`${source.id} was not read: ${String(error.message??error)}. Nothing was recorded for this run.`),{code:'LOCAL_TOOL_MISSING'});
       entry.errorCount=(entry.errorCount??0)+1;entry.error=String(error.message??error);
       const code=entry.httpStatus;
-      const kind=/missing start marker|required marker missing|extracted text too short|unexpected content type|invalid calendar feed|unsupported calendar datetime/.test(entry.error)?'parser-failed':'source-unavailable';
+      const reason=error.reason??(/challenge/.test(entry.error)?'blocked':/marker/.test(entry.error)?'changed':/too short/.test(entry.error)?'empty':pageState({status:code===200?null:code,error:entry.error}).state);
+      const kind=/the page says it is not there|missing start marker|required marker missing|extracted text too short|unexpected content type|invalid calendar feed|unsupported calendar datetime/.test(entry.error)?'parser-failed':'source-unavailable';
       if(kind==='parser-failed'&&failedRaw!=null){
         const failed=compact(source.type==='html'?(parser==='v1'?htmlTextV1(failedRaw):htmlTextV2(failedRaw,{remove})):failedRaw);
         if(failed){const label='failed-'+sha(failed).slice(0,12);await snapshotFailed(source.id,label,failed);entry.lastFailedText=label;}
       }
       entry.nextRetry=new Date(Date.parse(now)+Math.min(source.intervalDays??7,2**Math.min(entry.errorCount-1,20))*DAY).toISOString();
-      const details={error:entry.error,httpStatus:code??null,consecutiveErrors:entry.errorCount,url:source.url},open=code!==404||entry.errorCount>=2;
+      const details={error:entry.error,reason,httpStatus:code??null,consecutiveErrors:entry.errorCount,url:source.url},open=code!==404||entry.errorCount>=2;
       const row={id:source.id,result:'error',error:entry.error,...(alarmNote?{alarm:alarmNote}:{})};
       results.push(row);
       // An unavailable source is judged after the pass, once it is known how many others failed with it.

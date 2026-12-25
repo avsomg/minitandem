@@ -18,7 +18,7 @@ export function languageLayer(lang) {
   if (!PAGE_LANGS.includes(lang)) throw Error('No such page language: ' + lang);
   if (layers.has(lang)) return layers.get(lang);
   const context = {window: {}, structuredClone, TextEncoder, URL};
-  const files = ['strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'format.js', 'planning.js', 'exports.js', 'catalogue-i18n.js', 'childcare.js', 'views.js', 'data-summaries.js', ...lang === ROOT_LANG ? [] : [`data-${lang}.js`]];
+  const files = ['strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'format.js', 'planning.js', 'exports.js', 'catalogue-i18n.js', 'childcare.js', 'views.js', 'data-summaries.js', 'data-links.js', ...lang === ROOT_LANG ? [] : [`data-${lang}.js`]];
   for (const file of files) vm.runInNewContext(read(file), context, {filename: file});
   const W = context.window, I = W.MinitandemI18n;
   I.setLang(lang, {persist: false});

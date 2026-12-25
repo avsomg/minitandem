@@ -49,6 +49,9 @@ const holidayDaysLeft=isDate(coversUntil||'')?Math.round((Date.parse(coversUntil
 if(holidayDaysLeft===null)failures.push('data-holidays.js: coversUntil is not a date');
 else if(holidayDaysLeft<0)failures.push(`data-holidays.js: the holiday data ended on ${coversUntil}; add the canton's next school and public holidays (docs/holidays-sources.md)`);
 else if(holidayDaysLeft<HOLIDAY_WARNING_DAYS)warnings.push(`data-holidays.js: the holiday data ends on ${coversUntil}, in ${holidayDaysLeft} days; add the canton's next school and public holidays (docs/holidays-sources.md)`);
+// The links of the cards were opened within the last three weeks (editorial/link-check.mjs); a page that has gone since is still offered.
+const linksChecked=JSON.parse(fs.readFileSync(path.join(root,'editorial','link-status.json'),'utf8')).checkedOn;
+if(!isDate(linksChecked||'')||Date.parse(today)-Date.parse(linksChecked)>21*86400000)warnings.push(`editorial/link-status.json: the links of the cards were last opened on ${linksChecked}; run node editorial/link-check.mjs`);
 const active=records.filter(a=>!['closed','excluded'].includes(a.status));
 const lastListedEvent=a=>a.events.reduce((last,e)=>e.date>last?e.date:last,'');
 const nextListedEvent=a=>a.events.map(e=>e.date).filter(date=>date>=today).sort()[0]??null;

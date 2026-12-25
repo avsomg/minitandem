@@ -865,7 +865,8 @@ test('detail presentation preserves every note, finding, question, price and sou
       // A question is on the page itself or as a text with the same key (another question, a note, a finding) that is on the page.
       const shownKeys=new Set([...texts,...questions].filter(x=>kept(x)&&html.includes(V.esc(kept(x)))).map(x=>key(kept(x))));
       for(const q of questions)assert.ok(!kept(q)||shownKeys.has(key(kept(q))),a.id+': '+q);
-      for(const source of a.sources)assert.ok(html.includes(V.esc(source.url)),a.id+': '+source.url);
+      // A source whose page is gone is named without a link, or leads to the page that took its place (data-links.js).
+      for(const source of a.sources)assert.ok(html.includes(V.esc(V.liveURL(source.url)||source.label)),a.id+': '+source.url);
       assert.match(html,/class="d-actions"/);
       assert.match(html,/data-close/);
       assert.ok(html.includes(V.esc(t('card.back'))),a.id);

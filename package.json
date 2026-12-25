@@ -16,7 +16,8 @@
     "demo": "node --disable-warning=ExperimentalWarning demo/run.mjs",
     "audit:public": "node editorial/public-audit.mjs --strict",
     "scan:public": "node scripts/scan-public.mjs",
-    "start": "node --disable-warning=ExperimentalWarning server.mjs start"
+    "start": "node --disable-warning=ExperimentalWarning server.mjs start",
+    "links:check": "node editorial/link-check.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.0",

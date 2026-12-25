@@ -21,6 +21,8 @@ export function issueWeight(issue){
   if(issue.kind==='content-changed')return SIGNIFICANCE_WEIGHT[d.significance]??80;
   if(issue.kind==='redirect-changed')return ['language','path'].includes(d.class)?80:150;
   if(issue.kind==='possible-closure'&&Array.isArray(d.lines)&&d.lines.length&&d.lines.every(l=>l.office||l.strength==='info'))return 80;
+  // The page or the offer itself is gone (page-state.mjs): the card sends families there, so it goes before an outage or a new layout.
+  if(['gone','offer-missing'].includes(d.reason))return 150;
   return KIND_WEIGHT[issue.kind]??80;
 }
 export function qualityReport(records,sources,date,monitorState){
