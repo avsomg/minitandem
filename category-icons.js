@@ -108,7 +108,11 @@
     storm: '<path d="M7 21a6 6 0 0 1 .6-12A8.9 8.9 0 0 1 25 10.6 5.25 5.25 0 1 1 25 21Z" fill="#6d8294"/><path d="M7 21a6 6 0 0 1 0-12q6 0 9 6 4-3 8 0c2 1 3 3 3 5q-1 1-3 1Z" fill="#4d6274"/><path d="M17.5 17 11 25h4.5l-2 6 8-9h-4.5l2.5-5Z" fill="#f2a71b"/>'
   };
   const sky = (kind, size = 28) => SKY[kind] ? `<svg class="sky" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${SKY[kind]}</svg>` : '';
-  const module = {VARIANTS, VARIANT, ICONS, GEOMETRY, SKY, sky, WEIGHTS: ['fill', 'duotone', 'regular'],
+  // Hills and firs under the weather of the forecast, for the page of an outing into nature: a drawing, not a picture of the place (so no lake,
+  // no house). Nothing without a known kind.
+  const HILLS = '<path fill="#d8e9e8" d="M0 53 47 20l28 20 35-30 42 34 37-27 63 42 43-31 63 24v40H0Z"/><path fill="#a0c6c1" d="m88 29 22-19 42 34 37-27 63 42 43-31 63 24v19H42l39-30 24-1 12-16-8 4-4-5Z"/><path fill="#6faaa1" d="M0 49q30-23 92 5t97 3q39-22 87-6t82-10v42H0"/><path fill="#7caa61" d="M0 74q84-22 170-6t188-8v30H0Z"/><g fill="#22574f"><path d="M0 48 12 18l20 54H16v10H9V70H0Zm22 22L37 31l16 40H41v9h-6v-9Zm32 7 11-28 11 29ZM312 65l10-26 10 26Zm15-5 15-41 16 40v8h-12v6h-6v-13Z"/></g>';
+  const scene = kind => SKY[kind] ? `<svg class="wx-scene" viewBox="0 0 358 90" aria-hidden="true">${HILLS}<g transform="translate(262 2) scale(1.15)">${SKY[kind]}</g></svg>` : '';
+  const module = {VARIANTS, VARIANT, ICONS, GEOMETRY, SKY, sky, scene, WEIGHTS: ['fill', 'duotone', 'regular'],
     // The icon of a category in the weight of a variant (default: the current one), as an SVG string; aria-hidden, since the word is written next to it.
     svg(category, variant = module.VARIANT, size = VARIANTS[variant]?.geometry ? 30 : VARIANTS[variant]?.tile ? 24 : 26) {
       if (VARIANTS[variant]?.geometry) return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${GEOMETRY[category] || ''}</svg>`;

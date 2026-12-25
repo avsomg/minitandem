@@ -34,10 +34,11 @@ export function upstreamFetch({now, sky} = {}) {
   fetch.answer = null; fetch.sky = sky; fetch.calls = calls;
   return fetch;
 }
-// The page's own forecast (outdoor.js), filled by the real service from such answers: what the browser would hold. stack: test-support loadStack.
-export async function forecastFor(stack, {now, sky, load = true} = {}) {
+// The page's own forecast (outdoor.js), filled by the real service from such answers: what the browser would hold. stack: test-support loadStack; cards: those
+// whose points are fetched.
+export async function forecastFor(stack, {now, sky, load = true, cards = stack.records} = {}) {
   const {weatherCache, weatherPoints} = await import('./weather.mjs');
-  const cache = weatherCache({points: weatherPoints(stack.records), now, fetch: upstreamFetch({now, sky}), log: () => {}}), O = stack.window.MinitandemOutdoor;
+  const cache = weatherCache({points: weatherPoints(cards), now, fetch: upstreamFetch({now, sky}), log: () => {}}), O = stack.window.MinitandemOutdoor;
   const forecast = O.forecast({enabled: () => true, now, fetch: async url => new Response(await (url === O.HOURS_URL ? cache.hours() : cache.days()), {status: 200, headers: {'Content-Type': 'application/json'}})});
   if (load) { await forecast.loadDays(); await forecast.loadHours(); }
   return forecast;

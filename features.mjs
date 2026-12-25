@@ -8,3 +8,6 @@ export const calendarFeedEnabled = (env = process.env) => env.MINITANDEM_CALENDA
 // build made for it says so: the image sets MINITANDEM_WEATHER=1 (Dockerfile); static builds and the browser checks leave it out.
 // Only the explicit value 1 enables it; the route itself answers either way.
 export const weatherEnabled = (env = process.env) => env.MINITANDEM_WEATHER === '1';
+// Whether the page also suggests outings and times from that forecast ("Where it's sunny", "Before the rain", a time for a visit). A switch of
+// its own, off unless MINITANDEM_ADVICE=1, and without the weather it does nothing.
+export const adviceEnabled = (env = process.env) => weatherEnabled(env) && env.MINITANDEM_ADVICE === '1';

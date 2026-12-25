@@ -754,6 +754,10 @@ Lizenz: Die Wetterdaten stehen unter CC BY 4.0; die Seite nennt Open-Meteo als Q
 
 Die Anzeige erscheint nur in einem Build, dessen Dienst die Route beantwortet: `features.mjs` (`weatherEnabled`) schreibt `weather` in `features.js`, und nur `MINITANDEM_WEATHER=1` schaltet es ein. Das Dockerfile setzt den Wert im Build-Schritt auf 1. Ausschalten: das Image mit `--build-arg MINITANDEM_WEATHER=0` bauen (oder das Build-Argument in `compose.yaml` setzen) und den Container neu erstellen; die Seite fragt dann nicht mehr nach dem Wetter, und ohne Anfragen ruft der Dienst Open-Meteo nie auf. Ein Build für einen statischen Host und die Builds der Browser-Prüfungen lassen das Wetter weg. Die Route selbst antwortet unabhängig davon.
 
+### Vorschläge aus der Vorhersage (aus)
+
+«Wo die Sonne scheint», «Vor dem Regen» und «Passende Zeit finden» haben einen eigenen Schalter: `MINITANDEM_ADVICE=1` beim Build (`features.mjs`, `adviceEnabled`), zusätzlich zu `MINITANDEM_WEATHER=1`. Der Standard ist aus, auch im Dockerfile. Der Rechenweg steht in `outdoor.js` (`plan`): eine Zeit nur für Orte mit geprüftem Adresspunkt, bestätigtem Zugang, frischer Vorhersage ohne Lücke und gewählter Dauer. Eine Stunde passt, wenn weder Regen noch Schnee erwartet wird (Wahrscheinlichkeit unter 20 % und weniger als 0,1 mm), ohne Nebel, Gewitter und Eis, bei −8 bis 30 Grad. Dauer und Weg wählt die Familie auf der Seite der Karte; beides bleibt im Speicher der Seite und geht nirgends hin. Ausschalten: Image mit `--build-arg MINITANDEM_ADVICE=0` neu bauen; die Vorhersage bleibt. Wird das Wetter ausgeschaltet, verschwinden auch die Vorschläge. Lokal ansehen: `node scripts/outdoor-demo.mjs --advice`.
+
 Prüfen nach einem Deployment: `curl -s https://minitandem.ch/api/v1/weather/days | head -c 300` zeigt `"version":2` und `"source":"Open-Meteo"`; `curl -sI https://minitandem.ch/api/v1/weather/days` antwortet mit 200, `application/json; charset=utf-8` und `Cache-Control: public, max-age=600`.
 
 ## Familienabgleich ausschalten (auf dem Server seit 17. Oktober 2026)

@@ -792,6 +792,16 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 /* While the forecast is on its way its line is kept free, so that nothing moves when it arrives. */
 .p-wx.wait { min-height: 1.45em; }
 .p-wx:empty:not(.wait) { display: none; }
+.p-dry { display: block; font-size: 14px; line-height: 1.45; color: var(--t); }
+.t-advice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+[data-wx="chips"].wait { min-height: 56px; }
+.t-advice .chip[aria-pressed="true"] { background: var(--t); color: var(--inv); }
+.t-ahead { margin: 6px 0; font-size: 18px; font-weight: 600; }
+.t-ahead + .hint { margin: 0 0 10px; }
+.wx-scene { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 12px; background: #eef6f6; }
+.wx-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.wx-fields label { display: block; margin-bottom: 4px; font-size: 14.5px; }
+.wx-plan-out { margin-top: 12px; }
 .d-wx .wx-for { font-weight: 500; }
 .d-wx .hint { font-size: 14px; margin-top: 8px; }
 .wx-line { display: flex; align-items: center; gap: 8px; margin-top: 6px !important; }

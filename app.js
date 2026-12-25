@@ -70,8 +70,11 @@
   const state = {view: 'catalog', venueId: '', sharedIds: [], f: K.defaultFilters(), limit: 24, openId: null, outingDate: '', opener: null, returnId: null,
     near: null, nearStatus: '', weekOpen: new Set(), cf: CHM.defaultFilters(), cview: 'list', cLimit: 24, placeId: null, returnPlace: null, pendingPlace: '',
     // The start screen: the day chosen in its strip ('' is the current day) and the pick a card was opened from (focus returns to it).
-    todayDate: '', openDate: '', noticeOpen: '', returnPick: null};
-  const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config)});
+    todayDate: '', openDate: '',
+    // The suggestions from the forecast (views.js outings) in place of the picks: '', 'sunny', 'dry' or 'indoor'; adviceTop: where the page was
+    // before. stay, travel: minutes chosen on the page of a card. All of it is in memory only and is never sent.
+    advice: '', adviceTop: 0, stay: null, travel: null, noticeOpen: '', returnPick: null};
+  const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config), advice: () => W.MINITANDEM_FEATURES?.advice === true});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
   const PAGE = 24;
@@ -307,7 +310,7 @@
     askWeather(els.todayBox);
     syncPanel();
   }
-  const todayHtml = () => V.today({date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate()});
+  const todayHtml = () => V.today({date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate(), advice: state.advice});
   const detailHtml = a => V.detail(a, {date: state.openDate || V.visitDate(a), weather});
   // Asks for the days, and for the hours where something on the screen wants them (data-hours). Nothing says which place: both answers hold
   // all of them. Without the flag nothing is asked.
@@ -324,7 +327,26 @@
   }
   function paintIn(box, html) {
     const next = document.createElement('template'); next.innerHTML = html;
-    for (const el of $$('[data-wx]', box)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`); if (now && now.innerHTML !== el.innerHTML) el.innerHTML = now.innerHTML; }
+    for (const el of $$('[data-wx]', box)) { const now = next.content.querySelector(`[data-wx="${CSS.escape(el.dataset.wx)}"]`); 
+      if (!now || now.innerHTML === el.innerHTML) continue;
+      // A focus inside what is replaced goes to the same card or button in the new content.
+      const f = el.contains(document.activeElement) ? document.activeElement : null, again = f && (f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : f.dataset.advice !== undefined ? `[data-advice="${CSS.escape(f.dataset.advice)}"]` : f.id ? '#' + CSS.escape(f.id) : '');
+      el.innerHTML = now.innerHTML;
+      if (again) el.querySelector(again)?.focus({preventScroll: true});
+    }
+  }
+  // The suggestions in place of the picks, and back: the ordinary list as it was, at the place where it was left. date: from the page of a card.
+  function showAdvice(mode, date) {
+    const from = state.advice, fromCard = els.detail.open;
+    if (mode === from && !fromCard) mode = '';
+    if (!from && mode) state.adviceTop = fromCard ? 0 : W.scrollY;
+    state.advice = mode; if (date) state.todayDate = date;
+    if (fromCard) { els.detail.close(); switchView('today'); } else render();
+    // After the dialog has given the focus back (restoreFocus).
+    setTimeout(() => {
+      if (mode) { $('#adviceTitle')?.focus({preventScroll: true}); $('#adviceTitle')?.scrollIntoView({block: 'nearest'}); }
+      else { W.scrollTo(0, state.adviceTop); $(`#todayBox [data-advice="${CSS.escape(from)}"]`)?.focus({preventScroll: true}); }
+    }, 0);
   }
   // A day of the strip, or a block's heading: the screen for that day. From the strip the focus stays on the day; from a block it goes to the heading.
   function chooseDay(date, fromStrip) {
@@ -633,6 +655,7 @@
     const a = C.byId.get(id); if (!a) return;
     if (!els.detail.open) { state.opener = document.activeElement; state.returnId = id; state.returnPlace = null; state.returnPick = null; }
     if (push) setHash(id, !state.openId);
+    if (state.openId !== id) state.travel = null;
     state.openId = id; state.placeId = null; state.openDate = date;
     askWeather();
     els.detail.innerHTML = detailHtml(a);
@@ -837,6 +860,7 @@
     if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'today'; state.todayDate = ''; setHash(null, true); render(); W.scrollTo(0, 0); return; }
     if (d.pickDay) { chooseDay(d.pickDay, Boolean(el.closest('.t-days'))); return; }
     if (d.weekDay) { weekAt(d.weekDay); return; }
+    if (d.advice !== undefined) { showAdvice(d.advice, d.adviceDate || ''); return; }
     if (d.today === 'age') { openAge(); return; }
     if (d.today === 'near') { openNear(); return; }
     if (el.hasAttribute('data-reset')) { reset(); return; }
@@ -894,6 +918,7 @@
   }, true);
   document.addEventListener('change', e => {
     const el = e.target;
+    if (el.dataset?.planChoice) { state[el.dataset.planChoice === 'stay' ? 'stay' : 'travel'] = Number(el.value) || null; paintWeather(); return; }
     if (el.id === 'outing-date' && P.validDate(el.value)) { state.outingDate = el.value; render(); }
     else if (el.id === 'plan-status') { state.f.planStatus = el.value; render(); }
     else if (el.id === 'family-adults' || el.matches?.('.family-child-age')) updateFamilyPrice();

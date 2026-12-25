@@ -324,18 +324,21 @@
     // When a pick or a card is visited on a date, in moments: fixed times (spans) or any time within (free).
     function visitTimes(card, date, event, ranges, access) {
       const O = window.MinitandemOutdoor, at = (d, time) => time ? O.moment(d, time) : null;
-      if (event) { const start = at(date, event.start), end = at(date, event.end) || (start && start + O.HOUR); return {spans: start && end > start ? [{start, end}] : [], free: []}; }
-      const list = access ? (access.start === null || access.end === null ? [] : [{start: access.start, end: access.end}]) : ranges.map(r => ({start: at(date, r.start), end: at(date, r.end)})).filter(r => r.start && r.end > r.start);
+      if (event) { const start = at(date, event.start), end = at(date, event.end) || (start && start + O.HOUR); return {spans: start && end > start ? [{start, end, ...(event.end ? {} : {open: true})}] : [], free: []}; }
+      // Open at any time is still a visit by daylight.
+      const light = access?.state === 'free' ? O.sun(date, C.forecastPoint(card)) : null;
+      const list = access ? (access.start === null || access.end === null ? [] : [{start: Math.max(access.start, light?.rise || 0), end: Math.min(access.end, light?.set || Infinity)}]) : ranges.map(r => ({start: at(date, r.start), end: at(date, r.end)})).filter(r => r.start && r.end > r.start);
       // At one's own time, but not at night: between 7 and 20 o'clock.
       return card.format === 'self' ? {spans: [], free: list.map(r => ({start: Math.max(r.start, at(date, '07:00')), end: Math.min(r.end, at(date, '20:00'))}))} : {spans: list, free: []};
     }
+    const span = g => g.end === null ? hm(g.start) : `${hm(g.start)}–${hm(g.end)}`;
     const soon = date => date <= window.MinitandemCatalogue.addDays(C.today(), 1);
     // The line under the place of an outdoor pick; nothing at all for a place indoors or one nobody confirmed to be outdoors.
     function pickWeather(p, date, weather) {
       const point = weather?.enabled() ? C.forecastPoint(p.card, p.event) : null;
       if (!point) return '';
       const g = window.MinitandemOutdoor.glance({id: point.id, date, ...visitTimes(p.card, date, p.event, p.ranges, p.access), forecast: weather, now: C.nowMs()});
-      const when = !g ? '' : g.mode === 'day' ? t('wx.day') : g.mode === 'next' ? hm(g.start) : `${hm(g.start)}–${hm(g.end)}`;
+      const when = !g ? '' : g.mode === 'day' ? t('wx.day') : g.mode === 'next' ? hm(g.start) : span(g);
       return `<span class="p-wx${weather.pending() ? ' wait' : ''}" data-wx="pick:${esc(p.card.id)}"${soon(date) ? ' data-hours' : ''}>${!g ? '' :
         `${skyIcon(byNight(g.kind, g.start, point), 20)}<span><span class="sr">${esc(t('wx.for', {place: point.name}))}${F.colon()} </span><b>${esc(tempRange(g.min, g.max))}</b> ${esc(skyWords(g))} <span class="p-dist">· ${esc(when)}</span>${point.name === p.card.town ? '' : ' · ' + esc(point.name)}${esc(asOf(g))}</span>`}</span>`;
     }
@@ -355,24 +358,93 @@
       const hour = h => { const wet = O.wetness(h), rain = ['possible', 'likely'].includes(wet);
         return `<li${inVisit(h) ? ' class="on"' : ''}><span>${hm(h.at)}</span>${skyIcon(byNight(h.kind, h.at, point), 24)}<b>${degrees(h.temp)}</b><small>${h.prob === null ? '–' : h.prob + ' %'}</small><span class="sr">${esc([rain ? skyWords({kind: h.kind, wet}) : h.kind ? t('weather.' + h.kind) : t('wx.unknown'), inVisit(h) ? t('wx.during') : ''].filter(Boolean).join(', '))}</span></li>`; };
       const body = !oldest ? `<p class="hint">${esc(t(weather.pending() ? 'wx.loading' : 'wx.none'))}</p>` :
-        (g && g.mode !== 'day' ? line(g.mode === 'visit' ? t('wx.at', {time: `${hm(g.start)}–${hm(g.end)}`}) : t('wx.nextDry', {time: hm(g.start)}), g) : '') +
+        (g && g.mode !== 'day' ? line(g.mode === 'visit' ? t('wx.at', {time: span(g)}) : t('wx.nextDry', {time: hm(g.start)}), g) : '') +
         (day && day.max !== null ? line(t('wx.wholeDay'), {...day, wet: ['rain', 'snow', 'storm'].includes(day.kind) ? 'possible' : ''}) : '') +
         (hours.length ? `<ol class="wx-hours" aria-label="${esc(t('wx.hours'))}">${hours.map(hour).join('')}</ol><p class="hint">${esc(t('wx.percent'))}</p>` : '') +
         (from && from.max !== null ? `<p class="hint wx-from">${esc(t('wx.start', {place: start.name}))}${F.colon()} ${esc(tempRange(from.min, from.max))} ${esc((from.kind ? t('weather.' + from.kind) : '') + asOf(from))}</p>` : '');
       const notes = [!point.exact ? t('wx.centre', {place: point.name}) : '', oldest?.age === 'old' ? t('wx.old') : '', !offered ? t('wx.unconfirmed') : ''].filter(Boolean);
-      return `<p class="wx-for">${esc(point.name)} · ${esc(capital(F.dayLong(date)))}</p>` + body + notes.map(n => `<p class="hint">${esc(n)}</p>`).join('') +
+      const scene = card.category === 'nature' && oldest ? window.MinitandemCategoryIcons?.scene?.((g || day)?.kind) || '' : '';
+      return scene + `<p class="wx-for">${esc(point.name)} · ${esc(capital(F.dayLong(date)))}</p>` + body + notes.map(n => `<p class="hint">${esc(n)}</p>`).join('') +
         (oldest ? `<p class="hint t-credit">${esc(t('wx.updated', {time: `${F.dayDate(O.local(oldest.updated).date)}, ${hm(oldest.updated)}`}))} · ${weatherCredit()}</p>` : '');
     }
     // The day a card's page speaks of when it was opened without one: its next session within the week, else today.
     const visitDate = card => { const next = C.upcoming(card)[0]; return next ? next.date : C.today(); };
-    function pick(p, key, date, weather) {
+    /* ---------- suggestions from the forecast (features.js advice) ---------- */
+    // What the page suggests for a day, beside its ordinary picks: mode 'sunny' (sun is forecast where and when one would be there), 'dry' (it stays
+    // dry for a while, then rain comes; the exact place only) or 'indoor' (instead). The same rules as the ordinary picks, the chosen age and, with
+    // a place to measure from, the chosen distance. The ordinary list itself is never changed.
+    const MODES = ['sunny', 'dry', 'indoor'];
+    function outings(date, mode, weather) {
+      const O = window.MinitandemOutdoor, s = state(), near = s.near, radius = near && s.f?.radius || 0, now = C.nowMs();
+      const inReach = a => { const d = radius ? C.distanceOf(a, near) : null; return !radius || Boolean(d) && d.km <= radius; };
+      const outdoor = a => a.practical?.indoor?.value === false, all = only => C.dayPicks(date, {age: age(), near, limit: Infinity, only: a => inReach(a) && only(a)}).picks;
+      if (mode === 'indoor') return all(a => a.practical?.indoor?.value === true).slice(0, 5).map(p => ({p}));
+      // The hour from a moment on is known, and it is the rain: neither a gap nor the end of the forecast is one.
+      const rainAt = (hours, ms) => { const next = hours.hours.find(h => h.at === ms); return Boolean(next) && O.unfit(next) === 'rain'; };
+      const found = [];
+      for (const p of all(outdoor)) {
+        // Whether it is open that day has to be known: usual hours on a holiday are no basis for a trip.
+        const point = p.usual ? null : C.forecastPoint(p.card, p.event);
+        if (!point) continue;
+        const times = visitTimes(p.card, date, p.event, p.ranges, p.access);
+        // A session whose end is not published is not recommended: nobody can tell what the weather has to last for.
+        if (p.event && !p.event.end) continue;
+        if (mode === 'sunny') { const g = O.glance({id: point.id, date, ...times, forecast: weather, now}); if (O.sunny(g)) found.push({p}); continue; }
+        if (p.event || p.card.format !== 'self') {
+          // A fixed time is never moved: it counts when the whole of it is dry.
+          const visit = times.spans.find(x => x.start >= now && !x.open), hours = weather.hours(point.id);
+          if (!visit || !point.exact || hours?.age !== 'fresh' || !O.covering(hours.hours, visit.start, visit.end).length) continue;
+          const until = O.suitableUntil(hours.hours, visit.start, O.moment(date, '24:00'));
+          if (until >= visit.end && rainAt(hours, until)) found.push({p, until});
+          continue;
+        }
+        const w = O.plan({exact: point.exact, free: times.free, hours: weather.hours(point.id), now});
+        if (w.state === 'hours' && rainAt(weather.hours(point.id), w.until)) found.push({p, until: w.until});
+      }
+      return found.slice(0, 5);
+    }
+    // The row of suggestions: only today and tomorrow, for which there are hours, and only with something outdoors to go to.
+    function outingChips(date, mode, weather) {
+      if (!weather?.enabled() || !soon(date)) return '';
+      const any = C.dayPicks(date, {age: age(), near: state().near, limit: Infinity, only: a => a.practical?.indoor?.value === false}).picks.filter(p => { const point = C.forecastPoint(p.card, p.event); return point && weather.day(point.id, date)?.age === 'fresh'; });
+      if (!any.length && !mode) return '';
+      return `<div class="t-advice" role="group" aria-label="${esc(t('advice.group'))}">${MODES.filter(m => m !== 'indoor' || mode === 'indoor').map(m => `<button type="button" class="chip" data-advice="${m}" aria-pressed="${m === mode}">${skyIcon({sunny: 'clear', dry: 'rain'}[m], 18)}${esc(t('advice.' + m))}</button>`).join('')}</div>`;
+    }
+    function outingList(date, mode, weather) {
+      const found = outings(date, mode, weather), indoor = found.length || mode === 'indoor' ? [] : outings(date, 'indoor', weather).slice(0, 3);
+      const list = (items, key) => `<ul class="list t-picks">${items.map(({p, until}, i) => pick(p, `${key}:${i}`, date, weather, until ? t('advice.dryUntil', {time: hm(until)}) : '')).join('')}</ul>`;
+      return `<h3 class="t-ahead" id="adviceTitle" tabindex="-1">${esc(t('advice.' + mode))}</h3>` + (found.length ? (mode === 'indoor' ? '' : `<p class="hint">${esc(t('advice.note'))}</p>`) + list(found, mode) :
+        `<p class="hint">${esc(t(mode === 'indoor' ? 'advice.noIndoor' : weather.pending() ? 'wx.loading' : 'advice.nothing'))}</p>` + (indoor.length ? `<h3 class="t-ahead">${esc(t('advice.indoor'))}</h3>` + list(indoor, 'indoor') : '')) +
+        `<button type="button" class="ghost t-more" data-advice="">${esc(t('advice.back'))}</button>`;
+    }
+    // A time for a visit at one's own time, on the page of a card: two optional choices kept in memory only, and what follows from them.
+    const STAYS = [45, 60, 90, 120, 180], WAYS = [10, 20, 30, 45, 60, 90, 120];
+    function visitPlan(card, date, weather) {
+      const O = window.MinitandemOutdoor, s = state(), point = C.forecastPoint(card), now = C.nowMs(), access = C.accessOn(card, date), hours = weather.hours(point.id);
+      const slot = C.repeatsOn(card, date) ? C.hoursOn(card, date) : {state: '', slot: ''}, text = (key, values) => `<p><b>${esc(t('advice.' + key, values))}</b></p>`;
+      if (Number.isFinite(age()) && C.ageFit(card, age()) === false) return text('no.age');
+      if (card.practical?.booking?.value === true) return text('no.booking');
+      if (access && ['closed', 'season'].includes(access.state)) return text('no.closed');
+      const free = slot.slot && slot.state !== 'stated' ? [] : visitTimes(card, date, null, window.MinitandemCatalogue.slotRanges(slot.slot), slot.slot ? null : access).free;
+      const w = O.plan({exact: point.exact, free, hours, stay: s.stay || null, travel: s.travel ?? null, now, snowOk: card.practical?.openAccess?.snow === true});
+      const out = w.state === 'window' ? text(w.leave === null ? 'windowThere' : 'window', {from: hm(w.start), to: hm(w.end)}) + (w.leave === null ? '' : `<p>${esc(t('advice.leave', {time: hm(w.leave)}))}</p>`) + `<p>${esc(t(w.snow ? 'advice.whySnow' : 'advice.why', {time: hm(w.until)}))}</p>`
+        : w.state === 'hours' ? text(w.snow ? 'hoursSnow' : 'hours', {from: hm(w.start), to: hm(w.until)}) + `<p>${esc(t('advice.choose'))}</p>` : text('no.' + w.reason);
+      return out + (w.state === 'none' && ['rain', 'storm', 'fog', 'temperature', 'late'].includes(w.reason) ? `<div class="rowbtns"><button type="button" class="ghost" data-advice="indoor" data-advice-date="${esc(date)}">${esc(t('advice.toIndoor'))}</button></div>` : '') + `<p class="hint">${esc(t('advice.ours'))}</p>`;
+    }
+    function planBox(card, date, weather) {
+      if (!ctx.advice?.() || !weather?.enabled() || card.format !== 'self' || card.events.length || !C.forecastPoint(card) || !soon(date) || date < C.today() || C.isArchive(card)) return '';
+      const s = state(), minutes = n => n < 60 || n % 30 ? t('advice.min', {n}) : t('advice.h', {n: String(n / 60).replace('.', ctx.lang?.() === 'en' ? '.' : ',')});
+      const choice = (id, label, list, value) => `<label for="${id}">${esc(label)}</label><span class="select"><select class="field" id="${id}" data-plan-choice="${id}"><option value="">${esc(t('advice.open'))}</option>${list.map(n => `<option value="${n}"${n === value ? ' selected' : ''}>${esc(minutes(n))}</option>`).join('')}</select></span>`;
+      return `<details class="more wx-plan"><summary>${esc(t('advice.title'))}</summary><div class="wx-fields"><div>${choice('stay', t('advice.stay'), STAYS, s.stay)}</div><div>${choice('travel', t('advice.travel'), WAYS, s.travel)}</div></div><div class="wx-plan-out" role="status" data-wx="plan">${visitPlan(card, date, weather)}</div></details>`;
+    }
+    function pick(p, key, date, weather, extra = '') {
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', rel = relative(p), dist = distanceText(a);
       const title = p.kind === 'session' && a.events[p.eventIndex]?.title && !a.name.includes(a.events[p.eventIndex].title) ? a.events[p.eventIndex].title : '';
       return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}" data-date="${esc(date)}">` +
         `<span class="p-time"><b>${esc(pickTime(p))}</b>${p.usual ? ` <span class="p-rel p-check" aria-hidden="true">${esc(rel)}</span><span class="sr">${esc(t('today.usualFull'))}</span>` : rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}${ICON.chev(16)}</span>` +
         // The icon stands beside the name and the place, whatever comes above or below them.
         categoryIcon(a.category, 38) + `<span class="r-main"><span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
-        `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? ` <span class="p-dist">· ${esc(dist)}</span>` : ''}</span>${pickWeather(p, date, weather)}</span>` +
+        `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? ` <span class="p-dist">· ${esc(dist)}</span>` : ''}</span>${pickWeather(p, date, weather)}${extra ? `<span class="p-dry">${esc(extra)}</span>` : ''}</span>` +
         `<span class="r-marks">${pickMarks(p)}</span></a></li>`;
     }
     function shortRow(p, key, date, prefix = '') {
@@ -404,11 +476,12 @@
       return `<details class="t-notice${m.publicDay ? ' public' : ''}" data-notice="${esc(date)}"${open ? ' open' : ''}><summary>${ICON.info(19)}<span><strong>${esc(reason)}</strong> <span>${esc(t('today.noticeCheck'))}</span></span>${ICON.chev(17)}</summary>` +
         `<div>${holidayNotes(C.holidaysOn(date))}</div></details>`;
     }
-    function today({date, weather = null, noticeOpen = false}) {
+    function today({date, weather = null, noticeOpen = false, advice = ''}) {
       const K = window.MinitandemCatalogue, s = state(), near = s.near, a0 = age(), start = C.today(), town = near?.kind === 'town' ? near.name : '';
       const days = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(start, n)), offset = Math.max(0, days.indexOf(date));
       const from = C.startPoint(near), found = from && weather?.day(from.id, date), line = found && found.max !== null && found.kind ? {...found, name: from.name} : null;
       const opts = limit => ({age: a0, near, limit});
+      const mode = ctx.advice?.() && weather?.enabled() && MODES.includes(advice) && soon(date) ? advice : '';
       const main = C.dayPicks(date, opts(5));
       const ageText = Number.isFinite(a0) ? F.ageLabel(a0) : t('today.anyAge');
       const placeText = near ? (town || t('today.location')) : t('today.setTown');
@@ -437,7 +510,7 @@
       }
       const heading = `<h2 class="t-head" id="todayTitle" tabindex="-1"><span>${esc(offset === 0 ? t('today.name') : offset === 1 ? t('today.nextName') : capital(F.weekdayLong(date)))}</span> <small>${esc(offset < 2 ? capital(F.dayLong(date)) : F.dayMonth(date))}</small></h2>`;
       const sky = !line ? '' : `<span class="t-sky">${skyIcon(line.kind, 28)}<b>${esc(tempRange(line.min, line.max))}</b></span><small>${esc(line.name)} · ${esc(t('weather.' + line.kind) + asOf(line))}</small>`;
-      return `<div class="t-top">${heading}<div class="t-wx" data-wx="start">${sky}</div></div>` + strip + who + dayNotice(date, town, noticeOpen) + picks + blocks +
+      return `<div class="t-top">${heading}<div class="t-wx" data-wx="start">${sky}</div></div>` + strip + who + dayNotice(date, town, noticeOpen) + (ctx.advice?.() && weather?.enabled() ? `<div data-wx="chips"${weather.pending() && C.dayPicks(date, {age: a0, near, limit: 1, only: a => Boolean(C.forecastPoint(a))}).count ? ' class="wait"' : ''}>${outingChips(date, mode, weather)}</div>` : '') + (mode ? `<div data-wx="advice" data-hours>${outingList(date, mode, weather)}</div>` : picks + blocks) +
         `<div class="t-foot">${main.picks.length ? `<button type="button" class="ghost" data-view="week">${esc(t('today.week'))}</button>` : ''}` +
         `<p class="hint t-credit" data-wx="credit">${line || /<span class="p-wx[^>]*><(?!\/)/.test(picks) ? weatherCredit() : ''}</p></div>`;
     }
@@ -631,7 +704,7 @@
           (a.intro ? `<p class="d-intro">${esc(a.intro)}</p>` : '') + section(t('card.goodToKnow'), bullets(S.good)) : tiles + `<!--second--><dl class="facts">${facts()}</dl>`);
       if (a.events.length) out += S ? `<details class="more"><summary>${esc(t('dates.title'))}</summary>${dateRows(a)}</details>` : section(t('dates.title'), dateRows(a));
       const sky = detailWeather(card, date, weather);
-      if (sky) out += `<section class="dsec d-wx"><h3>${esc(t('wx.title'))}</h3><div data-wx="detail" data-hours>${sky}</div></section>`;
+      if (sky) out += `<section class="dsec d-wx"><h3>${esc(t('wx.title'))}</h3><div data-wx="detail" data-hours>${sky}</div>${planBox(card, date, weather)}</section>`;
       // With short fields, everything the card says follows in one closed block: nothing is dropped, only folded.
       const cut = out.length;
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);

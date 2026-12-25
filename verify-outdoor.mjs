@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
 import {engineName, artifactDirectory, prepareContext, expectFocus, clippedLabels} from './scripts/browser-support.mjs';
 import {scanPage, assertAccessible} from './scripts/axe-checks.mjs';
-import {serveDemo} from './scripts/outdoor-demo.mjs';
+import {demoSky, serveDemo} from './scripts/outdoor-demo.mjs';
 
 const engine = engineName(), directory = artifactDirectory('outdoor'), reports = [], DATE = '2026-12-25T08:20:00Z', NOW = () => Date.parse(DATE);
-const demo = await serveDemo({now: NOW}), off = await serveDemo({now: NOW, features: {weather: false}});
+const demo = await serveDemo({now: NOW}), off = await serveDemo({now: NOW, features: {weather: false}}), advice = await serveDemo({now: NOW, sky: demoSky(NOW(), 13), features: {weather: true, advice: true}});
 let browser;
 // Under the service's Content Security Policy WebKit reports a refused style on every page of the site, also without the forecast.
 const own = e => engine === 'webkit' && /^Refused to apply a stylesheet/.test(e);
@@ -76,5 +76,18 @@ try {
     const kept = await page.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}, location.href])); assert.ok(!/46\.7001|7\.0991|46\.9111|7\.2222/.test(kept), 'the position was kept');
   });
   assert.equal(new Set(seen).size, 1); assert.ok(demo.upstream.calls.every(c => !/46\.7001|46\.9111/.test(c.url))); assert.equal(demo.upstream.calls.length, 3, 'all of these visits together cost one refresh');
+  // The suggestions, only with their own switch: the list and back again, a time for a visit, the places indoors.
+  await visit({}, async page => { await drawn(page); assert.equal(await page.locator('[data-advice], .wx-plan').count(), 0, 'off by default'); });
+  await Promise.all([['en', 390], ['de', 320], ['fr', 390]].map(([lang, width]) => visit({url: advice.url, lang, width, height: width === 320 ? 568 : 844}, async page => {
+    const name = `advice-${lang}-${width}`, ids = () => page.evaluate(() => [...document.querySelectorAll('#todayBox a[data-id]')].map(e => e.dataset.id).join()); await drawn(page);
+    const before = await ids(); await page.evaluate(() => scrollTo(0, 120)); await page.locator('[data-advice="sunny"]').click(); await expectFocus(page, '#adviceTitle', name + ': the focus goes to the suggestions');
+    assert.equal(await ids(), 'demo-lake,demo-ramparts', name); assert.deepEqual(await clippedLabels(page), [], name); reports.push(await scanPage(page, name)); await page.screenshot({path: path.join(directory, name + '-sunny.png')});
+    await page.locator('.t-more[data-advice=""]').click(); await expectFocus(page, '[data-advice="sunny"]', name + ': back to the button'); assert.equal(await ids(), before, name + ': the list is as before'); assert.equal(await page.evaluate(() => Math.round(scrollY)), 120);
+    await page.locator('[data-advice="dry"]').click(); await page.waitForSelector('.p-dry'); assert.equal(await ids(), 'demo-ramparts', name); await page.screenshot({path: path.join(directory, name + '-dry.png')});
+    await page.locator('#todayBox [data-id="demo-ramparts"]').click(); await page.locator('.wx-plan summary').click(); await page.focus('#stay'); await page.selectOption('#stay', '90'); await expectFocus(page, '#stay', name + ': the choice keeps the focus'); assert.match(await page.locator('.wx-plan-out').innerText(), /11:00–12:30/);
+    await page.selectOption('#travel', '30'); assert.match(await page.locator('.wx-plan-out').innerText(), /10:30/); await page.locator('.wx-plan').scrollIntoViewIfNeeded(); assert.deepEqual(await clippedLabels(page), [], name + ' card'); reports.push(await scanPage(page, name + ' card')); await page.screenshot({path: path.join(directory, name + '-plan.png')});
+    assert.ok(!/"(?:stay|travel)"/.test(await page.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}]))), 'the choices are kept nowhere');
+    await page.selectOption('#stay', '180'); await page.selectOption('#travel', '120'); assert.equal(await page.locator('.wx-plan [data-advice="indoor"]').count(), 1, name + ': ' + await page.locator('.wx-plan-out').innerText()); await page.locator('.wx-plan [data-advice="indoor"]').click(); await expectFocus(page, '#adviceTitle', name + ': indoors'); assert.equal(await page.locator('#detail[open]').count(), 0); assert.ok(await page.locator('#todayBox .pick').count() > 0); assert.equal(await page.locator('#todayBox [data-id^="demo"]').count(), 0);
+  })));
   assertAccessible(reports); console.log('verify-outdoor: ok');
-} finally { await browser?.close(); await demo.close(); await off.close(); }
+} finally { await browser?.close(); await demo.close(); await off.close(); await advice.close(); }

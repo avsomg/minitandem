@@ -19,6 +19,9 @@ ENV MINITANDEM_CALENDAR_FEED=${MINITANDEM_CALENDAR_FEED}
 # The page of the image shows the weather, because the service of the same image answers /api/v1/weather (features.mjs, weather.mjs).
 ARG MINITANDEM_WEATHER=1
 ENV MINITANDEM_WEATHER=${MINITANDEM_WEATHER}
+# Suggestions from the forecast (features.mjs adviceEnabled): off until decided otherwise.
+ARG MINITANDEM_ADVICE=0
+ENV MINITANDEM_ADVICE=${MINITANDEM_ADVICE}
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/editorial/node_modules editorial/node_modules
