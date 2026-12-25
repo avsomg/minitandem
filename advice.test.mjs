@@ -118,5 +118,7 @@ test('C08: the switch is separate and off by default; off, the screen and the ca
   assert.equal(adviceEnabled({}), false); assert.equal(adviceEnabled({MINITANDEM_WEATHER: '1'}), false); assert.equal(adviceEnabled({MINITANDEM_ADVICE: '1'}), false); assert.equal(adviceEnabled({MINITANDEM_WEATHER: '1', MINITANDEM_ADVICE: '1'}), true); assert.equal(weatherEnabled({MINITANDEM_ADVICE: '1'}), false);
   const st = stack([{...EXACT, access: {}}], {advice: false}), weather = await forecastFor(st, {cards: st.made, now: NOW}), html = st.V.today({date: TODAY, weather, advice: 'sunny'}) + st.V.detail(st.made[0], {weather});
   assert.ok(!/data-advice|wx-plan|data-wx="(?:chips|advice|plan)"/.test(html)); assert.match(html, /d-wx/); assert.match(html, /data-pick="main:0"/);
+  const nature = async (advice, sky) => { const s = stack([{...EXACT, access: {}, category: 'nature'}], {advice}); return s.V.detail(s.made[0], {weather: await forecastFor(s, {cards: s.made, now: NOW, load: sky !== null, sky: sky || undefined})}).includes('wx-scene'); };
+  assert.equal(await nature(false), false, 'the drawing has the same switch'); assert.equal(await nature(true), true); assert.equal(await nature(true, null), false, 'no forecast, no drawing');
   const on = stack([{...EXACT, access: {}}]); assert.ok(!/data-advice|wx-plan|d-wx/.test(on.V.today({date: TODAY, advice: 'sunny'}) + on.V.detail(on.made[0])), 'no forecast, no suggestion');
 });

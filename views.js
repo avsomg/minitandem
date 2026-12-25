@@ -363,7 +363,8 @@
         (hours.length ? `<ol class="wx-hours" aria-label="${esc(t('wx.hours'))}">${hours.map(hour).join('')}</ol><p class="hint">${esc(t('wx.percent'))}</p>` : '') +
         (from && from.max !== null ? `<p class="hint wx-from">${esc(t('wx.start', {place: start.name}))}${F.colon()} ${esc(tempRange(from.min, from.max))} ${esc((from.kind ? t('weather.' + from.kind) : '') + asOf(from))}</p>` : '');
       const notes = [!point.exact ? t('wx.centre', {place: point.name}) : '', oldest?.age === 'old' ? t('wx.old') : '', !offered ? t('wx.unconfirmed') : ''].filter(Boolean);
-      const scene = card.category === 'nature' && oldest ? window.MinitandemCategoryIcons?.scene?.((g || day)?.kind) || '' : '';
+      // The drawing belongs to the suggestions and their switch.
+      const scene = ctx.advice?.() && card.category === 'nature' && oldest ? window.MinitandemCategoryIcons?.scene?.((g || day)?.kind) || '' : '';
       return scene + `<p class="wx-for">${esc(point.name)} · ${esc(capital(F.dayLong(date)))}</p>` + body + notes.map(n => `<p class="hint">${esc(n)}</p>`).join('') +
         (oldest ? `<p class="hint t-credit">${esc(t('wx.updated', {time: `${F.dayDate(O.local(oldest.updated).date)}, ${hm(oldest.updated)}`}))} · ${weatherCredit()}</p>` : '');
     }

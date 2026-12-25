@@ -25,9 +25,9 @@ function addCards(today) {
   const card = (id, name, town, region, more) => ({...structuredClone(model), id, name, town, region, address: '', geo: null, format: 'self', status: 'active', days: [], events: [], schedule: 'See the demo note', notes: ['Invented for a demo.'], checked, intro: '', ...more});
   const fact = more => ({value: 'daylight', text: 'Invented for a demo.', source: 'https://example.org/demo', checked, ...more}), outdoors = openAccess => ({indoor: {value: false, text: 'Outdoors'}, booking: {value: false, text: 'No booking'}, ...(openAccess ? {openAccess} : {})});
   window.ACTIVITIES.push(
-    card('demo-lake', 'Demo: lakeside path', 'Schwarzsee', 'sense', {practical: outdoors(fact({snow: true})), priceKind: 'free'}),
+    card('demo-lake', 'Demo: lakeside path', 'Schwarzsee', 'sense', {practical: outdoors(fact({snow: true})), priceKind: 'free', category: 'nature'}),
     card('demo-forest', 'Demo: forest trail', 'Plaffeien', 'sense', {practical: outdoors(fact({})), priceKind: 'free', category: 'play'}),
-    card('demo-ramparts', 'Demo: town walk', 'Murten', 'see', {practical: outdoors(fact({value: 'hours', hours: {start: '11:00', end: '16:00'}})), geo: {lat: 46.9279, lon: 7.1171}, address: 'Demo 1, 3280 Murten', addressPrecision: 'address', category: 'culture', priceKind: 'free'}),
+    card('demo-ramparts', 'Demo: town walk', 'Murten', 'see', {practical: outdoors(fact({value: 'hours', hours: {start: '11:00', end: '16:00'}})), geo: {lat: 46.9279, lon: 7.1171}, address: 'Demo 1, 3280 Murten', addressPrecision: 'address', category: 'movement', priceKind: 'free'}),
     card('demo-story', 'Demo: stories in the garden', 'Murten', 'see', {practical: outdoors(null), format: 'dropin', category: 'events', schedule: 'On the dates listed', events: [{date: today, start: '15:00', end: '16:00', title: ''}]}),
     card('demo-unknown', 'Demo: place without confirmed access', 'Bulle', 'gruyere', {practical: outdoors(null)}));
 }
