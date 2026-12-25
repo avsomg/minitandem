@@ -76,6 +76,7 @@ test('the Dockerfile builds from tracked files with the public flag, runs unpriv
   // The page of the image shows the weather, which the service of the same image answers (features.mjs weatherEnabled); set in the build stage.
   const buildStage=file.slice(file.indexOf('AS build'),file.indexOf('AS edge'));
   assert.match(buildStage,/^ARG MINITANDEM_WEATHER=1$/m);assert.match(buildStage,/^ENV MINITANDEM_WEATHER=\$\{MINITANDEM_WEATHER\}$/m);
+  assert.match(buildStage,/^ARG MINITANDEM_ADVICE=0$/m,'the suggestions are off by default');
   assert.doesNotMatch(file,/(?:^|\s)COPY[^\n]*(?:workflow-state|archive-ru|receipts|release-identity)/);
 });
 

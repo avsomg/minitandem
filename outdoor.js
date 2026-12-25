@@ -185,7 +185,8 @@
     return found.length && found[0].at <= start && found[found.length - 1].at + HOUR >= end && found.every((h, i) => i === 0 || h.at === found[i - 1].at + HOUR) ? found : [];
   }
   // The one line of forecast for a visit on a date: {mode, start, end, min, max, kind, wet, updated, age}, or null.
-  //   'visit'  spans: when it takes place (a session, a group): the forecast for the part of it still to come
+  //   'visit'  spans: when it takes place (a session, a group): the forecast for the part of it still to come; a span whose end is not published
+  //            (open) covers its first hour only, and its end is null
   //   'next'   free: when it can be visited at one's own time: the next full hour without rain expected, only from a fresh forecast
   //   'day'    otherwise the range of the whole day; wet is then 'possible' where the day has rain or snow in it at all
   function glance({id, date, spans = [], free = [], forecast, now = forecast.now()}) {
@@ -193,7 +194,7 @@
     const span = spans.find(s => s.end > now);
     if (hourly && span) {
       const start = Math.max(span.start, now), sum = together(covering(hourly.hours, start, span.end));
-      if (sum) return {mode: 'visit', start: span.start, end: span.end, ...sum, updated: hourly.updated, age: hourly.age};
+      if (sum) return {mode: 'visit', start: span.start, end: span.open ? null : span.end, ...sum, updated: hourly.updated, age: hourly.age};
     }
     if (hourly?.age === 'fresh' && !span) {
       const next = hourly.hours.find(h => h.at >= now && h.temp !== null && wetness(h) === 'none' && ['clear', 'partly', 'cloudy'].includes(h.kind) && free.some(f => f.start <= h.at && h.at + HOUR <= f.end));
@@ -201,6 +202,55 @@
     }
     return day && day.max !== null ? {mode: 'day', start: null, end: null, min: day.min, max: day.max, kind: day.kind, wet: WET.has(day.kind) ? 'possible' : '', updated: day.updated, age: day.age} : null;
   }
+
+  /* ---------- a time for the visit ---------- */
+  // Advice is given only where all of it is known: the exact place, a fresh forecast without a gap, the times it can be visited and how long the
+  // family wants to stay. Everything else has a reason instead. It is no statement on the safety of a path.
+  //   an hour suits when no rain or snow is expected (wetness 'none'), without fog, storm or ice, between -8 and 30 degrees
+  const COLD = -8, HOT = 30, QUARTER = 15 * 60000, LIGHT_SNOW = 1;
+  // Why an hour does not suit, '' when it does. snowOk: the visit works in snow (openAccess.snow): light snow (at most 1 mm of water in the hour)
+  // is then no obstacle; every other limit holds as before.
+  function unfit(h, snowOk = false) {
+    if (h.icy || h.kind === 'storm') return 'storm';
+    if (!h.kind || h.temp === null || !wetness(h)) return 'gap';
+    if (wetness(h) !== 'none' && !(snowOk && h.kind === 'snow' && h.mm <= LIGHT_SNOW)) return 'rain';
+    if (h.kind === 'fog') return 'fog';
+    return h.temp < COLD || h.temp > HOT ? 'temperature' : '';
+  }
+  const SUNNY = new Set(['clear', 'partly']);
+  // How long it stays suitable from a moment on, hour after hour without a gap, at most until `limit`.
+  function suitableUntil(list, from, limit, snowOk = false) {
+    let until = from;
+    for (let next; until < limit && (next = list.find(h => h.at <= until && until < h.at + HOUR)) && !unfit(next, snowOk);) until = Math.min(limit, next.at + HOUR);
+    return until;
+  }
+  // The earliest suitable window for a visit at one's own time.
+  //   free: [{start, end}] when it can be visited; hours: the forecast of the exact place ({hours, age}) or null; stay, travel: minutes or null
+  // {state: 'window', start, end, leave, until}: from start to end; leave: when to set off (null: the way is not known, so nothing is said about
+  //   being there in time); until: how long it stays suitable after start; snow: light snow is possible in
+  //   that time, and the place allows for it
+  // {state: 'hours', until, start}: suitable from start until `until`, no visit is proposed (how long is not known)
+  // {state: 'none', reason}: 'centre' (only the town's forecast), 'forecast', 'old', 'access' (times not known), 'late' (no time left that day), or
+  //   what stands in the way of the last window looked at: 'rain', 'storm', 'fog', 'gap', 'temperature'
+  function plan({exact, free, hours, stay = null, travel = null, now, snowOk = false}) {
+    const none = reason => ({state: 'none', reason});
+    if (!exact) return none('centre');
+    if (!hours) return none('forecast');
+    if (hours.age !== 'fresh') return none('old');
+    if (!free.length) return none('access');
+    const length = (stay || 60) * 60000, earliest = Math.ceil((now + (travel || 0) * 60000) / QUARTER) * QUARTER;
+    let reason = 'late';
+    for (const {start: open, end: close} of free) for (let start = Math.max(open, earliest); start + length <= close; start = Math.floor(start / HOUR) * HOUR + HOUR) {
+      const during = covering(hours.hours, start, start + length), bad = during.length ? during.map(h => unfit(h, snowOk)).find(Boolean) : 'gap';
+      if (bad) { reason = bad; continue; }
+      const until = suitableUntil(hours.hours, start + length, close, snowOk), snow = hours.hours.some(h => h.at < until && h.at + HOUR > start && wetness(h) !== 'none');
+      return stay ? {state: 'window', start, end: start + length, leave: travel === null ? null : start - travel * 60000, until, snow} : {state: 'hours', start, until, snow};
+    }
+    return none(reason);
+  }
+  // Whether it is sunny at a place when it is visited (a glance): sun or sun with some clouds and no rain expected in every hour of the visit, from
+  // a fresh forecast. A sunny day as a whole says nothing about the hour of the visit and does not count.
+  const sunny = g => Boolean(g) && g.age === 'fresh' && g.mode !== 'day' && SUNNY.has(g.kind) && g.wet === 'none';
 
   // Asks the service for one of its two answers when it is needed. The request is the same for everyone: no place, no card, no age is in it.
   // One request at a time; a good answer is asked for again after ten minutes at the earliest and only once its oldest block is an hour old;
@@ -249,5 +299,5 @@
   }
 
   window.MinitandemOutdoor = {ZONE, HOUR, VERSION, DAYS_URL, HOURS_URL, FRESH, STALE, ACCESS_KEYS, NO_POINT, local, moment, minutes, sun, accessProblem, accessOn, slug, townPoint, pointFor, points,
-    kindOf, age, readDays, readHours, wetness, hoursOn, together, covering, glance, forecast};
+    kindOf, age, readDays, readHours, wetness, hoursOn, together, covering, glance, unfit, suitableUntil, plan, sunny, COLD, HOT, forecast};
 })();
