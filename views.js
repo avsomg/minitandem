@@ -115,7 +115,11 @@
     // "Mon 14:00–21:00" never reads as the whole opening hours. The English schedule decides (a translated card keeps it in a.english);
     // a translation without a ";" is shown whole.
     const moreHours = a => String(a.schedule).includes(';') && window.MinitandemCatalogue.moreTimes(en(a).schedule);
-    const hoursLine = a => F.first(a.schedule) + (moreHours(a) ? ' ' + t('time.more') : '');
+    // The hours that hold now, when the schedule has others for another time of the year ("Sat–Sun 13:30–17:00"); '' when the text stands.
+    const dayList = days => days.reduce((runs, day) => { const last = runs[runs.length - 1]; if (last && last[1] === day - 1) last[1] = day; else runs.push([day, day]); return runs; }, [])
+      .map(([from, to]) => from === to ? t('weekday.' + from) : t('weekday.' + from) + (to === from + 1 ? ', ' : '–') + t('weekday.' + to)).join(', ');
+    const seasonLine = a => (C.seasonHours(a) || []).map(({days, slot}) => `${dayList(days)} ${slot}`).join(' · ');
+    const hoursLine = a => seasonLine(a) || F.first(a.schedule) + (moreHours(a) ? ' ' + t('time.more') : '');
     const placeLine = a => `${a.town} · ${ctx.C.regions[a.region]}`;
     // The plain page of a place in the interface language (places/<id>/, places/<id>/de/, places/<id>/fr/); the address scheme is i18n.js's.
     const plainPage = id => window.MinitandemI18n.plainPage(ctx.lang ? ctx.lang() : 'en', id);
@@ -163,14 +167,14 @@
       const ageText = F.bounds(a) ? F.ageShort(a) : fits && C.ageSure(a, a0) ? t('fit.yes', {age: F.ageBare(a0)}) : t('age.notPublished');
       const ageMark = F.bounds(a) ? fitMark(a) : fits && C.ageSure(a, a0) ? ICON.tick(14) : '';
       // The table's "Next date" column needs no "Next:" before each date; the phone line keeps it.
-      const more = when === null && !next && moreHours(a);
+      const season = when === null && !next && seasonLine(a), more = when === null && !next && !season && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : '';
       const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
-        : next ? esc(next) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
+        : next ? esc(next) : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
       // With short fields, the row says what the activity is, then the place, then the known facts; the week view keeps its time line.
       const S = when === null && summaryFor(a);
       if (S) {
@@ -199,15 +203,17 @@
       const f = state().f, K = window.MinitandemCatalogue, info = C.whenInfo(a, f);
       if (!info && f.days.size) {
         const slots = [...f.days].sort((x, y) => x - y).map(day => {
-          const date = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(C.today(), n)).find(d => K.weekdayOf(d) === day), slot = C.repeatsOn(a, date) && K.scheduleSlot(en(a).schedule, day, date);
+          const date = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(C.today(), n)).find(d => K.weekdayOf(d) === day), slot = C.repeatsOn(a, date) && C.hoursOn(a, date).slot;
           return slot ? `${t('weekday.' + day)} ${slot}` : '';
         });
         if (slots.every(Boolean)) return row(a, {when: slots.join(' · ')});
       }
       if (!info || info.kind === 'session') return row(a);
-      const weekday = K.weekdayOf(info.date), slot = K.scheduleSlot((a.english || a).schedule, weekday, info.date);
-      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule, holiday: C.holidayMark?.(a, info.date) || ''});
+      const weekday = K.weekdayOf(info.date), {slot} = C.hoursOn(a, info.date);
+      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule, holiday: dayMark(a, info.date)});
     }
+    // What a day's line has to add: a holiday, or a text that does not say for certain which hours hold on that day.
+    const dayMark = (a, date) => C.holidayMark?.(a, date) || (C.hoursOn(a, date).state === 'unsure' ? 'unsure' : '');
     const rows = items => items.map(dayRow).join('');
     // Holidays (catalogue.js holidaysOn, data-holidays.js). The mark at the end of a row's date line: plain words, no colour of its own.
     const holidayMark = kind => ` · <span class="r-hol">${esc(t('row.holiday.' + kind))}</span>`;
@@ -241,7 +247,7 @@
     function weekGroup(d, kind) {
       const mark = t(kind === 'regular' ? 'week.regularMark' : 'week.hoursMark');
       const note = holidaysKnown([d.date]) ? 'week.regularNoteKnown' : 'week.regularNote';
-      return (kind === 'places' ? `<p class="hint">${esc(t(note))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: shown(a).schedule, holiday: C.holidayMark?.(a, d.date) || ''})).join('')}</ul>`;
+      return (kind === 'places' ? `<p class="hint">${esc(t(note))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: C.seasonHours(a, d.date) && C.hoursOn(a, d.date).slot ? `${t('weekday.' + d.weekday)} ${C.hoursOn(a, d.date).slot}` : shown(a).schedule, holiday: dayMark(a, d.date)})).join('')}</ul>`;
     }
     function week(days) {
       const open = state().weekOpen || new Set();
@@ -508,9 +514,9 @@
       const warnings = all.filter(w => w !== over && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (todayHours === 'closed' || todayHours === 'usual') warnings.unshift({text: t(todayHours === 'closed' ? 'card.todayClosed' : 'card.todayUsual')});
+      if (['closed', 'usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({closed: 'card.todayClosed', usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : F.first(a.schedule).split(' · ')[0];
+      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : seasonLine(a) || F.first(a.schedule).split(' · ')[0];
       const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);
       // A tile keeps the organiser's own words; a placeholder ("Price not published") is set quieter, never replaced.
       const quiet = (text, on) => on ? `<span class="np"${en}>${esc(text)}</span>` : cardText(text), sub = text => `<span class="sub"${en}>${esc(text)}</span>`;

@@ -79,7 +79,7 @@
     if (!spec.some(dayOfWord)) return /\b(?:daily|every day)\s*$/i.test(head) ? new Set(DAY_KEYS) : null;
     return expandDays(spec);
   }
-  const TIME = String.raw`\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?`;
+  const TIME = String.raw`(?:\d{1,2}:\d{2}\s+to\s+\d{1,2}:\d{2}|\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?)`;
   const TIMES = new RegExp(String.raw`(?<![\d.:])${TIME}(?:\s*(?:,|and|&|or|/)\s*${TIME})*(?![\d:]|\.\d)`, 'g');
   // A day and month in the text ("until 31.10", "from 01.11.2026") as a date. Without a year it is the occurrence nearest to the day asked
   // about: "until 31.10", read in January, ended last autumn; it is not still running until the next one.
@@ -91,9 +91,13 @@
   const dayMonth = (match, date) => isoDay(match[3] || nearestYear(+match[2], +match[1], date), +match[2], +match[1]);
   // A schedule in its parts: "Sat 09:30–11:00 · first Tue 17:30–18:30; except holidays" is three.
   const clausesOf = schedule => String(schedule || '').split(/\s*(?:;|·|\.\s|\n)\s*/);
+  // Weekdays a list of hours calls closed, and the holidays that keep the hours of a weekday, do not put its other hours in doubt.
+  const WEEKDAYS_CLOSED = new RegExp(String.raw`,?\s*\b(?:${DAY_WORDS.flat().join('|')})(?:\s*(?:–|-|,|and|&|to)\s*(?:${DAY_WORDS.flat().join('|')}))*\s+closed\b`, 'gi');
+  const DAY_AND_HOLIDAYS = new RegExp(String.raw`\b(${DAY_WORDS.flat().join('|')})\s+(?:and|&)\s+public holidays(?=\s+\d)`, 'gi');
   function scheduleSlot(schedule, weekday, date = '') {
     const hits = [];
-    for (const clause of clausesOf(schedule)) {
+    for (const part of clausesOf(schedule)) {
+      const clause = part.replace(WEEKDAYS_CLOSED, '').replace(DAY_AND_HOLIDAYS, '$1');
       let last = 0;
       for (const match of clause.matchAll(TIMES)) {
         const days = daysBefore(clause.slice(last, match.index));
@@ -104,7 +108,7 @@
           const until = clause.match(/\buntil (\d{1,2})\.(\d{1,2})\.?(\d{4})?/i), from = clause.match(/\bfrom (\d{1,2})\.(\d{1,2})\.?(\d{4})?/i);
           if ((until && dayMonth(until, date) < date) || (from && dayMonth(from, date) > date)) return null;
         }
-        hits.push(match[0].replace(/\s*[–-]\s*(?=\d)/g, '–').replace(/\s*(?:,|and|&|or|\/)\s*(?=\d)/g, ', '));
+        hits.push(match[0].replace(/\s*(?:[–-]|\bto\b)\s*(?=\d)/g, '–').replace(/\s*(?:,|and|&|or|\/)\s*(?=\d)/g, ', '));
       }
     }
     return hits.length === 1 ? hits[0] : null;
@@ -205,7 +209,7 @@
   // ---- The hours of one date ----
   // The one answer to "do the weekly hours hold on this date?", used by Today, the week view, the day filters and the card page:
   //   closed  the text itself rules the date out: closed on (or except) public or school holidays when the date is one, hours for the
-  //           school holidays that leave this weekday out, a dated closure, or a season that does not contain the date;
+  //           school holidays that leave this weekday out, a dated closure, or a season (scheduleOn) that does not contain the date or this weekday;
   //   unsure  the text ties the hours to something nobody can tell from here (hoursCertain);
   //   usual   the usual hours are known, but the date is a holiday or a notice on the card speaks of a closure: said as such, never
   //           as "open now". An hour printed for holidays in general does not say that this holiday keeps it;
@@ -214,7 +218,7 @@
   // the period; {unknown: true} outside the holiday data, which counts as "usual".
   const MONTH_WORDS = MONTH_NAMES.map(name => name === 'may' ? 'may' : `${name}|${name.slice(0, name === 'september' ? 4 : 3)}`).join('|');
   const monthOf = word => MONTH_NAMES.findIndex(name => name.startsWith(String(word).toLowerCase().slice(0, 3))) + 1;
-  const POINT = String.raw`(?:(\d{1,2})\.(\d{1,2})\.?(\d{4})?|(?:(\d{1,2})\s+)?(${MONTH_WORDS})\b\.?(?:\s+(\d{4}))?)`;
+  const POINT = String.raw`(?:(\d{1,2})\.(\d{1,2})\.?(\d{4})?|(?:(\d{1,2})\s+|early |mid-|late )?(${MONTH_WORDS})\b\.?(?:\s+(\d{4}))?)`;
   const DATE_RANGE = new RegExp(String.raw`(?<![\d.:])${POINT}\s*(?:–|-|to|until)\s*${POINT}(?!\d)`, 'gi');
   const point = m => m[1] ? {d: +m[1], m: +m[2], y: +m[3] || 0} : {d: +m[4] || 0, m: monthOf(m[5]), y: +m[6] || 0};
   // The periods a clause names ("20 Dec 2026–31 Mar 2027", "14.05–01.11.2026", "March–December"), and whether each contains the date.
@@ -226,10 +230,11 @@
       const start = [from.m, from.d || 1], end = [to.m, to.d || 31], before = (a, b) => a[0] - b[0] || a[1] - b[1];
       if (to.y || from.y) {
         const endYear = to.y || from.y + (before(start, end) > 0 ? 1 : 0), startYear = from.y || endYear - (before(start, end) > 0 ? 1 : 0);
-        return [{index: m.index, length: m[0].length, has: isoDay(startYear, ...start) <= date && date <= isoDay(endYear, ...end)}];
+        const first = isoDay(startYear, ...start), last = isoDay(endYear, ...end);
+        return [{index: m.index, length: m[0].length, start: first, end: last, has: first <= date && date <= last}];
       }
-      const day = [+date.slice(5, 7), +date.slice(8)], after = before(day, start) >= 0, until = before(day, end) <= 0;
-      return [{index: m.index, length: m[0].length, has: before(start, end) <= 0 ? after && until : after || until}];
+      const day = [+date.slice(5, 7), +date.slice(8)], after = before(day, start) >= 0, until = before(day, end) <= 0, year = +date.slice(0, 4), turns = before(start, end) > 0;
+      return [{index: m.index, length: m[0].length, start: isoDay(turns && until ? year - 1 : year, ...start), end: isoDay(turns && !until ? year + 1 : year, ...end), has: turns ? after || until : after && until}];
     });
   }
   // The single days a clause names with their year ("Closed 08.12.2026 and 24.12.2026"), as dates.
@@ -239,38 +244,108 @@
   const namedMonths = text => [...text.matchAll(new RegExp(String.raw`\b(${MONTH_WORDS})\b`, 'gi'))].map(m => monthOf(m[1]));
   const MONTH_HEAD = new RegExp(String.raw`^(?:(?:${MONTH_WORDS})(?:,| and|&)?\s*)+:`, 'i');
   // Sentences for these rules: the point of "08.12.2026" ends none.
-  const statements = text => String(text || '').split(/\s*(?:;|·|\n|(?<!\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/).filter(Boolean);
+  const statements = text => String(text || '').split(/\s*(?:;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/).filter(Boolean);
   const NOT_HELD = String.raw`(?:closed|except|excluding|not (?:held|open|offered)|no (?:group|class(?:es)?|lessons?|sessions?|courses?|meetings?|opening))`;
   const OFF_PUBLIC = new RegExp(String.raw`\b${NOT_HELD}\b.*\b(?:public|official|bank) (?:public )?holidays?\b`, 'i');
   const OFF_SCHOOL = new RegExp(String.raw`\b${NOT_HELD}\b(?!.*\bweeks?\b).*\bschool holidays?\b|\bfollows the (?:cantonal )?school holidays\b|\bduring the school year\b`, 'i');
   const OFF_PERIOD = {christmas: /christmas/i, summer: /summer/i, autumn: /autumn/i, easter: /easter|spring/i, carnival: /carnival|sports week|winter/i};
   const IN_SCHOOL = /\b(?:in|during)(?: the)? school holidays?\b/i, UNPUBLISHED = /\bdiffer|\bnot published|\bseparate|\blisted\b|\bif the\b/i;
+  // The weekdays named right before "closed" ("Mon–Wed closed"), read after the last time: in "Fri 14:00–18:00, closed 24 Dec" there are none.
+  function weekdaysClosed(statement, at) {
+    const head = statement.slice(0, at), last = [...head.matchAll(TIMES)].pop();
+    return daysBefore(last ? head.slice(last.index + last[0].length) : head);
+  }
   // true: a statement closes the date for certain (a dated closure, or a month or period it names).
   function closedByDate(text, date) {
     return statements(text).some(statement => {
       const at = statement.search(/\bclosed\b/i);
       // "Mon–Wed closed, for 1 Feb–30 Jun 2027" closes weekdays; the period after the comma is that of the hours.
-      if (at < 0 || daysBefore(statement.slice(0, at))) return false;
+      if (at < 0 || weekdaysClosed(statement, at)) return false;
       const rest = statement.slice(at).split(/,(?! ?\d)/)[0], periods = periodsOf(rest, date);
       if (periods.length) { if (periods.some(p => p.has)) return true; } else if (namedMonths(statement.slice(at).match(IN_MONTHS)?.[1] || '').includes(+date.slice(5, 7))) return true;
       let left = rest; for (const p of periods.slice().reverse()) left = left.slice(0, p.index) + ' ' + left.slice(p.index + p.length);
       return singleDays(left).includes(date);
     });
   }
-  // The season: false when the schedule names periods for its hours (or as a whole) and none contains the date. A period in brackets with
-  // "ended", and a clause that only closes, say nothing about the rest.
-  function inSeason(schedule, date) {
-    if (/\bseason (?:has )?ended\b/i.test(schedule)) return false;
-    // Hours by month, "October: Monday to Saturday 13:00–17:00": every hour stands under a list of months.
-    const heads = statements(schedule).filter(s => s.match(TIMES)).map(s => s.match(MONTH_HEAD));
-    if (heads.length && heads.every(Boolean)) return heads.some(m => namedMonths(m[0]).includes(+date.slice(5, 7)));
-    const periods = statements(schedule).filter(s => !/\bclosed\b|\bended\b|\bsummer hours\b/i.test(s) || /\bopen\b/i.test(s)).flatMap(s => periodsOf(s, date));
-    return !periods.length || periods.some(p => p.has);
+  // ---- The part of a schedule that holds on a date ----
+  // A schedule can hold several: "Sat–Sun 13:30–17:00 from 1 Nov to 31 Mar; Thu–Sun … from 1 Apr", "Daily 10–18 until 31.10; 10–17 from 01.11",
+  // "July and August: …". Days, hours and conditions belong to the period they stand with. This is the one place that decides which part
+  // holds; dayHours and through it every view, filter and row read the days and hours of that part only. Answer:
+  //   closed   no part contains the date, or this weekday stands only in a part of another time of the year
+  //   text     the statements that hold on the date, with a bound that is met taken out ("Daily 10:00–17:00")
+  //   chosen   true when another part was set aside: the whole text is then not the hours of the date
+  //   unsure   the text does not say which part holds: two periods that contradict each other, a change of hours whose return is not
+  //            published (read more than about half a year after the change), or special hours announced for the date
+  const BOUND = new RegExp(String.raw`,?\s*\b(until|from)\s+(?:(\d{1,2})\.(\d{1,2})\.?(\d{4})?(?![\d:])|(?:(\d{1,2})\s+)?(${MONTH_WORDS})\b\.?(?:\s+(\d{4}))?)(?!\s*(?:–|-|to\b|until\b))`, 'i');
+  const sortedDays = days => [...days].sort((a, b) => a - b).map(day => DAY_WORDS[day - 1][0]).join(', ');
+  // The days a statement opens: those it names, without the ones it calls closed ("Thu–Sun 11–16, Mon–Wed closed", "closed Mon–Tue").
+  function openDays(statement) {
+    const days = /\b7 days a week\b/i.test(statement) ? new Set(DAY_KEYS) : clauseDays(statement);
+    for (const m of statement.matchAll(/\bclosed\b/gi)) for (const day of [...(weekdaysClosed(statement, m.index) || clauseDays(statement.slice(m.index).split(/,(?! ?\d)/)[0]))]) days.delete(day);
+    return days;
   }
-  function dayHours(schedule, date, {day = null, notices = []} = {}) {
-    const text = String(schedule || ''), weekday = weekdayOf(date), parts = statements(text), usual = scheduleSlot(text, weekday, date) || '';
-    const holiday = !day || Boolean(day.unknown || day.public || day.school), shut = {state: 'closed', slot: ''};
-    if (closedByDate(text, date) || !inSeason(text, date)) return shut;
+  const specialOn = (statement, date) => /\b(?:special|different|other) (?:opening )?hours\b/i.test(statement) && (singleDays(statement).includes(date)
+    || [...statement.matchAll(new RegExp(String.raw`(?<![\d.:])(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(${MONTH_WORDS})\s+(\d{4})`, 'gi'))].some(m => isoDay(m[4], monthOf(m[3]), +m[1]) <= date && date <= isoDay(m[4], monthOf(m[3]), +m[2])));
+  function scheduleParts(schedule, date) {
+    const rows = [];
+    let head = null;
+    // Pieces and what separates them: a heading ("July and August: …; …") holds for what follows it until the sentence ends.
+    const pieces = String(schedule || '').split(/\s*(;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/);
+    for (let i = 0; i < pieces.length; i += 2) {
+      const text = pieces[i];
+      if (i && pieces[i - 1] !== ';' && pieces[i - 1] !== '·') head = null;
+      if (!text) continue;
+      const timed = Boolean(text.match(TIMES)), closedAt = text.search(/\bclosed\b/i);
+      // What a statement closes is closedByDate's; its period is no season. "Mon–Wed closed, for 1 Feb–30 Jun 2027" closes weekdays only.
+      const scoped = closedAt < 0 || /\bopen\b/i.test(text) || weekdaysClosed(text, closedAt) ? text : text.slice(0, closedAt);
+      const over = /\bended\b/i.test(text), summer = /\bsummer hours\b/i.test(text) && !/\bopen\b/i.test(text), monthHead = text.match(MONTH_HEAD);
+      let periods = over || summer ? [] : periodsOf(scoped, date);
+      if (monthHead && timed) periods = [{index: 0, length: monthHead[0].length, months: true, has: namedMonths(monthHead[0]).includes(+date.slice(5, 7))}];
+      else if (!periods.length && /\bopen\b/i.test(scoped) && IN_MONTHS.test(scoped)) periods = [{months: true, has: namedMonths(scoped.match(IN_MONTHS)[1]).includes(+date.slice(5, 7))}];
+      if (periods.length) head = monthHead || (periods[0].length && /^\s*:/.test(scoped.slice(periods[0].index + periods[0].length))) ? periods : null;
+      else if (head) periods = head;
+      rows.push({text, timed, over: over || summer, days: openDays(text), named: clauseDays(text), periods, bound: periods.length ? null : text.match(BOUND)});
+    }
+    return rows;
+  }
+  function scheduleOn(schedule, date, checked = '') {
+    const raw = String(schedule || ''), shut = {closed: true, text: '', chosen: false, unsure: false}, weekday = weekdayOf(date);
+    if (/\bseason (?:has )?ended\b/i.test(raw)) return shut;
+    let rows = scheduleParts(raw, date), unsure = rows.some(row => specialOn(row.text, date));
+    const periods = rows.flatMap(row => row.periods);
+    if (periods.length && !periods.some(p => p.has)) return shut;
+    // Two statements that give the same season different limits, one with the date and one without.
+    const whole = rows.filter(row => row.periods.length && !row.timed && !row.named.size).flatMap(row => row.periods).filter(p => p.start);
+    // Terms that follow one another ("mid-March") meet in a month; the same season given twice shares most of its days.
+    const length = (from, to) => (Date.parse(to) - Date.parse(from)) / 864e5, later = (x, y) => x > y ? x : y, sooner = (x, y) => x < y ? x : y;
+    const same = (p, q) => 2 * length(later(p.start, q.start), sooner(p.end, q.end)) > Math.min(length(p.start, p.end), length(q.start, q.end));
+    if (whole.some(p => p.has && whole.some(q => !q.has && same(p, q)))) unsure = true;
+    const all = rows, out = row => row.over || (row.periods.length > 0 && !row.periods.some(p => p.has));
+    rows = rows.filter(row => !(out(row) && (row.timed || row.periods.length)));
+    // "Daily 10:00–18:00 until 31.10; 10:00–17:00 from 01.11": the second part takes the days of the first when it names none.
+    const before = rows.find(row => row.timed && row.days.size && row.bound?.[1].toLowerCase() === 'until');
+    const after = before && rows.find(row => row !== before && row.timed && row.bound?.[1].toLowerCase() === 'from');
+    if (after) {
+      const day = (m, near) => { const month = m[3] ? +m[3] : monthOf(m[6]), d = +(m[2] || m[5] || 0) || (m[1].toLowerCase() === 'until' ? 28 : 1); return isoDay(m[4] || m[7] || nearestYear(month, d, near), month, d); };
+      const end = day(before.bound, date), start = day(after.bound, date), first = date <= end, second = date >= start;
+      const yearless = ![before, after].some(row => row.bound[4] || row.bound[7]);
+      if (first === second || (yearless && checked && first && end > day(before.bound, checked))) unsure = true;
+      const plain = row => row.text.replace(BOUND, '').replace(/^\s*[,:]?\s*/, '');
+      if (first !== second) {
+        rows = rows.filter(row => row !== (first ? after : before));
+        const kept = first ? before : after;
+        rows = rows.map(row => row !== kept ? row : {...row, text: (row.days.size ? '' : sortedDays(before.days) + ' ') + plain(row), days: row.days.size ? row.days : before.days, named: row.days.size ? row.named : before.days});
+      }
+    }
+    const gone = all.filter(row => row.timed && !rows.some(kept => kept.text === row.text));
+    if (rows.length < all.length && all.some(row => row.days.has(weekday) && !rows.includes(row)) && !rows.some(row => row.days.has(weekday)) && rows.some(row => row.days.size)) return shut;
+    return {closed: false, text: rows.length === all.length && !gone.length ? raw : rows.map(row => row.text).join('; '), chosen: gone.length > 0, unsure};
+  }
+  // checked: the day the card's text was read, for a change of hours printed without a year.
+  function dayHours(schedule, date, {day = null, notices = [], checked = ''} = {}) {
+    const raw = String(schedule || ''), weekday = weekdayOf(date), now = scheduleOn(raw, date, checked), shut = {state: 'closed', slot: ''};
+    if (closedByDate(raw, date) || now.closed) return shut;
+    const text = now.text, parts = statements(text), usual = scheduleSlot(text, weekday, date) || '', holiday = !day || Boolean(day.unknown || day.public || day.school);
     if (day?.public && parts.some(s => OFF_PUBLIC.test(s))) return shut;
     let slot = usual;
     if (day?.school) {
@@ -283,8 +358,8 @@
       }
     }
     // An hour printed for public holidays takes the place of the weekday's.
-    if (day?.public) { const own = text.match(new RegExp(String.raw`\bpublic holidays:?\s+(${TIME})`, 'i')); if (own) slot = own[1].replace(/\s*[–-]\s*/, '–'); }
-    return {state: !hoursCertain(text, date) ? 'unsure' : holiday || notices.some(n => closedByDate(n, date)) ? 'usual' : 'stated', slot};
+    if (day?.public) { const own = text.match(new RegExp(String.raw`\bpublic holidays:?\s+(${TIME})`, 'i')); if (own) slot = own[1].replace(/\s*(?:[–-]|\bto\b)\s*/, '–'); }
+    return {state: now.unsure || !hoursCertain(text, date) ? 'unsure' : holiday || notices.some(n => closedByDate(n, date)) ? 'usual' : 'stated', slot};
   }
 
   // ---- Today: the weather line ----
@@ -415,7 +490,28 @@
     // The weekly hours of a card on a date (dayHours): {state, slot}, with the holidays of its own town and the notices printed on it.
     function hoursOn(a, date) {
       const day = !H ? null : a.region !== 'outside' ? H.forDay(placeNames(a), date) : H.known(date) ? {public: H.everywhere(date), school: ''} : {unknown: true}, source = a.english || a;
-      return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])]});
+      return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked});
+    }
+    // The part of the schedule that holds on a date, when the text holds others too: [{days, slot}] for the seven days from it, the days
+    // with the same hours together. null when the whole text applies, or when a day's hours cannot be read: then the text itself is shown.
+    const partOn = (a, date) => scheduleOn((a.english || a).schedule, date, a.checked);
+    function seasonHours(a, from = today()) {
+      if (a.events.length || !partOn(a, from).chosen) return null;
+      const groups = new Map();
+      for (let n = 0; n < 7; n++) {
+        const date = addDays(from, n), part = partOn(a, date), weekday = weekdayOf(date);
+        if (part.closed || !a.days.includes(weekday)) continue;
+        const slot = !part.unsure && hoursCertain(part.text, date) && scheduleSlot(part.text, weekday, date);
+        if (!slot) return null;
+        groups.set(slot, [...(groups.get(slot) || []), weekday]);
+      }
+      return groups.size ? [...groups].map(([slot, days]) => ({slot, days: days.sort((x, y) => x - y)})).sort((x, y) => x.days[0] - y.days[0]) : null;
+    }
+    // The weekdays a card is found by: without those that belong to another part of the year, as long as it is open at all this week.
+    function weekdaysNow(a) {
+      if (a.events.length) return a.days;
+      const open = a.days.filter(day => !partOn(a, addDays(today(), (day - weekdayOf(today()) + 7) % 7)).closed);
+      return open.length ? open : a.days;
     }
     function whenDates(mode) {
       if (!DAY_WHEN.includes(mode)) return null;
@@ -500,7 +596,7 @@
       if (f.categories.size && !f.categories.has(a.category)) return false;
       if (f.formats.size && !f.formats.has(a.format)) return false;
       if (f.languages.size && !Array.from(f.languages).some(l => l === 'unknown' ? !a.languages.length : ['DE', 'FR'].includes(l) ? a.languages.includes(l) || a.languages.includes('DE/FR') : a.languages.includes(l))) return false;
-      if (f.days.size && !a.days.some(d => f.days.has(d)) && !a.events.some(e => f.days.has(new Date(e.date + 'T12:00:00Z').getUTCDay() || 7))) return false;
+      if (f.days.size && !(a.days.some(d => f.days.has(d)) && weekdaysNow(a).some(d => f.days.has(d))) && !a.events.some(e => f.days.has(new Date(e.date + 'T12:00:00Z').getUTCDay() || 7))) return false;
       if (f.price && (f.price === 'free' ? !['free', 'donation'].includes(a.priceKind) : a.priceKind !== f.price)) return false;
       if (f.status && view !== 'archive' && statusOf(a, age) !== f.status) return false;
       if (Number.isFinite(age)) { const fit = ageFit(a, age); if (fit === false || (fit === null && !f.includeUnknownAge)) return false; }
@@ -655,9 +751,9 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, seasonHours, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
-    slotRanges, timing, weekendAhead, hoursCertain, dayHours, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
+    slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, weatherClient, weatherLine, cleanWeather, WEATHER_KINDS, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

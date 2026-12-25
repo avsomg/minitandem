@@ -41,14 +41,15 @@ test('a season, a month and a dated closure rule a date out, over New Year too; 
     ['Fri 14:00–18:00. Closed 04.12.2026 and 24.12.2026–04.01.2027.','2027-01-01','2027-01-08'],['October: Monday to Saturday 13:00-17:00','2026-12-04','2026-10-02'],
     ['The 2026 season ended on 14 September; daily 10:00–18:00','2026-12-04','']];
   for(const [text,shut,open] of cases){assert.equal(hours(text,shut),'closed',text+' on '+shut);if(open)assert.notEqual(hours(text,open).split(' ')[0],'closed',text+' on '+open);}
-  assert.equal(hours('Thu–Sat 11:00–22:00, Mon–Wed closed, for 1 Feb–30 Jun 2027','2027-05-15'),'stated');
+  assert.equal(hours('Thu–Sat 11:00–22:00, Mon–Wed closed, for 1 Feb–30 Jun 2027','2027-05-15'),'stated 11:00–22:00');
   // A closure printed among the notes makes the hours uncertain, it does not decide them.
   assert.equal(hours('Fri 14:00–18:00','2027-01-15',ORDINARY,['Closed 11.01.2027–22.01.2027 for works.']),'usual 14:00–18:00');
 });
 
-test('"until 31.10" read in January is over: a date without a year is the nearest one',()=>{
+test('"until 31.10" read in January is over, and what the text gives from 01.11 holds: a date without a year is the nearest one',()=>{
   const cailler='Daily 10:00–18:00 until 31.10; 10:00–17:00 from 01.11';
-  for(const date of ['2026-12-03','2027-01-15','2027-03-01'])assert.ok(!hours(cailler,date).startsWith('stated'),date);
+  for(const date of ['2026-12-03','2027-01-15','2027-03-01'])assert.equal(hours(cailler,date),'stated 10:00–17:00',date);
+  assert.ok(!hours('Daily 10:00–18:00 until 31.10','2027-01-15').startsWith('stated'),'nothing is published for after it');
   assert.equal(hours('Daily 10:00–18:00 until 31.10','2027-06-01'),'stated 10:00–18:00');
   assert.equal(K.scheduleSlot('Tue–Sun 10:00–17:00 until 31.10',5,'2027-01-15'),null);
 });
