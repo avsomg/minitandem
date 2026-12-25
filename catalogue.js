@@ -378,7 +378,9 @@
     }
     // An hour printed for public holidays takes the place of the weekday's.
     if (day?.public) { const own = text.match(new RegExp(String.raw`\bpublic holidays:?\s+(${TIME})`, 'i')); if (own) slot = own[1].replace(/\s*(?:[–-]|\bto\b)\s*/, '–'); }
-    return {state: now.unsure || !hoursCertain(text, date) ? 'unsure' : holiday || notices.some(n => closedByDate(n, date)) ? 'usual' : 'stated', slot};
+    // Which part holds is not clear: no hours are named for the day, the text itself is shown.
+    if (now.unsure) return {state: 'unsure', slot: ''};
+    return {state: !hoursCertain(text, date) ? 'unsure' : holiday || notices.some(n => closedByDate(n, date)) ? 'usual' : 'stated', slot};
   }
 
   // ---- Today: the weather line ----
@@ -512,21 +514,26 @@
       return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked});
     }
     // The part of the schedule that holds on a date, when the text holds others too: [{days, slot}] for the seven days from it, the days
-    // with the same hours together. null when the whole text applies, or when a day's hours cannot be read: then the text itself is shown.
+    // with the same hours together; slot '' for days whose hours the text leaves open (state 'unsure' of hoursOn). One such day says nothing
+    // about the others. When the part changes within the seven days, they stay in their order, today's first. null when the whole text applies,
+    // or when none of the days has hours that can be read from it and none is in doubt: then the text itself is shown.
     const partOn = (a, date) => scheduleOn((a.english || a).schedule, date, a.checked);
     function seasonHours(a, from = today()) {
       if (a.events.length) return null;
-      const groups = new Map();
-      let chosen = false;
+      const groups = new Map(), parts = new Set();
+      let varies = false, told = false;
       for (let n = 0; n < 7; n++) {
         const date = addDays(from, n), part = partOn(a, date), weekday = weekdayOf(date);
-        if (part.chosen) chosen = true;
+        if (part.chosen || part.unsure) varies = true;
         if (part.closed || !a.days.includes(weekday)) continue;
-        const slot = !part.unsure && hoursCertain(part.text, date) && scheduleSlot(part.text, weekday, date);
-        if (!slot) return null;
+        parts.add(part.unsure ? '' : part.text);
+        const slot = !part.unsure && hoursCertain(part.text, date) && scheduleSlot(part.text, weekday, date) || '';
+        if (part.unsure || slot) told = true;
         groups.set(slot, [...(groups.get(slot) || []), weekday]);
       }
-      return chosen && groups.size ? [...groups].map(([slot, days]) => ({slot, days: days.sort((x, y) => x - y)})).sort((x, y) => x.days[0] - y.days[0]) : null;
+      if (!varies || !told) return null;
+      const list = [...groups].map(([slot, days]) => ({slot, days}));
+      return parts.size > 1 ? list : list.map(g => ({...g, days: g.days.sort((x, y) => x - y)})).sort((x, y) => x.days[0] - y.days[0]);
     }
     // The weekdays a card is found by: without those that belong to another part of the year, as long as it is open at all this week.
     function weekdaysNow(a) {

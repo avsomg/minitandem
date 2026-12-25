@@ -99,3 +99,49 @@ test('hours without a season stay as they were',()=>{
   assert.equal(hours('Mon 14:00–21:00; Tue 06:00–21:00 (1 Jan to 31 Dec 2026)','2026-11-16'),'stated 14:00–21:00');
   assert.equal(hours('Fri 14:00–18:00, closed 24 Dec 2026–4 Jan 2027','2027-01-08').split(' ')[0],'stated');
 });
+
+// Found by the independent check of b743e8a: one unclear day within the next seven put the first line of the text ("10:00–18:00 until
+// 31.10") on the card, also on a day whose own hours are certain. For one day every view gives the same hours, or says that they are to be checked.
+const tileOf=(s,a)=>s.V.detail(a).match(/<dl class="tiles">.*?<\/dl>/s)[0];
+const weekRow=(s,a,date)=>{const d=s.C.week([a],K.defaultFilters()).find(x=>x.date===date),kind=['places','regular'].find(k=>d[k].includes(a));return kind?s.V.weekGroup(d,kind):'';};
+const slotsIn=html=>html.match(/\d\d:\d\d–\d\d:\d\d/g)||[];
+const CHANGE=[
+  // The winter hours are certain until 30 April; from May the text no longer tells which hours hold.
+  ['maison-cailler-broc','2027-04-27','10:00–17:00','10:00–18:00',true],['vitromusee-romont','2027-04-27','11:00–17:00','10:00–17:00',true],
+  // From summer to winter hours: both are certain, so both are named, those of today first.
+  ['maison-cailler-broc','2026-10-28','10:00–18:00','10:00–17:00',false],['vitromusee-romont','2026-10-28','10:00–17:00','11:00–17:00',false],
+  ['maison-cailler-broc','2026-11-01','10:00–17:00','10:00–18:00',null],['vitromusee-romont','2026-11-01','11:00–17:00','10:00–17:00',null]];
+for(const lang of ['en','de','fr'])test(`${lang}: around a change of season the filter, the list, the week and the card agree`,()=>{
+  for(const [id,date,slot,other,unsure] of CHANGE){
+    const s=on(date,lang,'09:33'),a=s.byId.get(id),where=`${id} ${date}`,check=s.V.esc(s.t('time.unsure',{days:''}));
+    const list=rowOf(s,id);s.state.f.when='today';const day=rowOf(s,id);s.state.f.when='';
+    assert.deepEqual(slotsIn(day),[slot],where+' filter');assert.deepEqual(slotsIn(weekRow(s,a,date)),[slot],where+' week');
+    for(const [name,html] of [['list',list],['card',tileOf(s,a)]]){
+      assert.equal(slotsIn(html)[0],slot,`${where} ${name}`);
+      assert.equal(slotsIn(html).includes(other),unsure===false,`${where} ${name}: the other season`);
+      assert.equal(html.includes(check),unsure===true,`${where} ${name}: the days to check`);
+    }
+  }
+  // Within the unclear time no hours are given for the day: the whole text and "to check".
+  for(const id of ['maison-cailler-broc','vitromusee-romont'])for(const date of ['2027-05-04','2027-06-15']){
+    const s=on(date,lang),a=s.byId.get(id),where=`${id} ${date}`,check=s.V.esc(s.t('time.unsure',{days:''})),mark=s.V.esc(s.t('row.holiday.unsure'));
+    assert.equal([s.C.hoursOn(a,date).state,s.C.hoursOn(a,date).slot].join(' ').trim(),'unsure',where);
+    assert.ok(tileOf(s,a).includes(check)&&!slotsIn(tileOf(s,a)).length,where+' card');assert.ok(rowOf(s,id).includes(check),where+' list');
+    assert.ok(weekRow(s,a,date).includes(mark),where+' week');s.state.f.when='today';assert.ok(rowOf(s,id).includes(mark),where+' filter');
+  }
+});
+test('every card, every day until the end of 2027: the hours of the day stand on the card too, or it says that they are to be checked',()=>{
+  const s=on('2026-12-25'),wrong=[];let named=0,open=0;
+  for(const a of s.C.activities)for(let date='2026-12-25';date<='2027-12-31';date=K.addDays(date,1)){
+    if(!s.C.repeatsOn(a,date))continue;
+    const r=s.C.hoursOn(a,date),part=K.scheduleOn(a.schedule,date,a.checked);
+    // The whole text holds on this day, or a holiday has hours of its own; the card says the second on top (card.todayUsual).
+    if(!(part.chosen||part.unsure)||r.state==='usual')continue;
+    const own=(s.C.seasonHours(a,date)||[]).find(g=>g.days.includes(K.weekdayOf(date)));
+    // Conditional hours (hoursCertain) keep their time and the mark "check".
+    if(r.state==='unsure'&&!part.unsure)continue;
+    if(r.state==='unsure'){open++;if(!own||own.slot||r.slot)wrong.push(`${a.id} ${date}: to check, card ${own?.slot}, day ${r.slot}`);}
+    else{named++;if((own?.slot||'')!==r.slot)wrong.push(`${a.id} ${date}: ${r.slot}, card ${own?.slot}`);}
+  }
+  assert.deepEqual(wrong.slice(0,20),[]);assert.ok(named>500&&open>50,`${named} ${open}`);
+});

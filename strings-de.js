@@ -230,6 +230,7 @@
   'price.notPublished': 'Preis nicht veröffentlicht',
   'time.tbc': 'Zeit noch nicht bestätigt',
   'time.more': '+ weitere Zeiten',
+  'time.unsure': '{days}: Zeiten abklären',
   'date.next': 'Nächster Termin: {date}, {time}',
   'date.more': '(+{n})',
   'date.passed': 'Der zuletzt veröffentlichte Termin ist vorbei: {date}',

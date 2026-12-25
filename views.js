@@ -115,10 +115,11 @@
     // "Mon 14:00–21:00" never reads as the whole opening hours. The English schedule decides (a translated card keeps it in a.english);
     // a translation without a ";" is shown whole.
     const moreHours = a => String(a.schedule).includes(';') && window.MinitandemCatalogue.moreTimes(en(a).schedule);
-    // The hours that hold now, when the schedule has others for another time of the year ("Sat–Sun 13:30–17:00"); '' when the text stands.
-    const dayList = days => days.reduce((runs, day) => { const last = runs[runs.length - 1]; if (last && last[1] === day - 1) last[1] = day; else runs.push([day, day]); return runs; }, [])
-      .map(([from, to]) => from === to ? t('weekday.' + from) : t('weekday.' + from) + (to === from + 1 ? ', ' : '–') + t('weekday.' + to)).join(', ');
-    const seasonLine = a => (C.seasonHours(a) || []).map(({days, slot}) => `${dayList(days)} ${slot}`).join(' · ');
+    // The hours that hold now, when the schedule has others for another time of the year ("Sat–Sun 13:30–17:00"), with the days whose hours
+    // the text leaves open ("Tue–Fri 10:00–17:00 · Sat–Mon: hours to check"); '' when the text stands.
+    const dayList = days => days.reduce((runs, day) => { const last = runs[runs.length - 1]; if (last && last[1] % 7 === day - 1) last[1] = day; else runs.push([day, day]); return runs; }, [])
+      .map(([from, to]) => from === to ? t('weekday.' + from) : t('weekday.' + from) + (to === from % 7 + 1 ? ', ' : '–') + t('weekday.' + to)).join(', ');
+    const seasonLine = a => (C.seasonHours(a) || []).map(({days, slot}) => slot ? `${dayList(days)} ${slot}` : t('time.unsure', {days: dayList(days)})).join(' · ');
     const hoursLine = a => seasonLine(a) || F.first(a.schedule) + (moreHours(a) ? ' ' + t('time.more') : '');
     const placeLine = a => `${a.town} · ${ctx.C.regions[a.region]}`;
     // The plain page of a place in the interface language (places/<id>/, places/<id>/de/, places/<id>/fr/); the address scheme is i18n.js's.
