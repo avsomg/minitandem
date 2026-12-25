@@ -412,10 +412,10 @@
     const fr = (label, value) => `<div class="fr"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
     const np = (value) => value ? esc(value) : `<span class="np">${esc(t('common.notPublished'))}</span>`;
     // The short fields of a card (data-summaries.js, editorial/summary-contract.mjs), in the card's language: a is the shown card, translated
-    // with its summary. Not after their date, and not on a card shown in English for want of a current translation.
+    // with its summary. Not after their date, on that date not after the last session or hour of the day, and not on a card shown in English for want of a current translation.
     const summaryFor = a => !ctx.inEnglish?.(a) && (() => {
       const s = window.MINITANDEM_SUMMARIES?.[a.id];
-      return s && a.summary && (!s.until || s.until >= C.today()) ? a.summary : null;
+      return s && a.summary && (!s.until || s.until > C.today() || (s.until === C.today() && !C.doneToday(a.english || a))) ? a.summary : null;
     })();
     const section = (title, body, cls = '') => `<section class="dsec ${cls}"><h3>${esc(title)}</h3>${body}</section>`;
     const bullets = (items, lang = '') => `<ul class="plain"${lang}>${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
@@ -504,7 +504,7 @@
       const take = text => { if (!text) return false; const k = key(text); if (seen.has(k)) return false; seen.add(k); return true; };
       take(a.intro); take(a.parentDetails);
       // What is not published is one sentence with the way out (ask), booking is one line; the other warnings stay a list.
-      const all = P.warnings(a, C.today()), has = code => all.some(w => w.code === code);
+      const all = P.warnings(a, C.today(), C.isOver(card)), has = code => all.some(w => w.code === code);
       const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
       const unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k])), booking = a.practical?.booking?.value;
       // With every published date over, that comes first and nothing green says "just come".

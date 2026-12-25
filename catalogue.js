@@ -551,8 +551,15 @@
     // The published limits hold for the whole year of life that was chosen, they are published and not assumed, and no weight is asked for: only then is a tick shown.
     const ageSure = (a, age) => ageFit(a, age) === true && !P.agePart(a, age) && !P.ageAssumed(a) && !P.ageWeight(a);
     const ageRank = (a, age) => { const fit = ageFit(a, age); return fit === true ? 0 : fit === null ? 1 : 2; };
-    // Every published date is over: the card stays as history, and nothing on it invites a visit until new dates are published.
-    const isOver = a => Boolean((a.scheduleValidThrough && a.scheduleValidThrough < today()) || (a.events.length && a.events.every(e => e.date < today())));
+    // Nothing is left of today for a card: every session of the day has ended, or its weekly hours have. A session without a published end
+    // lasts for its day. By the clock of Zurich (swissNow), like inFuture.
+    function doneToday(a) {
+      const sessions = a.events.filter(e => e.date === today());
+      if (a.events.length) return sessions.length > 0 && !sessions.some(inFuture);
+      return a.days.includes(weekdayOf(today())) && timing(slotRanges(hoursOn(a, today()).slot), clock.nowHm()).state === 'over';
+    }
+    // Every published date is over, today's by the hour: the card stays as history, and nothing on it invites a visit until new dates are published.
+    const isOver = a => Boolean((a.scheduleValidThrough && (a.scheduleValidThrough < today() || (a.scheduleValidThrough === today() && !a.events.some(inFuture) && doneToday(a)))) || (a.events.length && !a.events.some(inFuture)));
     const needsReview = a => Boolean((a.reviewAfter && a.reviewAfter < today()) || isOver(a));
     // The status a visitor sees. A card for older children is 'future' until the chosen age reaches its minimum; from then on it
     // needs checking until the season is confirmed. (With an age below the minimum the age filter hides the card.)
@@ -750,7 +757,7 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, seasonHours, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,

@@ -73,3 +73,30 @@ test('the static files of one release: the same dates in HTML, JSON and JSON-LD,
   }
   assert.ok(dated>30);
 });
+
+for(const lang of ['en','de','fr'])test(`${lang}: on the last day the advice ends with the session, by the clock of Zurich, and what is still to come stays`,()=>{
+  const at=(today,nowHm)=>{const s=loadStack({today,nowHm,lang,summaries:true});return {...s,html:id=>s.V.detail(s.byId.get(id)),line:id=>s.V.rows([s.byId.get(id)])};};
+  const summary=(s,id)=>s.V.esc(s.window.MINITANDEM_SUMMARIES[id].verdict);
+  const PL='krabbel-plaffeien',MM='minimove-schonberg';
+  for(const time of ['08:00','10:30']){const s=at('2026-12-16',time);assert.equal(s.C.isOver(s.byId.get(PL)),false,time);assert.ok(s.html(PL).includes(summary(s,PL)),time);}
+  const late=at('2026-12-16','19:00'),card=late.byId.get(PL);
+  assert.equal(late.C.isOver(card),true);assert.equal(late.C.statusOf(card),'check');
+  assert.ok(!late.html(PL).includes(summary(late,PL)));
+  assert.ok(verdictOf(late.html(PL)).every(([tone])=>tone==='ask')&&verdictOf(late.html(PL)).length>0);
+  assert.ok(['scheduleExpired','datesPassed'].some(code=>late.html(PL).includes(late.V.esc(late.t('warning.'+code)))));
+  assert.ok(!late.line(PL).includes(late.t('row.noBooking')));
+  // MiniMove at 19:00: the session of the 13th is over, those from January are not.
+  const early=at('2026-12-13','10:00'),mini=at('2026-12-13','19:00'),move=mini.byId.get(MM);
+  assert.ok(early.html(MM).includes(summary(early,MM)));
+  assert.ok(!mini.html(MM).includes(summary(mini,MM)));
+  assert.equal(mini.C.isOver(move),false);assert.equal(mini.C.upcoming(move)[0].date,'2027-01-10');
+  assert.ok(mini.html(MM).includes(mini.V.esc(mini.F.nextShort(mini.C.upcoming(move)))));
+});
+test('the last day of weekly hours ends with the hours; a session without an end stays for its day',()=>{
+  const s=loadStack(),base={name:'X',town:'Bulle',region:'gruyere',status:'active',min:null,max:null,languages:[],category:'play',format:'group',priceKind:'free',parent:'yes',notes:[],sources:[],practical:{},checked:'2026-12-01',address:'',price:'',age:''};
+  const over=(card,nowHm)=>s.K.create({activities:[card],regions:{gruyere:''},planning:s.P,holidays:s.window.MINITANDEM_HOLIDAYS,clock:{today:()=>'2026-12-16',nowHm:()=>nowHm}}).isOver(card);
+  const weekly={...base,id:'w',events:[],days:[3],schedule:'Wed 09:00–11:00',scheduleValidThrough:'2026-12-16'};
+  assert.equal(over(weekly,'10:00'),false);assert.equal(over(weekly,'19:00'),true);
+  const open={...base,id:'o',events:[{date:'2026-12-16',start:'09:00'}],days:[],schedule:''};
+  assert.equal(over(open,'19:00'),false,'nobody published when it ends');
+});

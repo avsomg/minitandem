@@ -54,13 +54,15 @@
   const checkStale=(a,today)=>{const d=checkAge(a,today);return d!==null&&d>STALE_CHECK_DAYS;};
   const informationKeys=['','enough','missing'];
   // Each warning is {code} (generated here, worded by the interface) or {text} (published card content, shown as written).
-  function warnings(a,date) {
+  // over: the published dates ran out earlier today (catalogue.js isOver knows the hour, a date alone does not).
+  function warnings(a,date,over=false) {
     const result=(a.practical?.warnings||[]).map(text=>({text}));
     const add=(code,first=false)=>result[first?'unshift':'push']({code});
     if(a.status==='closed')add('closed',true);
     if(a.status==='excluded')add('archived',true);
     if(a.scheduleValidThrough&&a.scheduleValidThrough<date)add('scheduleExpired');
     else if(a.events.length&&a.events.every(e=>e.date<date))add('datesPassed');
+    else if(over)add(a.events.length?'datesPassed':'scheduleExpired');
     if(a.reviewAfter&&a.reviewAfter<date)add('reviewDue');
     if(a.practical?.booking?.value===true)add('bookingRequired');
     if(a.addressPrecision==='area')add('entranceUnknown');
