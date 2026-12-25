@@ -6,7 +6,15 @@ import {loadStack} from './test-support.mjs';
 
 const S=loadStack(),{K}=S,ORDINARY={public:false,school:''};
 const hours=(schedule,date,rest={})=>{const r=K.dayHours(schedule,date,{day:ORDINARY,...rest});return [r.state,r.slot].join(' ').trim();};
-const on=(date,lang='en',nowHm='09:00')=>loadStack({today:date,nowHm,lang});
+// The real cards, with the wording they had on 25 December 2026: a later review may write the same hours in another way.
+const WORDING={'maison-cailler-broc':['Daily 10:00–18:00 until 31.10; 10:00–17:00 from 01.11; last entry one hour before closing','2026-09-28'],
+  'vitromusee-romont':['Tue–Sun 10:00–17:00 until 31.10; from November 11:00–17:00','2026-09-28'],
+  'papier-peint-mezieres':['Saturday and Sunday, 13:30 to 17:00, from 1 November 2026 to 31 March 2027; Thursday to Sunday, 13:30 to 17:00, from 1 April to 31 October 2027','2026-11-24']};
+const on=(date,lang='en',nowHm='09:00')=>{
+  const s=loadStack({today:date,nowHm,lang});
+  for(const [id,[schedule,checked]] of Object.entries(WORDING))Object.assign(s.byId.get(id),{schedule,checked,notes:[],practical:{},scheduleValidThrough:id==='papier-peint-mezieres'?'2027-10-31':undefined});
+  return s;
+};
 // Today with this card alone: the start screen takes no more than two of a category.
 const picksOf=(s,id,date)=>Array.from(s.K.create({activities:[s.byId.get(id)],regions:s.regions,planning:s.P,holidays:s.window.MINITANDEM_HOLIDAYS,clock:{today:()=>date,nowHm:()=>'09:00'}}).dayPicks(date).picks);
 const inDay=(s,id)=>Boolean(s.C.whenInfo(s.byId.get(id),{when:'today',days:new Set()}));
