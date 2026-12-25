@@ -57,6 +57,19 @@ test('each part of a schedule with its own days, hours and heading',()=>{
   assert.equal(hours(past,'2027-01-18'),'stated 10:00–12:00, 14:00–18:00');
   assert.equal(hours('Saturdays 10:45 to 13:00 (1st term early September to early December; 2nd term early December to mid-March; 3rd term mid-March to early July)','2027-08-28'),'closed');
 });
+test('short periods, single dates and abbreviated months, as the reviewed cards write them',()=>{
+  const choc='1 Nov–23 Dec 2026: daily 10:00–17:00; 24 Dec 2026: 10:00–16:00; 26–30 Dec 2026: Monday–Thursday and Sunday 10:00–17:00; 31 Dec 2026: 10:00–16:00; 2 Jan–31 Mar 2027: daily 10:00–17:00; 1 Apr–31 Oct 2027: daily 10:00–18:00. Closed 25 Dec and 1 Jan. Last entry one hour before closing (15:00 on 24 and 31 Dec).';
+  for(const [date,want] of [['2026-12-24','stated 10:00–16:00'],['2026-12-25','closed'],['2026-12-26','closed'],['2026-12-27','stated 10:00–17:00'],['2026-12-29','stated 10:00–17:00'],['2026-12-31','stated 10:00–16:00'],['2027-01-01','closed'],['2027-01-20','stated 10:00–17:00'],['2027-04-20','stated 10:00–18:00']])assert.equal(hours(choc,date),want,date);
+  const cheese='Published opening hours: 6 Nov.–15 Dec. 2026 Monday–Friday 09:00–17:00 and Saturday–Sunday 09:00–18:00; 16 Dec. 2026–31 May 2027 every day 09:00–18:00; 24–25 Dec. 2026 Saturday–Sunday 09:00–16:00 as published; 1 June–30 Sept. 2027 every day 09:00–18:30. Hours may change.';
+  // 24 December 2026 is a Thursday: the source contradicts itself for the two days, so they are to be checked.
+  for(const [date,want] of [['2026-12-01','stated 09:00–17:00'],['2026-12-05','stated 09:00–18:00'],['2026-12-24','unsure'],['2027-01-05','stated 09:00–18:00'],['2027-06-01','stated 09:00–18:30'],['2027-10-05','closed']])assert.equal(hours(cheese,date),want,date);
+  const special='Daily 09:00–18:00. Special hours are published for 24–25 Dec 2026.';
+  assert.equal(hours(special,'2027-01-20'),'stated 09:00–18:00');
+  const frogs='Open Tuesday to Sunday, 13:00 to 18:00, from 1 March to 31 December 2026. Closed in January and February and on 25, 26 and 31 December.';
+  assert.equal(hours(frogs,'2026-12-31'),'closed');assert.equal(hours(frogs,'2026-12-30'),'stated 13:00–18:00');
+  const hut='Friday 08:30–22:00. The buvette is closed for a holiday break from 22 December 2026 to 14 January 2027 and reopens on 15 January 2027 at 17.00.';
+  assert.equal(hours(hut,'2027-01-08'),'closed');assert.notEqual(hours(hut,'2027-01-15'),'closed');
+});
 test('what the text leaves open is said to need checking, not decided',()=>{
   const pair='Daily 10:00–18:00 until 31.10; 10:00–17:00 from 01.11';
   assert.equal(hours(pair,'2027-01-15',{checked:'2026-09-28'}),'stated 10:00–17:00');

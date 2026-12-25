@@ -80,7 +80,8 @@
     return expandDays(spec);
   }
   const TIME = String.raw`(?:\d{1,2}:\d{2}\s+to\s+\d{1,2}:\d{2}|\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?)`;
-  const TIMES = new RegExp(String.raw`(?<![\d.:])${TIME}(?:\s*(?:,|and|&|or|/)\s*${TIME})*(?![\d:]|\.\d)`, 'g');
+  // Not a time: the days of "24–25 Dec 2026".
+  const TIMES = new RegExp(String.raw`(?<![\d.:])${TIME}(?:\s*(?:,|and|&|or|/)\s*${TIME})*(?![\d:]|\.\d|\s+[A-Za-z]{3,9}\.?\s+\d{4}\b)`, 'g');
   // A day and month in the text ("until 31.10", "from 01.11.2026") as a date. Without a year it is the occurrence nearest to the day asked
   // about: "until 31.10", read in January, ended last autumn; it is not still running until the next one.
   const isoDay = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -90,7 +91,9 @@
   };
   const dayMonth = (match, date) => isoDay(match[3] || nearestYear(+match[2], +match[1], date), +match[2], +match[1]);
   // A schedule in its parts: "Sat 09:30–11:00 · first Tue 17:30–18:30; except holidays" is three.
-  const clausesOf = schedule => String(schedule || '').split(/\s*(?:;|·|\.\s|\n)\s*/);
+  // "15 Dec. 2026" and "6 Nov.–15" hold a shortened month, not the end of a sentence.
+  const plainMonths = text => String(text || '').replace(/\b(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.(?=\s*[–-]|\s+\d)/gi, '$1');
+  const clausesOf = schedule => plainMonths(schedule).split(/\s*(?:;|·|\.\s|\n)\s*/);
   // Weekdays a list of hours calls closed, and the holidays that keep the hours of a weekday, do not put its other hours in doubt.
   const WEEKDAYS_CLOSED = new RegExp(String.raw`,?\s*\b(?:${DAY_WORDS.flat().join('|')})(?:\s*(?:–|-|,|and|&|to)\s*(?:${DAY_WORDS.flat().join('|')}))*\s+closed\b`, 'gi');
   const DAY_AND_HOLIDAYS = new RegExp(String.raw`\b(${DAY_WORDS.flat().join('|')})\s+(?:and|&)\s+public holidays(?=\s+\d)`, 'gi');
@@ -223,8 +226,11 @@
   const point = m => m[1] ? {d: +m[1], m: +m[2], y: +m[3] || 0} : {d: +m[4] || 0, m: monthOf(m[5]), y: +m[6] || 0};
   // The periods a clause names ("20 Dec 2026–31 Mar 2027", "14.05–01.11.2026", "March–December"), and whether each contains the date.
   // Without a year a period comes round every year, over New Year too ("4 October to March").
+  // "26–30 Dec 2026" (with its year, so that "10–17 March" stays a time).
+  const DAY_RANGE = new RegExp(String.raw`(?<![\d.:])(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(${MONTH_WORDS})\b\s+(\d{4})(?!\d)`, 'gi');
   function periodsOf(clause, date) {
-    return [...clause.matchAll(DATE_RANGE)].flatMap(m => {
+    const days = [...clause.matchAll(DAY_RANGE)].map(m => ({m, start: isoDay(m[4], monthOf(m[3]), +m[1]), end: isoDay(m[4], monthOf(m[3]), +m[2])}));
+    return [...days.map(({m, start, end}) => ({index: m.index, length: m[0].length, start, end, has: start <= date && date <= end})), ...[...clause.matchAll(DATE_RANGE)].flatMap(m => {
       const from = point(m.slice(0, 7)), to = point([m[0], ...m.slice(7, 13)]);
       if (![from, to].every(p => p.m >= 1 && p.m <= 12 && p.d <= 31)) return [];
       const start = [from.m, from.d || 1], end = [to.m, to.d || 31], before = (a, b) => a[0] - b[0] || a[1] - b[1];
@@ -235,16 +241,18 @@
       }
       const day = [+date.slice(5, 7), +date.slice(8)], after = before(day, start) >= 0, until = before(day, end) <= 0, year = +date.slice(0, 4), turns = before(start, end) > 0;
       return [{index: m.index, length: m[0].length, start: isoDay(turns && until ? year - 1 : year, ...start), end: isoDay(turns && !until ? year + 1 : year, ...end), has: turns ? after || until : after && until}];
-    });
+    })].sort((a, b) => a.index - b.index);
   }
   // The single days a clause names with their year ("Closed 08.12.2026 and 24.12.2026"), as dates.
   const singleDays = clause => [...clause.matchAll(new RegExp(String.raw`(?<![\d.:])(\d{1,2})(?:\.(\d{1,2})\.|\s+(${MONTH_WORDS})\s+)(\d{4})`, 'gi'))].map(m => isoDay(m[4], m[2] ? +m[2] : monthOf(m[3]), +m[1]));
+  // Those it names without a year, every year: "25 Dec and 1 Jan", "on 25, 26 and 31 December", as [day, month].
+  const yearlessDays = clause => [...clause.matchAll(new RegExp(String.raw`(?<![\d.:])(\d{1,2}(?:\s*(?:,|and|&)\s*\d{1,2})*)\s+(${MONTH_WORDS})\b(?!\s+\d{4})`, 'gi'))].flatMap(m => m[1].match(/\d+/g).map(day => [+day, monthOf(m[2])]));
   // "Closed in July and August": the months named after the word.
   const IN_MONTHS = new RegExp(String.raw`\bin ((?:(?:${MONTH_WORDS})(?:,| and|&)?\s*)+)`, 'i');
   const namedMonths = text => [...text.matchAll(new RegExp(String.raw`\b(${MONTH_WORDS})\b`, 'gi'))].map(m => monthOf(m[1]));
   const MONTH_HEAD = new RegExp(String.raw`^(?:(?:${MONTH_WORDS})(?:,| and|&)?\s*)+:`, 'i');
   // Sentences for these rules: the point of "08.12.2026" ends none.
-  const statements = text => String(text || '').split(/\s*(?:;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/).filter(Boolean);
+  const statements = text => plainMonths(text).split(/\s*(?:;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/).filter(Boolean);
   const NOT_HELD = String.raw`(?:closed|except|excluding|not (?:held|open|offered)|no (?:group|class(?:es)?|lessons?|sessions?|courses?|meetings?|opening))`;
   const OFF_PUBLIC = new RegExp(String.raw`\b${NOT_HELD}\b.*\b(?:public|official|bank) (?:public )?holidays?\b`, 'i');
   const OFF_SCHOOL = new RegExp(String.raw`\b${NOT_HELD}\b(?!.*\bweeks?\b).*\bschool holidays?\b|\bfollows the (?:cantonal )?school holidays\b|\bduring the school year\b`, 'i');
@@ -261,10 +269,10 @@
       const at = statement.search(/\bclosed\b/i);
       // "Mon–Wed closed, for 1 Feb–30 Jun 2027" closes weekdays; the period after the comma is that of the hours.
       if (at < 0 || weekdaysClosed(statement, at)) return false;
-      const rest = statement.slice(at).split(/,(?! ?\d)/)[0], periods = periodsOf(rest, date);
+      const rest = statement.slice(at).split(/,(?! ?\d)|\breopen/)[0], periods = periodsOf(rest, date);
       if (periods.length) { if (periods.some(p => p.has)) return true; } else if (namedMonths(statement.slice(at).match(IN_MONTHS)?.[1] || '').includes(+date.slice(5, 7))) return true;
       let left = rest; for (const p of periods.slice().reverse()) left = left.slice(0, p.index) + ' ' + left.slice(p.index + p.length);
-      return singleDays(left).includes(date);
+      return singleDays(left).includes(date) || yearlessDays(left).some(([day, month]) => day === +date.slice(8) && month === +date.slice(5, 7));
     });
   }
   // ---- The part of a schedule that holds on a date ----
@@ -284,22 +292,25 @@
     for (const m of statement.matchAll(/\bclosed\b/gi)) for (const day of [...(weekdaysClosed(statement, m.index) || clauseDays(statement.slice(m.index).split(/,(?! ?\d)/)[0]))]) days.delete(day);
     return days;
   }
-  const specialOn = (statement, date) => /\b(?:special|different|other) (?:opening )?hours\b/i.test(statement) && (singleDays(statement).includes(date)
-    || [...statement.matchAll(new RegExp(String.raw`(?<![\d.:])(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(${MONTH_WORDS})\s+(\d{4})`, 'gi'))].some(m => isoDay(m[4], monthOf(m[3]), +m[1]) <= date && date <= isoDay(m[4], monthOf(m[3]), +m[2])));
+  const SPECIAL = /\b(?:special|different|other) (?:opening )?hours\b/i;
+  const specialOn = (statement, date) => SPECIAL.test(statement) && !statement.match(TIMES) && (singleDays(statement).includes(date) || periodsOf(statement, date).some(p => p.has));
+  // "24 Dec 2026: 10:00–16:00": the hours of one day, under its date.
+  const ONE_DAY = new RegExp(String.raw`^(\d{1,2})\s+(${MONTH_WORDS})\s+(\d{4})\s*:\s*`, 'i');
   function scheduleParts(schedule, date) {
     const rows = [];
     let head = null;
     // Pieces and what separates them: a heading ("July and August: …; …") holds for what follows it until the sentence ends.
-    const pieces = String(schedule || '').split(/\s*(;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/);
+    const pieces = plainMonths(schedule).split(/\s*(;|·|\n|(?<!\d)\.\s|(?<=:\d\d)\.\s|(?<=\d)\.\s+(?=[A-Z]))\s*/);
     for (let i = 0; i < pieces.length; i += 2) {
-      const text = pieces[i];
+      const single = pieces[i].match(ONE_DAY), oneDay = single && isoDay(single[3], monthOf(single[2]), +single[1]);
+      const text = single && pieces[i].match(TIMES) && !clauseDays(pieces[i]).size ? `${DAY_WORDS[weekdayOf(oneDay) - 1][0]} ${pieces[i].slice(single[0].length)}` : pieces[i];
       if (i && pieces[i - 1] !== ';' && pieces[i - 1] !== '·') head = null;
       if (!text) continue;
       const timed = Boolean(text.match(TIMES)), closedAt = text.search(/\bclosed\b/i);
       // What a statement closes is closedByDate's; its period is no season. "Mon–Wed closed, for 1 Feb–30 Jun 2027" closes weekdays only.
       const scoped = closedAt < 0 || /\bopen\b/i.test(text) || weekdaysClosed(text, closedAt) ? text : text.slice(0, closedAt);
       const over = /\bended\b/i.test(text), summer = /\bsummer hours\b/i.test(text) && !/\bopen\b/i.test(text), monthHead = text.match(MONTH_HEAD);
-      let periods = over || summer ? [] : periodsOf(scoped, date);
+      let periods = over || summer || (SPECIAL.test(text) && !timed) ? [] : single ? [{start: oneDay, end: oneDay, has: oneDay === date}] : periodsOf(scoped, date);
       if (monthHead && timed) periods = [{index: 0, length: monthHead[0].length, months: true, has: namedMonths(monthHead[0]).includes(+date.slice(5, 7))}];
       else if (!periods.length && /\bopen\b/i.test(scoped) && IN_MONTHS.test(scoped)) periods = [{months: true, has: namedMonths(scoped.match(IN_MONTHS)[1]).includes(+date.slice(5, 7))}];
       if (periods.length) head = monthHead || (periods[0].length && /^\s*:/.test(scoped.slice(periods[0].index + periods[0].length))) ? periods : null;
@@ -322,6 +333,14 @@
     if (whole.some(p => p.has && whole.some(q => !q.has && same(p, q)))) unsure = true;
     const all = rows, out = row => row.over || (row.periods.length > 0 && !row.periods.some(p => p.has));
     rows = rows.filter(row => !(out(row) && (row.timed || row.periods.length)));
+    // Hours for a few days inside a longer period ("16 Dec–31 May daily; 24–25 Dec 09:00–16:00") take its place on those days. When they do
+    // not name this weekday, the text contradicts itself or leaves the day out: nobody can tell from here.
+    const span = row => row.periods.filter(p => p.has && p.start)[0];
+    const short = rows.find(row => row.timed && span(row) && rows.some(other => other !== row && other.timed && span(other) && span(other).start <= span(row).start && span(row).end <= span(other).end && length(span(row).start, span(row).end) < length(span(other).start, span(other).end)));
+    if (short) {
+      if (short.days.size && !short.days.has(weekday)) return {closed: false, text: short.text, chosen: true, unsure: true};
+      rows = rows.filter(row => row === short || !row.timed || !span(row));
+    }
     // "Daily 10:00–18:00 until 31.10; 10:00–17:00 from 01.11": the second part takes the days of the first when it names none.
     const before = rows.find(row => row.timed && row.days.size && row.bound?.[1].toLowerCase() === 'until');
     const after = before && rows.find(row => row !== before && row.timed && row.bound?.[1].toLowerCase() === 'from');

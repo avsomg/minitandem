@@ -120,7 +120,8 @@ test('on the card page and in the list: a notice that is over is gone on the day
     assert.equal(page.includes('next published meeting'),!over,today+': the next meeting');
     assert.ok(page.includes('Bring a towel')&&page.includes('Good to know.'),today+': what is not over stays');
     assert.equal(V.rows(cards).includes('Wed 09:00–10:00'),true);
-    assert.equal(V.hoursLine(V.shown(cards[0])),over?'Wed 09:00–10:00':'Wed 09:00–10:00 + more times');
+    // "3–10 October 2026" are days, not hours: the line does not promise more times for a closure.
+    assert.equal(V.hoursLine(V.shown(cards[0])),'Wed 09:00–10:00');
   }
 });
 
