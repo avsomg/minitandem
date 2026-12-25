@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:45:11.862Z",
+  "generatedAt": "2026-12-25T18:03:56.377Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -187,6 +187,20 @@
       ],
       "labels": [
         "Pool addresses"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-9f1592c6af19",
+      "url": "https://www.schwimmschule.ch/pdf/schwimmbad/merkblatt_de_tent.pdf",
+      "recordIds": [
+        "swim-tentlingen"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: Venue facilities and pool rules"
       ],
       "monitoring": "not-configured"
     },
@@ -2083,7 +2097,6 @@
       "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
       "recordIds": [
         "memo-buchstart",
-        "memo-grands-signes-2026-11-10",
         "memo-eveil-musical-2027-02-16",
         "memo-musik-entdecken-2027-03-16",
         "memo-est-ce-que-ca-joue"
@@ -2103,7 +2116,6 @@
       "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf",
       "recordIds": [
         "memo-buchstart",
-        "memo-grands-signes-2026-11-10",
         "memo-eveil-musical-2027-02-16",
         "memo-musik-entdecken-2027-03-16",
         "memo-est-ce-que-ca-joue"
@@ -3303,34 +3315,6 @@
       "monitoring": "not-configured"
     },
     {
-      "id": "source-b1f285c645fd",
-      "url": "https://www.ried.ch/de/veranstaltungen/dokumente/php4AFqfN_Kerzenziehen_2026.pdf",
-      "recordIds": [
-        "candles-ried-2026"
-      ],
-      "regions": [
-        "see"
-      ],
-      "labels": [
-        "Organiser's notice: dates, age and price"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
-      "id": "source-aa674c21530e",
-      "url": "https://www.ried.ch/de/veranstaltungen/detail/detail.php?i=376",
-      "recordIds": [
-        "candles-ried-2026"
-      ],
-      "regions": [
-        "see"
-      ],
-      "labels": [
-        "Municipal notice"
-      ],
-      "monitoring": "not-configured"
-    },
-    {
       "id": "source-d5fd72385b9a",
       "url": "https://fribourg.ch/de/regionmurtensee/outdoor-aktivitaeten/schatzsuche-durch-murten/",
       "recordIds": [
@@ -4076,6 +4060,20 @@
       "labels": [
         "Exception for visitors without a subscription",
         "On-site play, opening hours and address"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-1ab20e920475",
+      "url": "https://ludothequegruyere.ch/wp-content/uploads/2026/09/Fritime-automne-2026.pdf",
+      "recordIds": [
+        "fritime-piccolo-bulle"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Practical"
       ],
       "monitoring": "not-configured"
     },
@@ -5085,6 +5083,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-ce6e1d48a26c",
+      "url": "https://museepapierpeint.ch/infos-pratiques/",
+      "recordIds": [
+        "papier-peint-mezieres"
+      ],
+      "regions": [
+        "glane"
+      ],
+      "labels": [
+        "Additional check: Parking"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-973d895d532c",
       "url": "https://fribourg.ch/fr/les-paccots/places-de-pique-nique/place-de-jeux-du-montilier-remaufens/",
       "recordIds": [
@@ -6055,6 +6067,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-8b96d50d5bb6",
+      "url": "https://www.gasthofzumschluessel.ch/",
+      "recordIds": [
+        "ueberstorf-schluessel-play"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: Opening hours"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-b9bdf6c75cab",
       "url": "https://fribourg.ch/de/schwarzsee/picknickplaetze/feuerstelle-wunnewil-staffelsholz/",
       "recordIds": [
@@ -6233,6 +6259,20 @@
       ],
       "labels": [
         "Additional check: Opening hours and parking"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-1b4804b2326d",
+      "url": "https://www.tennisbuvette.ch/",
+      "recordIds": [
+        "plasselb-tennisbuvette-play"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Additional check: Holiday closure"
       ],
       "monitoring": "not-configured"
     },
@@ -6967,6 +7007,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-39414fba68a1",
+      "url": "https://prez.ch/ecole-formation/ecole-enfantine-et-primaire",
+      "recordIds": [
+        "prez-school-park"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Opening hours"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-cdeba8d49bd7",
       "url": "https://par-chez-nous.ch/places/place-de-larche/",
       "recordIds": [
@@ -6991,6 +7045,20 @@
       ],
       "labels": [
         "Commune: playground and outdoor fitness area next to the car park"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-d2bb1f9b176b",
+      "url": "https://www.vaulruz.ch/news/inauguration-du-fitness-urbain/",
+      "recordIds": [
+        "vaulruz-football-play"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Availability and format"
       ],
       "monitoring": "not-configured"
     },

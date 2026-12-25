@@ -213,7 +213,9 @@ test('freshness queue prioritizes imminent meetings and the whole 0–6 audience
   const report=JSON.parse(execFileSync(process.execPath,[path.join(root,'maintain.mjs'),'--date=2026-09-28'],{encoding:'utf8'}));
   // ludo-events: the full review of 3 November 2026 found only the 2024 events on the source page, the last on 23 November 2024.
   // elki-kerzers left this list with its full review of 7 November 2026, which publishes no season end.
-  assert.deepEqual(report.due.map(row=>[row.id,row.reasons]),[['ludo-events',['season-ended','listed-events-ended']]]);
+  // krabbeltreff-meyriez: the approved update of December 2026 found no future dates; its last listed one is 23 September 2026.
+  assert.deepEqual(report.due.map(row=>[row.id,row.reasons]),[['ludo-events',['season-ended','listed-events-ended']],
+    ['krabbeltreff-meyriez',['season-ended','listed-events-ended']]]);
   const byId=new Map(report.needsConfirmation.map(row=>[row.id,row]));
   // aef-mpe and aef-passerelles were confirmed active by approved updates (2 and 20 October 2026), and herbstbasteln was closed
   // by the approved update of 3 November 2026 once its only date had passed; none of them waits here.

@@ -29,12 +29,13 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "price": null,
   "priceNote": null,
   "age": "Age to be confirmed",
-  "verdict": "Price, age and registration are not published. Ask before going. Dates are listed only to 17 December 2026.",
+  "verdict": "Dated sessions are listed only up to 17 Dec 2026. Ask whether the café continues, and about age and price, before you go.",
   "action": "ask",
   "good": [
-   "Adult and child attend together while the children play and the adults talk and exchange information. It is not supervision without a parent.",
-   "Held in the Coop restaurant, level 4, Fribourg Centre.",
-   "Paid covered car park with 120 spaces, first hour CHF 1.50. Visitor toilets are on levels 2 and -1."
+   "Parents and children come together: the children play while the adults talk and exchange information. It is not supervision without a parent.",
+   "Held in the Coop restaurant, level 4 of Fribourg Centre.",
+   "Visitor toilets are on levels 2 and -1.",
+   "Paid underground car park with 120 spaces; first hour CHF 1.50 at standard rates."
   ],
   "ask": [
    "What age is the meeting intended for?",
@@ -43,7 +44,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "In what language is the meeting held, and is German available?",
    "Must an adult stay with the child throughout the meeting?",
    "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
-   "Is there a published list of dated sessions after 17 December 2026, and until when does the weekly café run?"
+   "Are there sessions after 17 December 2026, which dates are confirmed, and until when does the weekly café run?"
   ],
   "until": "2026-12-17"
  },
@@ -118,23 +119,63 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
  },
  "aef-villars": {
   "kind": "Parent-child play café with a staff member",
-  "when": "Fridays 09:00–11:00",
+  "when": "Fridays 09:00–11:00, last listed date 18 Dec 2026",
   "price": null,
-  "priceNote": "Price not published",
+  "priceNote": null,
   "age": null,
-  "verdict": "Check with Éducation Familiale before going: the 2026 dates are not confirmed, and the price, age and registration are not published.",
+  "verdict": "Age, cost, registration and 2026 dates are unconfirmed. Check with Éducation Familiale before going; the last listed date is 18 December 2026.",
   "action": "ask",
   "good": [
-   "Parents or accompanying adults play with their children and can talk over child-rearing questions over coffee and a snack.",
-   "Card lists Fridays up to 18 December 2026, next 11 December; school holidays are excluded.",
-   "Not the same as the separate free Monday Tilou group in the same premises; its conditions may not apply."
+   "Parents or accompanying adults play with their children; they stay and take part.",
+   "An Éducation Familiale staff member is present. Parents can talk over child-rearing questions over coffee and a snack.",
+   "School holidays are excluded from the listed dates.",
+   "Not the same as the separate free Monday Tilou group in the same premises."
   ],
   "ask": [
-   "Is the café running on the dates now listed for autumn 2026, and which Friday dates does it run? The commune page prints dates without a year and excludes 20 and 27 October; please confirm with Éducation Familiale.",
-   "What are the age limits, cost, registration and language for the Friday café? They are not published; the Monday Tilou conditions may not apply.",
-   "Does the café take place indoors? The commune page names the centre but does not say."
+   "Age limits, cost, registration and language are not published for the Friday café. Check them separately; the Monday Tilou group's conditions do not necessarily apply.",
+   "Is the café running on the listed autumn 2026 dates? The commune page prints dates without a year and excludes 20 and 27 October. Please confirm with Éducation Familiale.",
+   "Does the café take place indoors? The commune page names the centre but does not say. Please confirm with Éducation Familiale."
   ],
-  "until": "2026-12-11"
+  "until": "2026-12-18"
+ },
+ "biberpfad-gurmels": {
+  "kind": "Self-guided family walk along a river",
+  "when": "Any day, you choose the date",
+  "price": null,
+  "priceNote": "Price not published",
+  "age": "No minimum age set",
+  "verdict": "Pick one short section before going: start access, toilet and pushchair suitability are not confirmed.",
+  "action": "go",
+  "good": [
+   "Gravel path of about 6 km along the Bibera, walked on your own with an adult.",
+   "Shared with cyclists; the municipality says it can be busy at weekends.",
+   "The municipal page has a route diagram as a PDF."
+  ],
+  "ask": [
+   "Which short section to choose? Access to the start, toilet and pushchair suitability are not confirmed.",
+   "Exact starting point and walking time are not stated."
+  ],
+  "until": null
+ },
+ "biblio-tafers": {
+  "kind": "Library to borrow books, family visit",
+  "when": "Mon–Tue, Thu 15:00–17:00; Wed, Sat 09:30–11:30",
+  "price": "CHF 40 / year for adults, free for children",
+  "priceNote": "From the 2025/26 directory; new tariff to be confirmed",
+  "age": "Family visit",
+  "verdict": "Check the current tariff and the opening hours before you go, especially in school holidays.",
+  "action": "ask",
+  "good": [
+   "Also open Thursday 18:00–19:30.",
+   "School holidays: only Thu 18:00–19:30 and Sat 09:30–11:30.",
+   "The cantonal register says it is open all year with adapted hours.",
+   "A parent comes with the child. Language of the staff is not confirmed."
+  ],
+  "ask": [
+   "The CHF 40 tariff relates to the previous 2025/26 directory; confirm the current tariff and the terms of the children's membership.",
+   "Do the hours on the library's own website differ from the cantonal register, for example on Thursday afternoons?"
+  ],
+  "until": null
  },
  "broc-outdoor-pool": {
   "kind": "Outdoor pool with children's paddling pool",
@@ -225,25 +266,43 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": null
  },
- "elki-plaffeien": {
-  "kind": "Parent-and-child movement and gymnastics",
-  "when": "Mondays 17:00–18:00",
-  "price": "CHF 120, period to be confirmed",
-  "priceNote": "Second child CHF 60; unclear if the adult is included",
-  "age": "From 2.5 years to first Kindergarten year",
-  "verdict": "Ask the club about a trial visit and what the CHF 120 fee covers before going. A parent or adult takes part with the child.",
+ "danse-turin": {
+  "kind": "Parent-child dance class (school-year course)",
+  "when": "Tuesday 09:15–10:15",
+  "price": "CHF 540 for September–June, per adult–child pair",
+  "priceNote": "Second child from the same family: CHF 720 total for September–June",
+  "age": "2–4 years",
+  "verdict": "Ask about places and a trial session before signing up for the year.",
   "action": "ask",
   "good": [
-   "Indoors in the OS sports hall, hall 1, at OS Plaffeien.",
-   "The club invites people to an introductory visit with no obligation to join.",
-   "From age 4, check whether the child has started the first year of Kindergarten. This is the format's limit, not a strict age limit.",
-   "The card lists German as the language."
+   "The adult dances with the child: songs with movements, games and simple dances.",
+   "Bring comfortable clothing, ballet shoes or non-slip socks, and tie hair back.",
+   "The instructor's biography does not confirm a university degree in child psychology."
   ],
   "ask": [
-   "What does a trial visit cost? Agree the conditions of the first visit with the group leader.",
-   "How many children are in the group? This is not published.",
-   "What period does the CHF 120 fee cover, and what does it include for a parent and child?",
-   "What is the group leader's qualification? This is not published."
+   "What does a trial session cost, are places available, can we join after September, and what is the language of the specific session?"
+  ],
+  "until": null
+ },
+ "espace-famille-bulle": {
+  "kind": "Indoor play space, play on your own with an adult",
+  "when": "Mon, Thu 14:00–17:30; Tue, Fri, Sat 09:00–11:30",
+  "price": "Voluntary donation",
+  "priceNote": "No subscription",
+  "age": "0–5 years, upper limit to be confirmed",
+  "verdict": "Just come with an adult, no registration; school-holiday hours are not published.",
+  "action": "go",
+  "good": [
+   "A parent, grandparent or other reference adult stays with the child for the whole visit.",
+   "Not a childcare service: a shared family space, not a crèche or daycare.",
+   "The page does not say whether the adult joins the play or only watches.",
+   "A small kitchen for a snack and a self-service baby scale are available.",
+   "The website gives different visiting and postal addresses."
+  ],
+  "ask": [
+   "What are the opening hours during Fribourg school holidays?",
+   "In which language do staff receive visitors?",
+   "May a first-time visitor simply watch, and may families arrive or leave flexibly during opening hours?"
   ],
   "until": null
  },
@@ -267,6 +326,73 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is a donation collected during or after the concert?"
   ],
   "until": "2026-12-12"
+ },
+ "familybloom-yoga": {
+  "kind": "Parent-and-child yoga class",
+  "when": "About once a month, date to check",
+  "price": "CHF 20 or CHF 35, not confirmed",
+  "priceNote": "Website shows both; unclear which is for a parent with a child",
+  "age": "2–8 years",
+  "verdict": "Check the next date, venue and price before booking; the website lists two different prices.",
+  "action": "book",
+  "good": [
+   "One parent does yoga together with the child.",
+   "Playful poses, stories, songs and relaxation.",
+   "No yoga experience is required.",
+   "Held indoors at the Family Bloom centre; exact room to be confirmed."
+  ],
+  "ask": [
+   "What is the price for a parent with a child (CHF 20 or CHF 35)?",
+   "Where exactly is the next session, and in which room? The address of the next session should be checked when booking.",
+   "When is the next date, and are places available?",
+   "What language is the class in?"
+  ],
+  "until": null
+ },
+ "garmiswil-restaurant": {
+  "kind": "Restaurant with a children's playground",
+  "when": "Wed–Sat 09:00–23:30; Sun 09:00–17:00; Mon–Tue closed",
+  "price": null,
+  "priceNote": "Price not published",
+  "age": null,
+  "verdict": "Restaurant opening hours are published, but not playground hours, ages, fee or supervision. Ask before going with young children.",
+  "action": "ask",
+  "good": [
+   "The restaurant has its own children's playground, per the regional tourism listing (checked 2026-11-08).",
+   "Sunday kitchen is open until 15:00.",
+   "Not a class: play on your own. Supervision and rules for the playground are not published."
+  ],
+  "ask": [
+   "Equipment and fencing for young children.",
+   "What ages is the playground meant for, and is it open whenever the restaurant is?",
+   "Is there a fee for the playground, and do families need to reserve?",
+   "Is the playground indoors or outdoors, and are there parking, toilets and a changing table for visitors?"
+  ],
+  "until": "2026-12-31"
+ },
+ "karla-gemuesetrail": {
+  "kind": "Self-guided vegetable trail, needs a smartphone",
+  "when": "22 May–31 Oct 2027; no daily hours published",
+  "price": "CHF 20 per smartphone, group of up to 6",
+  "priceNote": "One purchase gives one trail run; no per-person price published",
+  "age": null,
+  "verdict": "Closed now, opens 22 May 2027. Buy a ticket online first; you need a charged smartphone with internet.",
+  "action": "season",
+  "good": [
+   "5 km route with 8 information posts, mostly flat. About 2.5 hours by bicycle or 3–4 hours on foot.",
+   "The organiser says it works on foot, by bike, by scooter or by pushchair.",
+   "Starts at Kerzers station. Pay online by Twint or credit card; the ticket number arrives by e-mail.",
+   "The tourism page lists one trail for 4–6 people."
+  ],
+  "ask": [
+   "Is a smaller group than four people possible, and is there a different rate?",
+   "What language are the tasks in?",
+   "Are there toilets along the route or at the start?",
+   "Must or may an adult accompany children, and is there a recommended age?",
+   "Is parking available near Kerzers station for the trail start?",
+   "Is the trail run on foot, by bike or by pushchair the same ticket and route?"
+  ],
+  "until": "2027-05-22"
  },
  "krabbel-kerzers": {
   "kind": "Playgroup for babies and toddlers with parents",
@@ -316,6 +442,24 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-16"
  },
+ "krabbel-tafers": {
+  "kind": "Parent-and-child crawling group",
+  "when": "09:30–11:30; autumn dates not confirmed",
+  "price": null,
+  "priceNote": "Price not published",
+  "age": "0–3 years",
+  "verdict": "Ask the organiser before going: the only poster found is for May–June 2026, and autumn dates are not confirmed.",
+  "action": "ask",
+  "good": [
+   "A parent comes along.",
+   "Older siblings are also admitted.",
+   "The association says it has run this group since 2016."
+  ],
+  "ask": [
+   "Autumn 2026 dates, price and language are not confirmed. Do not travel based on the old May–June poster without an answer from the organiser."
+  ],
+  "until": null
+ },
  "krabbel-ursen": {
   "kind": "Baby and toddler playgroup with a parent",
   "when": "Thursdays 09:00–11:00, on published dates",
@@ -338,28 +482,64 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-10"
  },
- "krabbeltreff-meyriez": {
-  "kind": "Monthly baby and toddler meet-up for parents",
-  "when": "Wed 16 Dec 2026, 9:00–11:00",
+ "leflon-bouloz-playground": {
+  "kind": "Playground to play on your own, in a forest",
+  "when": null,
   "price": null,
-  "priceNote": "Price not published",
-  "age": "Babies and toddlers, no age range published",
-  "verdict": "No registration needed. Price and address for 16 December are unconfirmed, so check the venue before you go.",
-  "action": "go",
+  "priceNote": null,
+  "age": null,
+  "verdict": "Listed by the commune only by name and approximate spot; hours, age and facilities are unknown, so check before a trip.",
+  "action": "ask",
   "good": [
-   "Parents stay with their children; there is time to chat and meet other parents.",
-   "A snack (Znüni) is offered.",
-   "The meeting runs once a month and lasts 2 hours.",
-   "The WhatsApp group sign-up on the page is separate from attending."
+   "The commune contact is general, not specific to this playground.",
+   "The commune page was last read on 2026-11-24."
   ],
   "ask": [
-   "What does a visit cost, if anything?",
-   "Is there an upper or lower age limit, and what are the conditions for young children?",
-   "Which language is used at the meeting, and what is the leader's language?",
-   "Will further dates after 16 December 2026 be published?",
-   "Where exactly does the meeting on 16 December 2026 take place? The calendar listing shows no address."
+   "Is there an age range or any rule on adult supervision at this playground?",
+   "Are there a toilet, parking or a stroller-friendly path nearby?",
+   "What is the exact access point for visitors?"
   ],
-  "until": "2026-12-16"
+  "until": null
+ },
+ "library-estavayer": {
+  "kind": "Library children's corner with picture books",
+  "when": "Tue–Fri 15–19, Sat 09–13; school holidays Wed 15–19",
+  "price": null,
+  "priceNote": "Child subscription CHF 15 a year to borrow up to 6 books; not stated if the corner needs it",
+  "age": null,
+  "verdict": "Ask first whether a library card is needed for the children's corner. In school holidays only Wednesday 15–19 is open.",
+  "action": "ask",
+  "good": [
+   "Indoor reading corner with picture books, including in German.",
+   "Books also in Portuguese, Albanian and Serbo-Croatian.",
+   "The library's rules say books, magazines and newspapers can be consulted freely.",
+   "Adult accompaniment is not confirmed, so plan to stay with your child."
+  ],
+  "ask": [
+   "Is a library card needed to use the children's corner, and is there an age range or adult-accompaniment rule for it?"
+  ],
+  "until": null
+ },
+ "library-murten": {
+  "kind": "Library visit with an adult",
+  "when": "Mon, Fri 15–18 · Tue, Thu 09–11 · Wed 15–19 · Sat 09–13",
+  "price": "Annual subscription: adult CHF 50, first child CHF 20",
+  "priceNote": "Each further child CHF 10; young person in training CHF 30; ten books per account",
+  "age": "No age limits stated",
+  "verdict": "Ask the library first whether a visit without borrowing needs a subscription. The card gives no entry price.",
+  "action": "ask",
+  "good": [
+   "No childcare is provided.",
+   "Children's books, picture books, audiobooks, Tonies and Buchstart packs. A pack being available does not mean a Buchstart session is held.",
+   "School holidays: Mon 15:00–18:00, Tue and Thu 09:00–11:00, Sat 09:00–12:00. Wed and Fri are not listed.",
+   "Books in German and French. The language of service is not confirmed."
+  ],
+  "ask": [
+   "The rules were published before 2026: check holiday exceptions and the current borrowing charge before a visit.",
+   "Is there a separate play corner or a changing table? This has not been established.",
+   "Is a subscription needed just to enter and read on site, or only to borrow books? The card gives no entry price, so ask before a visit without borrowing."
+  ],
+  "until": null
  },
  "lire-marly": {
   "kind": "Monthly library morning for toddlers with an adult",
@@ -403,6 +583,27 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": null
  },
+ "mcd-granges-play": {
+  "kind": "Restaurant with outdoor play structure",
+  "when": "Daily; hours to be confirmed",
+  "price": "According to the branch menu",
+  "priceNote": "Conditions of access to Playland to be confirmed",
+  "age": "Age and height to be confirmed",
+  "verdict": "Call the branch before going: Playland hours, access and age or height limits are not confirmed.",
+  "action": "ask",
+  "good": [
+   "It is an outdoor structure, not a confirmed separate area for young children.",
+   "The chain's rules require accompaniment by an adult.",
+   "Directories give different opening hours, so none is confirmed. Playland hours may differ from the restaurant's."
+  ],
+  "ask": [
+   "Age and height limits for Playland.",
+   "Is Playland currently open, and at what times on the chosen day?",
+   "Can young children play there with a parent?",
+   "What does an order cost, and is access possible without an order?"
+  ],
+  "until": null
+ },
  "memo-buchstart": {
   "kind": "Rhymes, picture books and games, French-German",
   "when": "Selected Tuesdays, 09:30–11:00",
@@ -422,6 +623,27 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is advance registration required for this meeting?"
   ],
   "until": "2026-12-15"
+ },
+ "memo-library": {
+  "kind": "Library and toy library with a toddler play room",
+  "when": "Tue, Thu, Fri 14–18; Wed 10–18; Sat 10–16",
+  "price": "Free to visit",
+  "priceNote": "Borrowing: child membership CHF 10 a year, adult from another commune CHF 40 a year",
+  "age": "Family visit",
+  "verdict": "Just come, but check dates: closed 8 Dec and 24 Dec 2026 to 4 Jan 2027. Staff do not supervise children.",
+  "action": "go",
+  "good": [
+   "Visiting and on-site services are free without a membership; only borrowing to take home needs one",
+   "Breastfeeding area with a special cushion",
+   "Changing table and toilets on the first floor",
+   "Tea and coffee pay what you want, suggested CHF 1",
+   "Loans: up to 15 items for 28 days, including up to 4 games and 2 Tonies"
+  ],
+  "ask": [
+   "Is pushchair access to the required area and to the changing table possible? This is still to be checked.",
+   "What is MEMO3 and where in the building is it, for returning games? The official page names it but does not describe it."
+  ],
+  "until": "2026-12-23"
  },
  "minimove-jura": {
   "kind": "Sunday sports hall for play, with an adult",
@@ -465,28 +687,27 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-13"
  },
- "sellenhof-wednesday": {
-  "kind": "Children's horse afternoon: grooming, led riding",
-  "when": "Wednesdays 14:00–17:00; last one 9 Dec 2026",
-  "price": "CHF 45 per visit",
-  "priceNote": "Snack included. Optional passes: 5 visits CHF 200, 10 visits CHF 380",
-  "age": "Age to be confirmed",
-  "verdict": "Ask the farm first about minimum age and whether a parent may stay. Last afternoon is 9 December (16 December if the weather is very bad).",
+ "psymolo": {
+  "kind": "Parent-and-child movement group",
+  "when": null,
+  "price": null,
+  "priceNote": null,
+  "age": "0–3 years",
+  "verdict": "Ask first: the current group for young children, its schedule and its price are not confirmed.",
   "action": "ask",
   "good": [
-   "For children with little horse experience: they help with grooming and ride safe, led horses.",
-   "Wednesdays are open without registration, but admission of young children must be agreed in advance.",
-   "Winter break from 20 December 2026 to the end of February 2027, with no children's afternoon.",
-   "The 9 December afternoon is a Christmas story by the fire for the little ones, in the forest. No start time or meeting point is published.",
-   "Team qualifications are the farm's own claims, not verified. Who leads the Wednesday session is not stated."
+   "The age 0–3 comes from the municipal directory.",
+   "The practice's website offers sessions for children with a parent.",
+   "Sessions are in French.",
+   "The website being unavailable does not mean the practice has closed."
   ],
   "ask": [
-   "Is there a minimum or maximum age, may young children join, and may a parent stay nearby during the afternoon? Also the specific leader and equipment.",
-   "Does the Wednesday afternoon also pause during the Fribourg autumn holidays? The farm states the holiday pause only for riding lessons.",
-   "Which language is used, and is there a visitor toilet, changing table or parking? None of these is stated for this afternoon.",
-   "Where do families meet for the last afternoon on 9 December, which the farm describes as held in the forest, and at what time?"
+   "Is there a current group specifically for young children?",
+   "What is the schedule?",
+   "What is the price?",
+   "How many participants are in the group?"
   ],
-  "until": "2026-12-09"
+  "until": null
  },
  "swim-marly": {
   "kind": "Parent-and-child swim class, indoor pool",
@@ -506,27 +727,25 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-09"
  },
- "swim-tentlingen": {
-  "kind": "Swimming course with a parent in the water",
-  "when": "Fridays 17:30–18:00, 28 Aug–18 Dec 2026, to be confirmed",
-  "price": "CHF 375 for 15 sessions, to be confirmed",
-  "priceNote": "About CHF 25 per session, not a single ticket; group price to be confirmed",
-  "age": "18–36 months, to be confirmed",
-  "verdict": "Ask the school before going: this Friday group's age, dates, price and places are unconfirmed, as its booking page could not be read.",
-  "action": "ask",
+ "waldlehrpfad-fraeschels": {
+  "kind": "Self-guided forest walk with plant booklet",
+  "when": "Any day, no set hours",
+  "price": null,
+  "priceNote": null,
+  "age": "No age limit stated",
+  "verdict": "Walk the marked circuit from Waldschenke with an adult. Length and pushchair suitability are not published, so ask first if you have a pushchair.",
+  "action": "go",
   "good": [
-   "A parent or another adult is in the water with the child. A second adult joins only by arrangement.",
-   "Groups of up to 6 children with a permanent instructor, with possible substitutes. The school says all instructors hold SLRG certificates; this group's instructor is not named.",
-   "Instructors speak German and French and groups are not split by language. Standard German is not guaranteed.",
-   "Booking commits you to payment. Joining late is charged proportionally and missed sessions are not compensated. No sessions on 16 and 23 October.",
-   "On 27 September the booking portal showed 2 places in this group; this was a snapshot, not a booking. The school's overview lists 3–36 months."
+   "Leave the car in the designated car park in front of the forest.",
+   "A plant information booklet is available from the municipal administration; check its opening hours separately.",
+   "The neighbouring Pfaffenholz site is described as having a shelter, tables and benches."
   ],
   "ask": [
-   "Trial session, the final invoice for the rest of the cycle, conditions for an adult to join, and the instructor's response if a child refuses an exercise.",
-   "Which age range, dates, times, price and free places apply to the Friday 17:30 group at Heim Linde? The booking page showed only an error on 10 December 2026.",
-   "Is the Heim Linde pool indoors, and what are the visitor facilities (parking, toilet, changing table)? The pool list does not say."
+   "What is the length of the circuit, and are there changes in elevation?",
+   "Is there a toilet, and is the route suitable for a pushchair?",
+   "What are the municipal administration's opening hours for collecting the booklet?"
   ],
-  "until": "2026-12-18"
+  "until": null
  }
 });
 (window.ACTIVITIES || []).forEach(a => { if (Object.hasOwn(window.MINITANDEM_SUMMARIES, a.id)) a.summary = structuredClone(window.MINITANDEM_SUMMARIES[a.id]); });

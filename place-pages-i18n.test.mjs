@@ -273,7 +273,8 @@ const ldOf = html => JSON.parse(html.match(/<script type="application\/ld\+json"
 const itemsOf = html => ldOf(html)['@graph'].slice(1);
 const base = records.find(a => a.id === 'sellenhof-wednesday');
 // A card made from a real one with the fields under test replaced. Contacts and texts use placeholder values (the public scan allows no others here).
-const card = (fields = {}) => ({...structuredClone(base), id: 'ld-test', events: [], intro: 'An intro.', contacts: [{name: 'Organiser', phone: '026 000 00 00', email: 'info@example.org'}], ...fields});
+// sellenhof-wednesday itself is 'future' since its approved update of December 2026; the test card is an active one.
+const card = (fields = {}) => ({...structuredClone(base), id: 'ld-test', status: 'active', events: [], intro: 'An intro.', contacts: [{name: 'Organiser', phone: '026 000 00 00', email: 'info@example.org'}], ...fields});
 const single = (fields, lang = 'en', date = DATE) => itemsOf(placePage(card(fields), regions, date, lang));
 const session = (date, start, end) => ({date, ...(start && {start}), ...(end && {end})});
 

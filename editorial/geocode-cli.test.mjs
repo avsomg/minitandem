@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {addressQuery} from './geocode.mjs';
@@ -38,4 +39,11 @@ test('the search query starts at the street, without the venue name, floor or co
 test('a refresh is only ever for one named card',()=>{
   const result=spawnSync(process.execPath,[fileURLToPath(new URL('./geocode.mjs',import.meta.url)),'--refresh'],{encoding:'utf8',timeout:5000});
   assert.equal(result.status,1);assert.match(result.stderr,/one named card/);
+});
+test('a floor in brackets or the French name of Murten does not cost a card its point on the map',()=>{
+  const window={ACTIVITIES:[
+    {id:'library-veveyse-chatel',address:'Chemin des Crêts 11 (1st floor), 1618 Châtel-St-Denis'},
+    {id:'bulles-familles-murten',address:'Bibliothèque municipale de Morat, Schaalgasse 6, 3280 Morat'}]};
+  vm.runInNewContext(fs.readFileSync(new URL('../data-geo.js',import.meta.url),'utf8'),{window});
+  for(const a of window.ACTIVITIES)assert.equal(a.geo?.precision,'address',a.id);
 });

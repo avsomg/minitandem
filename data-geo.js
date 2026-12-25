@@ -2,18 +2,6 @@
 (() => {
   const data=[
   {
-    "id": "sellenhof-wednesday",
-    "address": "Sellenhof, Seeliweg 21, 1716 Plaffeien",
-    "geo": {
-      "label": "Seeliweg 21 1716 Plaffeien",
-      "lat": 46.743980407714844,
-      "lon": 7.289436340332031,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Sellenhof+Seeliweg+21+1716+Plaffeien&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
-      "precision": "address"
-    }
-  },
-  {
     "id": "pony-entdecken",
     "address": "Ober Tschüplere 90, 1716 Oberschrot",
     "geo": {
@@ -291,13 +279,13 @@
   },
   {
     "id": "espace-marly",
-    "address": "Maison de quartier, Route des Écoles 32, Marly",
+    "address": "Maison de quartier, Route des Écoles 32, 1723 Marly",
     "geo": {
       "label": "Route des Ecoles 32 1723 Marly",
       "lat": 46.782806396484375,
       "lon": 7.146188735961914,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Route+des+%C3%89coles+32+Marly&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+%C3%89coles+32+1723+Marly&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-11-20",
       "precision": "address"
     }
   },
@@ -747,13 +735,13 @@
   },
   {
     "id": "bulles-familles-murten",
-    "address": "Schaalgasse 6, 3280 Murten",
+    "address": "Bibliothèque municipale de Morat, Schaalgasse 6, 3280 Morat",
     "geo": {
       "label": "Schaalgasse 6 3280 Murten",
       "lat": 46.927528381347656,
       "lon": 7.116694927215576,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Schaalgasse+6+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Schaalgasse+6+3280+Morat&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-25",
       "precision": "address"
     }
   },
@@ -1035,13 +1023,13 @@
   },
   {
     "id": "library-veveyse-chatel",
-    "address": "Chemin des Crêts 11, 1er étage, 1618 Châtel-St-Denis",
+    "address": "Chemin des Crêts 11 (1st floor), 1618 Châtel-St-Denis",
     "geo": {
       "label": "Chemin des Crêts 11 1618 Châtel-St-Denis",
       "lat": 46.53105926513672,
       "lon": 6.8978705406188965,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+des+Cr%C3%AAts+11+1er+%C3%A9tage+1618+Ch%C3%A2tel-St-Denis&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-28",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+des+Cr%C3%AAts+11+1618+Ch%C3%A2tel-St-Denis&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-25",
       "precision": "address"
     }
   },
@@ -1383,18 +1371,6 @@
   },
   {
     "id": "memo-rat-vernissage-2026-09-30",
-    "address": "Rue de l’Hôpital 2, Fribourg",
-    "geo": {
-      "label": "Rue de l'Hôpital 2 1700 Fribourg",
-      "lat": 46.805633544921875,
-      "lon": 7.154872894287109,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
-      "precision": "address"
-    }
-  },
-  {
-    "id": "memo-grands-signes-2026-11-10",
     "address": "Rue de l’Hôpital 2, Fribourg",
     "geo": {
       "label": "Rue de l'Hôpital 2 1700 Fribourg",

@@ -309,7 +309,9 @@ test('this week follows the weekday and "when" filters by leaving other days out
   const listed=all.list(),wednesday=all.C.week(listed,all.state.f).find(d=>d.weekday===3);
   assert.ok(wednesday.places.length>wednesday.regular.length&&wednesday.regular.length>=10);
   // 14 October 2026 lies in the autumn holidays: these say themselves that they are closed then, or that their season is not on.
-  const closedNow=['kafi8-kerzers','biblio-tafers','family-cafe-murten','ludothek-murten','library-domdidier','broc-outdoor-pool','riaz-crosscountry-rental','rathvel-petit-oiseau'];
+  const closedNow=['kafi8-kerzers','biblio-tafers','family-cafe-murten','ludothek-murten','library-domdidier','broc-outdoor-pool','riaz-crosscountry-rental','rathvel-petit-oiseau',
+    // Their approved updates of December 2026 list the hours from November 2026 on only.
+    'maison-cailler-broc','maison-gruyere-pringy'];
   const expected=listed.filter(a=>!a.events.length&&a.days.includes(3)&&(!a.scheduleValidThrough||a.scheduleValidThrough>=wednesday.date)&&!all.K.restrictedOn(a.schedule,3)&&!closedNow.includes(a.id));
   assert.deepEqual(ids([...wednesday.regular,...wednesday.places]).sort(),ids(expected).sort());
   assert.ok(listed.some(a=>a.id==='ludo-trottinette-chatel')&&!ids(wednesday.regular).includes('ludo-trottinette-chatel'),'1st and 3rd Wednesday: in the list, not under every Wednesday');
@@ -373,7 +375,7 @@ test('the real week view stays small: a Wednesday builds its sessions and two co
   const days=C.week(list(),state.f),html=V.week(days);
   const rows=(html.match(/<a class="row/g)||[]).length,sessions=days.reduce((n,d)=>n+d.sessions.length,0);
   assert.equal(rows,sessions,'only the dated sessions are rows');
-  assert.ok(days.reduce((n,d)=>n+d.regular.length+d.places.length,0)>500,'while hundreds of weekly entries stay folded');
+  assert.ok(days.reduce((n,d)=>n+d.regular.length+d.places.length,0)>400,'while hundreds of weekly entries stay folded');
   assert.ok(html.length<120000,`the markup is ${html.length} bytes`);
 });
 

@@ -76,7 +76,9 @@ test('address fixes retain programme and access uncertainty',()=>{
   const kerzers=byId.get('elki-kerzers');
   assert.deepEqual(Array.from(kerzers.days),[]);
   assert.equal(kerzers.price,'Price to be confirmed'); // the full review of 1 November 2026 found no fee for the new season
-  assert.match(byId.get('chatonnaye-forest-cabin').schedule,/free access.*not confirmed/);
+  // 'Schedule not published' since the approved update of December 2026; the price line still says that it is a rental.
+  assert.equal(byId.get('chatonnaye-forest-cabin').schedule,'Schedule not published');
+  assert.match(byId.get('chatonnaye-forest-cabin').price,/for renting the forest cabin/);
   assert.match(byId.get('hauteville-otavela-play').schedule,/not (?:stated|published)/); // 'Schedule not published' since the full review of 3 November 2026
   assert.equal(byId.get('montsalvens-lakeside-walk').status,'check');
   assert.match(byId.get('montsalvens-lakeside-walk').notes.join(' '),/left bank.*detour/);

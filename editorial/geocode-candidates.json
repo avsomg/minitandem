@@ -7406,5 +7406,34 @@
         "lon": 7.151514053344727
       }
     ]
+  },
+  "Bibliothèque municipale de Morat, Schaalgasse 6, 3280 Morat": {
+    "query": "Schaalgasse 6 3280 Morat",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Schaalgasse+6+3280+Morat&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-25",
+    "results": [
+      {
+        "label": "Schaalgasse 6 3280 Murten",
+        "lat": 46.927528381347656,
+        "lon": 7.116694927215576
+      },
+      {
+        "label": "Schulgasse 16 3280 Murten",
+        "lat": 46.92772674560547,
+        "lon": 7.117613792419434
+      }
+    ]
+  },
+  "Chemin des Crêts 11 (1st floor), 1618 Châtel-St-Denis": {
+    "query": "Chemin des Crêts 11 1618 Châtel-St-Denis",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+des+Cr%C3%AAts+11+1618+Ch%C3%A2tel-St-Denis&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-25",
+    "results": [
+      {
+        "label": "Chemin des Crêts 11 1618 Châtel-St-Denis",
+        "lat": 46.53105926513672,
+        "lon": 6.8978705406188965
+      }
+    ]
   }
 }

@@ -260,8 +260,15 @@ test('winter MEMO programme includes confirmed dates and keeps booking availabil
     assert.equal(a.events[0].date,date);
     assert.equal(a.practical.booking.value,true);
     assert.equal(C.ageFit(a,AGE),true);
-    assert.match(a.notes.join(' '),/22 October/);
-    assert.match(a.notes.join(' '),/availability of places is not yet known/);
+    // memo-grands-signes-2026-11-10 was closed by its approved update of 16 December 2026: its only date (10 November) has passed.
+    if(id==='memo-grands-signes-2026-11-10'){
+      assert.equal(a.status,'closed');
+      assert.match(a.notes.join(' '),/if the session is full, a waiting list is offered/);
+      continue;
+    }
+    // Since its approved update of December 2026 memo-eveil-musical-2027-02-16 keeps the start of booking in the booking line only.
+    assert.match([...a.notes,a.practical.booking.text].join(' '),/22 October/);
+    if(id!=='memo-eveil-musical-2027-02-16')assert.match(a.notes.join(' '),/availability of places is not yet known/);
   }
   // The approved update of 26 October 2026 closed the exhibition and gave its opening sessions of 30 September; two remain since 31 October.
   assert.equal(byId.get('memo-rat-exhibition-2026').events.length,2);assert.equal(byId.get('memo-rat-exhibition-2026').status,'closed');
@@ -381,7 +388,8 @@ test('new preschool options preserve confirmed age, language and parent uncertai
 
 test('secondary play evidence is clearly attributed and BEO is not a free cafe',()=>{
   const {byId}=load();
-  assert.match(byId.get('bistro11-duedingen').notes.join(' '),/Bärner Mamis/);
+  // Since its approved update of December 2026 the note calls the Bärner Mamis article a third-party blog and keeps the doubt.
+  assert.match(byId.get('bistro11-duedingen').notes.join(' '),/described only by a third-party blog article dated 18 May, without a year\. Whether it is still there is not confirmed/);
   assert.match(byId.get('migros-avry-play').notes.join(' '),/2025/);
   assert.equal(byId.get('bistro11-duedingen').status,'check');
   // check since its full review of 25 November 2026, which also leaves the visit address as not published.
@@ -435,10 +443,11 @@ test('visitor research covers sixteen venues and preserves provenance for nine e
 
 test('visitor research notes keep their caveats in the catalogue',()=>{
   const {byId}=load();
-  assert.match(byId.get('bistro11-duedingen').notes.join(' '),/Photos in a Bärner Mamis article show a wooden toy coffee machine/);
+  assert.match(byId.get('bistro11-duedingen').notes.join(' '),/Whether it is still there is not confirmed/);
   // kafi8-kerzers: the full review of 7 November 2026 replaced the visitor notes; the caveat now comes from the café's own page.
   assert.match(byId.get('kafi8-kerzers').notes.join(' '),/it does not describe the play room, its age range, rules or any charge/);
-  assert.match(byId.get('jardin-muntelier').notes.join(' '),/one was shown as 2 years old/);
+  // jardin-muntelier: the approved update of December 2026 dropped the visitor photos; the doubt about the play area stays.
+  assert.match(byId.get('jardin-muntelier').notes.join(' '),/play area.*Confirm with the restaurant that they are currently available/);
   // beachhouse-muntelier: the approved update of 24 November 2026 replaced the visitor notes with the restaurant's own kitchen hours; the
   // sandpit and toys of the visitor reports are open questions now, not notes.
   assert.match(byId.get('beachhouse-muntelier').notes.join(' '),/Kitchen hours/);
@@ -457,14 +466,17 @@ test('follow-up preserves dated caveats, closures and price units',()=>{
   // Since the full review of 8 December 2026 the note reads "No separate playground hours are published on the farm's pages."
   assert.match(byId.get('laferme-murten').notes.join(' '),/No separate playground hours are published/);
   assert.match(byId.get('seepark-schiffenen').schedule,/09:30–22:00/);
-  assert.match(byId.get('leset-villars').price,/spring 2026/);
+  // leset-villars no longer carries the spring 2026 menu prices since its approved update of December 2026.
+  assert.equal(byId.get('leset-villars').price,'Price not published');
   // beachhouse-muntelier no longer carries its summer 2026 menu prices: its review of 10 December 2026 found the winter lounge page
   // without prices ("Price not published"). jardin-muntelier keeps the year of its menu prices.
   assert.match(byId.get('jardin-muntelier').price,/According to the 2026 menu/);
   assert.equal(byId.get('sarrazin-lossy').amount,null,'free empty plate is not free admission');
   // Since the approved update of 25 November 2026 the note on the CHF 0 empty plate reads "This says nothing about entry to the games."
   // The full review of 8 December 2026 dropped the menu notes; the note now keeps meal prices apart from entry to the games this way.
-  assert.match(byId.get('sarrazin-lossy').notes.join(' '),/No play-area age limit or admission fee is published\. The children's dish ages apply to meals only\./);
+  // The approved update of December 2026 words both separately.
+  assert.match(byId.get('sarrazin-lossy').notes.join(' '),/no play-area hours, supervision rules or admission price are published/);
+  assert.match(byId.get('sarrazin-lossy').notes.join(' '),/these are meal items and do not set play-area ages/);
   // beo-funpark: the approved update of 25 November 2026 read the prices page, which publishes no regular daily hours, and dropped the note
   // from the park rules on staff supervision. Both stay open questions; an editors' report of the same day asks the queue to settle them
   // from the rules the card lists. The approved update of 8 December 2026 settled supervision from the park rules (ReglementAGB.pdf):
@@ -515,14 +527,15 @@ test('deep review covers active cards and preserves receipts for ended events',(
   // and vaulruz-football-play, that of 25 November 2026 entrepot-mini-bulle, and those of 30 November 2026 broc-outdoor-pool and
   // chateau-neuf-jaun (released on 2 December 2026). The full reviews approved on 8 December 2026 resolved three more
   // (sales-sport-playground, urquier-albeuve, gym-parents-misery): 19 → 16; two more full reviews of 8 December 2026 resolved
-  // sautaux-le-paquier and elki-schmitten-treff: 16 → 14.
-  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=14);
+  // sautaux-le-paquier and elki-schmitten-treff: 16 → 14. The reviews of December 2026 resolved tour-boyer-playground: 14 → 13.
+  assert.ok(counts.enriched+counts.rechecked>=134 && counts.unresolved>=13);
   // memo-rat-mission-2026-09-30 and herbstbasteln were closed by approved updates on 26 October and 3 November 2026, once their only
   // date (30 September) had passed; memo-valise-magique-2026-11-04 and rabel-giffers by those of 21 November 2026, once their only
   // dates (4 and 7 November) had passed, and candles-giffers by its full review of 21 November 2026 (13 and 14 November);
   // candles-plaffeien by its full review of 8 December 2026 (14 and 15 November); memo-saint-nicolas-family-day-2026-12-06 by its full
   // review of 10 December 2026 (6 December).
-  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','candles-plaffeien','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-saint-nicolas-family-day-2026-12-06','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
+  // candles-ried-2026 and memo-grands-signes-2026-11-10 were closed by approved updates of December 2026, their dates over.
+  assert.deepEqual(ids(records.filter(a=>C.isArchive(a)&&a.research)).sort(),['alpabzug','candles-giffers','candles-plaffeien','candles-ried-2026','chocolat','devenir-famille-fribourg-2026-10-03','erntedank','herbstbasteln','memo-grands-signes-2026-11-10','memo-musik-entdecken-2026-09-29','memo-rat-exhibition-2026','memo-rat-mission-2026-09-30','memo-saint-nicolas-family-day-2026-12-06','memo-valise-magique-2026-11-04','plage-chevroux','rabel-giffers']);
   // swim-duedingen has published Saturdays again since the approved update of 31 October 2026.
   assert.deepEqual(Array.from(byId.get('swim-duedingen').days),[6]);
   assert.deepEqual(Array.from(byId.get('elki-kerzers').days),[],'elki-kerzers: stale schedule must not appear as a weekday');
@@ -593,7 +606,11 @@ test('canton follow-up preserves uncertainty and filters across every district',
   }
   // clos-cerfs-gruyeres was active after the full review of 3 November 2026 and is check again since the approved update of 21 November 2026:
   // the castle's page names the playground but gives no hours or dates. None of these cards publishes fixed days.
-  for(const id of ['fun4all-sevaz-kids','clos-cerfs-gruyeres','paccots-recreation','seeweid-play','grengspitz-beaches']){
+  // The approved update of 16 December 2026 made clos-cerfs-gruyeres active again; its hours stay "Schedule not published".
+  assert.equal(byId.get('clos-cerfs-gruyeres').status,'active');
+  assert.equal(byId.get('clos-cerfs-gruyeres').schedule,'Schedule not published');
+  assert.deepEqual(Array.from(byId.get('clos-cerfs-gruyeres').days),[]);
+  for(const id of ['fun4all-sevaz-kids','paccots-recreation','seeweid-play','grengspitz-beaches']){
     assert.equal(byId.get(id).status,'check',id);
     assert.deepEqual(Array.from(byId.get(id).days),[],id);
   }
@@ -691,12 +708,14 @@ test('corrected schedules and price units reach real app data',()=>{
   const later=Array.from(kinderfeier.events,(e,i)=>[e,i]).filter(([e])=>e.date.startsWith('2027-'));
   assert.deepEqual(later.map(([e])=>e.date),['2027-02-28','2027-04-24','2027-06-27']);
   for(const [e,i] of later){
-    assert.ok(!e.address,e.date);
-    assert.match(EX.eventFile('kinderfeier',i).text,/\r\nLOCATION:Tafers\\; venue varies by session/,'different 2027 venues stay in source-linked details, not misleading ICS locations');
+    // Since the approved update of December 2026 (parish flyer 2026/27) each date names its own place, and the calendar file carries it.
+    const place={'2027-02-28':'Pfarreizentrum','2027-04-24':'Pfarreizentrum','2027-06-27':'Grotte Maggenberg'}[e.date];
+    assert.ok(e.address.startsWith(place),e.date);
+    assert.ok(EX.eventFile('kinderfeier',i).text.includes('\r\nLOCATION:'+place),'the calendar file names the place of its own date');
   }
   assert.equal(byId.get('familienkonzert-kerzers-2026').events[0].end,'17:00');
-  // Since the approved update of 1 November 2026 the card lists all three published 2026 dates.
-  assert.deepEqual(Array.from(byId.get('spielkafi-kerzers-2026').events,e=>e.date),['2026-09-20','2026-10-25','2026-11-22']);
+  // Since the approved update of December 2026 the card lists the seven published 2027 dates; the 2026 dates are over.
+  assert.deepEqual(Array.from(byId.get('spielkafi-kerzers-2026').events,e=>e.date),['2027-01-24','2027-02-28','2027-04-25','2027-05-30','2027-09-19','2027-10-24','2027-11-21']);
 });
 
 test('source-linked details escape text, refuse unsafe links and preserve unknowns',()=>{
