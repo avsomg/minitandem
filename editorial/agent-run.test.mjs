@@ -34,11 +34,15 @@ test('active preparation and capture retain ownership beyond the initial persist
 });
 test('synchronous QA renews at checkpoints and its child cannot outlive the whole-job deadline',async t=>{
   const {queue}=leaseFixture(t);queue.enqueue({kind:'qa',cardId:'catalogue',inputRevision:'qa'});
-  const job=queue.claim('qa','runner');let calls=0;
+  const job=queue.claim('qa','runner');let calls=0,childStarted=null,childError=null;
+  // The job's clock stands still until the child starts and is real from then on: qaRun first hashes every source file, and on a loaded
+  // machine that alone could use up the second, so the deadline passed before any child existed and nothing was tested.
+  const monotonic=()=>childStarted===null?0:performance.now()-childStarted;
   await assert.rejects(withJobLease(queue,job,'qa',active=>qaRun(queue,job,{...active,runImpl:(_node,_args,options)=>{
-    calls++;execFileSync(process.execPath,['-e','setTimeout(()=>{},10000)'],options);
-  }}),{timeoutMs:1000}),{code:'JOB_TIMEOUT'});
-  assert.equal(calls,1);assert.equal(failJob(queue,job,'qa',Error('Whole job time limit')).state,'retry');
+    calls++;assert.equal(options.timeout,1000);childStarted=performance.now();
+    try{execFileSync(process.execPath,['-e','setTimeout(()=>{},10000)'],options);}catch(error){childError=error;throw error;}
+  }}),{timeoutMs:1000,monotonic}),{code:'JOB_TIMEOUT'});
+  assert.equal(childError?.code,'ETIMEDOUT');assert.equal(calls,1);assert.equal(failJob(queue,job,'qa',Error('Whole job time limit')).state,'retry');
   assert.equal(queue.get(job.id).attempt,1);
 });
 test('a forward wall-clock jump loses the lease safely without another cleanup exception',async t=>{
@@ -146,7 +150,7 @@ test('QA waits, ready and with its attempts, while an editorial correction block
   queue.enqueue({kind:'qa',cardId:'catalogue',inputRevision:'qa',priority:1000});
   const qa=()=>queue.list().find(job=>job.kind==='qa');
   const blocked=()=>({input:{pipeline:{publication:{blockedIds:['corrected-card']}}}});
-  const run=(role,chain)=>runJobs({queue,role,chain,limit:2,syncImpl:blocked,prepareImpl:async job=>job,reportFile:path.join(directory,'report.json'),
+  const run=(role,chain)=>runJobs({queue,role,chain,limit:2,syncImpl:blocked,qaImpl:()=>assert.fail('QA must wait'),prepareImpl:async job=>job,reportFile:path.join(directory,'report.json'),
     worker:async job=>{order.push(job.kind);return {result:{},usage:{}};},commitImpl:(queue,{jobId,token,role})=>queue.finish(jobId,token,role,{})});
   await run('search',true);
   assert.deepEqual(order,['search']);assert.equal(qa().state,'ready');assert.equal(qa().attempt,0);
@@ -154,16 +158,18 @@ test('QA waits, ready and with its attempts, while an editorial correction block
   assert.deepEqual((await run('qa',false)).results,[]);assert.equal(qa().state,'ready');assert.equal(qa().attempt,0);
 });
 test('a held run leaves QA ready with its attempts and does the other work; the same run without the hold claims QA',async t=>{
-  const {queue,directory}=leaseFixture(t),order=[];
+  const {queue,directory}=leaseFixture(t),order=[];let qaRuns=0;
   queue.enqueue({kind:'qa',cardId:'catalogue',inputRevision:'qa',priority:1000});
   const qa=()=>queue.list().find(job=>job.kind==='qa');
-  const run=holdQa=>runJobs({queue,role:'search',chain:true,holdQa,limit:1,syncImpl:()=>({input:{pipeline:{publication:{blockedIds:[]}}}}),prepareImpl:async job=>job,reportFile:path.join(directory,'report.json'),
+  // A stand-in: the real qaRun compiles and builds this repository while other test files read it (agent-run-isolation.test.mjs).
+  const qaImpl=(queue,job,active)=>{active.check();qaRuns++;queue.finish(job.id,job.token,'qa',{});return {checks:[]};};
+  const run=holdQa=>runJobs({queue,role:'search',chain:true,holdQa,limit:1,qaImpl,syncImpl:()=>({input:{pipeline:{publication:{blockedIds:[]}}}}),prepareImpl:async job=>job,reportFile:path.join(directory,'report.json'),
     worker:async job=>{order.push(job.kind);return {result:{},usage:{}};},commitImpl:(queue,{jobId,token,role})=>queue.finish(jobId,token,role,{})});
   queue.enqueue({kind:'search',cardId:'other',inputRevision:'search',priority:10});
   await run(true);
-  assert.deepEqual(order,['search']);assert.equal(qa().state,'ready');assert.equal(qa().attempt,0);
-  await run(false).catch(()=>{});
-  assert.notEqual(qa().attempt,0);
+  assert.deepEqual(order,['search']);assert.equal(qa().state,'ready');assert.equal(qa().attempt,0);assert.equal(qaRuns,0);
+  await run(false);
+  assert.equal(qaRuns,1);assert.equal(qa().state,'done');assert.equal(qa().attempt,1);
 });
 test('a job that failed through a fixed controller defect gets one replacement of its editor job, with its history kept',t=>{
   const {queue}=leaseFixture(t),sled={id:'sled',name:'Sled run'},getInputs=()=>({records:[sled]});
