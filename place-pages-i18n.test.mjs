@@ -444,7 +444,9 @@ test('catalogue.json: every published card in English with its public fields, an
   // The short fields go with the card until their date, as in the app.
   const summary = {kind: 'Open afternoon', when: 'Wed', price: null, priceNote: null, age: null, verdict: 'Go.', action: 'go', good: ['Point'], ask: [], until: '2026-10-25'};
   assert.equal(catalogueData([card()], regions, {date: DATE, summaries: {'ld-test': summary}}).cards[0].summary.kind, 'Open afternoon');
-  assert.equal('summary' in catalogueData([card()], regions, {date: '2026-10-26', summaries: {'ld-test': summary}}).cards[0], false);
+  // A file cannot take its advice back after the day: of a summary that expires only the timeless fields are given.
+  for (const date of [DATE, '2026-10-26']) assert.deepEqual(Object.keys(catalogueData([card()], regions, {date, summaries: {'ld-test': summary}}).cards[0].summary), ['kind', 'when', 'good', 'ask'], date);
+  assert.equal(catalogueData([card()], regions, {date: DATE, summaries: {'ld-test': {...summary, until: null}}}).cards[0].summary.action, 'go');
 });
 
 test('llms.txt: what the site is, its three languages, the address of a place page, the pointer to catalogue.json and how freshness is given', () => {

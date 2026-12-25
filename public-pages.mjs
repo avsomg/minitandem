@@ -115,14 +115,17 @@ export const scriptJSON=value=>JSON.stringify(value).replace(/[<>&\u2028\u2029]/
 export const ldScript=value=>`<script type="application/ld+json">${scriptJSON(value)}</script>`;
 
 // /catalogue.json: every published card in English with its public fields. No contact but the organiser's name; a text that holds an
-// e-mail address or a phone number is left out (the place page has the contacts). summaries: the current short fields (data-summaries.js),
-// shown until their date as in the app (views.js summaryFor).
+// e-mail address or a phone number is left out (the place page has the contacts). summaries: the current short fields (data-summaries.js).
+// The app hides a summary after its date (views.js summaryFor); a file cannot, and it is read for as long as the release is live. So a summary
+// that expires gives only its timeless fields here: no advice what to do next, and no point or question that names a day.
+const NAMES_DAY=/\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b\d{1,2}\.\d{1,2}\.|\b20\d{2}-\d{2}-\d{2}\b/i;
 export function catalogueData(records,regions,{date,revision,summaries={}}){
   const text=value=>contactFree(value)&&value.trim()?value:undefined;
   const cards=records.filter(active).map(record=>{
     const a=planning.current(record,date),s=summaries[a.id];
-    const summary=s&&(!s.until||s.until>=date)?defined({kind:text(s.kind),when:text(s.when),price:text(s.price),priceNote:text(s.priceNote),age:text(s.age),verdict:text(s.verdict),
-      action:s.action,good:(s.good||[]).filter(contactFree),ask:(s.ask||[]).filter(contactFree),until:s.until}):undefined;
+    const lasting=value=>s?.until&&typeof value==='string'&&NAMES_DAY.test(value)?undefined:text(value),points=list=>(list||[]).filter(value=>lasting(value));
+    const summary=s?defined({kind:lasting(s.kind),when:lasting(s.when),price:lasting(s.price),priceNote:lasting(s.priceNote),age:lasting(s.age),
+      ...(s.until?{}:{verdict:text(s.verdict),action:s.action}),good:points(s.good),ask:points(s.ask)}):undefined;
     return defined({id:a.id,name:text(a.name),category:a.category,status:a.status,town:text(a.town),region:a.region,district:regions[a.region],
       address:ADDRESS_PLACEHOLDERS.has(a.address)?undefined:text(a.address),addressPrecision:a.addressPrecision,
       age:text(a.age),min:Number.isFinite(a.min)?a.min:null,max:Number.isFinite(a.max)?a.max:null,schedule:text(a.schedule),
@@ -133,6 +136,7 @@ export function catalogueData(records,regions,{date,revision,summaries={}}){
   });
   return {about:{site:site+'/',generated:date,revision,language:'en',cards:cards.length,
     note:'Facts on each card were checked against the organiser\'s own public pages on the date in "checked" and may have changed since. '+
+      'This file is a snapshot of the day in "generated": sessions lists the dates that were ahead then, so compare them with today. '+
       'Unknown values are absent or null, not guessed. Contacts are on the place pages, not here. status: active = current information, check = needs confirmation, '+
       'future = for later. Prices are in CHF; "amount" is the published amount for the unit the price text names. Ages are in years. Session times are Swiss local time.'},cards};
 }
@@ -210,6 +214,8 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const body=`<nav class="public-breadcrumbs" aria-label="${esc(words.breadcrumb)}"><a href="${directoryURL(lang)}">${esc(words.places)}</a><span>${esc(regions[a.region])}</span></nav><article itemscope itemtype="https://schema.org/Article"><h1 itemprop="headline"${en}>${esc(a.name)}</h1><p class="activity-place">${esc(a.town)} · ${esc(regions[a.region])}</p>`
     +(fallback?`<p class="field-note">${esc(t('card.inEnglish'))}</p>`:'')
     +(checked?`<p class="field-note">${checked}</p>`:'')
+    // A page is a file: it says of which day its dates are, and that the app shows what is ahead today.
+    +(a.events.length||a.scheduleValidThrough?`<p class="field-note">${esc(words.snapshot).replace('{date}',`<time datetime="${esc(date)}">${esc(F.dateLabel(date))}</time>`)}</p>`:'')
     +(a.intro?`<p class="public-intro" itemprop="description"${en}>${esc(a.intro)}</p>`:'')
     +(warnings.length?`<ul class="visit-warnings">${warnings.join('')}</ul>`:'')
     +`<dl class="public-facts">${facts.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>`

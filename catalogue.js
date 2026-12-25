@@ -453,7 +453,9 @@
       return true;
     }
     const ageRank = (a, age) => { const fit = ageFit(a, age); return fit === true ? 0 : fit === null ? 1 : 2; };
-    const needsReview = a => Boolean((a.reviewAfter && a.reviewAfter < today()) || (a.scheduleValidThrough && a.scheduleValidThrough < today()) || (a.events.length && a.events.every(e => e.date < today())));
+    // Every published date is over: the card stays as history, and nothing on it invites a visit until new dates are published.
+    const isOver = a => Boolean((a.scheduleValidThrough && a.scheduleValidThrough < today()) || (a.events.length && a.events.every(e => e.date < today())));
+    const needsReview = a => Boolean((a.reviewAfter && a.reviewAfter < today()) || isOver(a));
     // The status a visitor sees. A card for older children is 'future' until the chosen age reaches its minimum; from then on it
     // needs checking until the season is confirmed. (With an age below the minimum the age filter hides the card.)
     const statusOf = (a, age) => isArchive(a) ? a.status
@@ -650,7 +652,7 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageRank, bounded, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageRank, bounded, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, holidaysOn, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,

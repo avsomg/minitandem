@@ -97,6 +97,7 @@ const SUMMARY_RULES=`Rules for every field:
     price = the price of one visit, or the course price for a course (max ${LIMITS.price}); priceNote = the rest of the price in a few words (max ${LIMITS.priceNote}); age = one short age (max ${LIMITS.age});
     verdict = the one thing to know or do first (max ${LIMITS.verdict}); action = book (booking or registration is needed) | go (no booking needed, families just come) | ask (something must be asked before going) | season (closed now, opens later);
     good = 1 to 5 short points that a parent needs and that the fields above do not already say (max ${LIMITS.good} each); ask = the card's open questions (research.remaining and any question in its notes) without repeats: merge questions that ask the same thing, never drop one, never add one (max ${LIMITS.ask} each, at most 8);
+    Do not name the nearest or next session date in verdict, when or good: the app shows it from the card's sessions, and a named date goes stale the day after. Name a date only when it is the last one, and then until is that date.
     until = YYYY-MM-DD after which the summary's time statements may be out of date (the last listed date, scheduleValidThrough, the end of a season), or null when nothing in it expires.`;
 CONTRACTS.summarize=`Return {summary:{kind,when,price,priceNote,age,verdict,action,good:[strings],ask:[strings],until}}.
     Write the short fields of this card for parents on a phone, in English, from the card text only.

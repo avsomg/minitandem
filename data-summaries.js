@@ -114,7 +114,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Must an adult accompany each child, and stay for the whole session, or may they leave?",
    "Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed."
   ],
-  "until": "2026-12-16"
+  "until": "2026-12-09"
  },
  "aef-villars": {
   "kind": "Parent-child play café with a staff member",
@@ -134,7 +134,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "What are the age limits, cost, registration and language for the Friday café? They are not published; the Monday Tilou conditions may not apply.",
    "Does the café take place indoors? The commune page names the centre but does not say."
   ],
-  "until": "2026-12-18"
+  "until": "2026-12-11"
  },
  "broc-outdoor-pool": {
   "kind": "Outdoor pool with children's paddling pool",
@@ -291,7 +291,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Which entrance of the church house do families use for the group?",
    "Is the group held indoors for the whole session?"
   ],
-  "until": "2027-12-20"
+  "until": "2026-12-14"
  },
  "krabbel-plaffeien": {
   "kind": "Monthly parent-and-baby meetup",
@@ -336,7 +336,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Which language is used to communicate?",
    "What is the weather and meeting place on 10 June 2027?"
   ],
-  "until": "2027-06-10"
+  "until": "2026-12-10"
  },
  "krabbeltreff-meyriez": {
   "kind": "Monthly baby and toddler meet-up for parents",
@@ -380,7 +380,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "In which language is the session held?",
    "Does the adult take part in the activity, or may they step away? The listing does not say."
   ],
-  "until": "2027-06-11"
+  "until": "2026-12-11"
  },
  "ludo-trottinette-chatel": {
   "kind": "Game library: play on site or borrow games",
@@ -421,7 +421,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "ask": [
    "Is advance registration required for this meeting?"
   ],
-  "until": "2027-03-23"
+  "until": "2026-12-15"
  },
  "minimove-jura": {
   "kind": "Sunday sports hall for play, with an adult",
@@ -443,7 +443,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Is there a maximum group size, and can families watch a first visit or arrive and leave flexibly? Not stated by the organiser.",
    "The city calendar still lists Sundays in November 2026, while the organiser's calendar starts on 06.12.2026. Will the city calendar be updated to match?"
   ],
-  "until": "2027-03-21"
+  "until": "2026-12-06"
  },
  "minimove-schonberg": {
   "kind": "Open sports hall for parent and child",
@@ -463,7 +463,7 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Does the adult join in the activities or mainly watch?",
    "Does the information flyer state the session language or any further conditions? It could not be read."
   ],
-  "until": "2027-03-21"
+  "until": "2026-12-13"
  },
  "sellenhof-wednesday": {
   "kind": "Children's horse afternoon: grooming, led riding",

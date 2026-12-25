@@ -69,11 +69,11 @@ export function taskSpecs(input,{quality=null,monitor=null,date=today(),policy=n
   }
   for(const id of staleIds)if(!input.pipeline.rows.some(row=>row.id===id))addEditorial(id);
   for(const row of quality?.queue||[]){
-    if(!row.stale&&!row.sourceIssues.length&&!(row.nextEvent&&row.critical.length))continue;
+    if(!row.stale&&!row.ending&&!row.sourceIssues.length&&!(row.nextEvent&&row.critical.length))continue;
     const card=byId.get(row.id),cardRevision=digest(card);
     const sourceRevisions=(row.watched||[]).map(id=>[id,monitor?.sources?.[id]?.hash||null]);
     const sourceSignals=row.sourceIssues.map(({id,sourceId,kind,status,details})=>({id,sourceId,kind,status,details}));
-    const requestedReview=row.stale?'full':'partial';
+    const requestedReview=row.stale||row.ending?'full':'partial';
     const sourceTasks=row.sourceIssues.map(issue=>{
       const version=monitor?.sources?.[issue.sourceId]?.hash||issue.details?.to||'unavailable';
       const signal=sourceSignal(issue);
@@ -83,15 +83,17 @@ export function taskSpecs(input,{quality=null,monitor=null,date=today(),policy=n
     if(requestedReview==='full')trigger.push('full-review-v1',card.reviewAfter,card.checked,Math.floor(Date.parse(date+'T12:00:00Z')/(7*86400000)));
     const triggerRevision=digest(trigger);
     jobs.push({kind:'facts',cardId:row.id,inputRevision:digest(['facts',cardRevision,triggerRevision]),
-      priority:row.priority,payload:{card,cardRevision,triggerRevision,requestedReview,critical:row.critical,sourceIssues:row.sourceIssues,sourceTasks,sourceVersions:sourceRevisions,
+      priority:row.priority,payload:{card,cardRevision,triggerRevision,requestedReview,critical:row.critical,sourceIssues:row.sourceIssues,sourceTasks,sourceVersions:sourceRevisions,...(row.ending&&{publishedDatesEnd:row.ending}),
         urgent:row.sourceIssues.some(issue=>issue.kind==='possible-closure'||issue.details?.fields?.includes('address'))||Boolean(row.nextEvent&&row.nextEvent>=date&&row.nextEvent<=new Date(Date.parse(date+'T12:00:00Z')+14*86400000).toISOString().slice(0,10)),date}});
   }
   // A card without a current summary gets one, behind all fact work (priority 40): a summary only shortens what the card already says.
+  // One that is over (shownUntil) is written anew too: before 25 December 2026 it stayed expired until the card's text changed.
   const summarized=currentSummaries(input.approvedSummaries,input.records);
   for(const card of summaryCards(input.records,policy)){
-    if(summarized[card.id])continue;
+    const shown=summarized[card.id];
+    if(shown&&(!shown.until||shown.until>=date))continue;
     const revision=summaryRevision(card);
-    jobs.push({kind:'summarize',cardId:card.id,inputRevision:digest(['summarize-v1',revision,digest(card)]),priority:40,
+    jobs.push({kind:'summarize',cardId:card.id,inputRevision:digest(['summarize-v1',revision,digest(card),...(shown?[shown.until]:[])]),priority:40,
       payload:{card,cardRevision:digest(card),summaryRevision:revision,date}});
   }
   for(const [file,intake] of input.intakeReports||[]){

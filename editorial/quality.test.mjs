@@ -76,3 +76,13 @@ test('imminent weight is 100 with a source signal, 55 when uncertain, 10 otherwi
   assert.equal(priorityWith([],{events,status:'check'})-priorityWith([],{status:'check'}),55);
   assert.equal(priorityWith([issue('source-unavailable')],{events})-priorityWith([issue('source-unavailable')]),100);
 });
+
+test('a card whose published dates end within two weeks is asked for the next ones before they run out, once',()=>{
+  const row=(overrides,date='2026-12-10')=>qualityReport([{...base,reviewAfter:'2027-03-01',checked:'2026-11-20',events:[{date:'2026-12-16'}],scheduleValidThrough:'2026-12-16',...overrides}],[],date).queue[0];
+  assert.equal(row({}).ending,'2026-12-16');
+  assert.equal(row({},'2026-11-30').ending,null,'more than two weeks ahead');
+  assert.equal(row({checked:'2026-12-05'}).ending,null,'somebody has just looked');
+  assert.equal(row({research:{date:'2026-12-05'}}).ending,null);
+  assert.deepEqual([row({},'2026-12-17').ending,row({},'2026-12-17').stale],[null,true],'afterwards it is stale, as before');
+  assert.ok(row({}).priority>row({checked:'2026-12-05'}).priority);
+});

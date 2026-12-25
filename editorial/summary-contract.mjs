@@ -34,6 +34,37 @@ export function summarySource(card){
 }
 export const summaryRevision=card=>digest(['summary-source-v1',summarySource(card)]);
 
+// The days a summary points a family to: "Next session Sunday 13 December", "Two sessions left: 9 and 16 December", "next 15.12.2026". Once
+// the first of them has passed the advice is out of date, whatever until says. The audit of 25 December 2026 found MiniMove telling families
+// to come on 6 December, because until was the end of the season. Read in verdict and when, and in a point that speaks of what comes next.
+// A range counts by its end; a day before `from` (the approval) is history ("the booking page showed an error on 10 December").
+const MONTH_NAMES=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MONTH='(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\b\\.?';
+const WORD_DAYS=`((?:\\d{1,2}(?:\\s*(?:,|and|&)\\s*)?)*\\b\\d{1,2})\\s+(${MONTH})(?:\\s+(20\\d{2}))?`,NUMBER_DAY='\\b(\\d{1,2})\\.(\\d{1,2})\\.(20\\d{2})?';
+const DAYS=new RegExp(`${WORD_DAYS}|${NUMBER_DAY}`,'gi');
+const RANGE_START=new RegExp(`(?:${WORD_DAYS}|${NUMBER_DAY}|\\b\\d{1,2})\\s*(?:–|-|to|until)\\s*(?=(?:[a-z]+\\s+)?\\d{1,2}(?:\\.\\d{1,2}\\.|\\s+${MONTH}))`,'gi');
+const COMING=/\b(?:next|left|remaining|upcoming|coming|first|starts?|last)\b/i;
+const iso=(y,m,d)=>{const value=new Date(Date.UTC(y,m-1,d));return value.getUTCMonth()===m-1&&value.getUTCDate()===d?value.toISOString().slice(0,10):null;};
+export function pointedDays(summary,from){
+  const lines=[summary.verdict,summary.when,...(Array.isArray(summary.good)?summary.good:[]).flatMap(point=>String(point).split(/(?<=[.;])\s+/)).filter(line=>COMING.test(line))];
+  const days=new Set();
+  for(const line of lines.filter(value=>typeof value==='string'))for(const m of line.replace(RANGE_START,'').matchAll(DAYS)){
+    const month=m[2]?MONTH_NAMES.indexOf(m[2].slice(0,3).toLowerCase())+1:Number(m[5]),year=m[3]||m[6];
+    for(const d of m[1]?m[1].match(/\d{1,2}/g):[m[4]]){
+      // Without a year: the first such day from the approval on, unless it was in the ninety days before it.
+      const y=Number(from.slice(0,4)),nearest=[y-1,y,y+1].map(value=>iso(value,month,Number(d))).filter(value=>value&&Date.parse(value)>=Date.parse(from)-90*86400000)[0];
+      const day=year?iso(Number(year),month,Number(d)):nearest;
+      if(day&&day>=from)days.add(day);
+    }
+  }
+  return [...days].sort();
+}
+// The last day a summary may be shown: its own until, the first day it points to, and the end of the card's published dates, whichever is first.
+export function shownUntil(summary,card,from){
+  const end=[card.scheduleValidThrough,...(card.events||[]).map(e=>e.date)].filter(Boolean).sort().at(-1);
+  return [summary.until,pointedDays(summary,from)[0],end&&end>=from?end:null].filter(Boolean).sort()[0]??null;
+}
+
 const text=value=>typeof value==='string'&&value.trim()!==''&&value===value.trim();
 const numbers=value=>String(value).match(/\d+(?:[.,]\d+)?/g)||[];
 // The numbers of the card, whole: "12" is one of "2026-12-12", "4.20" of "CHF 4.20", but "2" is not one of "2026". Thousands have no separators in the cards.
@@ -63,6 +94,9 @@ export function summaryProblems(summary,card,{today}={}){
     if(new Set(list.map(item=>String(item).toLowerCase())).size!==list.length)problems.push(`${key} repeats a point`);
   }
   if(summary.until!==null&&summary.until!==undefined&&(!ISO.test(summary.until)||today&&summary.until<today))problems.push('until is a future date YYYY-MM-DD or null');
+  // For a new summary only (today is given): an approved one is cut off at the day it points to (shownUntil) instead.
+  const pointed=today&&!problems.length?pointedDays(summary,today)[0]:null;
+  if(pointed&&(!summary.until||summary.until>pointed))problems.push(`verdict, when and good point to ${pointed}, but until is ${summary.until??'null'}: leave the nearest date out, the app shows it from the card's sessions`);
   if(summary.until===undefined)problems.push('until is missing (null when nothing in the summary expires)');
   const strings=[...SUMMARY_TEXT_FIELDS.map(key=>summary[key]),...(Array.isArray(summary.good)?summary.good:[]),...(Array.isArray(summary.ask)?summary.ask:[])].filter(v=>typeof v==='string');
   if(strings.some(value=>CYRILLIC.test(value)))problems.push('public text must be English');
@@ -104,7 +138,8 @@ export function currentSummaries(journal,records){
   for(const entry of journal?.summaries||[]){
     const card=byId.get(entry.cardId);
     // An entry that a later, stricter contract refuses is not shown; the card gets a new summary through the queue.
-    if(card&&!['closed','excluded'].includes(card.status)&&entry.sourceRevision===summaryRevision(card)&&!summaryProblems(entry.summary,card).length)out[entry.cardId]=entry.summary;
+    if(card&&!['closed','excluded'].includes(card.status)&&entry.sourceRevision===summaryRevision(card)&&!summaryProblems(entry.summary,card).length)
+      out[entry.cardId]={...entry.summary,until:shownUntil(entry.summary,card,entry.approvedOn||'2026-12-02')};
   }
   return out;
 }

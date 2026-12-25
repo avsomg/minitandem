@@ -49,6 +49,10 @@ export function qualityReport(records,sources,date,monitorState){
     const relevant=relevantPracticalFields(a);
     const missing=relevant.filter(key=>a.practical?.[key]?.value==null);
     const stale=Boolean(a.reviewAfter&&a.reviewAfter<=date||a.scheduleValidThrough&&a.scheduleValidThrough<date||a.events.length&&a.events.every(e=>e.date<date));
+    // The last published date is within two weeks and nobody has looked for the next ones in the two weeks before that: ask now, so that the
+    // new dates are on the card before the old ones run out, not after.
+    const end=[a.scheduleValidThrough,...a.events.map(e=>e.date)].filter(Boolean).sort().at(-1)||null,lastCheck=a.research?.date>a.checked?a.research.date:a.checked;
+    const ending=!stale&&end&&end<=horizon&&(!lastCheck||lastCheck<new Date(Date.parse(`${end}T12:00:00Z`)-14*86400000).toISOString().slice(0,10))?end:null;
     const watched=watchedByRecord.get(a.id)||[];
     const sourceIssues=watched.flatMap(id=>openBySource.get(id)||[]);
     const nextEvent=a.events.map(e=>e.date).filter(value=>value>=date).sort()[0]||null;
@@ -57,12 +61,12 @@ export function qualityReport(records,sources,date,monitorState){
     const signal=sourceIssues.reduce((max,issue)=>Math.max(max,issueWeight(issue)),0);
     const staleWeight=stale?(a.format==='self'&&!imminent?60:120):0;
     const imminentWeight=imminent?(sourceIssues.length?100:(a.status==='check'||critical.length?55:10)):0;
-    const priority=staleWeight+signal+(a.status==='check'?25:0)+imminentWeight+
+    const priority=staleWeight+(ending?100:0)+signal+(a.status==='check'?25:0)+imminentWeight+
       critical.reduce((sum,key)=>sum+weights[key],0)+(watched.length?0:15);
-    return {id:a.id,name:a.name,region:a.region,checked:a.checked,reviewAfter:a.reviewAfter||null,stale,nextEvent,critical,missing,watched,sourceIssues,owner:null,priority,source:a.sources[0]?.url||null};
+    return {id:a.id,name:a.name,region:a.region,checked:a.checked,reviewAfter:a.reviewAfter||null,stale,ending,nextEvent,critical,missing,watched,sourceIssues,owner:null,priority,source:a.sources[0]?.url||null};
   }).sort((a,b)=>b.priority-a.priority||(a.nextEvent||'9999').localeCompare(b.nextEvent||'9999')||a.id.localeCompare(b.id));
   return {generatedFor:date,records:active.length,unassigned:rows.length,stale:rows.filter(a=>a.stale).length,withoutMonitor:rows.filter(a=>!a.watched.length).length,
-    sourceAffected:rows.filter(a=>a.sourceIssues.length).length,imminent:rows.filter(a=>a.nextEvent&&a.nextEvent<=horizon).length,
+    ending:rows.filter(a=>a.ending).length,sourceAffected:rows.filter(a=>a.sourceIssues.length).length,imminent:rows.filter(a=>a.nextEvent&&a.nextEvent<=horizon).length,
     coverage:Object.fromEntries(fields.map(key=>{
       const applicable=active.filter(a=>practicalFieldApplies(a,key)||a.practical?.[key]?.value!=null);
       return [key,{known:applicable.filter(a=>a.practical?.[key]?.value!=null).length,

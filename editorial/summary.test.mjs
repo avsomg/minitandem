@@ -7,7 +7,7 @@ import path from 'node:path';
 import {JobQueue,digest,ROLE_KINDS} from './jobs.mjs';
 import {commitResult,taskSpecs} from './workflow.mjs';
 import {promptFor} from './worker-prompt.mjs';
-import {summaryProblems,summaryRevision,summaryCards,currentSummaries,summariesScript,summaryCheckFields,SUMMARY_KINDS} from './summary-contract.mjs';
+import {summaryProblems,summaryRevision,summaryCards,currentSummaries,summariesScript,summaryCheckFields,emptySummaries,SUMMARY_KINDS} from './summary-contract.mjs';
 import {loadStack} from '../test-support.mjs';
 
 const card={id:'swim',name:'Heim Linde · swimming with a parent',category:'water',town:'Tentlingen',format:'group',status:'active',min:1.5,max:3,age:'18–36 months',
@@ -16,7 +16,7 @@ const card={id:'swim',name:'Heim Linde · swimming with a parent',category:'wate
   intro:'Getting used to water with an adult.',notes:['The course price works out at CHF 25 per session.','Groups of up to 6 children.'],practical:{},
   research:{findings:[{field:'Age',text:'The 18–36 month range is still to be confirmed.'}],remaining:['Is the pool indoors?','Is a trial session possible?']},
   sources:[{url:'https://example.org/swim'}],checked:'2026-09-27',reviewAfter:'2026-12-27'};
-const summary={kind:'Baby swimming with a parent',when:'Fri 17:30–18:00, until 18 Dec',price:'CHF 375 per course',priceNote:'15 sessions, about CHF 25 each',
+const summary={kind:'Baby swimming with a parent',when:'Fri 17:30–18:00',price:'CHF 375 per course',priceNote:'15 sessions, about CHF 25 each',
   age:'18–36 months, to be confirmed',verdict:'Book a place: it is a course',action:'book',good:['Groups of up to 6 children'],
   ask:['Is the pool indoors?','Is a trial session possible?'],until:null};
 const policy={summaries:{cards:['swim']}};
@@ -159,4 +159,13 @@ test('the app shows the short fields in the card\'s language, and keeps every te
   assert.ok(translated.rows([b]).includes('Babyschwimmen mit Elternteil'));
   assert.ok(translated.detail(b).includes('Kurs buchen.'));
   assert.doesNotMatch(view(()=>'stale').rows([b]),/has-summary/);
+});
+
+test('a summary that is over is written anew although the card has not changed, once per expiry',t=>{
+  const dated={...card,events:[{date:'2026-12-13',start:'09:00',end:'11:00'},{date:'2027-01-10',start:'09:00',end:'11:00'}],scheduleValidThrough:'2027-01-10'};
+  const short={...summary,until:'2026-12-13'},journal={...emptySummaries('p'),summaries:[{cardId:dated.id,sourceRevision:summaryRevision(dated),summary:short,approvedOn:'2026-12-07'}]};
+  const jobs=date=>taskSpecs({...fixture(t).input,records:[dated],approvedSummaries:journal},{policy,date}).filter(s=>s.kind==='summarize');
+  assert.equal(jobs('2026-12-13').length,0);
+  const [first]=jobs('2026-12-14'),[again]=jobs('2026-12-20');
+  assert.ok(first);assert.equal(first.inputRevision,again.inputRevision,'the same job on every later day');
 });

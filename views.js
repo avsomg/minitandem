@@ -135,7 +135,7 @@
     // The marks of a phone row (and of the start screen): booking said as an action, and what is not published named once ("Ask: …").
     function bookingMark(a) {
       const booking = a.practical?.booking?.value;
-      return booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+      return booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false && !C.isOver(a) ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
     }
     function askMark(a, {noTimes = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
@@ -480,9 +480,11 @@
       const all = P.warnings(a, C.today()), has = code => all.some(w => w.code === code);
       const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
       const unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k])), booking = a.practical?.booking?.value;
-      const verdict = (booking === true ? `<p class="verdict ask"><b>${esc(t('verdict.book'))}</b></p>` : booking === false ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
+      // With every published date over, that comes first and nothing green says "just come".
+      const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));
+      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (booking === true ? `<p class="verdict ask"><b>${esc(t('verdict.book'))}</b></p>` : booking === false && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
         (unknown.length ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
-      const warnings = all.filter(w => !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+      const warnings = all.filter(w => w !== over && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
       if (todayHours === 'closed' || todayHours === 'usual') warnings.unshift({text: t(todayHours === 'closed' ? 'card.todayClosed' : 'card.todayUsual')});
