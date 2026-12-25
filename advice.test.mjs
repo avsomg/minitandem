@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {loadStack} from './test-support.mjs';
-import {forecastFor, rain, dry} from './weather-fixture.mjs';
+import {accessFact, forecastFor, rain, dry} from './weather-fixture.mjs';
 import {adviceEnabled, weatherEnabled} from './features.mjs';
 
 const TODAY = '2026-12-25', MIN = 60000, HOUR = 60 * MIN, base = loadStack({today: TODAY, nowHm: '10:00'}), O = base.window.MinitandemOutdoor, TOWNS = base.window.CATALOG_TOWNS;
@@ -52,10 +52,10 @@ test('snow allowed lifts no other limit: cold, heavy snow, ice and gaps still co
 });
 
 // The page.
-const FACT = {value: 'hours', hours: {start: '11:00', end: '16:00'}, text: 'Invented.', source: 'https://example.org/x', checked: '2026-12-01'}, EXACT = {geo: {lat: 46.9279, lon: 7.1171}, address: 'Weg 1, 3280 Murten', addressPrecision: 'address'};
+const HOURS = {mode: 'hours', hours: {start: '11:00', end: '16:00'}}, EXACT = {geo: {lat: 46.9279, lon: 7.1171}, address: 'Weg 1, 3280 Murten', addressPrecision: 'address'};
 function stack(cards, {advice = true, nowHm = '10:00', lang = 'en'} = {}) {
   const st = loadStack({today: TODAY, nowHm, lang}), model = st.records.find(a => a.id === 'beaches');
-  const made = cards.map(({access, indoor = false, booking, ...rest}, i) => ({...structuredClone(JSON.parse(JSON.stringify(model))), id: 'c' + i, name: 'Card ' + i, town: 'Murten', region: 'see', address: '', geo: null, format: 'self', status: 'active', days: [], events: [], schedule: '', notes: [], checked: '2026-12-01', ...rest, practical: {indoor: {value: indoor, text: 'x'}, ...(booking === undefined ? {} : {booking: {value: booking, text: 'x'}}), ...(access ? {openAccess: {...FACT, ...access}} : {})}}));
+  const made = cards.map(({access, indoor = false, booking, ...rest}, i) => ({...structuredClone(JSON.parse(JSON.stringify(model))), id: 'c' + i, name: 'Card ' + i, town: 'Murten', region: 'see', address: '', geo: null, format: 'self', status: 'active', days: [], events: [], schedule: '', notes: [], checked: '2026-12-01', ...rest, practical: {indoor: {value: indoor, text: 'x'}, ...(booking === undefined ? {} : {booking: {value: booking, text: 'x'}}), ...(access ? {openAccess: accessFact({...HOURS, ...access})} : {})}}));
   const W = st.window, C = st.K.create({activities: made, venues: [], regions: W.CATALOG_REGIONS, towns: TOWNS, coverage: {}, planning: st.P, clock: {today: () => TODAY, nowHm: () => nowHm}, t: st.t, holidays: W.MINITANDEM_HOLIDAYS});
   const V = W.MinitandemViews.create({t: st.t, C, P: st.P, X: st.X, F: st.F, store: st.store, state: () => st.state, shown: a => a, inEnglish: () => '', lang: () => lang, origin: 'https://minitandem.ch', syncConnected: () => false, advice: () => advice});
   return {...st, C, V, made};
@@ -75,8 +75,7 @@ test('C01–C04 on the page: the time, when to leave and why; limits come before
 });
 
 test('C06: where it is sunny: by the forecast of the place and the chosen distance; dry clouds are not sun; going back gives the same list', async () => {
-  const light = {access: {value: 'daylight', hours: undefined}}, st = stack([{...light}, {...light, town: 'Bulle', region: 'gruyere'}, {...light, town: 'Kerzers'}]);
-  for (const c of st.made) delete c.practical.openAccess.hours;
+  const light = {access: {mode: 'daylight', hours: null}}, st = stack([{...light}, {...light, town: 'Bulle', region: 'gruyere'}, {...light, town: 'Kerzers'}]);
   const weather = await forecastFor(st, {cards: st.made, now: NOW, sky: p => town(p, 'Murten') || town(p, 'Bulle') ? {code: 0} : town(p, 'Kerzers') ? {code: 3} : rain}), day = advice => st.V.today({date: TODAY, weather, advice});
   st.state.near = {...TOWNS.Fribourg, kind: 'town', name: 'Fribourg'}; const before = day('');
   assert.deepEqual(ids(day('sunny')).sort(), ['c0', 'c1']); st.state.f.radius = 15; assert.deepEqual(ids(day('sunny')), ['c0']); st.state.f.radius = 0;

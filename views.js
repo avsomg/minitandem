@@ -427,7 +427,7 @@
       if (card.practical?.booking?.value === true) return text('no.booking');
       if (access && ['closed', 'season'].includes(access.state)) return text('no.closed');
       const free = slot.slot && slot.state !== 'stated' ? [] : visitTimes(card, date, null, window.MinitandemCatalogue.slotRanges(slot.slot), slot.slot ? null : access).free;
-      const w = O.plan({exact: point.exact, free, hours, stay: s.stay || null, travel: s.travel ?? null, now, snowOk: card.practical?.openAccess?.snow === true});
+      const w = O.plan({exact: point.exact, free, hours, stay: s.stay || null, travel: s.travel ?? null, now, snowOk: card.practical?.openAccess?.value?.snow === true});
       const out = w.state === 'window' ? text(w.leave === null ? 'windowThere' : 'window', {from: hm(w.start), to: hm(w.end)}) + (w.leave === null ? '' : `<p>${esc(t('advice.leave', {time: hm(w.leave)}))}</p>`) + `<p>${esc(t(w.snow ? 'advice.whySnow' : 'advice.why', {time: hm(w.until)}))}</p>`
         : w.state === 'hours' ? text(w.snow ? 'hoursSnow' : 'hours', {from: hm(w.start), to: hm(w.until)}) + `<p>${esc(t('advice.choose'))}</p>` : text('no.' + w.reason);
       return out + (w.state === 'none' && ['rain', 'storm', 'fog', 'temperature', 'late'].includes(w.reason) ? `<div class="rowbtns"><button type="button" class="ghost" data-advice="indoor" data-advice-date="${esc(date)}">${esc(t('advice.toIndoor'))}</button></div>` : '') + `<p class="hint">${esc(t('advice.ours'))}</p>`;

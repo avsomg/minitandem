@@ -3,17 +3,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {loadStack} from './test-support.mjs';
-import {forecastFor, rain, dry} from './weather-fixture.mjs';
+import {accessFact, forecastFor, rain, dry} from './weather-fixture.mjs';
 
 const TODAY = '2026-12-25', NOW = Date.parse('2026-12-25T08:20:00Z'), MIN = 60000, HOUR = 60 * MIN, plain = x => JSON.parse(JSON.stringify(x));
 const base = loadStack({today: TODAY, nowHm: '09:20'}), O = base.window.MinitandemOutdoor, TOWNS = base.window.CATALOG_TOWNS;
-const FACT = {value: 'free', text: 'Open to everyone at any time.', source: 'https://example.ch/walk', checked: '2026-12-01'};
+const fact = (change = {}) => accessFact({text: 'Open to everyone at any time.', source: 'https://example.ch/walk', ...change});
 // A stack with cards added to the catalogue, each made from a real outdoor place with its schedule taken out.
 function withCards(cards, {today = TODAY, nowHm = '09:20', lang = 'en'} = {}) {
   const st = loadStack({today, nowHm, lang}), model = st.records.find(a => a.id === 'beaches');
   const made = cards.map(({openAccess, indoor = false, ...rest}, i) => {
     const card = {...structuredClone(plain(model)), id: 'made-' + i, name: 'Made ' + i, town: 'Plaffeien', region: 'sense', address: '', geo: null, format: 'self', status: 'active', days: [], events: [], schedule: 'Hours not published', notes: [], checked: '2026-12-01', scheduleValidThrough: '', ...rest};
-    card.practical = {indoor: indoor === null ? {text: 'Not stated'} : {value: indoor, text: 'x'}, ...(openAccess ? {openAccess: {...FACT, ...openAccess}} : {})};
+    card.practical = {indoor: indoor === null ? {text: 'Not stated'} : {value: indoor, text: 'x'}, ...(openAccess ? {openAccess: fact(openAccess)} : {})};
     return card;
   });
   const W = st.window, C = st.K.create({activities: [...made], venues: [], regions: W.CATALOG_REGIONS, towns: TOWNS, coverage: W.CATALOG_COVERAGE, planning: st.P, clock: {today: () => today, nowHm: () => nowHm}, t: st.t, holidays: W.MINITANDEM_HOLIDAYS});
@@ -31,25 +31,31 @@ test('Zurich time: sunrise and sunset, and the two nights the clocks change', ()
 });
 
 test('access: only a complete, sourced and recent statement counts, and every limit in it holds', () => {
-  assert.equal(O.accessProblem(FACT), '');
-  for (const [name, change] of Object.entries({value: {value: 'open'}, 'no text': {text: ' '}, 'no source': {source: 'http://x.ch'}, 'no date': {checked: '2026-13-01'}, 'hours without hours': {value: 'hours'}, 'free with hours': {hours: {start: '10:00', end: '12:00'}},
-    'hours turned round': {value: 'hours', hours: {start: '12:00', end: '10:00'}}, 'empty weekdays': {days: []}, season: {season: {from: '13-01', to: '02-01'}}, closure: {closed: [{from: '2026-12-30', to: '2026-12-01'}]}, extra: {note: 'x'}, snow: {snow: 'yes'}})) {
-    assert.notEqual(O.accessProblem({...FACT, ...change}), '', name);
-    assert.equal(O.accessOn({...FACT, ...change}, TODAY, TOWNS.Plaffeien).state, 'unknown', name);
-  }
-  const on = (change, date = TODAY, point = TOWNS.Plaffeien) => O.accessOn({...FACT, ...change}, date, point);
+  const bad = (fact, name) => { assert.notEqual(O.accessProblem(fact), '', name); assert.equal(O.accessOn(fact, TODAY, TOWNS.Plaffeien).state, 'unknown', name); };
+  assert.equal(O.accessProblem(fact()), ''); assert.equal(O.accessProblem({...fact(), value: null}), '', 'nobody confirmed anything: a fact of its own');
+  for (const [name, change] of Object.entries({'no text': {text: ' '}, 'no source': {source: 'http://x.ch'}, 'no date': {checked: '2026-13-01'}, 'a day that does not exist': {checked: '2026-02-30'}})) bad(fact(change), name);
+  // Beside value nothing is allowed: it would be published without a check. That was the form of the first draft of this fact.
+  for (const [name, beside] of Object.entries({season: {season: {from: '04-01', to: '10-31'}}, hours: {hours: {start: '10:00', end: '12:00'}}, note: {note: 'x'}, 'first draft': {mode: 'free'}, 'empty value': {value: {}}})) bad({...fact(), ...beside}, name);
+  const {snow, ...short} = fact().value; bad({...fact(), value: short}, 'a part left out is not the same as no limit');
+  for (const [name, parts] of Object.entries({'unknown mode': {mode: 'open'}, 'unknown part': {note: 'x'}, 'hours without hours': {mode: 'hours'}, 'free with hours': {hours: {start: '10:00', end: '12:00'}}, 'daylight with hours': {mode: 'daylight', hours: {start: '10:00', end: '12:00'}},
+    'hours turned round': {mode: 'hours', hours: {start: '12:00', end: '10:00'}}, 'no such time': {mode: 'hours', hours: {start: '10:00', end: '25:00'}}, 'whole day as hours': {mode: 'hours', hours: {start: '00:00', end: '24:00'}}, 'extra key in hours': {mode: 'hours', hours: {start: '10:00', end: '12:00', note: 'x'}},
+    'empty weekdays': {days: []}, 'weekday 8': {days: [8]}, 'weekday twice': {days: [1, 1]}, 'weekdays out of order': {days: [7, 1]}, 'all weekdays': {days: [1, 2, 3, 4, 5, 6, 7]},
+    'month 13': {season: {from: '13-01', to: '02-01'}}, '30 February': {season: {from: '02-30', to: '10-31'}}, '31 April': {season: {from: '03-01', to: '04-31'}}, 'season of a year': {season: {from: '01-01', to: '12-31'}}, 'season of a year from April': {season: {from: '04-01', to: '03-31'}}, 'half a season': {season: {from: '04-01'}},
+    'closure turned round': {closed: [{from: '2026-12-30', to: '2026-12-01'}]}, 'closure on no day': {closed: [{from: '2027-02-29', to: '2027-03-01'}]}, 'no closure': {closed: []}, 'closures overlap': {closed: [{from: '2026-12-01', to: '2026-12-31'}, {from: '2026-12-31', to: '2027-01-05'}]},
+    'closures out of order': {closed: [{from: '2027-01-01', to: '2027-01-02'}, {from: '2026-12-24', to: '2026-12-26'}]}, 'closure outside the season': {season: {from: '04-01', to: '10-31'}, closed: [{from: '2026-12-24', to: '2026-12-26'}]}, 'closure on days that are shut anyway': {days: [6, 7], closed: [{from: '2026-12-28', to: '2026-12-30'}]}, snow: {snow: 'yes'}})) bad(fact(parts), name);
+  const on = (change, date = TODAY, point = TOWNS.Plaffeien) => { assert.equal(O.accessProblem(fact(change)), ''); return O.accessOn(fact(change), date, point); };
   assert.equal(on({}).state, 'free');
-  const light = on({value: 'daylight'}); assert.equal(light.state, 'daylight'); assert.match(O.local(light.start).hm, /^08:1/); assert.match(O.local(light.end).hm, /^16:4/);
-  assert.deepEqual(plain(on({value: 'daylight'}, TODAY, null)), {state: 'daylight', start: null, end: null}, 'no point: no time is claimed');
+  const light = on({mode: 'daylight'}); assert.equal(light.state, 'daylight'); assert.match(O.local(light.start).hm, /^08:1/); assert.match(O.local(light.end).hm, /^16:4/);
+  assert.deepEqual(plain(on({mode: 'daylight'}, TODAY, null)), {state: 'daylight', start: null, end: null}, 'no point: no time is claimed');
   const winter = {season: {from: '12-15', to: '03-15'}};
-  assert.equal(on(winter).state, 'free'); assert.equal(on(winter, '2027-02-01').state, 'free'); assert.equal(on(winter, '2027-04-01').state, 'season');
-  assert.equal(on({season: {from: '04-01', to: '10-31'}}).state, 'season');
-  assert.equal(on({closed: [{from: '2026-12-24', to: '2026-12-26'}]}).state, 'closed'); assert.equal(on({days: [6, 7]}).state, 'closed'); assert.equal(on({days: [6, 7]}, '2026-12-26').state, 'free');
-  assert.equal(on({value: 'unknown'}).state, 'unknown'); assert.equal(on({checked: '2025-11-01'}).state, 'unknown', 'a confirmation older than a year');
+  assert.equal(on(winter).state, 'free'); assert.equal(on(winter, '2027-02-01').state, 'free'); assert.equal(on(winter, '2027-04-01').state, 'season'); assert.equal(on(winter, '2027-03-15').state, 'free'); assert.equal(on(winter, '2027-03-16').state, 'season');
+  assert.equal(on({season: {from: '04-01', to: '10-31'}}).state, 'season'); assert.equal(on({season: {from: '02-29', to: '10-31'}}).state, 'season', 'a leap day is a day of the year');
+  assert.equal(on({closed: [{from: '2026-12-24', to: '2026-12-26'}, {from: '2026-12-27', to: '2026-12-27'}]}).state, 'closed'); assert.equal(on({days: [6, 7]}).state, 'closed'); assert.equal(on({days: [6, 7]}, '2026-12-26').state, 'free');
+  assert.equal(O.accessOn({...fact(), value: null}, TODAY, TOWNS.Plaffeien).state, 'unknown'); assert.equal(on({checked: '2025-11-01'}).state, 'unknown', 'a confirmation older than a year'); assert.equal(on({checked: '2026-12-26'}).state, 'unknown', 'a confirmation from the future');
 });
 
 test('B01: five places visited on one\'s own: free, daylight, out of season, nothing confirmed, closed', () => {
-  const st = withCards([{openAccess: {}}, {openAccess: {value: 'daylight'}}, {openAccess: {season: {from: '04-01', to: '10-31'}}}, {}, {openAccess: {closed: [{from: TODAY, to: TODAY}]}}]);
+  const st = withCards([{openAccess: {}}, {openAccess: {mode: 'daylight'}}, {openAccess: {season: {from: '04-01', to: '10-31'}}}, {}, {openAccess: {closed: [{from: TODAY, to: TODAY}]}}]);
   const day = st.picks();
   assert.deepEqual(plain(day.picks.map(p => [p.card.id, p.kind])).sort(), [['made-0', 'open'], ['made-1', 'open']]);
   assert.equal(day.count, 2); assert.equal(day.more, 0); assert.equal(day.places, 0);
@@ -61,8 +67,8 @@ test('B01: five places visited on one\'s own: free, daylight, out of season, not
   const daily = {days: [1, 2, 3, 4, 5, 6, 7], schedule: 'Daily 10:00–17:00'};
   assert.equal(withCards([daily]).picks('2026-12-29').picks[0].kind, 'place'); assert.equal(withCards([{...daily, openAccess: {closed: [{from: '2026-12-29', to: '2026-12-29'}]}}]).picks('2026-12-29').count, 0);
   // Daylight is over at 17:00; without a point the current day is not offered at all.
-  assert.equal(withCards([{openAccess: {value: 'daylight'}}], {nowHm: '17:00'}).picks().count, 0); assert.equal(withCards([{openAccess: {}}], {nowHm: '17:00'}).picks().count, 1);
-  assert.equal(withCards([{openAccess: {value: 'daylight'}, town: 'Nowhere'}]).picks().count, 0);
+  assert.equal(withCards([{openAccess: {mode: 'daylight'}}], {nowHm: '17:00'}).picks().count, 0); assert.equal(withCards([{openAccess: {}}], {nowHm: '17:00'}).picks().count, 1);
+  assert.equal(withCards([{openAccess: {mode: 'daylight'}, town: 'Nowhere'}]).picks().count, 0);
   // Age, course, archive and a closure in the card's own words still hold.
   assert.equal(withCards([{openAccess: {}, status: 'closed'}, {openAccess: {}, status: 'future'}]).picks().count, 0);
   assert.equal(withCards([{openAccess: {}, scheduleValidThrough: '2026-12-01'}]).picks().count, 0);

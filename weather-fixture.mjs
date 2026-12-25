@@ -43,3 +43,8 @@ export async function forecastFor(stack, {now, sky, load = true, cards = stack.r
   if (load) { await forecast.loadDays(); await forecast.loadHours(); }
   return forecast;
 }
+// A made-up practical.openAccess fact in its published form. The parts of its value may be given beside text, source and checked; a part that is
+// not named is null, that is, no such limit.
+export function accessFact({text = 'Invented.', source = 'https://example.org/x', checked = '2026-12-01', ...parts} = {}) {
+  return {value: {mode: 'free', hours: null, days: null, season: null, closed: null, snow: null, ...parts}, text, source, checked};
+}

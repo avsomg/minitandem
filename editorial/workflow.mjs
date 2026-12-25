@@ -8,7 +8,8 @@ import {pipelineReport,readPipelineInputs,validateCandidate,validateDecision,val
   validateCorrection,recordRevision,venueGroups} from './external-pipeline.mjs';
 import {readExternalReviewInputs,validateReceipt} from './external-review.mjs';
 import {locateQuote,evidenceProblem,validateSnapshot,writeJsonAtomic,publicUrl} from './evidence.mjs';
-import {PATCH_FIELDS,PRACTICAL_FIELDS,CLAIM_FIELDS,CRITICAL_FIELDS,validateFieldValue,validDate,fullReviewFields,FULL_REVIEW_UNKNOWN_TEXT,FULL_REVIEW_UNKNOWN_PRACTICAL_TEXT} from './field-contract.mjs';
+import {PATCH_FIELDS,PRACTICAL_FIELDS,CLAIM_FIELDS,CRITICAL_FIELDS,validateFieldValue,validDate,fullReviewFields,openAccessApplies,FULL_REVIEW_UNKNOWN_TEXT,FULL_REVIEW_UNKNOWN_PRACTICAL_TEXT} from './field-contract.mjs';
+import {OPEN_ACCESS,draftAccessParts,quotePassage,unwrittenAccessParts} from './open-access.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {approvalSummary} from './catalogue-journal.mjs';
 import {canClaimWorker,reconcileWorkerInputs} from './worker-input.mjs';
@@ -24,6 +25,7 @@ const EXACT_FIELDS=new Set(['min','max','ageUpperUncertainFrom','parent','langua
 const read=(file,fallback=null)=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):fallback;
 const safeId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]*$/.test(id);
 const date=validDate;
+const zurichDay=instant=>new Date(instant).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
 // A missing or malformed link is reported with its field, not as the bare TypeError of new URL (13 editor drafts in November 2026).
 const https=value=>{try{return new URL(value).protocol==='https:';}catch{return false;}};
 
@@ -200,6 +202,8 @@ export function validateClaims(bundle,card,{now=new Date().toISOString()}={}){
       if(!evidence||claim.source!==evidence.url||!locateQuote(evidence,claim.quote))throw Error('Claim quote missing from snapshot');
       const slip=numberProblem(claim.field,claim.value,claim.quote);
       if(slip)throw Error(`Invalid field claim: ${slip}`);
+      const unwritten=claim.field===OPEN_ACCESS?unwrittenAccessParts(claim.value,claim.quote,quotePassage(evidence.text,claim.quote)):[];
+      if(unwritten.length)throw Error(`Invalid field claim: practical.openAccess ${unwritten.join(', ')} is not written in its quote, or its passage denies it or is ambiguous; without a clear passage the claim stays unknown`);
       if((CRITICAL.has(claim.field)||claim.field.startsWith('practical.'))&&(claim.kind!=='official'||claim.scope!=='exact-card'))throw Error('Critical claim requires exact official evidence');
     }else if(claim.value!==null)throw Error('Unknown/conflicting claim must have null value');
   }
@@ -298,6 +302,13 @@ export function validateBindings(queue,draft,approved=[]){
     // An approved claim already did; this catches a value that has none, or whose own quote was replaced.
     if(NUMBER_FIELDS.has(targetField)&&typeof value==='number'&&!bindings.some(b=>writesNumber(targetField,value,b.quote)))
       throw Error(`Patch number not written in its evidence quote: ${field}`);
+    // Every part of an access fact likewise, and its date: the check cannot be older than the last capture among the pages quoted for it.
+    if(targetField===OPEN_ACCESS&&value){
+      const unwritten=unwrittenAccessParts(value,bindings.map(b=>b.quote),bindings.map(b=>quotePassage(snapshots.get(b.snapshotId).text,b.quote)));
+      if(unwritten.length)throw Error(`Patch access part not written in its evidence quote, denied or ambiguous there: ${field}: ${unwritten.join(', ')}`);
+      const captured=bindings.map(b=>zurichDay(snapshots.get(b.snapshotId).fetchedAt)).sort().at(-1),{checked}=draft.practicalPatch?.openAccess||{};
+      if(!field.startsWith('review.')&&(checked<captured||checked>zurichDay(queue.now())))throw Error(`Access was not checked on the date it names: ${checked}, page captured ${captured}`);
+    }
     if(field==='price'){
       const numbers=String(draft.patch.price).match(/\d+(?:[.,]\d+)?/g)||[];
       const quoted=bindings.flatMap(b=>b.quote.match(/\d+(?:[.,]\d+)?/g)||[]);
@@ -381,7 +392,13 @@ export function validateDraft(draft,card,{historical=false}={}){
       const problem=!allowed.has(key)?'not a practical field':!fact?.text?'no text':!https(fact.source)?'source is not an https link':
         !date(fact.checked)?'checked needs a YYYY-MM-DD date':fact.checked>today()?'checked is in the future':!Object.hasOwn(fact,'value')?'no value':null;
       if(problem)throw Error(`Invalid practical patch: ${key}: ${problem}`);
-      if(!historical)validateFieldValue('practical.'+key,fact.value);
+      // What a fact says is its value, which the bindings and the reviewer check. Anything beside it would be published unchecked.
+      const beside=historical&&key!=='openAccess'?null:Object.keys(fact).find(name=>!['value','text','source','checked'].includes(name));
+      if(beside)throw Error(`Invalid practical patch: ${key}: ${beside} is not part of a practical fact; only value is checked against the source`);
+      // openAccess had no entry before this rule, so a replayed journal entry is held to it too.
+      if(!historical||key==='openAccess')validateFieldValue('practical.'+key,fact.value);
+      if(key==='openAccess'&&fact.value!==null&&!openAccessApplies({...updated,practical:{...card.practical,...draft.practicalPatch}}))
+        throw Error('Invalid practical patch: openAccess: only for a place outdoors visited on one\'s own, without dated events');
     }
   }
   if(draft.warnings&&!draft.warnings.every(w=>typeof w==='string'))throw Error('Invalid warnings');
@@ -546,7 +563,7 @@ export function commitResult(queue,{jobId,token,role,result},{getInputs=currentI
         assertFullReviewPermission(job.payload.draft,job.payload);
         const boundFields=validateBindings(queue,job.payload.draft,job.payload.approved||[]);
         const fields=['research.findings','research.remaining',...Object.keys(job.payload.draft.patch),...Object.keys(job.payload.draft.practicalPatch||{}).map(k=>'practical.'+k),
-          ...(job.payload.draft.warnings?['practical.warnings']:[])];
+          ...(job.payload.draft.warnings?['practical.warnings']:[]),...draftAccessParts(job.payload.draft)];
         if(!Array.isArray(result.checkedFields)||fields.some(field=>!result.checkedFields.includes(field)))throw Error('Patch review omits changed fields');
         if(boundFields.some(field=>!result.approvedBindings?.includes(field)))throw Error('Patch review omits evidence binding approval');
         if(job.payload.draft.reviewCoverage&&fullReviewFields(card).some(field=>!result.checkedCoverage?.includes(field)))throw Error('Patch review omits full-card coverage approval');

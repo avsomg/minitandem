@@ -43,42 +43,72 @@
 
   /* ---------- when a place can be visited without published hours ---------- */
   // practical.openAccess of a card: a confirmed statement on access, never read out of its schedule text, an empty list of weekdays, the format
-  // or the price. {value, text, source, checked} like every practical fact, and:
-  //   value 'free' at any time · 'daylight' between sunrise and sunset · 'hours' within `hours` {start, end} · 'unknown' asked and not answered
-  //   days     [1..7]  only on these weekdays          season  {from: 'MM-DD', to: 'MM-DD'}  only then, every year (may run over New Year)
-  //   closed   [{from, to}] dates when it is shut      snow    true: the visit also works in snow (a sledging slope, a winter trail)
-  // All of them hold together. accessProblem says what is wrong with a fact, '' when nothing is; a fact with a problem counts as unknown.
-  // A confirmation older than a year counts as unknown.
-  const ACCESS_DAYS = 366;
-  const ACCESS_KEYS = ['free', 'daylight', 'hours', 'unknown'], MONTH_DAY = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  // or the price. {value, text, source, checked} like every practical fact. Everything it says is inside value, because value is what the
+  // editorial pipeline checks against the quoted source and has approved (editorial/field-contract.mjs uses the rule below as it is).
+  // value: null when nobody confirmed anything, else all six parts, each null when the source names no such limit:
+  //   mode     'free' at any time · 'daylight' between sunrise and sunset · 'hours' within `hours`
+  //   hours    {start, end}, only with mode 'hours'   days    [1..7] in order, only on these weekdays
+  //   season   {from: 'MM-DD', to: 'MM-DD'}, both days included, only then, every year (may run over New Year)
+  //   closed   [{from, to}] dates when it is shut although it would be open otherwise, in order
+  //   snow     true: the visit also works in snow (a sledging slope, a winter trail) · false: the source says it does not
+  // accessValueProblem says what is wrong with a value, accessProblem with the whole fact, '' when nothing is; a fact with a problem counts as
+  // unknown. A confirmation older than a year counts as unknown, and so does one dated after the day asked about.
+  const ACCESS_DAYS = 366, ACCESS_CLOSURES = 40;
+  const ACCESS_KEYS = ['free', 'daylight', 'hours'], ACCESS_PARTS = ['mode', 'hours', 'days', 'season', 'closed', 'snow'], ACCESS_FIELDS = ['value', 'text', 'source', 'checked'];
   const validDate = d => typeof d === 'string' && DATE.test(d) && !Number.isNaN(Date.parse(d + 'T12:00:00Z')) && new Date(d + 'T12:00:00Z').toISOString().slice(0, 10) === d;
-  const ACCESS_FIELDS = ['value', 'text', 'source', 'checked', 'hours', 'days', 'season', 'closed', 'snow'];
+  const nextDay = d => new Date(Date.parse(d + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10), weekday = d => new Date(d + 'T12:00:00Z').getUTCDay() || 7;
+  // A day of a year without the year: 2028 has a 29 February.
+  const validMonthDay = d => typeof d === 'string' && /^\d{2}-\d{2}$/.test(d) && validDate('2028-' + d);
+  const plain = x => Boolean(x) && typeof x === 'object' && !Array.isArray(x), exactly = (x, keys) => plain(x) && Object.keys(x).length === keys.length && keys.every(key => Object.hasOwn(x, key));
+  const inSeason = (season, day) => !season || (season.from <= season.to ? season.from <= day && day <= season.to : day >= season.from || day <= season.to);
+  function accessValueProblem(value) {
+    if (!plain(value)) return 'not an object';
+    const extra = Object.keys(value).find(key => !ACCESS_PARTS.includes(key)), missing = ACCESS_PARTS.find(key => !Object.hasOwn(value, key));
+    if (extra) return 'unknown part ' + extra;
+    if (missing) return `part ${missing} is missing (null when the source names no such limit)`;
+    const {mode, hours, days, season, closed, snow} = value;
+    if (!ACCESS_KEYS.includes(mode)) return 'unknown mode';
+    if ((mode === 'hours') !== (hours !== null)) return 'hours do not go with the mode';
+    if (hours !== null) {
+      if (!exactly(hours, ['start', 'end']) || !HM.test(hours.start) || !(HM.test(hours.end) || hours.end === '24:00') || hours.start >= hours.end) return 'bad hours';
+      if (hours.start === '00:00' && hours.end === '24:00') return 'hours of a whole day are mode free';
+    }
+    if (days !== null) {
+      if (!Array.isArray(days) || !days.length || !days.every((d, i) => Number.isInteger(d) && d >= 1 && d <= 7 && (!i || days[i - 1] < d))) return 'bad weekdays';
+      if (days.length === 7) return 'every weekday is no limit: days null';
+    }
+    if (season !== null) {
+      if (!exactly(season, ['from', 'to']) || !validMonthDay(season.from) || !validMonthDay(season.to)) return 'bad season';
+      if (nextDay('2028-' + season.to).slice(5) === season.from) return 'a season of the whole year is no limit: season null';
+    }
+    if (closed !== null) {
+      if (!Array.isArray(closed) || !closed.length || closed.length > ACCESS_CLOSURES || !closed.every(c => exactly(c, ['from', 'to']) && validDate(c.from) && validDate(c.to) && c.from <= c.to && Date.parse(c.to) - Date.parse(c.from) <= ACCESS_DAYS * 86400000)) return 'bad closure';
+      if (closed.some((c, i) => i && closed[i - 1].to >= c.from)) return 'closures overlap or are out of order';
+      const shuts = c => { for (let d = c.from; d <= c.to; d = nextDay(d)) if (inSeason(season, d.slice(5)) && (days === null || days.includes(weekday(d)))) return true; return false; };
+      if (!closed.every(shuts)) return 'a closure holds no day that would be open';
+    }
+    if (snow !== null && typeof snow !== 'boolean') return 'bad snow';
+    return '';
+  }
   function accessProblem(fact) {
-    if (!fact || typeof fact !== 'object' || Array.isArray(fact)) return 'not an object';
+    if (!plain(fact)) return 'not an object';
     const extra = Object.keys(fact).find(key => !ACCESS_FIELDS.includes(key));
     if (extra) return 'unknown field ' + extra;
-    if (!ACCESS_KEYS.includes(fact.value)) return 'unknown value';
     if (typeof fact.text !== 'string' || !fact.text.trim()) return 'no text';
     if (!/^https:\/\/[^\s"'<>]+$/.test(fact.source || '')) return 'no source';
     if (!validDate(fact.checked)) return 'no date of the check';
-    if ((fact.value === 'hours') !== Boolean(fact.hours)) return 'hours do not go with the value';
-    if (fact.hours && !(HM.test(fact.hours.start) && (HM.test(fact.hours.end) || fact.hours.end === '24:00') && fact.hours.start < fact.hours.end)) return 'bad hours';
-    if (fact.days !== undefined && !(Array.isArray(fact.days) && fact.days.length && fact.days.every((d, i) => Number.isInteger(d) && d >= 1 && d <= 7 && fact.days.indexOf(d) === i))) return 'bad weekdays';
-    if (fact.season !== undefined && !(MONTH_DAY.test(fact.season?.from || '') && MONTH_DAY.test(fact.season?.to || ''))) return 'bad season';
-    if (fact.closed !== undefined && !(Array.isArray(fact.closed) && fact.closed.every(c => validDate(c?.from) && validDate(c?.to) && c.from <= c.to))) return 'bad closure';
-    if (fact.snow !== undefined && typeof fact.snow !== 'boolean') return 'bad snow';
-    return '';
+    return fact.value === null ? '' : accessValueProblem(fact.value);
   }
   // What the fact says for a date: {state, start, end}. state: 'free', 'daylight', 'hours' (it can be visited, between the moments start and
   // end; both null when they cannot be told, as for daylight without a point), 'season' or 'closed' (it cannot), 'unknown' (nobody confirmed it).
   function accessOn(fact, date, point) {
-    if (!fact || accessProblem(fact) || fact.value === 'unknown' || !validDate(date) || Math.abs(Date.parse(date) - Date.parse(fact.checked)) > ACCESS_DAYS * 86400000) return {state: 'unknown', start: null, end: null};
-    const no = state => ({state, start: null, end: null}), day = date.slice(5), {season} = fact;
-    if (season && !(season.from <= season.to ? season.from <= day && day <= season.to : day >= season.from || day <= season.to)) return no('season');
-    if ((fact.closed || []).some(c => c.from <= date && date <= c.to)) return no('closed');
-    if (fact.days && !fact.days.includes(new Date(date + 'T12:00:00Z').getUTCDay() || 7)) return no('closed');
-    if (fact.value === 'hours') return {state: 'hours', start: moment(date, fact.hours.start), end: moment(date, fact.hours.end)};
-    if (fact.value === 'free') return {state: 'free', start: moment(date, '00:00'), end: moment(date, '24:00')};
+    const no = state => ({state, start: null, end: null});
+    if (!fact || accessProblem(fact) || fact.value === null || !validDate(date) || date < fact.checked || Date.parse(date) - Date.parse(fact.checked) > ACCESS_DAYS * 86400000) return no('unknown');
+    const {mode, hours, days, season, closed} = fact.value;
+    if (!inSeason(season, date.slice(5))) return no('season');
+    if ((closed || []).some(c => c.from <= date && date <= c.to) || (days && !days.includes(weekday(date)))) return no('closed');
+    if (mode === 'hours') return {state: 'hours', start: moment(date, hours.start), end: moment(date, hours.end)};
+    if (mode === 'free') return {state: 'free', start: moment(date, '00:00'), end: moment(date, '24:00')};
     const light = sun(date, point);
     return {state: 'daylight', start: light?.rise ?? null, end: light?.set ?? null};
   }
@@ -208,7 +238,7 @@
   // family wants to stay. Everything else has a reason instead. It is no statement on the safety of a path.
   //   an hour suits when no rain or snow is expected (wetness 'none'), without fog, storm or ice, between -8 and 30 degrees
   const COLD = -8, HOT = 30, QUARTER = 15 * 60000, LIGHT_SNOW = 1;
-  // Why an hour does not suit, '' when it does. snowOk: the visit works in snow (openAccess.snow): light snow (at most 1 mm of water in the hour)
+  // Why an hour does not suit, '' when it does. snowOk: the visit works in snow (openAccess value.snow): light snow (at most 1 mm of water in the hour)
   // is then no obstacle; every other limit holds as before.
   function unfit(h, snowOk = false) {
     if (h.icy || h.kind === 'storm') return 'storm';
@@ -298,6 +328,6 @@
       hours: id => hours.at(id)};
   }
 
-  window.MinitandemOutdoor = {ZONE, HOUR, VERSION, DAYS_URL, HOURS_URL, FRESH, STALE, ACCESS_KEYS, NO_POINT, local, moment, minutes, sun, accessProblem, accessOn, slug, townPoint, pointFor, points,
+  window.MinitandemOutdoor = {ZONE, HOUR, VERSION, DAYS_URL, HOURS_URL, FRESH, STALE, ACCESS_PARTS, NO_POINT, local, moment, minutes, sun, accessValueProblem, accessProblem, accessOn, slug, townPoint, pointFor, points,
     kindOf, age, readDays, readHours, wetness, hoursOn, together, covering, glance, unfit, suitableUntil, plan, sunny, COLD, HOT, forecast};
 })();

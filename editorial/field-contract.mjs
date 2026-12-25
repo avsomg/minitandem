@@ -1,4 +1,5 @@
 import {hasSwissMobile} from './contact-rule.mjs';
+import {accessValueProblem} from './open-access.mjs';
 const text=value=>typeof value==='string'&&value.trim().length>0;
 const number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
 const strings=value=>Array.isArray(value)&&value.every(text);
@@ -80,6 +81,8 @@ export const FIELD_CONTRACT=Object.freeze({
   'practical.toilet':bool('A visitor toilet is explicitly available; do not infer it from venue type.'),
   'practical.feeding':bool('An explicitly available feeding/breastfeeding space or permission; food for sale does not establish this.'),
   'practical.playArea':bool('A designated child play area is explicitly available; do not infer it from a family-friendly label.'),
+  'practical.openAccess':spec('access','When a place visited on one\'s own (format self, outdoors, no dated events) can be visited, only as the official source states it. value is {mode,hours,days,season,closed,snow}, every part present, null when the source names no such limit. mode: free = the source says at any time; daylight = the source says daylight, dawn to dusk or the like; hours = published times, then hours {start,end} HH:mm. days: weekday numbers in order, Monday=1. season {from,to} MM-DD, both days included. closed [{from,to}] YYYY-MM-DD, dated closures of days that would otherwise be open. snow: true/false only when the source says the visit does or does not work in snow. Every stated part must be written in the quote. Silence, free admission, "public" or "freely accessible" without a time, an empty timetable or a photograph do not establish access: leave it unknown. A limit the source names but this form cannot hold (e.g. "in summer", "depending on weather") also makes it unknown; never drop the limit.',
+    value=>accessValueProblem(value)==='',{problem:value=>{const problem=accessValueProblem(value);return problem&&`openAccess: ${problem}`;}}),
   'practical.costNote':spec('string','Additional tariff conditions and missing costs. Never compute an unsupported all-in family price.',text)
 });
 export const PATCH_FIELDS=new Set(Object.keys(FIELD_CONTRACT).filter(k=>!k.startsWith('practical.')));
@@ -100,12 +103,16 @@ export function fieldDictionary(){
     FULL_REVIEW_UNKNOWN_TEXT[key]?{...rule,fullReviewUnknownText:FULL_REVIEW_UNKNOWN_TEXT[key]}:
     key.startsWith('practical.')?{...rule,fullReviewUnknownText:FULL_REVIEW_UNKNOWN_PRACTICAL_TEXT}:rule]));
 }
+// Only for a place outdoors that has no dated events: elsewhere the timetable says when it can be visited.
+export const openAccessApplies=card=>card.format==='self'&&card.practical?.indoor?.value===false&&!card.events?.length;
 export function relevantPracticalFields(card){
+  if(openAccessApplies(card))return ['openAccess','access','changing','toilet','playArea'];
   if(card.format==='self')return ['access','changing','toilet','playArea'];
   if(card.format==='event')return ['booking','duration','access'];
   return ['booking','commitment','duration','groupSize','leader','access'];
 }
 export function practicalFieldApplies(card,key){
+  if(key==='openAccess')return openAccessApplies(card);
   if(['access','changing','toilet','feeding','playArea','parking','indoor','costNote'].includes(key))return true;
   if(['booking','observe','leave','duration'].includes(key))return card.format!=='self'||card.practical?.scenario==='visit';
   if(key==='standardGerman')return card.format!=='self'&&card.languages.some(x=>x==='DE'||x==='DE/FR');

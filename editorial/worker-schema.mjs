@@ -11,6 +11,10 @@ const enums={status:['active','check','future','closed','excluded'],parent:['yes
 const date={type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'};
 const clock={type:'string',pattern:'^(?:|(?:[01]\\d|2[0-3]):[0-5]\\d)$'};
 const contact=object({name:{type:'string'},phone:{type:'string'},email:{type:'string'}});
+const orNull=schema=>({anyOf:[{type:'null'},schema]}),monthDay={type:'string',pattern:'^\\d{2}-\\d{2}$'};
+const access=object({mode:{type:'string',enum:['free','daylight','hours']},hours:orNull(object({start:{type:'string',pattern:'^([01]\\d|2[0-3]):[0-5]\\d$'},end:{type:'string',pattern:'^(?:([01]\\d|2[0-3]):[0-5]\\d|24:00)$'}})),
+  days:orNull({type:'array',items:{type:'integer',minimum:1,maximum:7}}),season:orNull(object({from:monthDay,to:monthDay})),
+  closed:orNull({type:'array',items:object({from:date,to:date})}),snow:orNull({type:'boolean'})});
 const event=object({date,start:clock,end:clock,title:{type:'string'},address:{type:'string'}});
 
 export function claimValueSchema(field){
@@ -26,6 +30,7 @@ export function claimValueSchema(field){
   if(rule.type==='event[]')return {type:'array',items:event};
   if(rule.type==='integer[]')return {type:'array',items:{type:'integer',minimum:1,maximum:7}};
   if(rule.type==='string[]')return {type:'array',items:field==='languages'?{type:'string',enum:['DE','FR','DE/FR','EN','none']}:nonempty};
+  if(rule.type==='access')return access;
   throw Error('No native worker schema for '+field);
 }
 const common={key:nonempty,scope:{type:'string',enum:['exact-card','venue-only','uncertain']},
