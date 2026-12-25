@@ -798,6 +798,7 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .t-advice .chip[aria-pressed="true"] { background: var(--t); color: var(--inv); }
 .t-ahead { margin: 6px 0; font-size: 18px; font-weight: 600; }
 .t-ahead + .hint { margin: 0 0 10px; }
+[data-wx="advice"] > .t-more { margin-top: 12px; }
 .wx-scene { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 12px; background: #eef6f6; }
 .wx-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .wx-fields label { display: block; margin-bottom: 4px; font-size: 14.5px; }
