@@ -813,10 +813,11 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .p-where { font-size: 16px; color: var(--d); overflow-wrap: break-word; }
 .p-dist { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .p-wx { display: flex; gap: 5px; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--d); }
-.p-wx b { color: var(--t); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The bold face may sit higher or lower than the regular one (Linux); with a low line box of its own it never makes the line taller. */
+.p-wx b { color: var(--t); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .p-wx .sky { flex: none; }
 /* While the forecast is on its way its line is kept free, so that nothing moves when it arrives. */
-.p-wx.wait { min-height: 1.45em; }
+.p-wx.wait, .p-wx:not(:empty) { min-height: 22px; }
 .p-wx:empty:not(.wait) { display: none; }
 .p-dry { display: block; font-size: 14px; line-height: 1.45; color: var(--t); }
 .t-advice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
