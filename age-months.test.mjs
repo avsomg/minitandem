@@ -161,7 +161,7 @@ test('an exact age is a month and never a year: 12 and 24 months are not the who
   const {P,F}=loadStack(clock);
   for(let n=0;n<36;n++){const age=P.ageOfMonths(n);assert.equal(P.ageMonths(age),n);assert.equal(P.ageYear(age),Math.floor(n/12));assert.equal(P.ageMonths(JSON.parse(JSON.stringify(age))),n);}
   for(const year of [0,1,2,3,6]){assert.equal(P.ageMonths(year),null);assert.equal(P.ageYear(year),year);}
-  assert.equal(P.ageMonths(null),null);assert.equal(P.ageYear(null),null);assert.equal(P.ageMonths(2.5),30,'an old backup with 2.5 years is 30 months');
+  assert.equal(P.ageMonths(null),null);assert.equal(P.ageYear(null),null);assert.equal(P.ageMonths(2.5),30,'an old backup that holds the half year is 30 months');
   assert.deepEqual([4,24,30].map(n=>F.ageLabel(P.ageOfMonths(n))),['4 months','24 months','30 months']);
 });
 
