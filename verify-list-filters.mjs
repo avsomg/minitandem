@@ -45,9 +45,22 @@ try{
     await page.goto(url+'#view=catalog');await page.waitForFunction(()=>document.body.dataset.view==='catalog');await page.locator('#resetTop').click();
     for(const lang of ['de','fr','en'])for(const width of phone?[320,393]:[target.viewport.width]){
       await page.setViewportSize({...target.viewport,width});await page.locator(`#langSeg button[data-lang="${lang}"]`).click();await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
-      // The card texts of a language arrive after its words and draw the row again, so all boxes are read at once.
-      const boxes=await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>{const {height,left,right}=el.getBoundingClientRect();return {height,left,right};}));
-      assert.equal(boxes.length,3);assert.ok(boxes.every(box=>box.height>=44&&box.left>=0&&box.right<=width),`${lang} ${width} ${JSON.stringify(boxes)}`);
+      // The card texts of a language arrive after its words and draw the row again: wait until the list shows them.
+      await page.waitForFunction(lang=>{
+        // A name that only this language has. A row with a summary shows the kind of activity instead of the name and says nothing here.
+        const plain=text=>(text||'').replace(/\s+/g,' ').trim(),cards=window.MINITANDEM_CARDS||{};
+        const name=(id,lang)=>plain(lang==='en'?ACTIVITIES.find(a=>a.id===id).name:cards[lang]?.[id]?.strings.name);
+        return [...document.querySelectorAll('#list .row')].some(row=>{
+          const id=row.dataset.id,own=name(id,lang);
+          return own&&plain(row.querySelector('.r-name span').textContent)===own&&['de','fr','en'].every(other=>other===lang||name(id,other)!==own);
+        });
+      },lang);
+      // The buttons are looked up and measured in one synchronous step: a list found earlier may hold buttons a redraw has replaced, and those measure 0.
+      const boxes=await page.evaluate(()=>[...document.querySelectorAll('#fchips [data-quick]')].map(el=>{
+        const {width,height,left,right}=el.getBoundingClientRect();
+        return {width,height,left,right,visible:el.checkVisibility({opacityProperty:true,visibilityProperty:true})};
+      }));
+      assert.equal(boxes.length,3);assert.ok(boxes.every(box=>box.visible&&box.width>0&&box.height>=44&&box.left>=0&&box.right<=width),`${lang} ${width} ${JSON.stringify(boxes)}`);
       assert.deepEqual((await clippedLabels(page)).filter(x=>x.includes('chip')||x.startsWith('the page')),[],`${lang} ${width}`);
       await page.screenshot({path:path.join(screenshots,`${label}-${width}-${lang}.png`)});
     }
