@@ -233,12 +233,13 @@
     }
     // Whether the general lines may say that Fribourg's holidays are marked: only when every day they speak of lies inside the data.
     const holidaysKnown = dates => Boolean(C.holidaysKnown?.(dates));
-    // The line under the count: each filter that is on as a chip that removes it, then the rainy-day switch while it is off.
+    // The line under the count: each filter that is on as a chip that removes it, then the quick conditions (C.quickFilters).
     // active: [{key, label}] from app.js; key is what removing it needs ('cat:music', 'age', 'indoor').
-    function filterChips(active) {
+    function filterChips(active, quick = active.some(f => f.key === 'indoor') ? [] : ['indoor']) {
+      const words = {indoor: 'filter.indoor', 'fmt:group': 'format.group', 'preset:walkin': 'preset.walkin'};
       const umbrella = key => key === 'indoor' ? ICON.umbrella(16) : '';
       return active.map(f => `<button type="button" class="chip fchip" data-remove="${esc(f.key)}" aria-label="${esc(t('filters.remove', {name: f.label}))}">${umbrella(f.key)}${esc(f.label)}${ICON.x(14)}</button>`).join('') +
-        (active.some(f => f.key === 'indoor') ? '' : `<button type="button" class="chip fchip-quick" data-quick="indoor" aria-pressed="false">${ICON.umbrella(16)}${esc(t('filter.indoor'))}</button>`);
+        quick.map(key => `<button type="button" class="chip fchip-quick" data-quick="${key}" aria-pressed="false">${umbrella(key)}${esc(t(words[key]))}</button>`).join('');
     }
 
     /* ---------- this week ---------- */

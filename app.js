@@ -188,7 +188,8 @@
     else if (['when', 'price', 'status', 'preset'].includes(kind)) f[kind] = '';
     state.limit = PAGE; render();
   }
-  function items() { return C.filter(state.f, {age: age(), view: state.view, personal: store.personal, venueId: state.venueId, sharedIds: state.sharedIds, near: state.near}); }
+  const filterContext = () => ({age: age(), view: state.view, personal: store.personal, venueId: state.venueId, sharedIds: state.sharedIds, near: state.near});
+  function items() { return C.filter(state.f, filterContext()); }
   const publicView = () => ['shared', 'venue'].includes(state.view);
   function render() {
     if (disposeMap) { disposeMap(); disposeMap = null; }
@@ -227,7 +228,7 @@
     els.barR.hidden = publicView(); els.nearOpen.hidden = !!state.near || isMap;
     els.fchips.hidden = publicView(); els.resetTop.hidden = !C.anyFilter(state.f, a0);
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
-    els.fchipList.innerHTML = V.filterChips(activeFilters());
+    els.fchipList.innerHTML = view === 'catalog' ? V.filterChips(activeFilters(), C.quickFilters(state.f)) : V.filterChips(activeFilters());
     els.sheetDone.textContent = n ? t('filters.show', {n}) : t('filters.none');
     if (Number.isFinite(a0) && n && !publicView()) {
       // Two counts in one sentence: n, the one the word "card" follows, chooses between "1 card" and "2 cards".
@@ -532,6 +533,7 @@
     $('#unk', panel).setAttribute('aria-checked', String(f.includeUnknownAge));
     $('#place', panel).value = f.place;
     const sets = {cat: f.categories, fmt: f.formats, lang: f.languages, day: f.days, need: f.needs};
+    const counts = state.view === 'catalog' ? C.facetCounts(f, filterContext(), lastItems) : null;
     for (const b of $$('.chip[data-kind]', panel)) {
       const kind = b.dataset.kind, val = b.dataset.val;
       let on = false;
@@ -542,6 +544,9 @@
       else if (kind === 'status') on = f.status === val;
       else if (kind === 'indoor') on = f.indoor;
       b.setAttribute('aria-pressed', String(on));
+      // In the list the numbers follow the other conditions; elsewhere they are those of the whole catalogue, as the panel was built.
+      const num = kind === 'cat' || kind === 'fmt' ? $('.num', b) : null;
+      if (num) { num.dataset.total ??= num.textContent; num.textContent = counts ? counts[kind === 'cat' ? 'category' : 'format'][val] : num.dataset.total; }
     }
     $('#adult', panel).setAttribute('aria-checked', String(f.parentMatch));
     $('#sort option[value="near"]', panel).disabled = !state.near;
@@ -557,6 +562,12 @@
     else if (kind === 'status') f.status = f.status === val ? '' : val;
     else if (kind === 'indoor') f.indoor = !f.indoor;
     state.limit = PAGE; render();
+  }
+  // The quick conditions of the list; a button that is no longer offered changes nothing.
+  function quickFilter(key) {
+    const f = state.f; if (!C.quickFilters(f).includes(key)) return;
+    if (key === 'indoor') f.indoor = true; else if (key === 'fmt:group') f.formats.add('group'); else f.preset = 'walkin';
+    state.limit = PAGE; render(); $(`[data-remove="${key === 'preset:walkin' ? 'preset' : key}"]`, els.fchips)?.focus({preventScroll: true});
   }
   function setAge(n) {
     if (n === store.personal.age) return;
@@ -879,8 +890,13 @@
     if (d.save) { toggleSave(d.save); return; }
     if (el.hasAttribute('data-close')) { closeDetail(); return; }
     if (el.hasAttribute('data-close-utility')) { els.utility.close(); return; }
-    if (d.remove !== undefined) { removeFilter(d.remove); ($('button', els.fchips) || els.results).focus({preventScroll: true}); return; }
-    if (d.quick === 'indoor') { state.f.indoor = true; state.limit = PAGE; render(); $('[data-remove="indoor"]', els.fchips)?.focus({preventScroll: true}); return; }
+    // The focus stays on the condition: from its quick button to the chip that removes it, and back where the list offers it again.
+    if (d.remove !== undefined) {
+      const key = d.remove === 'preset' ? 'preset:' + state.f.preset : d.remove; removeFilter(d.remove);
+      const back = state.view === 'catalog' && $(`[data-quick="${key}"]`, els.fchips);
+      (back || $('button', els.fchips) || els.results).focus({preventScroll: true}); return;
+    }
+    if (d.quick) { quickFilter(d.quick); return; }
     if (d.jump) { const h = document.getElementById('wd-' + d.jump); if (h) { h.scrollIntoView({block: 'start', behavior: W.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); h.focus({preventScroll: true}); } return; }
     if (d.action && actions[d.action]) { actions[d.action](); return; }
     if (el.id === 'openAbout') { utility(V.about(), () => utility(V.about())); return; }

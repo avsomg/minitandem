@@ -763,6 +763,21 @@
     function filter(f, context = {}) {
       return sortItems(activities.filter(a => matches(a, f, context)), f, context);
     }
+    // The quick conditions the list offers beside its chips, as 'kind:value'. One is offered only while its part of the filter is free, so that it
+    // never replaces or widens a choice: no "group" beside another format, no "no booking" in place of another preset.
+    const quickFilters = f => [!f.indoor && 'indoor', !f.formats.size && 'fmt:group', !f.preset && 'preset:walkin'].filter(Boolean);
+    // How many cards each category and each format would leave under all the other conditions: everything but the two groups in one pass, then
+    // a category is counted within the chosen formats and a format within the chosen categories. list: the filtered cards, when at hand.
+    function facetCounts(f, context = {}, list = null) {
+      const free = !f.categories.size && !f.formats.size, zeros = keys => Object.fromEntries(keys.map(key => [key, 0]));
+      const cards = free && list ? list : activities.filter(a => matches(a, {...f, categories: new Set(), formats: new Set()}, context));
+      const category = zeros(CATEGORY_KEYS), format = zeros(FORMAT_KEYS);
+      for (const a of cards) {
+        if (!f.formats.size || f.formats.has(a.format)) category[a.category]++;
+        if (!f.categories.size || f.categories.has(a.category)) format[a.format]++;
+      }
+      return {category, format};
+    }
     // This week: today and the next six days, for cards that already passed the filters. Each day lists the dated sessions on it
     // (today only those not yet over) and, apart, what repeats on that weekday: cards without dated sessions whose weekdays include
     // the day, whose schedule has not run out by then (scheduleValidThrough) and does not limit that weekday (repeatsOn). These are cards of the list, with the same
@@ -899,7 +914,7 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,

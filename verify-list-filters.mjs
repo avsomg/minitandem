@@ -1,0 +1,57 @@
+// The quick conditions of the list and the numbers in its filter panel, on a phone and on a desktop, in three languages.
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {loadPlaywright} from './playwright-loader.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels} from './scripts/browser-support.mjs';
+const engine=engineName(),screenshots=artifactDirectory('list-filters'),fixture=await serveSite(),url=fixture.url;
+const quick=key=>`#fchips [data-quick="${key}"]`,remove=key=>`#fchips [data-remove="${key}"]`;
+let browser;
+try{
+  browser=await loadPlaywright()[engine].launch({headless:true});
+  for(const target of targets){
+    const context=await browser.newContext(contextOptions(target)),errors=await prepareContext(context,url),page=await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
+    const phone=target.name==='phone',open=async()=>{if(phone)await page.locator('#fpMore').click();},close=async()=>{if(phone)await page.locator('#sheetDone').click();};
+    const count=async()=>Number(await page.locator('#count b').first().textContent());
+    const number=(kind,val)=>page.locator(`.chip[data-kind="${kind}"][data-val="${val}"] .num`).textContent().then(Number);
+    const pressed=(kind,val)=>page.locator(`.chip[data-kind="${kind}"][data-val="${val}"]`).getAttribute('aria-pressed');
+    const all=await count(),groups=await number('fmt','group'),label=target.name;
+    assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor','fmt:group','preset:walkin']);
+    await page.screenshot({path:path.join(screenshots,label+'-list.png')});
+    // By keyboard: on, the chip has the focus and the panel agrees; off, the focus is back on the button.
+    await page.locator(quick('fmt:group')).focus();await page.keyboard.press('Enter');
+    await expectFocus(page,remove('fmt:group'),label+': the chip of the condition takes the focus');
+    assert.equal(await page.locator(quick('fmt:group')).count(),0);assert.equal(await count(),groups,'the number promised the list');
+    assert.equal(await pressed('fmt','group'),'true');
+    await page.locator(quick('preset:walkin')).focus();await page.keyboard.press('Space');
+    await expectFocus(page,remove('preset'),label+': the second chip');
+    const both=await count();assert.ok(both<groups);assert.equal(await pressed('preset','walkin'),'true');assert.equal(await number('fmt','group'),both);
+    assert.equal(await page.locator('#fchips [data-remove]').count(),2,'one chip each');
+    await page.locator(remove('fmt:group')).focus();await page.keyboard.press('Enter');
+    await expectFocus(page,quick('fmt:group'),label+': back on the button');
+    // The panel in turn: another format takes the quick group away, another preset takes "no booking".
+    await open();await page.locator('.chip[data-kind="fmt"][data-val="self"]').click();await page.locator('.chip[data-kind="preset"][data-val="short"]').click();await close();
+    assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);
+    // Zeros, then reset.
+    await page.locator('#q').fill('zebra platypus');await page.waitForFunction(()=>document.querySelector('#count b')?.textContent==='0');
+    assert.equal(await page.locator('.chip[data-kind="cat"] .num').evaluateAll(list=>list.every(el=>el.textContent==='0')),true);
+    await page.locator('#resetTop').click();await page.waitForFunction(n=>document.querySelector('#count b')?.textContent===String(n),all);
+    assert.equal(await number('fmt','group'),groups);assert.equal(await page.locator('#fchips [data-remove]').count(),0);assert.equal(await page.locator('#fchips [data-quick]').count(),3);
+    // Other views keep their one switch and the numbers of the whole catalogue.
+    await page.locator('#q').fill('piscine');await page.waitForFunction(n=>document.querySelector('#count b')?.textContent!==String(n),all);
+    await page.goto(url+'#view=week');await page.waitForFunction(()=>document.body.dataset.view==='week');
+    assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);assert.equal(await number('fmt','group'),groups);
+    await page.goto(url+'#view=catalog');await page.waitForFunction(()=>document.body.dataset.view==='catalog');await page.locator('#resetTop').click();
+    for(const lang of ['de','fr','en'])for(const width of phone?[320,393]:[target.viewport.width]){
+      await page.setViewportSize({...target.viewport,width});await page.locator(`#langSeg button[data-lang="${lang}"]`).click();await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
+      // The card texts of a language arrive after its words and draw the row again, so all boxes are read at once.
+      const boxes=await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>{const {height,left,right}=el.getBoundingClientRect();return {height,left,right};}));
+      assert.equal(boxes.length,3);assert.ok(boxes.every(box=>box.height>=44&&box.left>=0&&box.right<=width),`${lang} ${width} ${JSON.stringify(boxes)}`);
+      assert.deepEqual((await clippedLabels(page)).filter(x=>x.includes('chip')||x.startsWith('the page')),[],`${lang} ${width}`);
+      await page.screenshot({path:path.join(screenshots,`${label}-${width}-${lang}.png`)});
+    }
+    assert.deepEqual(errors,[],label);
+    await context.close();console.log(`${engine} ${label}: ${all} cards, groups ${groups}, groups without booking ${both}`);
+  }
+}finally{await browser?.close();await fixture.close();}
