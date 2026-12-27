@@ -39,8 +39,8 @@
   const animal = word => new RegExp(`(?:(?<!\\p{L})|hof|haus|nutz|wild|wald|stall|zoo|streichel|jung|sauge|raub|reit|zug|last|herden|weide|klein|huf|wasser)${word}(?!s(?!\\p{L})|ce)`, 'u');
   const TIER = animal('tier'), TIERE = animal('tiere'), pony = text => text.includes('pony') || text.includes('ponies');
   const farm = (text, typed) => text.includes(norm(typed) === typed.toLowerCase() ? FARM : norm(typed));
-  const WORDS = new Map([['ferme', farm], ['fermes', farm], ['pony', pony], ['ponies', pony], ['tier', text => TIER.test(text)],
-    ['tiere', text => TIERE.test(text) || text.includes(HORSES)], ...['animaux', 'animals'].map(word => [word, text => text.includes(word) || text.includes(HORSES)])]);
+  const WORDS = new Map([['ferme', farm], ['fermes', farm], ['pony', pony], ['ponies', pony], ['tier', text => text.includes('tier') && TIER.test(text)],
+    ['tiere', text => text.includes(HORSES) || text.includes('tiere') && TIERE.test(text)], ...['animaux', 'animals'].map(word => [word, text => text.includes(word) || text.includes(HORSES)])]);
   const findsWord = (text, typed) => { const word = norm(typed), own = WORDS.get(word); return own ? own(text, typed) : text.includes(word); };
   const swissNow = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
   const defaultClock = () => ({today: () => {const p = swissNow(); return `${p.year}-${p.month}-${p.day}`;}, nowHm: () => {const p = swissNow(); return `${p.hour}:${p.minute}`;}});
