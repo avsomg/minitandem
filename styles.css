@@ -176,8 +176,8 @@ body { --icon-col: 62px; }
 .c-events { --ink: #991b1b; --tint: #fee2e2; }
 /* "Current" is written without a dot: the dots that remain mean "look here" (check details, for later). */
 .r-status.is-current { color: var(--d); }
-/* The list clips its rounded corners, so the focus ring of a row is drawn inside the row. */
-.row:focus-visible { outline-offset: -3px; }
+/* The words of a row begin at its edge, so the focus ring is drawn just outside it, over the lines between the rows. */
+.row:focus-visible, .pick:focus-visible, .trow:focus-visible { position: relative; z-index: 1; outline-offset: 2px; }
 
 /* Small tick line: shown when a published age limit matches the chosen age (list and card detail). */
 .fitnote { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13px; color: var(--t); }
@@ -839,7 +839,6 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .wx-hours li.on { border-color: var(--t); }
 .wx-hours b { font-weight: 600; }
 .wx-hours span:first-child, .wx-hours small { color: var(--d); font-size: 13px; }
-.pick:focus-visible, .trow:focus-visible { outline-offset: -3px; }
 .t-more, .t-foot .ghost { width: 100%; min-height: 48px; text-align: center; }
 .t-block { display: grid; gap: 8px; margin-top: 10px; }
 .t-bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
