@@ -158,6 +158,8 @@
       const ask = [F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
       return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
     }
+    // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
+    const scheduleMark = (a, status, when) => when === null && status === 'check' && C.meets(a) && !C.isOver(a) ? `<span class="r-mark ask">${esc(t('row.checkSchedule'))}</span>` : '';
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
@@ -175,15 +177,16 @@
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
       const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
-      const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a) + askMark(a, {noTimes: noSchedule});
+      const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
-        : next ? esc(next) : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
+        // Only the date is left to say; the card's page has the whole sentence, whose end, the date, a phone row would cut off.
+        : next ? esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)})) : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
       // With short fields, the row says what the activity is, then the place, then the known facts; the week view keeps its time line.
       const S = when === null && summaryFor(a);
       if (S) {
         const place = String(a.name).split(' · ')[0], ok = C.ageSure(a, age());
-        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
+        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), scheduleMark(a, status, when), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         const act = S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
         const unknown = [S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));

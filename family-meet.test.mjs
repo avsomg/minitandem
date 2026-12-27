@@ -57,3 +57,28 @@ test('the report of entries lists what fell silent and changes nothing',()=>{
   const report=traitsReport(new URL('.',import.meta.url).pathname);
   assert.ok(report.shown.meet>0);assert.ok(Array.isArray(report.silent));
 });
+
+// Dates are counted from the day the test is run on, so that it says the same on every day.
+const now=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'}),day=n=>K.addDays(now,n);
+const says='Parents and children meet here.',session=date=>({date,start:'09:00',end:'11:00'});
+const dated=(id,over)=>made(id,{name:id,intro:says,days:[],events:[],scheduleValidThrough:null,reviewAfter:null,status:'active',category:'play',min:null,max:null,...over});
+const four=[dated('a-over',{events:[session(day(-9)),session(day(-2))]}),dated('b-next',{events:[session(day(-2)),session(day(5))]}),dated('c-weekly',{days:[1,2,3,4,5,6,7],schedule:'Daily 09:00–11:00'}),dated('d-due',{days:[1,2,3,4,5,6,7],schedule:'Daily 09:00–11:00',reviewAfter:day(-1)})];
+const stack=()=>{const s=loadStack({today:now,nowHm:'06:00'}),C=s.K.create({activities:structuredClone(four),regions:s.regions,planning:s.P,clock:{today:()=>now,nowHm:()=>'06:00'},traits:{meet:Object.fromEntries(four.map(a=>[a.id,says]))}});return {...s,C};};
+test('meet-ups whose dates are all over come last in the default order only',()=>{
+  const {C,K}=stack(),order=(change={},context={})=>Array.from(C.filter({...K.defaultFilters(),formats:meet,...change},context),a=>a.id);
+  assert.deepEqual(order(),['b-next','c-weekly','d-due','a-over']);
+  assert.deepEqual(order({sort:'name'}),['a-over','b-next','c-weekly','d-due'],'an order the visitor chose stays');
+  assert.deepEqual(order({formats:new Set()}),['a-over','b-next','c-weekly','d-due'],'and so does the whole list');
+  assert.ok(!order({when:'week'}).includes('a-over'));
+  assert.deepEqual(order({when:'week'}),['b-next','c-weekly','d-due']);
+});
+test('a row says shortly that the dates are over, or that the hours are to be checked',()=>{
+  for(const lang of ['en','de','fr']){
+    const s=loadStack({today:now,nowHm:'06:00',lang}),C=stack().C,V=s.window.MinitandemViews.create({t:s.t,C,P:s.P,X:s.X,F:s.F,store:s.store,state:()=>s.state,shown:a=>a,inEnglish:()=>'',lang:()=>lang,origin:'https://minitandem.ch',syncConnected:()=>false});
+    const row=id=>V.row(C.byId.get(id)),short=s.t('row.lastDate',{date:s.F.shortDate(day(-2))}),check=V.esc(s.t('row.checkSchedule'));
+    assert.ok(row('a-over').includes(V.esc(short)),row('a-over'));assert.ok(short.length<=36,short);
+    assert.ok(!row('a-over').includes(check)&&!row('a-over').includes(V.esc(s.t('row.noBooking'))),'no invitation to a meet-up that is over');
+    assert.ok(row('d-due').includes(check));
+    for(const id of ['b-next','c-weekly'])assert.ok(!row(id).includes(check),id);
+  }
+});

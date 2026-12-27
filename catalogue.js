@@ -758,6 +758,8 @@
       // counts as 0), within one kilometre a checked address before a town-centre estimate, then by distance; no distance comes last.
       const key = a => { const d = distanceOf(a, near); return d ? [d.km < 1 ? 0 : Math.round(d.km), d.exact ? 0 : 1, d.km] : [Infinity, 1, Infinity]; };
       const keys = f.sort === 'near' && near ? new Map(items.map(a => [a.id, key(a)])) : null;
+      // Somebody who asks for meet-ups wants to go to one: in the default order, without a day chosen, those whose dates are all over come last.
+      const last = view === 'catalog' && f.formats.has('meet') && !f.when && !f.days.size ? new Set(items.filter(isOver)) : null, overLast = a => last?.has(a) ? 1 : 0;
       const cmp = (x, y) => x === y ? 0 : x < y ? -1 : 1;
       return items.sort((a, b) => {
         if (keys) { const x = keys.get(a.id), y = keys.get(b.id); return cmp(x[0], y[0]) || cmp(x[1], y[1]) || cmp(x[2], y[2]) || byName(a, b); }
@@ -767,7 +769,7 @@
           const da = upcoming(a)[0]?.date || '9999', db = upcoming(b)[0]?.date || '9999';
           return da.localeCompare(db) || byName(a, b);
         }
-        return view === 'archive' ? 0 : ageRank(a, age) - ageRank(b, age) || byName(a, b);
+        return view === 'archive' ? 0 : overLast(a) - overLast(b) || ageRank(a, age) - ageRank(b, age) || byName(a, b);
       });
     }
     function filter(f, context = {}) {
