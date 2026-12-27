@@ -68,7 +68,14 @@ try{
     if(!await el.isVisible())continue;
     const box=await el.boundingBox();assert(box.height>=44,'Sheet control below 44px');
   }
-  for(const el of await page.locator('#sheet select.field').all())assert((await el.boundingBox()).height>=44,'Select below 44px');
+  // The exact age is offered only with 0, 1 or 2 years: it is the one select that may be out of sight, and it is measured once it is shown.
+  const selects=async()=>page.locator('#sheet select.field').evaluateAll(list=>list.map(el=>({id:el.id,shown:el.checkVisibility(),height:el.getBoundingClientRect().height})));
+  const measured=async(hidden,when)=>{const list=await selects();assert.deepEqual(list.filter(el=>!el.shown).map(el=>el.id),hidden,'Out of sight '+when);assert(list.filter(el=>el.shown).every(el=>el.height>=44),'Select below 44px '+when);};
+  const year=n=>page.locator(`#sheet .chip[data-age="${n}"]`);
+  await measured(['ageMonths'],'without an age');
+  for(const n of [0,1,2]){await year(n).click();await measured([],`at ${n}`);}
+  await year(3).click();await measured(['ageMonths'],'at 3');
+  await year(2).click();await measured([],'at 2 again');await page.locator('#sheet [data-reset]').first().click();await measured(['ageMonths'],'after the reset');
   await page.screenshot({path:path.join(screenshots,'iphone15-sheet.png')});
   await page.locator('#place').selectOption('d:gruyere');
   await page.locator('#sheetDone').click();
