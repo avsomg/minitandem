@@ -31,7 +31,7 @@ try{
       if(SWITCHED.includes(route)){
         const switcher=await page.evaluate(()=>{
           const links=[...document.querySelectorAll('nav.langnav a')],boxes=links.map(a=>a.getBoundingClientRect());
-          const paint=a=>{const style=getComputedStyle(a);return {background:style.backgroundColor,color:style.color};};
+          const paint=a=>{const style=getComputedStyle(a),bar=getComputedStyle(a,'::after');return {weight:Number(style.fontWeight),color:style.color,bar:bar.content==='none'?0:parseFloat(bar.height),barColor:bar.backgroundColor};};
           return {count:links.length,tops:boxes.map(box=>Math.round(box.top)),gaps:boxes.slice(1).map((box,i)=>Math.round(box.left-boxes[i].right)),
             current:links.filter(a=>a.getAttribute('aria-current')==='page').map(a=>a.getAttribute('hreflang')),pageLanguage:document.documentElement.lang,
             paints:links.map(paint),currents:links.map(a=>a.getAttribute('aria-current')==='page')};
@@ -42,8 +42,9 @@ try{
         assert.deepEqual(switcher.current,[switcher.pageLanguage],where+': the page\'s own language is marked');
         const own=switcher.paints[switcher.currents.indexOf(true)],others=switcher.paints.filter((_,i)=>!switcher.currents[i]);
         const dark=colour=>colour.match(/\d+/g).slice(0,3).reduce((a,b)=>a+Number(b),0)<150;
-        assert.ok(dark(own.background)&&!dark(own.color),where+': the current language is white on black');
-        assert.ok(others.every(other=>other.background!==own.background&&other.color!==own.color),where+': the other languages are not painted like it');
+        assert.ok(switcher.paints.every(link=>dark(link.color)),where+': every language is dark on the mint header');
+        assert.ok(own.weight>=700&&own.bar>=3&&dark(own.barColor),where+': the current language is bold with a dark bar under it');
+        assert.ok(others.every(other=>other.weight<own.weight&&!other.bar),where+': the other languages have neither');
       }
       for(const spacing of [false,true]){
         if(spacing)await page.addStyleTag({content:spacingStyle()});

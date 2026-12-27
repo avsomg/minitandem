@@ -1,4 +1,4 @@
-const CACHE = 'minitandem-shell-2026-12-25-access';
+const CACHE = 'minitandem-shell-2026-12-27-step';
 const SHELL = [
   '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/boot.js',
   '/features.js', '/strings-en.js', '/strings-de.js', '/strings-fr.js', '/i18n.js',

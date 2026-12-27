@@ -1,7 +1,7 @@
 // Script-free public notices, using the same renderer and stylesheet as the case study.
 import fs from 'node:fs';
 import path from 'node:path';
-import {SITE_ORIGIN} from './site.mjs';
+import {SITE_ORIGIN, LOGO, THEME_COLOR} from './site.mjs';
 import {caseStudyBody, esc} from './case-study.mjs';
 
 export const LEGAL_LABELS = {
@@ -51,9 +51,9 @@ export function notFoundPage() {
     return `<section${own}><h${level}>${heading}</h${level}><p>${text}</p><p><a href="/">${LEGAL_LABELS[lang].app}</a> · ${projectLink(lang)}</p></section>`;
   }).join('');
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">`
-    + `<title>Seite nicht gefunden · Page introuvable · Page not found · Minitandem</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">`
+    + `<title>Seite nicht gefunden · Page introuvable · Page not found · Minitandem</title><meta name="robots" content="noindex"><meta name="theme-color" content="${THEME_COLOR}">`
     + `<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">`;
-  return `<!doctype html><html lang="de"><head>${head}</head><body class="public-page case-page"><a class="skip" href="#content">${LEGAL_LABELS.de.skip}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/">Mini<span>tandem</span></a></header></div><main id="content" class="public-content case">${body}</main><footer class="public-footer"><p>${legalLinks('de')}</p></footer></body></html>\n`;
+  return `<!doctype html><html lang="de"><head>${head}</head><body class="public-page case-page"><a class="skip" href="#content">${LEGAL_LABELS.de.skip}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">${LOGO}</a></header></div><main id="content" class="public-content case">${body}</main><footer class="public-footer"><p>${legalLinks('de')}</p></footer></body></html>\n`;
 }
 export function generateNotFoundPage(output) {
   fs.writeFileSync(path.join(output, '404.html'), notFoundPage());
@@ -69,10 +69,10 @@ export function generateLegalPages(root, output) {
     const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">`
       + `<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow">`
       + `<link rel="canonical" href="${SITE_ORIGIN}${url}">${alternates}<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${legalURL(kind, 'de')}">`
-      + `<meta property="og:site_name" content="Minitandem"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE_ORIGIN}${url}"><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff">`
+      + `<meta property="og:site_name" content="Minitandem"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE_ORIGIN}${url}"><meta property="og:type" content="website"><meta name="theme-color" content="${THEME_COLOR}">`
       + `<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">`;
     const switcher = Object.keys(LEGAL_LABELS).map(code => `<a href="${legalURL(kind, code)}" hreflang="${code}" lang="${code}"${code === lang ? ' aria-current="page"' : ''}>${LANGUAGE_NAMES[code]}</a>`).join('');
-    const html = `<!doctype html><html lang="${lang}"><head>${head}</head><body class="public-page case-page"><a class="skip" href="#content">${labels.skip}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/">Mini<span>tandem</span></a><nav class="langnav" aria-label="${labels.language}">${switcher}</nav></header></div><main id="content" class="public-content case">${body}</main><footer class="public-footer"><p><a href="/">${labels.app}</a> · ${legalLinks(lang)} · ${projectLink(lang)}</p></footer></body></html>\n`;
+    const html = `<!doctype html><html lang="${lang}"><head>${head}</head><body class="public-page case-page"><a class="skip" href="#content">${labels.skip}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">${LOGO}</a><nav class="langnav" aria-label="${labels.language}">${switcher}</nav></header></div><main id="content" class="public-content case">${body}</main><footer class="public-footer"><p><a href="/">${labels.app}</a> · ${legalLinks(lang)} · ${projectLink(lang)}</p></footer></body></html>\n`;
     fs.mkdirSync(path.join(output, url), {recursive: true});
     fs.writeFileSync(path.join(output, url, 'index.html'), html);
   }

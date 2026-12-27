@@ -37,7 +37,7 @@
     info: size => svg(size, '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.1"/>'),
     umbrella: size => svg(size, '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>')
   };
-  // The category icon of a row (category-icons.js: Phosphor, in the weight of the chosen variant). aria-hidden: the word is written next to it.
+  // The category icon of a row (category-icons.js, in the chosen variant). aria-hidden: the word is written next to it.
   const categoryIcon = (category, size) => `<span class="cat-icon" aria-hidden="true">${window.MinitandemCategoryIcons ? window.MinitandemCategoryIcons.svg(category, undefined, size) : ''}</span>`;
   const skyIcon = (kind, size) => window.MinitandemCategoryIcons?.sky?.(kind, size) || '';
 
@@ -445,7 +445,7 @@
       return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}" data-date="${esc(date)}">` +
         `<span class="p-time"><b>${esc(pickTime(p))}</b>${p.usual ? ` <span class="p-rel p-check" aria-hidden="true">${esc(rel)}</span><span class="sr">${esc(t('today.usualFull'))}</span>` : rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}${ICON.chev(16)}</span>` +
         // The icon stands beside the name and the place, whatever comes above or below them.
-        categoryIcon(a.category, 38) + `<span class="r-main"><span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
+        categoryIcon(a.category, 88) + `<span class="r-main"><span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
         `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? ` <span class="p-dist">· ${esc(dist)}</span>` : ''}</span>${pickWeather(p, date, weather)}${extra ? `<span class="p-dry">${esc(extra)}</span>` : ''}</span>` +
         `<span class="r-marks">${pickMarks(p)}</span></a></li>`;
     }
@@ -696,7 +696,7 @@
       const S = !why && summaryFor(a);
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
-        `<p class="d-kicker">${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
+        `<p class="d-kicker">${categoryIcon(a.category, 84)}${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
         (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +

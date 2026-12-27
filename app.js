@@ -278,7 +278,9 @@
   function markTab(view) {
     const current = view === 'week' ? 'today' : view;
     for (const b of $$('[data-view].tab')) { const on = b.dataset.view === current; b.setAttribute('aria-pressed', String(on)); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-    els.tabSaved.querySelector('.tabn').textContent = String(store.personal.favorites.filter(id => C.byId.has(id)).length);
+    const savedCount = store.personal.favorites.filter(id => C.byId.has(id)).length;
+    els.tabSaved.querySelector('.tabn').textContent = String(savedCount);
+    els.tabSaved.toggleAttribute('data-none', !savedCount);
   }
   // On Today the filter panel shows only the age and the point distances are measured from (styles.css), and its titles say so.
   function panelTitles(today) {

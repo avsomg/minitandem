@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {SITE_ORIGIN} from './site.mjs';
+import {SITE_ORIGIN,LOGO,THEME_COLOR} from './site.mjs';
 import {SCRIPTS,LAZY_SCRIPTS,STATIC,ASSETS,LAZY_ASSETS,GENERATED,BUILD_INFO,MACHINE_READABLE} from './ui-files.mjs';
 import {root} from './test-support.mjs';
 
@@ -27,8 +27,23 @@ test('the page is English by default, light only, and named Minitandem',()=>{
   assert.match(index,/<title>Minitandem/);
   const manifest=JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.short_name,'Minitandem');assert.match(manifest.name,/^Minitandem/);assert.equal(manifest.lang,'en');
-  assert.equal(manifest.theme_color,'#ffffff');
+  assert.equal(manifest.theme_color,THEME_COLOR);assert.ok(index.includes(`<meta name="theme-color" content="${THEME_COLOR}">`));
   assert.ok(!/prefers-color-scheme\s*:\s*dark/.test(read('styles.css')),'light theme only');
+});
+test('one logo everywhere: the app carries the markup of the plain pages, the favicon the same birds, all as plain shapes; the header is its mint',()=>{
+  const index=read('index.html'),icon=read('assets/favicon.svg'),css=read('styles.css');
+  assert.ok(index.includes(`aria-label="Minitandem, start page">${LOGO}</a>`));
+  for(const art of [LOGO,icon])assert.ok(!/<(?:script|image|text|foreignObject)|href|url\(|style=| on\w+=/i.test(art),'shapes only');
+  const birds=[...LOGO.matchAll(/<path fill="#[^"]+" d="[^"]+"\/>/g)].map(m=>m[0]);
+  assert.ok(birds.length>=3);for(const shape of birds)assert.ok(icon.includes(shape));
+  assert.ok(css.includes(`--mint: ${THEME_COLOR};`));
+});
+test('the colours of the interface keep 4.5:1 for words on every ground they stand on',()=>{
+  const css=read('styles.css'),value=name=>css.match(new RegExp(`--${name}: (#[0-9a-f]{3,6});`))[1].replace(/^#(\w)(\w)(\w)$/,'#$1$1$2$2$3$3');
+  const lum=hex=>{const c=hex.match(/\w\w/g).map(x=>parseInt(x,16)/255).map(v=>v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
+  const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+0.05)/(y+0.05);};
+  for(const [ink,grounds] of [['brand',['bg','mint','surface','raised']],['inv',['brand']],['t',['bg','mint','surface','raised']],['d',['bg','mint','surface','raised']],['chip',['raised']],['cream-ink',['bg','cream','surface']],['rust',['bg','surface']]])
+    for(const ground of grounds)assert.ok(ratio(value(ink),value(ground))>=4.5,`${ink} on ${ground}: ${ratio(value(ink),value(ground)).toFixed(2)}:1`);
 });
 test('index.html loads exactly the scripts in ui-files.mjs, in that order, without inline code or outside hosts',()=>{
   const index=read('index.html');

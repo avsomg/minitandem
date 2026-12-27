@@ -5,7 +5,7 @@ import os from 'node:os';
 import test from 'node:test';
 import {generateLegalPages,LEGAL_URLS,LEGAL_LABELS,legalURL,legalDescription,projectURL,notFoundPage} from './legal-pages.mjs';
 import {loadStack} from './test-support.mjs';
-import {SITE_ORIGIN} from './site.mjs';
+import {SITE_ORIGIN,THEME_COLOR} from './site.mjs';
 const root=path.dirname(new URL(import.meta.url).pathname);
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 
@@ -101,7 +101,7 @@ test('every notice has a description taken from its own text, the preview tags o
     assert.ok(read(`content/${kind}.${lang}.md`).replace(/\s+/g,' ').includes(description),where+': the description is the notice\'s own sentence, no new wording');
     assert.ok(!descriptions.has(description),where+': a description of its own');descriptions.set(description,url);
     for(const tag of [`<meta name="color-scheme" content="light">`,`<meta name="robots" content="index, follow">`,`<meta property="og:description" content="${description}">`,`<meta property="og:title" content="${LEGAL_LABELS[lang][kind]} · Minitandem">`,
-      `<meta property="og:url" content="${SITE_ORIGIN}${url}">`,`<meta name="theme-color" content="#ffffff">`])assert.ok(html.includes(tag),where+': '+tag);
+      `<meta property="og:url" content="${SITE_ORIGIN}${url}">`,`<meta name="theme-color" content="${THEME_COLOR}">`])assert.ok(html.includes(tag),where+': '+tag);
     // One switch with every language side by side, in a nav named in the page's language; only the page's own language is current.
     const nav=html.match(/<nav class="langnav" aria-label="([^"]+)">(.*?)<\/nav>/);
     assert.equal(nav[1],LEGAL_LABELS[lang].language,where);
@@ -113,11 +113,13 @@ test('every notice has a description taken from its own text, the preview tags o
   assert.equal(descriptions.size,6);
 });
 
-test('the language switch of the notices is one pill with a gap, never wrapped into rows, and the current language is black on the page\'s ink',()=>{
+test('the language switch of the notices is a row of words, 44 px high, the current language bold with a bar under it, not told by colour alone',()=>{
   const css=read('styles.css');
-  assert.match(css,/\.langnav \{[^}]*display: flex;[^}]*gap: 2px;[^}]*border-radius: 999px;/);
+  assert.match(css,/\.langnav \{[^}]*display: flex;[^}]*gap: 2px;[^}]*margin-left: auto;/);
   assert.match(css,/\.langnav a \{[^}]*min-height: 44px;/);
-  assert.match(css,/\.langnav a\[aria-current="page"\] \{[^}]*background: var\(--t\); color: var\(--inv\);/);
+  // The same rules draw the app's own switch.
+  assert.match(css,/\.top \.seg button\[aria-pressed="true"\], \.langnav a\[aria-current="page"\] \{[^}]*color: var\(--brand\); font-weight: 800;/);
+  assert.match(css,/\.top \.seg button\[aria-pressed="true"\]::after, \.langnav a\[aria-current="page"\]::after \{[^}]*height: 4px;[^}]*background: currentColor;/);
   assert.match(css,/\.top \{[^}]*flex-wrap: wrap;/,'the header wraps on every page, so the switch goes on its own line when the logo leaves no room');
   assert.match(css,/\.top \.seg \{ margin-left: auto;/);
 });

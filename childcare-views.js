@@ -246,7 +246,7 @@
       english = false;
       const rows = facts(p);
       return `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
-        `<div class="d-body" tabindex="-1" autofocus><p class="d-kicker">${esc(typeLabel(p))}</p><h2 class="d-name" id="dTitle">${V.nm(p.name)}</h2><p class="d-where">${esc(where)}</p>` +
+        `<div class="d-body" tabindex="-1" autofocus><p class="d-kicker c-childcare">${icon(p.type)}${esc(typeLabel(p))}</p><h2 class="d-name" id="dTitle">${V.nm(p.name)}</h2><p class="d-where">${esc(where)}</p>` +
         (badges.length ? `<p class="cc-badges">${badges.map(b => `<span>${esc(b)}</span>`).join('')}</p>` : '') +
         `<p class="d-checked">${esc(t('childcare.checked', {date: F.dateLabel(p.checked)}))}</p>` + (english && foreign() ? `<p class="hint d-english">${esc(englishNote())}</p>` : '') +
         rows + `<div class="d-second">${link(directions(p), ICON.route(18) + esc(t('card.directions')), 'ghost')}</div>` +

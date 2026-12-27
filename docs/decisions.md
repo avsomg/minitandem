@@ -78,3 +78,9 @@ The decisions that shape Minitandem, newest last. Each says what was decided, wh
 - **Decision:** Caddy serves the built pages and files from its own image of each release; only `/api/*` and `/healthz` reach the service.
 - **Why:** a fault in the service can no longer take the catalogue with it (finding F01 of the review), and the files, their headers and the API of one release are switched and rolled back together.
 - **Follows:** the switch was rehearsed on the owner's Mac and on the server before the site was touched. That found three faults in the deployment path, among them a check that ended a deployment early and still reported success; all three are fixed and tested. A rollback to the previous release and forward again was practised the same day.
+
+## 27 December 2026 · The "Step" design
+
+- **Decision:** the whole site takes the look the owner approved: two walking birds and the name in lower case, a mint header that ends in a wave, dark green for headings and choices, lists on white between thin lines with a drawing on a soft ground, conditions as coloured words. One set of tokens in `styles.css`, one logo in `site.mjs`, one set of drawings in `category-icons.js`.
+- **Why:** a parent should see the time, the place and the conditions first, and recognise the site at a glance.
+- **Follows:** the drawings and the wave are shapes in the code: no web font, no outside request, no change to the security policy. Data, search, links and the meaning of every mark stay as they were. A drawing for animals in general exists beside the set; it is not a category.

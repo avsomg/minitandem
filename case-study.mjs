@@ -4,7 +4,7 @@
 // layout instructions from the text's author: they become the buttons and the diagram, or are left out.
 import fs from 'node:fs';
 import path from 'node:path';
-import {SITE_ORIGIN} from './site.mjs';
+import {SITE_ORIGIN, LOGO, THEME_COLOR} from './site.mjs';
 import {legalLinks} from './legal-pages.mjs';
 
 const REPOSITORY = 'https://github.com/avsomg/minitandem';
@@ -86,9 +86,9 @@ function page(lang, markdown) {
     + `<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow">`
     + `<link rel="canonical" href="${SITE_ORIGIN}${own.url}">${alternates}`
     + `<meta property="og:site_name" content="Minitandem"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE_ORIGIN}${own.url}"><meta property="og:type" content="article">`
-    + `${OG_IMAGE}<meta name="theme-color" content="#ffffff">`
+    + `${OG_IMAGE}<meta name="theme-color" content="${THEME_COLOR}">`
     + `<link rel="icon" href="${own.prefix}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${own.prefix}assets/apple-touch-icon.png"><link rel="stylesheet" href="${own.prefix}styles.css"></head>`
-    + `<body class="public-page case-page"><a class="skip" href="#content">${esc(own.skip)}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">Mini<span>tandem</span></a>`
+    + `<body class="public-page case-page"><a class="skip" href="#content">${esc(own.skip)}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">${LOGO}</a>`
     + `<a class="ghost" href="${PAGES[other].url}" hreflang="${other}" lang="${other}">${SWITCH[other]}</a></header></div>`
     + `<main id="content" class="public-content case">${caseStudyBody(markdown, lang)}</main><footer class="public-footer"><p>${legalLinks(lang)}</p></footer></body></html>\n`;
 }

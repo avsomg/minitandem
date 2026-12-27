@@ -5,7 +5,7 @@
 // around a text (language switch, the way back to the tab, the list of guides, footer) are the app's own, from its dictionaries.
 import fs from 'node:fs';
 import path from 'node:path';
-import {SITE_ORIGIN} from './site.mjs';
+import {SITE_ORIGIN, LOGO, THEME_COLOR} from './site.mjs';
 import {esc} from './case-study.mjs';
 import {LEGAL_LABELS, LANGUAGE_NAMES, legalLinks, projectLink, firstSentences} from './legal-pages.mjs';
 import {PAGE_LANGS, ROOT_LANG, PAGE_TEXT, languageLayer} from './place-languages.mjs';
@@ -92,9 +92,9 @@ function page(slug, lang, texts) {
     + `<title>${esc(pageTitle)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow">`
     + `<link rel="canonical" href="${SITE_ORIGIN}${own}">${alternates}`
     + `<meta property="og:site_name" content="Minitandem"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE_ORIGIN}${own}"><meta property="og:type" content="article">`
-    + `<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="theme-color" content="#ffffff">`
+    + `<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="theme-color" content="${THEME_COLOR}">`
     + `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css"></head>`
-    + `<body class="public-page case-page"><a class="skip" href="#content">${esc(labels.skip)}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">Mini<span>tandem</span></a>${switcher}</header></div>`
+    + `<body class="public-page case-page"><a class="skip" href="#content">${esc(labels.skip)}</a><div class="topwrap"><header class="wrap top"><a class="mark" href="/" aria-label="Minitandem">${LOGO}</a>${switcher}</header></div>`
     + `<main id="content" class="public-content case">${body}</main><footer class="public-footer"><p><a href="/">${esc(labels.app)}</a> · ${legalLinks(lang)} · ${projectLink(lang)}</p></footer></body></html>\n`;
 }
 
