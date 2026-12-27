@@ -254,3 +254,17 @@ test('a minimum of four months: three months do not fit, four do, and "0 years" 
   // The whole first year, which is all the age field can say: offered, but not marked as fitting.
   assert.equal(C.ageSure(a,0),false);
 });
+
+test('the note of a school-holiday day keeps the reason and the advice on lines of their own, as on a public holiday',()=>{
+  const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+  assert.match(css,/\n\.t-notice strong \{ display: block;/,'for every note, not only the public holidays');
+  for(const lang of ['en','de','fr']){const S=loadStack({today:'2026-12-27',lang}),html=S.V.today({date:'2026-12-27'});
+    assert.match(html,/<details class="t-notice[^"]*" data-notice="2026-12-27"><summary>[^]*?<strong>[^<]+<\/strong> <span>[^<]+<\/span>/,lang);}
+});
+
+test('a card without a date or a weekday is never offered as something to come to on a day (office-family-workshops)',()=>{
+  const {C,byId}=loadStack({today:'2026-12-27'}),a=byId.get('office-family-workshops');
+  assert.equal(a.status,'active');assert.equal(a.events.length+a.days.length,0);
+  for(let i=0;i<60;i++){const date=new Date(Date.UTC(2026,11,27+i)).toISOString().slice(0,10);
+    assert.ok(!C.dayPicks(date,{limit:Infinity}).picks.some(p=>p.card.id===a.id),date);}
+});

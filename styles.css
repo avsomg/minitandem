@@ -787,8 +787,8 @@ body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"]
 .t-notice summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border-radius: 14px; cursor: pointer; list-style: none; }
 .t-notice summary::-webkit-details-marker { display: none; }
 .t-notice summary > span { flex: 1; min-width: 0; overflow-wrap: break-word; }
-.t-notice strong { font-weight: 600; }
-.t-notice.public strong { display: block; }
+/* What kind of day it is, and on a line of its own what to do about it. */
+.t-notice strong { display: block; margin-bottom: 2px; font-weight: 600; }
 .t-notice summary svg:last-child { transform: rotate(90deg); }
 .t-notice[open] summary svg:last-child { transform: rotate(-90deg); }
 .t-notice > div { display: grid; gap: 6px; padding: 2px 14px 12px 41px; }
