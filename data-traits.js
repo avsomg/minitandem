@@ -4,7 +4,12 @@
    A card that is missing here is not known to lack the trait: its text does not settle the question.
 
    meet: families spend the time together, the adults too, and meet each other. Not a course, a workshop, a story time or a playgroup that
-   children attend alone, and no promise that anybody comes. */
+   children attend alone, and no promise that anybody comes.
+   playground, trail, library, museum: what the place is, not what stands beside it; a place may be two of them. Toy libraries are libraries.
+   see, contact, ride: live animals to look at; an activity that has children touch, feed or look after them; riding. Each is told apart: that
+   animals can be seen says nothing about touching them, and what a page does not mention is unknown, not forbidden.
+   rideMaybe: a ride the page calls possible only. The card says so; the filter for riding leaves it out. A card whose source and text disagree
+   has no entry until the editors have settled it. */
 window.MINITANDEM_TRAITS = Object.freeze({
   meet: {
     'cafe-marly': 'Parents and children spend time together in a space for play and exchange',
@@ -28,5 +33,148 @@ window.MINITANDEM_TRAITS = Object.freeze({
     'aef-jura': 'Children take part in the shared meeting.',
     'aef-vignettaz': 'a coffee and a snack for conversation between adults',
     'aef-villars': 'A play meeting for a child with an adult, and a conversation between parents'
+  },
+  playground: {
+    'chatillon-broye-play': 'Village playground (place de jeux)',
+    'cugy-forest-play': 'a children\'s play area',
+    'nuvilly-batailles-play': 'shows one playground in Nuvilly',
+    'tour-boyer-playground': 'A developed play area',
+    'boulogne-forest-play': 'Public playground in the Forêt de Boulogne',
+    'villorsonnens-forest-cabin-play': 'Playground and a large parking area',
+    'urquier-albeuve': 'with a mountain view and a playground',
+    'botterens-village-play': 'play equipment for children of all ages',
+    'quatre-sapins-bulle': 'Play area in the Bouleyres forest',
+    'cresuz-village-play': 'Village playground with benches',
+    'enney-sarine-play': 'Public playground by the Sarine',
+    'saudillet-grandvillard': 'Shaded public park in Grandvillard with play equipment',
+    'clos-cerfs-gruyeres': 'Public playground and picnic area',
+    'hauteville-otavela-play': 'Children\'s playground outside the OTAVELA communal hall',
+    'le-brand-la-roche': 'Play area on the terrace of Restaurant Le Brand',
+    'sautaux-le-paquier': 'Public outdoor playground',
+    'moleson-village-play': 'A playground is available in the village of Moléson.',
+    'sales-sport-playground': 'Children\'s playground at the Centre sportif',
+    'vaulruz-football-play': 'The commune\'s playground',
+    'arconciel-arche-play': 'including a small playground for children',
+    'autigny-park': 'with a play area',
+    'chenens-sport-park': 'Public sports and play park',
+    'cottens-school-park': 'confirms a playground in the park',
+    'ferpicloz-playground': 'A village play area',
+    'auge-gardens-play': 'Public playground in the Auge quarter',
+    'grand-places-play': 'Public playground in the city centre',
+    'petites-rames-play': 'Playground located near the Sarine',
+    'domino-play': 'Public playground in Parc du Domino',
+    'neuveville-school-play': 'Outdoor public playground',
+    'neyruz-les-simon': 'a playground fully renewed in 2025',
+    'prez-school-park': 'Outdoor play area on the grounds of the school',
+    'treyvaux-school-park': 'play modules for children',
+    'courgevaux-school-play': 'mention a playground at Place de l’École',
+    'heitenried-schloss-play': 'mentions a playground by Schulhaus Schloss',
+    'seeweid-play': 'Children\'s playground at Camping Seeweid',
+    'leflon-bouloz-playground': 'lists a playground in Bouloz',
+    'grand-clos-chatel-play': 'The Grand-Clos playground',
+    'fruence-play': 'A public play area (place de jeux)',
+    'granges-veveyse-play': 'a permanent playground next to the chapel',
+    'paccots-recreation': 'swings, a viewing tower, a table and a zip line',
+    'montilier-remaufens': 'and a play area',
+    'humilimont-marsens': 'A short forest route with a playground',
+    'gouille-romont': 'walk and playground',
+    'jeuss-animal-park': 'animals and playground',
+    'gros-chaumiaux-cerniat': 'with a play area'
+  },
+  trail: {
+    'montagny-arbognes': 'Self-guided circular walk',
+    'montets-vita-forest': 'Outdoor walking and fitness route',
+    'moliere-trail': 'A didactic nature trail',
+    'fees-chapelle': 'Easy 4 km forest loop',
+    'chatelard-villargiroud-loop': 'Family-type loop hike',
+    'gouille-romont': 'with an educational trail',
+    'chavannettes-rue': 'Short family walk',
+    'villaz-lussy-small-loop': 'A 3 km forest loop',
+    'montsalvens-lakeside-walk': 'Loop walk of 9 km',
+    'echarlens-legendes': 'Illustrated walk',
+    'humilimont-marsens': 'A short forest route',
+    'sorens-sculpture-trail': 'A forest walk of about 3 km',
+    'vuadens-witches-trail': 'Walking loop',
+    'corminboeuf-fauna-walk': 'A family loop walk',
+    'hauterive-souche-family': 'an easy family loop',
+    'pierrafortscha-erratic-boulder': '9-kilometre walk',
+    'villarsel-gerine-corridor': 'The path invites walks',
+    'waldlehrpfad-fraeschels': 'forest educational trail',
+    'biberpfad-gurmels': 'walk along the Bibera',
+    'karla-gemuesetrail': 'an adventure trail for families',
+    'auried-kleinboesingen': 'a nature trail',
+    'sentier-botanique-vully': 'Self-guided family nature walk',
+    'riggli': 'Self-guided 2 km nature and energy trail',
+    'botanique-attalens': 'A self-guided loop walk',
+    'bossonnens-vestiges': 'Self-guided family educational trail',
+    'vita-chatel': 'A free forest loop',
+    'verrerie-tire-ailes': 'A 2 km family loop trail',
+    'lutins-paccots': 'A short themed route through the forest',
+    'leflon-heron-trail': 'confirms a trail in Pont',
+    'traina-manchou-semsales': 'Educational tree trail'
+  },
+  library: {
+    'library-domdidier': 'Public and school library',
+    'library-estavayer': 'Bibliothèque d’Estavayer',
+    'ludo-glane-romont': 'Game and toy rental',
+    'library-glane-romont': 'Bibliothèque de la Glâne',
+    'ludo-gruyere-bulle': 'A library of games and toys',
+    'livre-library': 'an intercultural library',
+    'memo-library': 'combines a library and a toy library',
+    'biblio-marly': 'Public and school library',
+    'ludo-marly': 'Games lending library',
+    'ludo-pinocchio-courtepin': 'Game lending library',
+    'library-courtepin': 'Bibliothèque de Courtepin',
+    'library-cressier': 'Public and school library',
+    'library-kerzers': 'Public library in Kerzers',
+    'library-vully': 'Public lending library',
+    'library-murten': 'Stadtbibliothek Murten',
+    'ludothek-murten': 'Ludothek Murten',
+    'ludo-plaffeien': 'Toy and game lending library',
+    'biblio-tafers': 'Bibliothek Tafers',
+    'ludo-tafers': 'Ludothek Tafers',
+    'ludo-giffers': 'Ludothek Giffers–Tentlingen',
+    'papayou-attalens': 'Games and toys library',
+    'library-veveyse-chatel': 'Public library in Châtel-St-Denis',
+    'ludo-trottinette-chatel': 'A game library for playing on site'
+  },
+  museum: {
+    'musee-grenouilles-estavayer': 'A museum in Estavayer-le-Lac',
+    'vallon-museum': 'Museum on a Roman-era archaeological site',
+    'papier-peint-mezieres': 'in the museum\'s rooms',
+    'vitromusee-romont': 'Glass museum',
+    'marionnettes-fribourg': 'at the Swiss Puppet Museum'
+  },
+  see: {
+    'sellenhof-wednesday': 'Open children\'s afternoon with horses',
+    'sellenhof-group': 'taught on the ground and in the saddle',
+    'sellenhof-private': 'ground work with work in the saddle',
+    'pferde-oberschrot': 'Afternoons with horses',
+    'ptites-bottes-family-visit': 'to meet the animals',
+    'ptites-bottes-mamans': 'meeting the animals and caring for them',
+    'ondena': 'feeding and caring for the farm animals',
+    'ferme-verte-vallee-vuisternens': 'rabbit care, plus walks and picnics with alpacas, goats and sheep',
+    'jeuss-animal-park': 'visitors can see fallow deer, goats and brightly coloured exotic birds',
+    'rathvel-petit-oiseau': 'Mini zoo',
+    'gros-chaumiaux-cerniat': 'children can see rabbits, chickens, cows and pigs',
+    'humilimont-marsens': 'a deer park',
+    'corminboeuf-fauna-walk': 'a deer meadow, cattle, toads, bees and horses',
+    'auried-kleinboesingen': 'the chance to watch amphibians and birds'
+  },
+  contact: {
+    'sellenhof-wednesday': 'children help groom and ride on safe, led horses',
+    'pferde-oberschrot': 'help with grooming and feeding',
+    'ptites-bottes-mamans': 'meeting the animals and caring for them',
+    'ondena': 'feeding and caring for the farm animals',
+    'ferme-verte-vallee-vuisternens': 'rabbit care, plus walks and picnics with alpacas, goats and sheep'
+  },
+  ride: {
+    'sellenhof-wednesday': 'children help groom and ride on safe, led horses',
+    'sellenhof-group': 'Riding lessons in small groups',
+    'sellenhof-private': 'Riding instruction',
+    'pferde-oberschrot': 'guided rides in the forest'
+  },
+  rideMaybe: {
+    'ptites-bottes-family-visit': 'possibly take a short pony ride'
   }
 });

@@ -248,6 +248,9 @@
     // Under the count while only meet-ups are listed. ask: how many more are left out by "no booking needed" because their pages do not say.
     const meetNote = ask => esc(t('note.meet')) + (ask ? ` ${esc(t('note.meetAsk', {n: ask}))} <button type="button" class="linkbtn" data-action="meet-ask">${esc(t('note.meetAskShow'))}</button>` : '');
 
+    // Under the count when the search is the name of a kind of place or a topic (app.js themeOffer).
+    const themeNote = theme => `${esc(t(theme.key === 'animal:contact' ? 'note.themeContact' : 'note.theme', {name: theme.label, n: theme.n}))} <button type="button" class="linkbtn" data-action="theme-only">${esc(theme.instead?.length ? t('note.themeInstead', {name: theme.instead.join(', ')}) : t('note.themeShow'))}</button>`;
+
     /* ---------- this week ---------- */
     // days from C.week(): a row to jump to a day, then per day what happens (dated sessions, open, time first), and folded into one line
     // each what repeats (regular groups and courses) and what is open (places to visit on your own). A folded list is built only when
@@ -544,19 +547,28 @@
         `<p class="hint" id="ageHint" data-text="${esc(hint)}">${esc(hint)}</p>` + extra + '</fieldset>';
     }
     function panel() {
-      const count = key => C.activities.filter(a => !['closed', 'excluded'].includes(a.status) && (key.value === 'meet' ? C.meets(a) : a[key.field] === key.value)).length;
+      const count = key => C.activities.filter(a => !['closed', 'excluded'].includes(a.status) && (key.field === 'trait' || key.value === 'meet' ? C.is(a, key.value) : a[key.field] === key.value)).length;
+      // The four questions the filters answer, after the age and the place. A choice no published card bears out is not offered.
+      const ask = key => `<h3 class="ask">${esc(t('ask4.' + key))}</h3>`;
+      const traitGroup = (id, kind, keys) => { const offered = keys.map(k => [k, count({field: 'trait', value: k})]).filter(([, n]) => n);
+        return offered.length ? group(id, t('filter.' + kind), `<div class="chips">${offered.map(([k, n]) => chip(kind, k, t(kind + '.' + k), n)).join('')}</div><p class="hint">${esc(t('filter.' + kind + 'Hint'))}</p>`) : ''; };
       return nearGroup() + ageGroup(t('filter.ageHint'), `<div id="unkRow" hidden>${switchRow('unk', t('filter.unknownAge'), t('filter.unknownAgeHint'))}</div>`) +
         `<div class="group" id="g-place"><label class="glabel" for="place">${esc(t('filter.place'))}</label><span class="select"><select class="field" id="place">${placeOptionsHtml()}</select></span></div>` +
+        ask('where') +
+        traitGroup('g-kind', 'kind', C_KEYS.kind) + traitGroup('g-animal', 'animal', C_KEYS.animal) +
         group('g-cat', t('filter.category'), `<div class="chips">${C_KEYS.category.map(k => chip('cat', k, t('category.' + k), count({field: 'category', value: k}))).join('')}</div>`) +
-        group('g-fmt', t('filter.format'), `<div class="chips">${C_KEYS.format.map(k => chip('fmt', k, t('format.' + k), count({field: 'format', value: k}))).join('')}</div>`) +
+        ask('when') +
         group('g-when', t('filter.when'), `<div class="chips">${C_KEYS.when.map(k => chip('when', k, t('when.' + k))).join('')}</div><p class="hint">${esc(t(holidaysKnown(C.whenDates?.('week') || []) ? 'filter.whenHintKnown' : 'filter.whenHint'))}</p>`) +
         group('g-days', t('filter.days'), `<div class="chips">${C_KEYS.days.map(n => chip('day', String(n), t('weekday.' + n))).join('')}</div>`) +
-        group('g-lang', t('filter.language'), `<div class="chips">${C_KEYS.language.map(k => chip('lang', k, t('langFilter.' + k))).join('')}</div><p class="hint">${esc(t('filter.languageHint'))}</p>`) +
-        group('g-price', t('filter.price'), `<div class="chips">${C_KEYS.price.map(k => chip('price', k, t('priceFilter.' + k))).join('')}</div>`) +
-        group('g-status', t('filter.status'), `<div class="chips">${C_KEYS.status.map(k => chip('status', k, t('statusFilter.' + k))).join('')}</div>`) +
+        ask('format') +
+        group('g-fmt', t('filter.format'), `<div class="chips">${C_KEYS.format.map(k => chip('fmt', k, t('format.' + k), count({field: 'format', value: k}))).join('')}</div>`) +
+        ask('conditions') +
         group('g-book', t('filter.booking'), `<div class="chips">${['walkin', 'booked', 'bookask'].map(k => chip('preset', k, t('preset.' + k))).join('')}</div>`) +
         group('g-cond', t('filter.conditions'), `<div class="chips">${chip('indoor', '1', t('filter.indoor'))}${['short'].map(k => chip('preset', k, t('preset.' + k))).join('')}${P.needKeys.map(k => chip('need', k, t('needs.' + k))).join('')}</div><p class="hint">${esc(t('filter.conditionsHint'))}</p>`) +
         `<div class="group" id="g-adult">${switchRow('adult', t('filter.withAdult'), t('filter.withAdultHint'))}</div>` +
+        group('g-lang', t('filter.language'), `<div class="chips">${C_KEYS.language.map(k => chip('lang', k, t('langFilter.' + k))).join('')}</div><p class="hint">${esc(t('filter.languageHint'))}</p>`) +
+        group('g-price', t('filter.price'), `<div class="chips">${C_KEYS.price.map(k => chip('price', k, t('priceFilter.' + k))).join('')}</div>`) +
+        group('g-status', t('filter.status'), `<div class="chips">${C_KEYS.status.map(k => chip('status', k, t('statusFilter.' + k))).join('')}</div>`) +
         `<div class="group" id="g-sort"><label class="glabel" for="sort">${esc(t('filter.sort'))}</label><span class="select"><select class="field" id="sort">${C_KEYS.sort.map(k => `<option value="${k}"${k === 'near' && !state().near ? ' disabled' : ''}>${esc(t('sort.' + k))}</option>`).join('')}</select></span></div>`;
     }
     // Where distances are measured from: the browser's location (one request, kept in memory) or the centre of a town. The state line
@@ -570,7 +582,7 @@
         `<p class="hint" id="nearState" role="status" aria-live="polite"></p><button type="button" class="linkbtn near-clear" id="nearClear" hidden>${esc(t('near.clear'))}</button>` +
         `<p class="hint">${esc(t('near.hint'))}</p></div>`;
     }
-    const C_KEYS = {category: window.MinitandemCatalogue.CATEGORY_KEYS, format: window.MinitandemCatalogue.FORMAT_FILTER_KEYS, when: window.MinitandemCatalogue.WHEN_KEYS.filter(Boolean),
+    const C_KEYS = {category: window.MinitandemCatalogue.CATEGORY_KEYS, format: window.MinitandemCatalogue.FORMAT_FILTER_KEYS, kind: window.MinitandemCatalogue.KIND_KEYS, animal: window.MinitandemCatalogue.ANIMAL_KEYS, when: window.MinitandemCatalogue.WHEN_KEYS.filter(Boolean),
       days: window.MinitandemCatalogue.DAY_KEYS, language: window.MinitandemCatalogue.LANGUAGE_KEYS, price: window.MinitandemCatalogue.PRICE_KEYS, status: window.MinitandemCatalogue.STATUS_FILTER_KEYS,
       preset: window.MinitandemCatalogue.PRESET_KEYS.filter(Boolean), sort: window.MinitandemCatalogue.SORT_KEYS};
 
@@ -713,6 +725,8 @@
         (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
         fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
         (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
+        // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.
+        (C.is(a, 'see') ? fr(t('fact.animals'), esc([t('animals.see'), t(C.is(a, 'contact') ? 'animals.contact' : 'animals.contactAsk'), C.is(a, 'ride') ? t('animals.ride') : C.is(a, 'rideMaybe') ? t('animals.rideMaybe') : ''].filter(Boolean).join(' · '))) : '') +
         // A meet-up of families is said as one: "group or course" would name the very thing it is not.
         fr(t('fact.format'), esc(!C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format)));
       const S = !why && summaryFor(a);
@@ -831,14 +845,16 @@
         (missing.length ? `<details class="more"><summary>${esc(t('map.missing', {n: missing.length}))}</summary><p class="hint">${esc(t('map.missingNote'))}</p>${list(missing, a => t('visit.addressTbc', {town: a.town}))}</details>` : '') + '</div>';
     }
     // alt (day filters): {n, when, keepsAge} — what the same day filter finds without the other filters, offered instead of a dead end.
-    function empty(kind, alt = null) {
+    // ways: what one condition less would list ({key, label, n}, app.js waysOut), each a button that takes off that condition only.
+    function empty(kind, alt = null, ways = []) {
+      const out = ways.length ? `<p class="hint">${esc(t('empty.ways'))}</p><div class="rowbtns ways">${ways.map(w => `<button type="button" class="ghost" data-remove="${esc(w.key)}">${esc(t('empty.without', {name: w.label, n: w.n}))}</button>`).join('')}</div>` : '';
       if (kind === 'when' && alt) {
         const when = t('when.' + alt.when);
-        return `<p class="tt">${esc(t('empty.title'))}</p>` + (alt.n ? `<p class="hint">${esc(t('empty.whenAlt', {n: alt.n, when}))}</p><button type="button" class="ghost" data-action="when-only">${esc(t('empty.whenAltButton'))}</button>`
+        return `<p class="tt">${esc(t('empty.title'))}</p>` + out + (alt.n ? `<p class="hint">${esc(t('empty.whenAlt', {n: alt.n, when}))}</p><button type="button" class="ghost" data-action="when-only">${esc(t('empty.whenAltButton'))}</button>`
           : `<p class="hint">${esc(t('empty.whenNone', {when}))}</p><button type="button" class="ghost" data-reset>${esc(t('empty.reset'))}</button>`);
       }
       const savedEmpty = kind === 'saved';
-      return `<p class="tt">${esc(t(savedEmpty ? 'empty.savedTitle' : 'empty.title'))}</p><p class="hint">${esc(t(savedEmpty ? 'empty.savedText' : kind === 'unknown' ? 'empty.unknownText' : 'empty.text'))}</p>` +
+      return `<p class="tt">${esc(t(savedEmpty ? 'empty.savedTitle' : 'empty.title'))}</p>${ways.length && kind !== 'unknown' ? '' : `<p class="hint">${esc(t(savedEmpty ? 'empty.savedText' : kind === 'unknown' ? 'empty.unknownText' : 'empty.text'))}</p>`}` + out +
         (kind === 'unknown' ? `<button type="button" class="ghost" data-action="include-unknown">${esc(t('empty.includeUnknown'))}</button>` : '') +
         (savedEmpty ? `<button type="button" class="ghost" data-view="catalog">${esc(t('empty.openCatalogue'))}</button>` : `<button type="button" class="ghost" data-reset>${esc(t('empty.reset'))}</button>`);
     }
@@ -912,7 +928,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, meetNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, meetNote, themeNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, liveURL, goneSince, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

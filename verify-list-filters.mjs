@@ -43,6 +43,36 @@ try{
     assert.equal(await page.locator('.chip[data-kind="cat"] .num').evaluateAll(list=>list.every(el=>el.textContent==='0')),true);
     await page.locator('#resetTop').click();await page.waitForFunction(n=>document.querySelector('#count b')?.textContent===String(n),all);
     assert.equal(await number('fmt','meet'),groups);assert.equal(await page.locator('#fchips [data-remove]').count(),0);assert.equal(await page.locator('#fchips [data-quick]').count(),3);
+    // Kinds of places and animals: the panel's number is the list, on the map too; a word that names one offers it beside the mentions.
+    const numberOf=async(kind,val)=>{const n=await number(kind,val);await open();await page.locator(`.chip[data-kind="${kind}"][data-val="${val}"]`).click();if(kind==='kind')await page.screenshot({path:path.join(screenshots,label+'-panel.png')});await close();return n;};
+    const rides=await number('animal','ride'),playgrounds=await numberOf('kind','playground');assert.equal(await count(),playgrounds);
+    await page.goto(url+'#view=map');await page.waitForFunction(()=>document.body.dataset.view==='map');assert.equal(await count(),playgrounds,'the map has the same activities');
+    assert.match(await page.locator('#mapBox .hint').first().textContent(),new RegExp(`\\b${playgrounds}\\b`),'the map says how many of them have a point');
+    await page.goto(url+'#view=catalog');await page.waitForFunction(()=>document.body.dataset.view==='catalog');
+    assert.equal(await numberOf('animal','ride'),0);assert.equal(await count(),0,'between groups both hold, and the number said so');
+    // An empty list: one condition less, by keyboard, and only that one is taken off.
+    await page.screenshot({path:path.join(screenshots,label+'-empty.png')});
+    assert.deepEqual((await page.locator('#empty [data-remove]').allTextContents()).map(text=>Number(text.match(/\d+$/)[0])).sort((a,b)=>a-b),[playgrounds,rides].sort((a,b)=>a-b));
+    await page.locator('#empty [data-remove="animal:ride"]').focus();await page.keyboard.press('Enter');
+    assert.equal(await count(),playgrounds);assert.equal(await pressed('kind','playground'),'true');assert.equal(await page.evaluate(()=>document.activeElement!==document.body),true,'the focus is kept');
+    await page.locator('#resetTop').click();
+    await page.locator('#q').fill('museum');await page.waitForSelector('#themeNote:not([hidden])');const mentions=await count();
+    await page.locator('#themeNote [data-action="theme-only"]').focus();await page.keyboard.press('Enter');await expectFocus(page,remove('kind:museum'),label+': the chip of the kind');
+    assert.ok(await count()<mentions);assert.equal(await page.locator('#q').inputValue(),'');assert.equal(await page.locator('#themeNote').isHidden(),true);
+    await page.locator('#resetTop').click();
+    // A topic takes the place of what is chosen in its own group, as its button says; every other condition stays. Twice, on the narrowest phone.
+    if(phone)await page.setViewportSize({width:320,height:640});
+    await numberOf('animal','contact');await numberOf('fmt','group');
+    for(const [query,on,off] of [['Ponyreiten','ride','contact'],['Streichelzoo','contact','ride']]){
+      await page.locator('#q').fill(query);await page.waitForFunction(()=>document.querySelector('#themeNote [data-action="theme-only"]'));
+      const note=await page.locator('#themeNote').textContent(),promised=Number(note.match(/: (\d+)\./)[1]);assert.match(note,/instead of/);
+      await page.screenshot({path:path.join(screenshots,`${label}-topic-${on}.png`)});
+      await page.locator('#themeNote [data-action="theme-only"]').focus();await page.keyboard.press('Enter');await expectFocus(page,remove('animal:'+on),label+': the chip of the topic');
+      assert.equal(await count(),promised,query+': the number of the button is the list');assert.equal(await page.locator('#q').inputValue(),'');
+      assert.deepEqual([await pressed('animal',on),await pressed('animal',off),await pressed('fmt','group')],['true','false','true']);
+      assert.equal(await page.evaluate(()=>{const box=document.activeElement.getBoundingClientRect();return box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth;}),true,'the focused chip is in view');
+    }
+    await page.locator('#resetTop').click();if(phone)await page.setViewportSize(target.viewport);
     // Other views keep their one switch and the numbers of the whole catalogue.
     await page.locator('#q').fill('piscine');await page.waitForFunction(n=>document.querySelector('#count b')?.textContent!==String(n),all);
     await page.goto(url+'#view=week');await page.waitForFunction(()=>document.body.dataset.view==='week');

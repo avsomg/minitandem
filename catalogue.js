@@ -13,6 +13,8 @@
   const PERSONAL_KEYS = ['', 'discuss', 'contact', 'waiting', 'booked', 'visited', 'skip'];
   const WHEN_KEYS = ['', 'upcoming', 'today', 'weekend', 'week'];
   // 'indoor' used to be a preset; it is its own switch now (f.indoor) so that it combines with the others.
+  // What a place is and what one may do with its animals (data-traits.js); a card can be several of them.
+  const KIND_KEYS = ['playground', 'trail', 'library', 'museum'], ANIMAL_KEYS = ['see', 'contact', 'ride'];
   const PRESET_KEYS = ['', 'walkin', 'booked', 'bookask', 'short'];
   const SCENARIO_KEYS = ['', 'visit', 'event', 'course'];
   const SORT_KEYS = ['default', 'name', 'town', 'date', 'near'];
@@ -35,8 +37,8 @@
   //   "ferme à 18:00", "ferme 3 semaines" or "ferme-t-elle", nor "est ferme" (is firm) before a punctuation mark; typed with the accent, or as
   //   another part of the word, it is searched like any other.
   // - "Tier" also ends Quartier, sentier and garantiert: it has to begin a word or end one of the usual German compounds. "tiers" is French.
-  // - animaux, Tiere and animals also find the cards of the category horses, whose texts name only horses and ponies. It is a search word, no
-  //   statement that a child may touch an animal.
+  // - animaux, Tiere and animals also find the cards of the category horses, whose texts name only horses and ponies, and the cards where animals
+  //   can be seen (data-traits.js). It is a search word, no statement that a child may touch an animal.
   const FARM = '\u0001', HORSES = '\u0002', LENGTH = '\\s+\\d+\\s+(?:jours?|semaines?|mois)(?!\\p{L})',
     FARM_WORD = new RegExp(`(?<!\\p{L})(?<!(?<!\\p{L})(?:est|sont)\\s+(?=fermes?\\s*[.,;:!?)]))fermes?(?!\\p{L}|-t-|\\s+à\\s+\\d|${LENGTH})`, 'iu');
   const searchable = text => norm(text) + (FARM_WORD.test(String(text).normalize('NFC')) ? FARM : '');
@@ -45,6 +47,18 @@
   const farm = (text, typed) => text.includes(norm(typed) === typed.toLowerCase() ? FARM : norm(typed));
   const WORDS = new Map([['ferme', farm], ['fermes', farm], ['pony', pony], ['ponies', pony], ['tier', text => text.includes('tier') && TIER.test(text)],
     ['tiere', text => text.includes(HORSES) || text.includes('tiere') && TIERE.test(text)], ...['animaux', 'animals'].map(word => [word, text => text.includes(word) || text.includes(HORSES)])]);
+  // A search that is as a whole the name of a kind of place or of a topic, in any of the three languages: the list then offers that filter
+  // beside the cards whose text merely holds the word. "ferme" and feeding are no such names: a farm shop and a baby room have them too.
+  const THEMES = new Map(Object.entries({
+    'kind:playground': 'playground, playgrounds, Spielplatz, Spielplätze, place de jeux, places de jeux, aire de jeux, aires de jeux',
+    'kind:trail': 'trail, trails, walk, walks, Spaziergang, Spaziergänge, Wanderweg, Wanderwege, Lehrpfad, sentier, sentiers, balade, balades, promenade, promenades',
+    'kind:library': 'library, libraries, toy library, toy libraries, Bibliothek, Bibliotheken, Ludothek, Ludotheken, bibliothèque, bibliothèques, ludothèque, ludothèques',
+    'kind:museum': 'museum, museums, Museen, musée, musées',
+    'animal:see': 'animal, animals, Tier, Tiere, animaux',
+    'animal:contact': 'petting zoo, petting animals, Streichelzoo, Tiere streicheln, caresser, caresser des animaux, caresser les animaux',
+    'animal:ride': 'pony ride, pony rides, pony riding, riding, horse riding, Reiten, Ponyreiten, tour à poney, tours à poney, tour en poney, balade à poney, promenade à poney, équitation'
+  }).flatMap(([theme, words]) => words.split(', ').map(word => [norm(word), theme])));
+  const themeOf = query => THEMES.get(norm(query).trim().replace(/\s+/g, ' ')) || '';
   const findsWord = (text, typed) => { const word = norm(typed), own = WORDS.get(word); return own ? own(text, typed) : text.includes(word); };
   const swissNow = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
   const defaultClock = () => ({today: () => {const p = swissNow(); return `${p.year}-${p.month}-${p.day}`;}, nowHm: () => {const p = swissNow(); return `${p.hour}:${p.minute}`;}});
@@ -60,7 +74,7 @@
   // and its caption and address lists (views.js mapBox) use this one rule, so that the counts match the points.
   const onMap = a => Boolean(a.geo) && a.addressPrecision !== 'area' && !a.events.some(e => e.address && e.address !== a.address);
   function defaultFilters() {
-    return {query: '', place: '', categories: new Set(), formats: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', price: '', status: '',
+    return {query: '', place: '', categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', price: '', status: '',
       scenario: '', preset: '', indoor: false, radius: 0, parentMatch: false, includeUnknownAge: true, planStatus: '', sort: 'default'};
   }
   // Swiss calendar dates as 'YYYY-MM-DD'; weekdays as on the cards and in the day filter: 1 = Monday ... 7 = Sunday.
@@ -702,6 +716,8 @@
       : a.status === 'future' ? (Number.isFinite(age) && P.ageFrom(a, age) ? 'check' : 'future')
       : needsReview(a) ? 'check' : a.status;
 
+    // Whether the published card shows a trait (data-traits.js): never guessed from its category, its name or a word in passing.
+    const is = (a, trait) => cardSays(a, traits[trait]?.[a.id]);
     // The card's text in the interface language, when a translation is shown (set by app.js): search finds both it and the English.
     let localText = () => '';
     const setLocalText = fn => { localText = typeof fn === 'function' ? fn : () => ''; };
@@ -709,10 +725,11 @@
       /ludo/i.test(a.name) ? 'toy library ludothek ludotheque' : '', /elki|muki|vaki/i.test(a.name) ? 'parent child eltern kind' : '',
       a.category === 'music' ? 'music musik rhythmique chansons' : '', ...a.notes, ...(a.research?.findings || []).map(f => f.text), ...(a.research?.remaining || []),
       ...Object.values(a.practical || {}).map(f => f?.text).filter(Boolean),
-      t('category.' + a.category), ALIASES[a.town] || '', note].join(' ')) + (a.category === 'horses' ? HORSES : '');
+      t(a.category === 'nature' ? 'search.nature' : 'category.' + a.category), ...KIND_KEYS.filter(kind => is(a, kind)).map(kind => t('kind.' + kind)), ALIASES[a.town] || '', note].join(' ')) + (a.category === 'horses' || is(a, 'see') ? HORSES : '');
     const matchesSearch = (text, query) => query.trim().split(/\s+/).every(word => findsWord(text, word));
 
-    const meets = a => cardSays(a, traits.meet?.[a.id]);
+    const meets = a => is(a, 'meet');
+    const isAny = (a, set) => Array.from(set).some(trait => is(a, trait));
     const inFormats = (a, set) => set.has(a.format) || (set.has('meet') && meets(a));
 
     function matches(a, f, {age = null, view = 'catalog', personal = null, venueId = '', sharedIds = [], near = null} = {}) {
@@ -740,6 +757,8 @@
       if (f.radius && near) { const d = distanceOf(a, near); if (!d || d.km > f.radius) return false; }
       if (f.categories.size && !f.categories.has(a.category)) return false;
       if (f.formats.size && !inFormats(a, f.formats)) return false;
+      if (f.kinds.size && !isAny(a, f.kinds)) return false;
+      if (f.animals.size && !isAny(a, f.animals)) return false;
       if (f.languages.size && !Array.from(f.languages).some(l => l === 'unknown' ? !a.languages.length : ['DE', 'FR'].includes(l) ? a.languages.includes(l) || a.languages.includes('DE/FR') : a.languages.includes(l))) return false;
       if (f.days.size && !(a.days.some(d => f.days.has(d)) && weekdaysNow(a).some(d => f.days.has(d))) && !a.events.some(e => f.days.has(new Date(e.date + 'T12:00:00Z').getUTCDay() || 7))) return false;
       if (f.price && (f.price === 'free' ? !['free', 'donation'].includes(a.priceKind) : a.priceKind !== f.price)) return false;
@@ -778,17 +797,20 @@
     // The quick conditions the list offers beside its chips, as 'kind:value'. One is offered only while its part of the filter is free, so that it
     // never replaces or widens a choice: no "meet-up" beside another format, no "no booking" in place of another preset.
     const quickFilters = f => [!f.indoor && 'indoor', !f.formats.size && 'fmt:meet', !f.preset && 'preset:walkin'].filter(Boolean);
-    // How many cards each category and each format would leave under all the other conditions: everything but the two groups in one pass, then
-    // a category is counted within the chosen formats and a format within the chosen categories. list: the filtered cards, when at hand.
+    // How many cards each category, format, kind of place and use of animals would leave under all the other conditions: everything but these
+    // four groups in one pass, then each group is counted within the choices of the other three. Between groups all hold, within one any does.
+    // list: the filtered cards, when at hand.
     function facetCounts(f, context = {}, list = null) {
-      const free = !f.categories.size && !f.formats.size, zeros = keys => Object.fromEntries(keys.map(key => [key, 0]));
-      const cards = free && list ? list : activities.filter(a => matches(a, {...f, categories: new Set(), formats: new Set()}, context));
-      const category = zeros(CATEGORY_KEYS), format = zeros(FORMAT_FILTER_KEYS);
+      const zeros = keys => Object.fromEntries(keys.map(key => [key, 0]));
+      const groups = [['category', CATEGORY_KEYS, f.categories, a => [a.category]], ['format', FORMAT_FILTER_KEYS, f.formats, a => meets(a) ? ['meet', a.format] : [a.format]],
+        ['kind', KIND_KEYS, f.kinds, a => KIND_KEYS.filter(key => is(a, key))], ['animal', ANIMAL_KEYS, f.animals, a => ANIMAL_KEYS.filter(key => is(a, key))]];
+      const free = groups.every(([, , set]) => !set.size), counts = Object.fromEntries(groups.map(([name, keys]) => [name, zeros(keys)]));
+      const cards = free && list ? list : activities.filter(a => matches(a, {...f, categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set()}, context));
       for (const a of cards) {
-        if (!f.formats.size || inFormats(a, f.formats)) category[a.category]++;
-        if (!f.categories.size || f.categories.has(a.category)) { format[a.format]++; if (meets(a)) format.meet++; }
+        const own = groups.map(([, , , values]) => values(a)), misses = groups.map(([, , set], i) => set.size > 0 && !own[i].some(value => set.has(value)));
+        groups.forEach(([name], i) => { if (misses.every((miss, k) => k === i || !miss)) for (const value of own[i]) counts[name][value]++; });
       }
-      return {category, format};
+      return counts;
     }
     // This week: today and the next six days, for cards that already passed the filters. Each day lists the dated sessions on it
     // (today only those not yet over) and, apart, what repeats on that weekday: cards without dated sessions whose weekdays include
@@ -888,7 +910,7 @@
     const weekCards = days => [...new Map(days.flatMap(d => [...d.sessions.map(s => s.a), ...d.regular, ...d.places]).map(a => [a.id, a])).values()];
     // Filters shown as active: every option chosen in the panel counts once; the search text has its own field.
     function activeCount(f, age) {
-      return (Number.isFinite(age) ? 1 : 0) + (f.place ? 1 : 0) + f.categories.size + f.formats.size + f.languages.size + f.days.size + f.needs.size
+      return (Number.isFinite(age) ? 1 : 0) + (f.place ? 1 : 0) + f.categories.size + f.formats.size + f.kinds.size + f.animals.size + f.languages.size + f.days.size + f.needs.size
         + (f.when ? 1 : 0) + (f.price ? 1 : 0) + (f.status ? 1 : 0) + (f.scenario ? 1 : 0) + (f.preset ? 1 : 0) + (f.indoor ? 1 : 0) + (f.radius ? 1 : 0) + (f.parentMatch ? 1 : 0);
     }
     const anyFilter = (f, age) => Boolean(f.query.trim()) || activeCount(f, age) > 0;
@@ -904,7 +926,7 @@
       const places = (saved.place || '').toString();
       if ((places.startsWith('d:') && Object.hasOwn(regions, places.slice(2))) || (places.startsWith('t:') && localityByKey.has(places.slice(2)))) f.place = places;
       const set = (key, allowed, number = false) => { f[key] = new Set((Array.isArray(saved[key]) ? saved[key] : []).map(x => number ? Number(x) : x).filter(x => allowed.includes(x))); };
-      set('categories', CATEGORY_KEYS); set('formats', FORMAT_FILTER_KEYS); set('languages', LANGUAGE_KEYS); set('days', DAY_KEYS, true); set('needs', P.needKeys);
+      set('categories', CATEGORY_KEYS); set('formats', FORMAT_FILTER_KEYS); set('kinds', KIND_KEYS); set('animals', ANIMAL_KEYS); set('languages', LANGUAGE_KEYS); set('days', DAY_KEYS, true); set('needs', P.needKeys);
       const one = (key, allowed) => { if (allowed.includes(saved[key])) f[key] = saved[key]; };
       one('when', WHEN_KEYS); if (RADIUS_KEYS.includes(Number(saved.radius))) f.radius = Number(saved.radius); one('price', ['', ...PRICE_KEYS]); one('status', ['', ...STATUS_FILTER_KEYS]); one('scenario', SCENARIO_KEYS); one('preset', PRESET_KEYS);
       one('sort', SORT_KEYS); one('planStatus', ['', 'none', ...PERSONAL_KEYS.filter(Boolean)]);
@@ -915,7 +937,7 @@
       f.includeUnknownAge = saved.includeUnknownAge !== false;
       return f;
     }
-    const serializeFilters = f => ({...f, categories: [...f.categories], formats: [...f.formats], languages: [...f.languages], days: [...f.days], needs: [...f.needs]});
+    const serializeFilters = f => ({...f, categories: [...f.categories], formats: [...f.formats], kinds: [...f.kinds], animals: [...f.animals], languages: [...f.languages], days: [...f.days], needs: [...f.needs]});
 
     // Options of the district-or-town menu: {value, name, count}. A district value is 'd:id', a town value 't:id|name'.
     function placeOptions() {
@@ -926,10 +948,10 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts, meets,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts, meets, is,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
-    CATEGORY_KEYS, FORMAT_KEYS, FORMAT_FILTER_KEYS, cardSays, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
+    CATEGORY_KEYS, FORMAT_KEYS, FORMAT_FILTER_KEYS, KIND_KEYS, ANIMAL_KEYS, cardSays, themeOf, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

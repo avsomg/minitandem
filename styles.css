@@ -193,6 +193,8 @@ fieldset.group, div.group { border: 0; padding: 0; margin: 0; min-width: 0; disp
 .glabel { padding: 0; font-size: 14px; font-weight: 500; color: var(--t); }
 legend.glabel { margin-bottom: 10px; }
 .group { scroll-margin-top: 20px; }
+/* The four questions of the filter panel; a line above each, so that a long panel can be scanned. */
+.ask { margin: 10px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; color: var(--t); }
 .hint { margin: 0; font-size: 13px; color: var(--d); line-height: 1.4; }
 .hint.err { color: #b91c1c; font-weight: 500; }
 .field { height: 52px; width: 100%; padding: 0 16px; border: 1px solid var(--field-edge); border-radius: 14px; background: var(--field); color: var(--t); appearance: none; -webkit-appearance: none; }

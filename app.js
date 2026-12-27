@@ -87,7 +87,7 @@
   state.outingDate = Object.values(store.personal.visits).map(v => v.date).filter(date => date >= C.today()).sort()[0] || C.today();
 
   const els = {};
-  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
+  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
     'sheet', 'sheetBody', 'sheetDone', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
     'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
@@ -168,7 +168,7 @@
     if (Number.isFinite(a0)) out.push({key: 'age', label: F.ageLabel(a0)});
     if (f.place) out.push({key: 'place', label: placeName()});
     if (f.indoor) out.push({key: 'indoor', label: t('filter.indoor')});
-    for (const [kind, set, prefix] of [['cat', f.categories, 'category'], ['fmt', f.formats, 'format'], ['lang', f.languages, 'langFilter'], ['day', f.days, 'weekday'], ['need', f.needs, 'needs']])
+    for (const [kind, set, prefix] of [['cat', f.categories, 'category'], ['fmt', f.formats, 'format'], ['kind', f.kinds, 'kind'], ['animal', f.animals, 'animal'], ['lang', f.languages, 'langFilter'], ['day', f.days, 'weekday'], ['need', f.needs, 'needs']])
       for (const value of set) out.push({key: kind + ':' + value, label: t(prefix + '.' + value)});
     for (const [kind, prefix] of [['when', 'when'], ['price', 'priceFilter'], ['status', 'statusFilter'], ['preset', 'preset']]) if (f[kind]) out.push({key: kind, label: t(prefix + '.' + f[kind])});
     if (f.parentMatch) out.push({key: 'adult', label: t('filter.withAdult')});
@@ -177,10 +177,11 @@
   }
   function removeFilter(key) {
     const f = state.f, [kind, ...rest] = key.split(':'), value = rest.join(':');
-    const sets = {cat: f.categories, fmt: f.formats, lang: f.languages, day: f.days, need: f.needs};
+    const sets = {cat: f.categories, fmt: f.formats, kind: f.kinds, animal: f.animals, lang: f.languages, day: f.days, need: f.needs};
     if (kind === 'age') { setAge(null); return; }
     if (kind === 'cc') { CH.remove(state.cf, value); state.cLimit = PAGE; render(); return; }
     if (sets[kind]) sets[kind].delete(kind === 'day' ? Number(value) : value);
+    else if (kind === 'query') { f.query = ''; els.q.value = ''; }
     else if (kind === 'place') f.place = '';
     else if (kind === 'indoor') f.indoor = false;
     else if (kind === 'adult') f.parentMatch = false;
@@ -247,6 +248,9 @@
       (unknownLeftOut ? ' ' + t('near.radiusUnknown', {n: unknownLeftOut}) : '');
     // Today, this weekend, the next 7 days: weekly hours count, and the line says which holidays the rows mark: canton Fribourg's school and
     // public holidays while the days lie inside data-holidays.js, else that holidays are not taken into account.
+    // The search is the name of a kind of place or of a topic: the word was looked for in the texts, the filter knows what is one.
+    const theme = view === 'catalog' ? themeOffer() : null;
+    els.themeNote.hidden = !theme; els.themeNote.innerHTML = theme ? V.themeNote(theme) : '';
     // Meet-ups of families alone are listed: what that word promises, and those left out because nothing is said about booking.
     const meet = view === 'catalog' && state.f.formats.size === 1 && state.f.formats.has('meet');
     els.meetNote.hidden = !meet; els.meetNote.innerHTML = meet ? V.meetNote(state.f.preset === 'walkin' ? C.filter({...state.f, preset: 'bookask'}, filterContext()).length : 0) : '';
@@ -261,7 +265,8 @@
     lastDays = days || [];
     els.weekBox.hidden = !isWeek || !n; els.weekBox.innerHTML = isWeek && n ? V.week(days) : '';
     const emptyKind = view === 'saved' && !store.personal.favorites.length ? 'saved' : view === 'catalog' && Number.isFinite(a0) && !state.f.includeUnknownAge ? 'unknown' : '';
-    els.empty.hidden = !!n; els.empty.innerHTML = n ? '' : K.DAY_WHEN.includes(state.f.when) && view !== 'saved' ? V.empty('when', whenAlternative()) : V.empty(emptyKind);
+    const ways = !n && ['catalog', 'map'].includes(view) ? waysOut() : [];
+    els.empty.hidden = !!n; els.empty.innerHTML = n ? '' : K.DAY_WHEN.includes(state.f.when) && view !== 'saved' ? V.empty('when', whenAlternative(), ways) : V.empty(emptyKind, null, ways);
     if (isMap && !n) els.mapBox.hidden = true;
     const more = !isMap && !isWeek && shown.length < n;
     els.more.hidden = !more; els.moreBtn.textContent = more ? t('list.more', {shown: shown.length, total: n}) : '';
@@ -306,7 +311,7 @@
     markTab('today'); panelTitles(true);
     retryCardText();
     els.viewTitle.hidden = true; els.childcareBox.hidden = true; els.childcareBox.innerHTML = '';
-    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.meetNote, els.whenNote, els.contentNote, els.nearNote,
+    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.themeNote, els.meetNote, els.whenNote, els.contentNote, els.nearNote,
       els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
@@ -374,6 +379,25 @@
     els.colBody.closest('.col').scrollTop = 0; $('#age', els.panel)?.focus();
   }
 
+  // The filter a search word stands for: it takes the place of the search and of what is chosen in its own group (instead), every other
+  // condition stays, and n is what the list then holds. Null when it is the choice already or would list nothing.
+  function themeOffer() {
+    const key = K.themeOf(state.f.query); if (!key) return null;
+    const [kind, value] = key.split(':'), name = kind === 'kind' ? 'kinds' : 'animals', chosen = [...state.f[name]]; if (chosen.length === 1 && chosen[0] === value) return null;
+    const n = C.filter({...state.f, query: '', [name]: new Set([value])}, filterContext()).length;
+    return n ? {key, n, name, value, label: t(key.replace(':', '.')), instead: chosen.filter(v => v !== value).map(v => t(kind + '.' + v))} : null;
+  }
+  // Nothing found: for each condition that is on, what the list has without that one alone, the most first. Nothing is taken off unasked.
+  function waysOut() {
+    const f = state.f, without = key => {
+      const [kind, ...rest] = key.split(':'), value = rest.join(':'), sets = {cat: 'categories', fmt: 'formats', kind: 'kinds', animal: 'animals', lang: 'languages', day: 'days', need: 'needs'};
+      if (kind === 'age') return C.filter(f, {...filterContext(), age: null}).length;
+      const change = sets[kind] ? {[sets[kind]]: new Set([...f[sets[kind]]].filter(v => String(v) !== value))}
+        : {query: {query: ''}, place: {place: ''}, indoor: {indoor: false}, adult: {parentMatch: false}, radius: {radius: 0}}[kind] || {[kind]: ''};
+      return C.filter({...f, ...change}, filterContext()).length;
+    };
+    return [...(f.query.trim() ? [{key: 'query', label: t('empty.search', {q: f.query.trim()})}] : []), ...activeFilters()].map(way => ({...way, n: without(way.key)})).filter(way => way.n).sort((a, b) => b.n - a.n).slice(0, 3);
+  }
   // Nothing found for "today", "this weekend" or "next 7 days": what the same day filter finds without the other filters (with the child's
   // age if that still finds something, else without it), so that the visitor is offered a way on instead of a dead end.
   function whenAlternative() {
@@ -467,7 +491,7 @@
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = CV.filterChips(chips);
     els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none');
-    els.countNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true;
+    els.countNote.hidden = true; els.themeNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true;
     // In German or French: said once at the top while some texts of the places are English (all of them until translations exist).
     const covered = status || I.lang() === 'en' ? null : CH.coverage();
     els.contentNote.hidden = !covered || covered.translated === covered.total;
@@ -545,8 +569,8 @@
     $('#unkRow', panel).hidden = !Number.isFinite(a0);
     $('#unk', panel).setAttribute('aria-checked', String(f.includeUnknownAge));
     $('#place', panel).value = f.place;
-    const sets = {cat: f.categories, fmt: f.formats, lang: f.languages, day: f.days, need: f.needs};
-    const counts = state.view === 'catalog' ? C.facetCounts(f, filterContext(), lastItems) : null;
+    const sets = {cat: f.categories, fmt: f.formats, kind: f.kinds, animal: f.animals, lang: f.languages, day: f.days, need: f.needs};
+    const counts = ['catalog', 'map'].includes(state.view) ? C.facetCounts(f, filterContext(), lastItems) : null;
     for (const b of $$('.chip[data-kind]', panel)) {
       const kind = b.dataset.kind, val = b.dataset.val;
       let on = false;
@@ -557,9 +581,9 @@
       else if (kind === 'status') on = f.status === val;
       else if (kind === 'indoor') on = f.indoor;
       b.setAttribute('aria-pressed', String(on));
-      // In the list the numbers follow the other conditions; elsewhere they are those of the whole catalogue, as the panel was built.
-      const num = kind === 'cat' || kind === 'fmt' ? $('.num', b) : null;
-      if (num) { num.dataset.total ??= num.textContent; num.textContent = counts ? counts[kind === 'cat' ? 'category' : 'format'][val] : num.dataset.total; }
+      // In the list and on the map the numbers follow the other conditions; elsewhere they are those of the whole catalogue, as the panel was built.
+      const group = {cat: 'category', fmt: 'format', kind: 'kind', animal: 'animal'}[kind], num = group ? $('.num', b) : null;
+      if (num) { num.dataset.total ??= num.textContent; num.textContent = counts ? counts[group][val] : num.dataset.total; }
     }
     $('#adult', panel).setAttribute('aria-checked', String(f.parentMatch));
     $('#sort option[value="near"]', panel).disabled = !state.near;
@@ -567,7 +591,7 @@
   }
   function togglePanelValue(kind, val) {
     const f = state.f, toggle = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
-    if (kind === 'cat') toggle(f.categories, val); else if (kind === 'fmt') toggle(f.formats, val); else if (kind === 'lang') toggle(f.languages, val);
+    if (kind === 'cat') toggle(f.categories, val); else if (kind === 'fmt') toggle(f.formats, val); else if (kind === 'kind') toggle(f.kinds, val); else if (kind === 'animal') toggle(f.animals, val); else if (kind === 'lang') toggle(f.languages, val);
     else if (kind === 'day') toggle(f.days, Number(val)); else if (kind === 'need') toggle(f.needs, val);
     else if (kind === 'when') f.when = f.when === val ? '' : val;
     else if (kind === 'preset') f.preset = f.preset === val ? '' : val;
@@ -856,6 +880,7 @@
     'sync-disconnect': () => { sync.disconnect(); els.utility.close(); toast(t('sync.disconnected')); },
     'sync-use-remote': () => sync.takeRemote().then(r => { if (r === 'applied') els.utility.close(); }).catch(error => toast(syncError(error))),
     'sync-use-local': () => sync.keepLocal().then(r => { if (r === 'applied') els.utility.close(); }).catch(error => toast(syncError(error))),
+    'theme-only': () => { const theme = themeOffer(); if (!theme) return; state.f = {...state.f, query: '', [theme.name]: new Set([theme.value])}; els.q.value = ''; state.limit = PAGE; render(); $(`[data-remove="${theme.key}"]`, els.fchips)?.focus({preventScroll: true}); },
     'meet-ask': () => { state.f.preset = 'bookask'; state.limit = PAGE; render(); $('[data-remove="preset"]', els.fchips)?.focus({preventScroll: true}); },
     'include-unknown': () => { state.f.includeUnknownAge = true; render(); },
     'add-child': () => {
