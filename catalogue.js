@@ -30,11 +30,13 @@
   const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   // Search ignores accents and finds parts of words. Three families of words need more than that:
   // - "ferme" (a farm) is "fermé" (closed) without its accent. The searchable text keeps a mark when it has the word itself, not the verb of
-  //   "ferme à 18:00" or "ferme-t-elle"; typed with the accent, or as another part of the word, it is searched like any other.
+  //   "ferme à 18:00", "ferme 3 semaines" or "ferme-t-elle", nor "est ferme" (is firm) before a punctuation mark; typed with the accent, or as
+  //   another part of the word, it is searched like any other.
   // - "Tier" also ends Quartier, sentier and garantiert: it has to begin a word or end one of the usual German compounds. "tiers" is French.
   // - animaux, Tiere and animals also find the cards of the category horses, whose texts name only horses and ponies. It is a search word, no
   //   statement that a child may touch an animal.
-  const FARM = '\u0001', HORSES = '\u0002', FARM_WORD = /(?<!\p{L})fermes?(?!\p{L}|-t-|\s+à\s+\d)/iu;
+  const FARM = '\u0001', HORSES = '\u0002', LENGTH = '\\s+\\d+\\s+(?:jours?|semaines?|mois)(?!\\p{L})',
+    FARM_WORD = new RegExp(`(?<!\\p{L})(?<!(?<!\\p{L})(?:est|sont)\\s+(?=fermes?\\s*[.,;:!?)]))fermes?(?!\\p{L}|-t-|\\s+à\\s+\\d|${LENGTH})`, 'iu');
   const searchable = text => norm(text) + (FARM_WORD.test(String(text).normalize('NFC')) ? FARM : '');
   const animal = word => new RegExp(`(?:(?<!\\p{L})|hof|haus|nutz|wild|wald|stall|zoo|streichel|jung|sauge|raub|reit|zug|last|herden|weide|klein|huf|wasser)${word}(?!s(?!\\p{L})|ce)`, 'u');
   const TIER = animal('tier'), TIERE = animal('tiere'), pony = text => text.includes('pony') || text.includes('ponies');

@@ -40,6 +40,15 @@ test('ferme finds farms, not closing times',()=>{
   const dated=title=>({events:[{date:'2027-01-10',start:'10:00',end:'11:00',title,address:''}]});
   assert.equal(hits('','ferme',dated('Matin à la ferme')),true);assert.equal(hits('','ferme',dated('Fermé')),false);
 });
+test('ferme as a verb with a length of time, or as "firm", is not a farm',()=>{
+  for(const q of ['ferme','fermes']){
+    no(q,'La ludothèque ferme 3 semaines en été','Le musée ferme 2 mois','Le lieu ferme 10 jours','l’inscription vaut pour l’année scolaire et est ferme ; les absences ne sont pas remboursées','L’inscription est ferme.','Les inscriptions sont fermes, sans remboursement');
+    yes(q,'La Ferme 1794','La Ferme 1794 · bistro','Notre lieu est une ferme.','La maison est ferme pédagogique depuis 2010','L’Est, ferme et jardin','Ouest ferme.','L’inscription est ferme ; visite de la ferme');
+  }
+  const found=S.fr.find('ferme');
+  for(const id of ['ludo-marly','trip-trap-marly'])assert.ok(!found.includes(id),id);
+  for(const id of ['laferme-murten','ferme-verte-vallee-vuisternens','ptites-bottes-family-visit','ondena','gros-chaumiaux-cerniat','pflueck-kerzers','sellenhof-group','pferde-oberschrot'])assert.ok(found.includes(id),id);
+});
 test('Tier and Tiere find animals and their compounds, not the end of another word',()=>{
   yes('Tier','Ein Tier','Tiere','Tierpark Jeuss','Tierhappy','tiergestützt','Wildtier','Hoftiere','Bauernhoftieren','Klein-Tiere','Haustiere','Nutztier');
   yes('Tiere','Tiere','bei den Tieren','Hoftiere','Bauernhoftiere','Wildtiere','Säugetiere');
