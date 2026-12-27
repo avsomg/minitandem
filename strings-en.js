@@ -230,7 +230,7 @@
   'statusFilter.active': 'Information current',
   'statusFilter.check': 'Check details',
   'statusFilter.future': 'For older children',
-  'preset.walkin': 'No booking needed',
+  'preset.walkin': 'No booking',
   'preset.booked': 'Booking needed',
   'preset.bookask': 'Booking not stated',
   'preset.short': 'Up to an hour or can leave early',
