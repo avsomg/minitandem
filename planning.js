@@ -5,6 +5,58 @@
   'use strict';
   const fail = (code, message) => Object.assign(Error(message || code), {code});
   const scenario = a => a.practical?.scenario || ({self:'visit',event:'event',group:'course',individual:'course'}[a.format]);
+  // Whether a card says where it is. A full review writes one of these two sentences when no address could be confirmed (the address list of
+  // FULL_REVIEW_UNKNOWN_TEXT, editorial/field-contract.mjs; address-placeholder.test.mjs keeps the two alike). It is no address: it is not
+  // looked up, routed to, exported or shown as one. The one rule for the card, the lists, the files, the calendar and the place pages. The
+  // English card decides, a translation words the sentence in several ways. A description with a landmark ("By the chapel, 1614 Granges;
+  // entrance to be confirmed") is an address: it is shown whole and looked up without its last remark.
+  const ADDRESS_PLACEHOLDERS=['address to be confirmed','visit address not published'];
+  const addressPlaceholder=text=>ADDRESS_PLACEHOLDERS.includes(String(text??'').trim().replace(/[.\s]+$/,'').toLowerCase());
+  const usableAddress=text=>Boolean(String(text??'').trim())&&!addressPlaceholder(text);
+  const hasAddress=a=>usableAddress((a.english||a).address)&&usableAddress(a.address);
+  const address=a=>hasAddress(a)?a.address:'';
+  // Whether a session is held elsewhere than the card says, and where a session is: '' when that is not known (never the card's address then).
+  const variedAddress=a=>a.events.some(e=>e.address&&e.address!==a.address);
+  function eventAddress(a,e) {
+    if(!e?.address||e.address===a.address)return address(a);
+    const english=a.english?.events?.[a.events.indexOf(e)]?.address??e.address;
+    return usableAddress(english)&&usableAddress(e.address)?e.address:'';
+  }
+  const OPEN_REMARK='(?:to be confirmed|not published|check the start point)';
+  const REMARKS=[new RegExp(`\\s*\\([^()]*${OPEN_REMARK}[^()]*\\)`,'ig'),new RegExp(`\\s*;[^;()]*${OPEN_REMARK}[^;()]*$`,'i')];
+  const plainAddress=text=>REMARKS.reduce((value,remark)=>value.replace(remark,''),text).trim();
+  // The English wording of the address of the card, or of one of its sessions (e).
+  const englishAddress=(a,e)=>String((e?.address&&e.address!==a.address?a.english?.events?.[a.events.indexOf(e)]?.address??e.address:(a.english||a).address)??'').trim();
+  // What a map service is asked for the card, or for one of its sessions: {query, exact} or null when there is nothing to ask. exact: the
+  // card's own address or a confirmed point, one can be led to it; anything else is only looked up. The town alone is never offered.
+  function placeTarget(a,e=null) {
+    const card=a.english||a,own=!e?.address||e.address===a.address;
+    if(eventAddress(a,e)){
+      const text=englishAddress(a,e),query=plainAddress(text);
+      return query?{query,exact:own&&card.addressPrecision!=='area'&&query===text}:null;
+    }
+    const g=!own||card.addressPrecision==='area'?null:card.geo;
+    return g&&Number.isFinite(g.lat)&&Number.isFinite(g.lon)?{query:g.lat+','+g.lon,exact:true}:null;
+  }
+  // Where a calendar entry is (its LOCATION, which a calendar leads to): the place alone, '' when it is not known. What is still open about a
+  // place is said in words elsewhere, never here. A translated description that holds such a remark gives way to the English one without it.
+  function destination(a,e=null) {
+    const text=eventAddress(a,e),english=englishAddress(a,e),plain=plainAddress(english);
+    return !text?'':plain===english?text:plain;
+  }
+  // Where a visit planned for a day is, for the plan on the screen and its calendar file alike. open: '' (address says it), 'unknown', or
+  // 'byDate' when the card's sessions are held at several places and that day has none, or has several: the card's own address would
+  // then lead some families to the wrong door.
+  function visitPlace(a,date) {
+    let session=null;
+    if(variedAddress(a)){
+      const day=a.events.filter(e=>e.date===date);
+      if(new Set(day.map(e=>englishAddress(a,e))).size!==1)return {address:'',destination:'',target:null,open:'byDate'};
+      session=day[0];
+    }
+    const where=eventAddress(a,session);
+    return {address:where,destination:destination(a,session),target:placeTarget(a,session),open:where?'':'unknown'};
+  }
   const addDays = (date,n) => {const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
   function range(mode,date,month) {
     if(mode==='today')return [date,date];
@@ -73,7 +125,7 @@
     if(a.reviewAfter&&a.reviewAfter<date)add('reviewDue');
     if(a.practical?.booking?.value===true)add('bookingRequired');
     if(a.addressPrecision==='area')add('entranceUnknown');
-    else if(!a.address)add('placeUnknown');
+    else if(!hasAddress(a))add('placeUnknown');
     if(a.parent==='unknown')add('adultUnconfirmed');
     if(a.priceKind==='unknown')add('priceUnclear');
     if(!a.languages.length&&a.format!=='self')add('languageUnconfirmed');
@@ -265,8 +317,8 @@
   const trackedFieldKeys=['price','schedule','address','age','parent','languages','status','events','conditions'];
   const SNAPSHOT_REV=2;
   function snapshot(a,date) {
-    return {date,rev:SNAPSHOT_REV,fields:{price:a.price,schedule:a.schedule,address:a.address||'',age:a.age,parent:a.parentDetails||a.parent,languages:a.languages.slice().sort().join(', '),status:a.status,
-      events:a.events.map(e=>[e.date,e.start||'',e.end||'',e.title||'',e.address||a.address||''].join(' ')).sort().join('\n'),
+    return {date,rev:SNAPSHOT_REV,fields:{price:a.price,schedule:a.schedule,address:address(a),age:a.age,parent:a.parentDetails||a.parent,languages:a.languages.slice().sort().join(', '),status:a.status,
+      events:a.events.map(e=>[e.date,e.start||'',e.end||'',e.title||'',eventAddress(a,e)].join(' ')).sort().join('\n'),
       conditions:visit(a).filter(c=>c.key!=='parent').map(c=>c.key+': '+c.text).join('\n')
     }};
   }
@@ -277,7 +329,9 @@
   function changes(a,previous) {
     if(!previous)return [];
     const current=snapshot(a,previous.date);
-    return trackedFieldKeys.filter(key=>previous.fields[key]!==current.fields[key]).map(key=>({key,before:previous.fields[key],after:current.fields[key]}));
+    // A snapshot taken before 27 December 2026 may hold a placeholder as the address, on the card and at the end of its session lines.
+    const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
+    return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={addressPlaceholder,hasAddress,address,variedAddress,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

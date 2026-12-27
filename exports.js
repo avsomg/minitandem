@@ -15,8 +15,6 @@
     return result + current;
   }
   const dayAfter = date => { const next = new Date(date + 'T12:00:00Z'); next.setUTCDate(next.getUTCDate() + 1); return next.toISOString().slice(0, 10).replace(/-/g, ''); };
-  const eventAddress = (a, e) => e?.address || a.address;
-  const hasVaryingEventAddress = a => a.events.some(e => e.address && e.address !== a.address);
   const phoneLink = phone => phone.replace(/[^+\d]/g, '').replace(/^0(?=\d{9}$)/, '+41');
 
   // ctx: {t, lang, P, byId, regions, today, format, statusOf}
@@ -33,6 +31,8 @@
 
     // One dated session of a card as it reads today (a: current(card)). The UID is made of the card, the date and the start time only, so the
     // entry of a session downloaded on its own and the same session in the subscription feed are one event in the calendar, not two.
+    // LOCATION is where a calendar application leads to, so it holds a place or is left out; what is open about the place is in the text.
+    const place = text => text ? [`LOCATION:${icsEscape(text)}`] : [];
     function eventLines(a, e) {
       const date = e.date.replace(/-/g, '');
       const lines = ['BEGIN:VEVENT', `UID:${a.id}-${date}-${e.start || 'date'}@${UID_DOMAIN}`, `DTSTAMP:${stamp()}`];
@@ -41,8 +41,7 @@
       const course = P.admission(a) === 'course';
       const participation = t('admission.' + P.admission(a)) + (course ? format.semicolon() + ' ' + t('ics.courseJoin') : '');
       lines.push(`SUMMARY:${icsEscape((course ? t('ics.coursePrefix') + ' · ' : '') + (e.title ? e.title + ' · ' : '') + a.name + (e.start ? '' : ' ' + t('ics.timeTbc')))}`,
-        `LOCATION:${icsEscape(eventAddress(a, e) || t('ics.addressTbc', {town: a.town}))}`,
-        `DESCRIPTION:${icsEscape([e.title || a.name, participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url)].join('\n'))}`, 'END:VEVENT');
+        ...place(P.destination(a, e)), `DESCRIPTION:${icsEscape([e.title || a.name, P.eventAddress(a, e) ? '' : t('ics.addressTbc', {town: a.town}), participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url)].filter(Boolean).join('\n'))}`, 'END:VEVENT');
       return lines;
     }
     function eventFile(id, index) {
@@ -72,11 +71,9 @@
         lines.push('BEGIN:VEVENT', `UID:${id}@${UID_DOMAIN}`, `DTSTAMP:${stamp()}`);
         if (v.time) lines.push(`DTSTART;TZID=Europe/Zurich:${date}T${v.time.replace(':', '')}00`);
         else lines.push(`DTSTART;VALUE=DATE:${date}`, `DTEND;VALUE=DATE:${dayAfter(v.date)}`);
-        const event = a.events.find(e => e.date === v.date);
-        const address = eventAddress(a, event);
+        const where = P.visitPlace(a, v.date), open = !where.open ? '' : t(where.open === 'byDate' ? 'ics.addressByDate' : 'ics.addressTbc', {town: a.town});
         lines.push(`SUMMARY:${icsEscape(a.name + (v.time ? '' : ' ' + t('ics.noTime')))}`,
-          `LOCATION:${icsEscape(!event && hasVaryingEventAddress(a) ? t('ics.addressByDate', {town: a.town}) : address || a.town)}`,
-          `DESCRIPTION:${icsEscape(t('ics.planNote', {state: t('booking.' + v.booking)}))}`, `STATUS:${v.booking === 'cancelled' ? 'CANCELLED' : 'TENTATIVE'}`, 'END:VEVENT');
+          ...place(where.destination), `DESCRIPTION:${icsEscape([open, t('ics.planNote', {state: t('booking.' + v.booking)})].filter(Boolean).join('\n'))}`, `STATUS:${v.booking === 'cancelled' ? 'CANCELLED' : 'TENTATIVE'}`, 'END:VEVENT');
       }
       return {name: `minitandem-plan-${today()}.ics`, text: calendar('Personal Plan', lines), type: 'text/calendar;charset=utf-8'};
     }
@@ -90,17 +87,17 @@
     function csvFile(items, statusOfCard) {
       const headers = ['name', 'category', 'town', 'district', 'address', 'age', 'adult', 'language', 'schedule', 'price', 'status', 'contacts', 'sources', 'checked'].map(k => t('csv.' + k));
       const cell = s => { let text = String(s ?? ''); if (/^\s*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
-      const rows = items.map(current).map(a => [a.name, t('category.' + a.category), a.town, regions[a.region], a.address, a.age, format.parentLong(a), format.langText(a) || t('lang.unknown'), a.schedule, a.price,
+      const rows = items.map(current).map(a => [a.name, t('category.' + a.category), a.town, regions[a.region], P.address(a) || t('common.addressTbc'), a.age, format.parentLong(a), format.langText(a) || t('lang.unknown'), a.schedule, a.price,
         t('status.' + statusOfCard(a) + '.long'), a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' ')).join('; '), a.sources.map(s => s.url).join(' '), a.checked]);
       return {name: `minitandem-catalogue-${today()}.csv`, text: '\uFEFF' + [headers, ...rows].map(r => r.map(cell).join(';')).join('\r\n'), type: 'text/csv;charset=utf-8'};
     }
     function addressesFile(items) {
       const text = [t('addresses.title'), t('addresses.saved', {date: format.dateLabel(today())}), t('addresses.noPrivate'), '',
-        ...items.map(current).flatMap(a => [a.name, a.address || t('common.addressTbc'), a.schedule, a.price, t('addresses.participation', {value: t('admission.' + P.admission(a))}), t('addresses.age', {value: a.age}), t('addresses.adult', {value: format.parentLong(a)}),
+        ...items.map(current).flatMap(a => [a.name, P.address(a) || t('common.addressTbc'), a.schedule, a.price, t('addresses.participation', {value: t('admission.' + P.admission(a))}), t('addresses.age', {value: a.age}), t('addresses.adult', {value: format.parentLong(a)}),
           ...a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' · ')), t('addresses.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url), ''])].join('\n');
       return {name: `minitandem-addresses-${today()}.txt`, text, type: 'text/plain;charset=utf-8'};
     }
     return {eventFile, feedFile, planFile, planJson, backupFile, pilotFile, correctionFile, csvFile, addressesFile};
   }
-  window.MinitandemExports = {create, icsEscape, foldLine, eventAddress, hasVaryingEventAddress, phoneLink, UID_DOMAIN};
+  window.MinitandemExports = {create, icsEscape, foldLine, phoneLink, UID_DOMAIN};
 })();

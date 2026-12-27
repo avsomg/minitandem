@@ -344,12 +344,12 @@ test('directions use current location by default and preserve an existing home t
   const route=new URL(V.routeURL(venue));
   assert.equal(route.searchParams.has('origin'),false);
   assert.equal(route.searchParams.get('destination'),venue.address);
-  // The card offers directions only for an exact address; without one it offers the map.
-  const withAddress=V.detail(venue),without=V.detail({...venue,address:''});
+  // The card offers directions only for an exact address or a confirmed point; without either it offers no map link, not the town centre.
+  const withAddress=V.detail(venue),without=V.detail({...venue,address:'',geo:undefined});
   assert.ok(withAddress.includes('google.com/maps/dir/'));
   assert.ok(withAddress.includes(V.esc(t('card.directions'))));
-  assert.ok(!without.includes('google.com/maps/dir/'));
-  assert.ok(without.includes(V.esc(t('card.map'))));
+  assert.ok(!without.includes('google.com/maps'));
+  assert.ok(without.includes(V.esc(t('fact.addressSource'))));
   // The starting point is kept in the data dialog.
   assert.match(V.data(null,false,true).body,/id="detail-origin"[^>]*value=""/);
   store.personal.origin='Plaffeien';
@@ -879,7 +879,7 @@ test('detail presentation preserves every note, finding, question, price and sou
       const texts=[...a.notes,a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
         ...Object.values(a.practical||{}).map(f=>f?.text).filter(Boolean),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
       // An address that differs by date is shown with each date instead of once at the top.
-      if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(a.address);
+      if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(P.hasAddress(a)?a.address:t('common.addressTbc'));
       for(const text of texts)assert.ok(!kept(text)||html.includes(V.esc(kept(text))),a.id+': '+text);
       // A question is on the page itself or as a text with the same key (another question, a note, a finding) that is on the page.
       const shownKeys=new Set([...texts,...questions].filter(x=>kept(x)&&html.includes(V.esc(kept(x)))).map(x=>key(kept(x))));

@@ -700,7 +700,7 @@
     // The card's text in the interface language, when a translation is shown (set by app.js): search finds both it and the English.
     let localText = () => '';
     const setLocalText = fn => { localText = typeof fn === 'function' ? fn : () => ''; };
-    const searchText = (a, note = '') => searchable([localText(a), a.name, a.town, regions[a.region], a.address, a.age, a.schedule, a.price, a.intro || '', a.parentDetails || '',
+    const searchText = (a, note = '') => searchable([localText(a), a.name, a.town, regions[a.region], P.address(a), a.age, a.schedule, a.price, a.intro || '', a.parentDetails || '',
       /ludo/i.test(a.name) ? 'toy library ludothek ludotheque' : '', /elki|muki|vaki/i.test(a.name) ? 'parent child eltern kind' : '',
       a.category === 'music' ? 'music musik rhythmique chansons' : '', ...a.notes, ...(a.research?.findings || []).map(f => f.text), ...(a.research?.remaining || []),
       ...Object.values(a.practical || {}).map(f => f?.text).filter(Boolean),

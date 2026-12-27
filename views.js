@@ -266,7 +266,7 @@
       const note = holidaysKnown(days.map(d => d.date)) ? 'week.noteKnown' : 'week.note';
       return jump + `<p class="hint week-note">${esc(t(note))}</p>` + days.map(d => {
         const sessions = d.sessions.length ? `<p class="wsub">${esc(t('week.sessions', {n: d.sessions.length}))}</p><ul class="list">` +
-          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), when: [e.title, e.address && e.address !== s.address ? e.address : ''].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
+          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), when: [e.title, e.address && e.address !== s.address ? P.eventAddress(s, e) : ''].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
         const rest = folded(d, 'regular') + folded(d, 'places');
         return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + holidayNotes(d.holidays) + sessions + rest +
           (sessions || rest ? '' : `<p class="hint">${esc(t('week.emptyDay'))}</p>`) + '</section>';
@@ -581,10 +581,16 @@
       const urls = a.sources.map(s => s.url).filter(url => /^https:\/\//i.test(url));
       return urls.find(url => liveURL(url) === url) || urls.map(liveURL).find(Boolean) || '';
     };
-    const mapURL = a => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(en(a).address || en(a).town + ', Switzerland')}`;
-    const routeURL = (a, address = en(a).address) => {
+    // Links to Google Maps, only for a card that says where it is (planning.js placeTarget): directions to an address, a search for a
+    // described place. Without either there is no link and the text says so; the town centre is not offered instead.
+    const mapURL = query => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    const placeLink = (a, varied = false, target = P.placeTarget(a)) => {
+      return !target ? '' : target.exact && !varied ? link(routeURL(a, target.query), ICON.route(18) + esc(t('card.directions')), 'ghost') : link(mapURL(target.query), ICON.pin(18) + esc(t('card.map')), 'ghost');
+    };
+    const sourceLink = a => { const url = organiserURL(a); return url ? `<span class="sub">${link(url, esc(t('fact.addressSource')) + ICON.out(14), 'inline-link addr-source')}</span>` : ''; };
+    const routeURL = (a, address = P.placeTarget(a)?.query) => {
       const origin = personal().origin ? personal().origin + ', Switzerland' : '';
-      return `https://www.google.com/maps/dir/?api=1${origin ? '&origin=' + encodeURIComponent(origin) : ''}&destination=${encodeURIComponent(address || a.town + ', Switzerland')}`;
+      return `https://www.google.com/maps/dir/?api=1${origin ? '&origin=' + encodeURIComponent(origin) : ''}&destination=${encodeURIComponent(address)}`;
     };
     function saveButton(card) {
       const a = shown(card), on = personal().favorites.includes(a.id);
@@ -607,10 +613,10 @@
     function dateRows(a) {
       const byTime = (x, y) => (x.date + (x.start || '')).localeCompare(y.date + (y.start || ''));
       const events = a.events.slice().sort(byTime);
-      const varying = events.some(e => e.address && e.address !== a.address);
+      const varying = P.variedAddress(a);
       const line = e => {
         const future = C.inFuture(e), idx = a.events.indexOf(e);
-        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${esc(e.address || a.address || t('common.addressTbc'))}</span>` : ''}</span>` +
+        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${esc(P.eventAddress(a, e) || t('common.addressTbc'))}</span>` : ''}</span>` +
           (future ? `<span class="dacts"><button type="button" class="iconbtn" data-plan="${esc(a.id)}" data-plan-event="${idx}" aria-label="${esc(t('dates.plan', {date: F.dayDate(e.date)}))}" title="${esc(t('visit.plan'))}">${ICON.calPlus(20)}</button><button type="button" class="iconbtn" data-ics="${esc(a.id)}" data-event="${idx}" aria-label="${esc(t('dates.ics', {date: F.dayDate(e.date)}))}" title="${esc(t('dates.icsTitle'))}">${ICON.download(20)}</button></span>` : '') + '</li>';
       };
       // Upcoming dates first; dates that have passed are folded away unless they are all there is.
@@ -684,13 +690,13 @@
         tile(t('tile.when'), upcoming.length ? esc(whenShort) : quiet(whenShort, noSchedule)) +
         tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(t('fact.courseHint'))}</span>` : '') +
         tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
-      const langs = F.langText(a), variedAddress = a.events.some(e => e.address && e.address !== a.address);
+      const langs = F.langText(a), variedAddress = P.variedAddress(a);
       // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).
       // allOf: with short fields the tiles hold other words, so the full block repeats the card's own age, schedule and price.
       const facts = (allOf = false) => (allOf ? fr(t('fact.age'), cardText(a.age)) : '') + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') +
         (allOf || upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
         (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
-        fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : (a.address ? cardText(a.address) : np(a.address)) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
+        fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
         (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
         fr(t('fact.format'), esc(t('format.' + a.format)));
       const S = !why && summaryFor(a);
@@ -749,7 +755,7 @@
       // The correction form reaches the editors only through the family service; without it, the e-mail under the facts is the way.
       out += `<div class="d-more">${ctx.syncConnected?.() ? `<button type="button" class="linkbtn" data-action="report-change">${ICON.flag(16)} ${esc(t('card.report'))}</button>` : ''}${!C.isArchive(a) ? `<a class="linkbtn" href="${esc(plainPage(a.id))}">${esc(t('card.publicPage'))}</a>` : ''}</div></div>`;
       const url = organiserURL(a), first = a.contacts.find(c => c.phone), mail = a.contacts.find(c => c.email);
-      const secondary = [!variedAddress && a.addressPrecision !== 'area' && a.address ? link(routeURL(a), ICON.route(18) + esc(t('card.directions')), 'ghost') : link(mapURL(a), ICON.pin(18) + esc(t('card.map')), 'ghost'),
+      const secondary = [placeLink(a, variedAddress),
         first ? `<a class="ghost" href="${esc(phoneHref(first.phone))}">${ICON.phone(18)}${esc(t('card.call'))}</a>` : '', mail ? `<a class="ghost" href="mailto:${esc(mail.email)}">${ICON.mail(18)}${esc(t('card.write'))}</a>` : '',
         `<button type="button" class="ghost" data-action="share-card">${ICON.share(18)}${esc(t('card.share'))}</button>`].filter(Boolean).join('');
       // The bottom bar keeps the one primary action; directions, phone, e-mail and sharing sit under the facts and scroll with the page,
@@ -769,10 +775,10 @@
       const day = state().outingDate, a0 = age();
       const entries = Object.entries(personal().visits).filter(([, v]) => v.date === day && v.booking !== 'cancelled').sort(([, a], [, b]) => a.time.localeCompare(b.time));
       const cards = entries.map(([id, v]) => {
-        const card = C.byId.get(v.activity), a = shown(card);
+        const card = C.byId.get(v.activity), a = shown(card), where = P.visitPlace(a, v.date);
         const backup = Number.isFinite(a0) && C.activities.find(c => c.id !== a.id && c.town === a.town && !C.isArchive(c) && P.scenario(c) === 'visit' && P.ageFrom(c, a0) && (c.max === null || a0 <= c.max));
         const packing = v.bring.split('\n').map((line, i) => line.trim() ? `<li>${v['pack' + i] ? '✓ ' : ''}${esc(line.trim())}</li>` : '').join('');
-        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(a.address || t('visit.addressTbc', {town: a.town}))}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${link(a.address ? routeURL(a) : mapURL(a), esc(t('card.directions')), 'ghost')}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
+        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, false, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
       }).join('');
       return `<section class="dsec outing"><h3>${esc(t('outing.title'))}</h3><label class="glabel" for="outing-date">${esc(t('outing.date'))}</label><input class="field short" id="outing-date" type="date" value="${esc(day)}">${cards || `<p class="hint">${esc(t('outing.empty'))}</p>`}</section>`;
     }
@@ -799,13 +805,13 @@
     }
     function venueBox(venue, members) {
       const a = shown(members[0]);
-      return `<section class="dsec venue"><button type="button" class="linkbtn" data-view="catalog">${ICON.back(16)} ${esc(t('venue.back'))}</button><p>${esc(a.address || t('visit.addressTbc', {town: a.town}))}</p><div class="rowbtns">${link(a.address ? routeURL(a) : mapURL(a), esc(t('card.directions')), 'ghost')}${a.contacts.map(c => `${c.phone ? `<a class="ghost" href="${esc(phoneHref(c.phone))}">${ICON.phone(18)}${esc(c.phone)}</a>` : ''}${c.email ? `<a class="ghost" href="mailto:${esc(c.email)}">${ICON.mail(18)}${esc(c.email)}</a>` : ''}`).join('')}${link(venue.source, esc(t('venue.site')) + ICON.out(14), 'ghost')}</div><h3>${esc(t('venue.offers', {n: members.length}))}</h3><p class="hint">${esc(t('venue.note'))}</p></section>`;
+      return `<section class="dsec venue"><button type="button" class="linkbtn" data-view="catalog">${ICON.back(16)} ${esc(t('venue.back'))}</button><p>${esc(P.address(a) || t('visit.addressTbc', {town: a.town}))}${P.hasAddress(a) ? '' : sourceLink(a)}</p><div class="rowbtns">${placeLink(a)}${a.contacts.map(c => `${c.phone ? `<a class="ghost" href="${esc(phoneHref(c.phone))}">${ICON.phone(18)}${esc(c.phone)}</a>` : ''}${c.email ? `<a class="ghost" href="mailto:${esc(c.email)}">${ICON.mail(18)}${esc(c.email)}</a>` : ''}`).join('')}${link(venue.source, esc(t('venue.site')) + ICON.out(14), 'ghost')}</div><h3>${esc(t('venue.offers', {n: members.length}))}</h3><p class="hint">${esc(t('venue.note'))}</p></section>`;
     }
     function mapBox(cards) {
       const onMap = window.MinitandemCatalogue.onMap, items = cards.map(shown), located = items.filter(onMap), missing = items.filter(a => !onMap(a));
-      const list = (rowsList, fallback) => rowsList.map(a => `<div class="map-list-row"><button type="button" class="linkbtn" data-open="${esc(a.id)}">${esc(a.name)}</button><p>${esc(a.address || fallback(a))}</p></div>`).join('');
+      const list = (rowsList, fallback) => rowsList.map(a => `<div class="map-list-row"><button type="button" class="linkbtn" data-open="${esc(a.id)}">${esc(a.name)}</button><p>${esc(P.address(a) || fallback(a))}</p></div>`).join('');
       return `<div class="map-shell"><p class="hint">${esc(t('map.caption', {located: located.length, total: items.length, n: items.length}))}</p>${located.length ? `<div id="places-map" class="places-map" role="region" aria-label="${esc(t('map.label'))}"></div><p id="map-error" role="status" hidden>${esc(t('map.tilesFailed'))}</p>` : ''}<p class="hint">${esc(t('map.credit'))}</p>` +
-        `<details class="more"><summary>${esc(t('map.addresses', {n: located.length}))}</summary>${list(located, () => '')}</details>` +
+        `<details class="more"><summary>${esc(t('map.addresses', {n: located.length}))}</summary>${list(located, a => t('visit.addressTbc', {town: a.town}))}</details>` +
         (missing.length ? `<details class="more"><summary>${esc(t('map.missing', {n: missing.length}))}</summary><p class="hint">${esc(t('map.missingNote'))}</p>${list(missing, a => t('visit.addressTbc', {town: a.town}))}</details>` : '') + '</div>';
     }
     // alt (day filters): {n, when, keepsAge} — what the same day filter finds without the other filters, offered instead of a dead end.

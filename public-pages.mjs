@@ -12,7 +12,6 @@ import {CASE_STUDY_URLS} from './case-study.mjs';
 import {GUIDE_URLS} from './daycare-guides.mjs';
 import {LEGAL_URLS,LEGAL_LABELS,LANGUAGE_NAMES,legalLinks,projectLink} from './legal-pages.mjs';
 import {PAGE_LANGS,ROOT_LANG,PAGE_TEXT,languageLayer,placeURL,directoryURL,sentences} from './place-languages.mjs';
-import {FULL_REVIEW_UNKNOWN_TEXT} from './editorial/field-contract.mjs';
 
 export const site=SITE_ORIGIN;
 // The app's own rule for notices that are over (planning.js current), so that a page does not show "Closed 3–10 October 2026" after the 10th.
@@ -44,7 +43,6 @@ const SCHEMA='https://schema.org/';
 export const PLACE_TYPES=Object.freeze({dining:'FoodEstablishment'});
 // The languages a session is held in (card.languages); 'none' (no spoken language) says nothing to schema.org.
 const SESSION_LANGS={DE:['de'],FR:['fr'],'DE/FR':['de','fr']};
-const ADDRESS_PLACEHOLDERS=new Set(FULL_REVIEW_UNKNOWN_TEXT.address);
 // Contact data has its own block on the page; the machine-readable parts never repeat it (the patterns of scripts/scan-public.mjs).
 const EMAIL=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/,PHONE=/(?:\+41|\b0)[ ]?[0-9]{2}[ ]?[0-9]{3}[ ]?[0-9]{2}[ ]?[0-9]{2}\b/;
 const contactFree=value=>typeof value==='string'&&!EMAIL.test(value)&&!PHONE.test(value);
@@ -71,7 +69,7 @@ export function postalAddress(text){
 // address: only the card's town is stated then. english: the same address on the English card, against which placeholders are recognised.
 export function addressOf(text,english,town){
   const value=String(text??'').trim();
-  if(!value||ADDRESS_PLACEHOLDERS.has(String(english??'').trim())||ADDRESS_PLACEHOLDERS.has(value))return town?{'@type':'PostalAddress',addressLocality:town}:undefined;
+  if(!value||planning.addressPlaceholder(english)||planning.addressPlaceholder(value))return town?{'@type':'PostalAddress',addressLocality:town}:undefined;
   return postalAddress(value)||value;
 }
 // The point of data-geo.js only where it is the card's exact address (precision "address") and the card is no descriptive area: the map's
@@ -132,9 +130,9 @@ export function catalogueData(records,regions,{date,revision,summaries={}}){
     const summary=s?defined({kind:lasting(s.kind),when:lasting(s.when),price:lasting(s.price),priceNote:lasting(s.priceNote),age:lasting(s.age),
       ...(s.until?{}:{verdict:text(s.verdict),action:s.action}),good:points(s.good),ask:points(s.ask)}):undefined;
     return defined({id:a.id,name:text(a.name),category:a.category,status:a.status,town:text(a.town),region:a.region,district:regions[a.region],
-      address:ADDRESS_PLACEHOLDERS.has(a.address)?undefined:text(a.address),addressPrecision:a.addressPrecision,
+      address:text(planning.address(a)),addressPrecision:a.addressPrecision,
       age:text(a.age),min:Number.isFinite(a.min)?a.min:null,max:Number.isFinite(a.max)?a.max:null,schedule:text(a.schedule),
-      sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.end,title:text(e.title),address:text(e.address)})),
+      sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.end,title:text(e.title),address:e.address?text(planning.eventAddress(a,e)):undefined})),
       price:text(a.price),priceKind:a.priceKind,amount:Number.isFinite(a.amount)?a.amount:null,languages:a.languages,organiser:text(a.contacts?.[0]?.name),
       checked:a.checked,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
       sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
@@ -192,8 +190,8 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   // Card text that is English although the page is not carries lang="en" (the app marks it the same way).
   const own=value=>fallback?`<span lang="en">${esc(value)}</span>`:esc(value);
   const tbc=t('common.addressTbc');
-  const varyingAddress=a.events.some(e=>e.address&&e.address!==a.address);
-  const addressHtml=varyingAddress?a.events.map(e=>{const where=e.address||a.address;return `${esc(F.dateLabel(e.date))}${colon(lang)} ${where?own(where):esc(tbc)}`;}).join('<br>'):a.address?own(a.address):esc(tbc);
+  const varyingAddress=P.variedAddress(a),target=P.placeTarget(card),organiser=a.sources.find(s=>/^https:\/\//i.test(s.url)&&liveURL(s.url));
+  const addressHtml=varyingAddress?a.events.map(e=>{const where=P.eventAddress(a,e);return `${esc(F.dateLabel(e.date))}${colon(lang)} ${where?own(where):esc(tbc)}`;}).join('<br>'):P.hasAddress(a)?own(a.address):esc(tbc)+(organiser?'<br>'+link(organiser.url,t('fact.addressSource')):'');
   const bounded=F.bounds(a),limits=bounded?F.ageShort(a):'';
   const sameAge=limits.normalize('NFC').toLowerCase()===String(a.age).normalize('NFC').toLowerCase();
   const langs=F.langText(a);
@@ -207,9 +205,9 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const warnings=P.warnings(a,date).filter(w=>w.text||['scheduleExpired','datesPassed','reviewDue'].includes(w.code)).map(w=>w.text?`<li${en}>${esc(w.text)}</li>`:`<li>${esc(t('warning.'+w.code))}</li>`);
   const future=a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||'')));
   const admission=P.admission(a);
-  const datesMarkup=future.map(e=>{const where=e.address||a.address;return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${varyingAddress?`<br>${where?own(where):esc(tbc)}`:''}</li>`;}).join('');
+  const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${varyingAddress?`<br>${where?own(where):esc(tbc)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
-  const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&card.address?link(googleSearch(card.address),t('card.map')):'';
+  const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
   const sources=[...new Map([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))].map(s=>[s.url,s])).values()];
   const dated=P.validDate(a.checked);
   const timeTag=`<time datetime="${esc(a.checked)}">${esc(F.dateLabel(a.checked))}</time>`,token='{{checked}}';

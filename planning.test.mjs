@@ -66,11 +66,13 @@ test('the changed venue of the November Suniai event is the location of that dat
   assert.equal(location(november),'LOCATION:Warpelstrasse 9\\, Düdingen');
   assert.doesNotMatch(location(november),/Aloha/);
   assert.match(location(october),/^LOCATION:Aloha YOGA Paradise/);
-  // A plan entry on a date with a published venue gets that venue; on a date without one the file says that the address depends on the date.
+  // A plan entry on a date with a published venue gets that venue; on a date without one there is no place to lead to: the
+  // text says that the address depends on the date, LOCATION is left out.
   const plan=date=>({visits:{'v-s':{activity:a.id,date,time:'10:00',booking:'unconfirmed'}}});
   const planLocation=date=>unfold(EX.planFile(plan(date)).text).split('\r\n').find(line=>line.startsWith('LOCATION:'));
   assert.equal(planLocation('2026-11-07'),'LOCATION:Warpelstrasse 9\\, Düdingen');
-  assert.equal(planLocation('2026-11-14'),'LOCATION:'+shared.window.MinitandemExports.icsEscape(shared.t('ics.addressByDate',{town:a.town})));
+  assert.equal(planLocation('2026-11-14'),undefined);
+  assert.ok(unfold(EX.planFile(plan('2026-11-14')).text).includes('DESCRIPTION:'+shared.window.MinitandemExports.icsEscape(shared.t('ics.addressByDate',{town:a.town}))));
 });
 
 test('map does not plot a multi-venue event at its first date only',()=>{
