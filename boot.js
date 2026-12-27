@@ -5,7 +5,7 @@
 // The page is on the screen before these scripts are: what is pressed or typed until then would be lost (verify-start.mjs shows it in both
 // engines). The last button pressed is marked as waiting and pressed again once app.js has run; a search typed so far is handed over.
 (() => {
-  const files = ['features.js', 'strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'data.js', 'data-reviewed.js', 'data-practical.js', 'regions.js', 'data-geo.js', 'data-towns.js', 'data-summaries.js', 'data-links.js', 'data-holidays.js',
+  const files = ['features.js', 'strings-en.js', 'strings-de.js', 'strings-fr.js', 'i18n.js', 'data.js', 'data-reviewed.js', 'data-practical.js', 'regions.js', 'data-geo.js', 'data-towns.js', 'data-summaries.js', 'data-links.js', 'data-traits.js', 'data-holidays.js',
     'planning.js', 'exchange.js', 'storage-migration.js', 'outdoor.js', 'catalogue.js', 'catalogue-i18n.js', 'childcare.js', 'format.js', 'store.js', 'sync.js', 'exports.js', 'category-icons.js', 'views.js', 'childcare-views.js',
     'toast.js', 'map.js', 'app.js'];
   let waiting = null, app = null;

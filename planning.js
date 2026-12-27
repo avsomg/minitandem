@@ -73,6 +73,9 @@
     if(!preset)return true;
     if(preset==='indoor')return a.practical?.indoor?.value===true;
     if(preset==='walkin')return a.practical?.booking?.value===false;
+    if(preset==='booked')return a.practical?.booking?.value===true;
+    // Neither said: not known, so it is no invitation to come unannounced.
+    if(preset==='bookask')return typeof a.practical?.booking?.value!=='boolean';
     if(preset==='short')return a.practical?.leave?.value===true || (a.practical?.duration?.value>0 && a.practical.duration.value<=60);
     return false;
   }

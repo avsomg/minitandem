@@ -236,11 +236,14 @@
     // The line under the count: each filter that is on as a chip that removes it, then the quick conditions (C.quickFilters).
     // active: [{key, label}] from app.js; key is what removing it needs ('cat:music', 'age', 'indoor').
     function filterChips(active, quick = active.some(f => f.key === 'indoor') ? [] : ['indoor']) {
-      const words = {indoor: 'filter.indoor', 'fmt:group': 'format.group', 'preset:walkin': 'preset.walkin'};
+      const words = {indoor: 'filter.indoor', 'fmt:meet': 'format.meet', 'preset:walkin': 'preset.walkin'};
       const umbrella = key => key === 'indoor' ? ICON.umbrella(16) : '';
       return active.map(f => `<button type="button" class="chip fchip" data-remove="${esc(f.key)}" aria-label="${esc(t('filters.remove', {name: f.label}))}">${umbrella(f.key)}${esc(f.label)}${ICON.x(14)}</button>`).join('') +
         quick.map(key => `<button type="button" class="chip fchip-quick" data-quick="${key}" aria-pressed="false">${umbrella(key)}${esc(t(words[key]))}</button>`).join('');
     }
+
+    // Under the count while only meet-ups are listed. ask: how many more are left out by "no booking needed" because their pages do not say.
+    const meetNote = ask => esc(t('note.meet')) + (ask ? ` ${esc(t('note.meetAsk', {n: ask}))} <button type="button" class="linkbtn" data-action="meet-ask">${esc(t('note.meetAskShow'))}</button>` : '');
 
     /* ---------- this week ---------- */
     // days from C.week(): a row to jump to a day, then per day what happens (dated sessions, open, time first), and folded into one line
@@ -538,7 +541,7 @@
         `<p class="hint" id="ageHint" data-text="${esc(hint)}">${esc(hint)}</p>` + extra + '</fieldset>';
     }
     function panel() {
-      const count = key => C.activities.filter(a => !['closed', 'excluded'].includes(a.status) && a[key.field] === key.value).length;
+      const count = key => C.activities.filter(a => !['closed', 'excluded'].includes(a.status) && (key.value === 'meet' ? C.meets(a) : a[key.field] === key.value)).length;
       return nearGroup() + ageGroup(t('filter.ageHint'), `<div id="unkRow" hidden>${switchRow('unk', t('filter.unknownAge'), t('filter.unknownAgeHint'))}</div>`) +
         `<div class="group" id="g-place"><label class="glabel" for="place">${esc(t('filter.place'))}</label><span class="select"><select class="field" id="place">${placeOptionsHtml()}</select></span></div>` +
         group('g-cat', t('filter.category'), `<div class="chips">${C_KEYS.category.map(k => chip('cat', k, t('category.' + k), count({field: 'category', value: k}))).join('')}</div>`) +
@@ -548,7 +551,8 @@
         group('g-lang', t('filter.language'), `<div class="chips">${C_KEYS.language.map(k => chip('lang', k, t('langFilter.' + k))).join('')}</div><p class="hint">${esc(t('filter.languageHint'))}</p>`) +
         group('g-price', t('filter.price'), `<div class="chips">${C_KEYS.price.map(k => chip('price', k, t('priceFilter.' + k))).join('')}</div>`) +
         group('g-status', t('filter.status'), `<div class="chips">${C_KEYS.status.map(k => chip('status', k, t('statusFilter.' + k))).join('')}</div>`) +
-        group('g-cond', t('filter.conditions'), `<div class="chips">${chip('indoor', '1', t('filter.indoor'))}${C_KEYS.preset.map(k => chip('preset', k, t('preset.' + k))).join('')}${P.needKeys.map(k => chip('need', k, t('needs.' + k))).join('')}</div><p class="hint">${esc(t('filter.conditionsHint'))}</p>`) +
+        group('g-book', t('filter.booking'), `<div class="chips">${['walkin', 'booked', 'bookask'].map(k => chip('preset', k, t('preset.' + k))).join('')}</div>`) +
+        group('g-cond', t('filter.conditions'), `<div class="chips">${chip('indoor', '1', t('filter.indoor'))}${['short'].map(k => chip('preset', k, t('preset.' + k))).join('')}${P.needKeys.map(k => chip('need', k, t('needs.' + k))).join('')}</div><p class="hint">${esc(t('filter.conditionsHint'))}</p>`) +
         `<div class="group" id="g-adult">${switchRow('adult', t('filter.withAdult'), t('filter.withAdultHint'))}</div>` +
         `<div class="group" id="g-sort"><label class="glabel" for="sort">${esc(t('filter.sort'))}</label><span class="select"><select class="field" id="sort">${C_KEYS.sort.map(k => `<option value="${k}"${k === 'near' && !state().near ? ' disabled' : ''}>${esc(t('sort.' + k))}</option>`).join('')}</select></span></div>`;
     }
@@ -563,7 +567,7 @@
         `<p class="hint" id="nearState" role="status" aria-live="polite"></p><button type="button" class="linkbtn near-clear" id="nearClear" hidden>${esc(t('near.clear'))}</button>` +
         `<p class="hint">${esc(t('near.hint'))}</p></div>`;
     }
-    const C_KEYS = {category: window.MinitandemCatalogue.CATEGORY_KEYS, format: window.MinitandemCatalogue.FORMAT_KEYS, when: window.MinitandemCatalogue.WHEN_KEYS.filter(Boolean),
+    const C_KEYS = {category: window.MinitandemCatalogue.CATEGORY_KEYS, format: window.MinitandemCatalogue.FORMAT_FILTER_KEYS, when: window.MinitandemCatalogue.WHEN_KEYS.filter(Boolean),
       days: window.MinitandemCatalogue.DAY_KEYS, language: window.MinitandemCatalogue.LANGUAGE_KEYS, price: window.MinitandemCatalogue.PRICE_KEYS, status: window.MinitandemCatalogue.STATUS_FILTER_KEYS,
       preset: window.MinitandemCatalogue.PRESET_KEYS.filter(Boolean), sort: window.MinitandemCatalogue.SORT_KEYS};
 
@@ -706,7 +710,8 @@
         (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
         fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
         (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
-        fr(t('fact.format'), esc(t('format.' + a.format)));
+        // A meet-up of families is said as one: "group or course" would name the very thing it is not.
+        fr(t('fact.format'), esc(!C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format)));
       const S = !why && summaryFor(a);
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
@@ -904,7 +909,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, filterChips, meetNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, liveURL, goneSince, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

@@ -5,13 +5,15 @@
   'use strict';
   const CATEGORY_KEYS = ['play', 'dining', 'movement', 'water', 'horses', 'music', 'creative', 'nature', 'books', 'events'];
   const FORMAT_KEYS = ['group', 'individual', 'event', 'self'];
+  // What the format filter offers: the formats of the cards, and before them the meet-ups of families, which are of several formats (data-traits.js).
+  const FORMAT_FILTER_KEYS = ['meet', ...FORMAT_KEYS];
   const LANGUAGE_KEYS = ['DE', 'DE/FR', 'FR', 'none', 'unknown'];
   const PRICE_KEYS = ['free', 'visit', 'course', 'year', 'unknown'];
   const STATUS_FILTER_KEYS = ['active', 'check', 'future'];
   const PERSONAL_KEYS = ['', 'discuss', 'contact', 'waiting', 'booked', 'visited', 'skip'];
   const WHEN_KEYS = ['', 'upcoming', 'today', 'weekend', 'week'];
   // 'indoor' used to be a preset; it is its own switch now (f.indoor) so that it combines with the others.
-  const PRESET_KEYS = ['', 'walkin', 'short'];
+  const PRESET_KEYS = ['', 'walkin', 'booked', 'bookask', 'short'];
   const SCENARIO_KEYS = ['', 'visit', 'event', 'course'];
   const SORT_KEYS = ['default', 'name', 'town', 'date', 'near'];
   // A distance limit in km around the point the visitor set (0: none). It needs a point; without one it has no effect.
@@ -47,6 +49,8 @@
   const swissNow = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
   const defaultClock = () => ({today: () => {const p = swissNow(); return `${p.year}-${p.month}-${p.day}`;}, nowHm: () => {const p = swissNow(); return `${p.hour}:${p.minute}`;}});
   const canonicalId = id => id === 'memo-musik' ? 'memo-musik-entdecken-2026-09-29' : id;
+  // Whether the published English card says these words (data-traits.js); a translation of the card changes nothing.
+  const cardSays = (a, words) => { const c = a.english || a; return Boolean(words) && [c.name, c.intro, c.parentDetails, c.schedule, ...(c.notes || [])].some(text => String(text || '').includes(words)); };
   const isArchive = a => ['closed', 'excluded'].includes(a.status);
   const placeNames = a => a.town.split(/\s+\/\s+/).map(name => name.trim()).filter(Boolean);
   const placeKey = (region, name) => `${region}|${name}`;
@@ -561,7 +565,7 @@
     return {on, forTown, forDay, everywhere, known, marks, coversUntil: data.coversUntil, coversFrom: data.coversFrom};
   }
 
-  function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null}) {
+  function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null, traits = {}}) {
     const O = window.MinitandemOutdoor;
     const byId = new Map(activities.map(a => [a.id, a]));
     const localities = [...new Map(activities.flatMap(a => placeNames(a).map(name => {
@@ -708,6 +712,9 @@
       t('category.' + a.category), ALIASES[a.town] || '', note].join(' ')) + (a.category === 'horses' ? HORSES : '');
     const matchesSearch = (text, query) => query.trim().split(/\s+/).every(word => findsWord(text, word));
 
+    const meets = a => cardSays(a, traits.meet?.[a.id]);
+    const inFormats = (a, set) => set.has(a.format) || (set.has('meet') && meets(a));
+
     function matches(a, f, {age = null, view = 'catalog', personal = null, venueId = '', sharedIds = [], near = null} = {}) {
       if (view === 'venue') return Boolean(venues.find(v => v.id === venueId)?.members.includes(a.id));
       if (view === 'shared') return sharedIds.includes(a.id);
@@ -732,7 +739,7 @@
       // A distance limit: only cards with a known distance within it (unknown distances are left out while it is on).
       if (f.radius && near) { const d = distanceOf(a, near); if (!d || d.km > f.radius) return false; }
       if (f.categories.size && !f.categories.has(a.category)) return false;
-      if (f.formats.size && !f.formats.has(a.format)) return false;
+      if (f.formats.size && !inFormats(a, f.formats)) return false;
       if (f.languages.size && !Array.from(f.languages).some(l => l === 'unknown' ? !a.languages.length : ['DE', 'FR'].includes(l) ? a.languages.includes(l) || a.languages.includes('DE/FR') : a.languages.includes(l))) return false;
       if (f.days.size && !(a.days.some(d => f.days.has(d)) && weekdaysNow(a).some(d => f.days.has(d))) && !a.events.some(e => f.days.has(new Date(e.date + 'T12:00:00Z').getUTCDay() || 7))) return false;
       if (f.price && (f.price === 'free' ? !['free', 'donation'].includes(a.priceKind) : a.priceKind !== f.price)) return false;
@@ -767,17 +774,17 @@
       return sortItems(activities.filter(a => matches(a, f, context)), f, context);
     }
     // The quick conditions the list offers beside its chips, as 'kind:value'. One is offered only while its part of the filter is free, so that it
-    // never replaces or widens a choice: no "group" beside another format, no "no booking" in place of another preset.
-    const quickFilters = f => [!f.indoor && 'indoor', !f.formats.size && 'fmt:group', !f.preset && 'preset:walkin'].filter(Boolean);
+    // never replaces or widens a choice: no "meet-up" beside another format, no "no booking" in place of another preset.
+    const quickFilters = f => [!f.indoor && 'indoor', !f.formats.size && 'fmt:meet', !f.preset && 'preset:walkin'].filter(Boolean);
     // How many cards each category and each format would leave under all the other conditions: everything but the two groups in one pass, then
     // a category is counted within the chosen formats and a format within the chosen categories. list: the filtered cards, when at hand.
     function facetCounts(f, context = {}, list = null) {
       const free = !f.categories.size && !f.formats.size, zeros = keys => Object.fromEntries(keys.map(key => [key, 0]));
       const cards = free && list ? list : activities.filter(a => matches(a, {...f, categories: new Set(), formats: new Set()}, context));
-      const category = zeros(CATEGORY_KEYS), format = zeros(FORMAT_KEYS);
+      const category = zeros(CATEGORY_KEYS), format = zeros(FORMAT_FILTER_KEYS);
       for (const a of cards) {
-        if (!f.formats.size || f.formats.has(a.format)) category[a.category]++;
-        if (!f.categories.size || f.categories.has(a.category)) format[a.format]++;
+        if (!f.formats.size || inFormats(a, f.formats)) category[a.category]++;
+        if (!f.categories.size || f.categories.has(a.category)) { format[a.format]++; if (meets(a)) format.meet++; }
       }
       return {category, format};
     }
@@ -895,7 +902,7 @@
       const places = (saved.place || '').toString();
       if ((places.startsWith('d:') && Object.hasOwn(regions, places.slice(2))) || (places.startsWith('t:') && localityByKey.has(places.slice(2)))) f.place = places;
       const set = (key, allowed, number = false) => { f[key] = new Set((Array.isArray(saved[key]) ? saved[key] : []).map(x => number ? Number(x) : x).filter(x => allowed.includes(x))); };
-      set('categories', CATEGORY_KEYS); set('formats', FORMAT_KEYS); set('languages', LANGUAGE_KEYS); set('days', DAY_KEYS, true); set('needs', P.needKeys);
+      set('categories', CATEGORY_KEYS); set('formats', FORMAT_FILTER_KEYS); set('languages', LANGUAGE_KEYS); set('days', DAY_KEYS, true); set('needs', P.needKeys);
       const one = (key, allowed) => { if (allowed.includes(saved[key])) f[key] = saved[key]; };
       one('when', WHEN_KEYS); if (RADIUS_KEYS.includes(Number(saved.radius))) f.radius = Number(saved.radius); one('price', ['', ...PRICE_KEYS]); one('status', ['', ...STATUS_FILTER_KEYS]); one('scenario', SCENARIO_KEYS); one('preset', PRESET_KEYS);
       one('sort', SORT_KEYS); one('planStatus', ['', 'none', ...PERSONAL_KEYS.filter(Boolean)]);
@@ -917,10 +924,10 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts, meets,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
-    CATEGORY_KEYS, FORMAT_KEYS, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
+    CATEGORY_KEYS, FORMAT_KEYS, FORMAT_FILTER_KEYS, cardSays, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

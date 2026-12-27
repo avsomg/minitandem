@@ -19,7 +19,7 @@
   { const params = new URLSearchParams(location.search), linkLang = params.get('lang');
     if (linkLang) { if (I.LANGS.includes(linkLang)) I.setLang(linkLang, {persist: false}); params.delete('lang'); const rest = params.toString(); try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch {} } }
   const ALL = W.ACTIVITIES;
-  const C = K.create({activities: ALL, venues: W.ACTIVITY_VENUES || [], regions: W.CATALOG_REGIONS, towns: W.CATALOG_TOWNS || {}, coverage: W.CATALOG_COVERAGE, planning: P, t, holidays: W.MINITANDEM_HOLIDAYS || null});
+  const C = K.create({activities: ALL, venues: W.ACTIVITY_VENUES || [], regions: W.CATALOG_REGIONS, towns: W.CATALOG_TOWNS || {}, coverage: W.CATALOG_COVERAGE, planning: P, t, holidays: W.MINITANDEM_HOLIDAYS || null, traits: W.MINITANDEM_TRAITS || {}});
   const F = W.MinitandemFormat.create({t, locale: I.locale});
   /* Card texts in German or French: data-de.js or data-fr.js, loaded from this site only when that language is chosen. A card is shown
      translated while its English still matches the translation; otherwise, and until the file is loaded, it is shown in English. */
@@ -87,7 +87,7 @@
   state.outingDate = Object.values(store.personal.visits).map(v => v.date).filter(date => date >= C.today()).sort()[0] || C.today();
 
   const els = {};
-  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
+  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
     'sheet', 'sheetBody', 'sheetDone', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
     'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
@@ -247,6 +247,9 @@
       (unknownLeftOut ? ' ' + t('near.radiusUnknown', {n: unknownLeftOut}) : '');
     // Today, this weekend, the next 7 days: weekly hours count, and the line says which holidays the rows mark: canton Fribourg's school and
     // public holidays while the days lie inside data-holidays.js, else that holidays are not taken into account.
+    // Meet-ups of families alone are listed: what that word promises, and those left out because nothing is said about booking.
+    const meet = view === 'catalog' && state.f.formats.size === 1 && state.f.formats.has('meet');
+    els.meetNote.hidden = !meet; els.meetNote.innerHTML = meet ? V.meetNote(state.f.preset === 'walkin' ? C.filter({...state.f, preset: 'bookask'}, filterContext()).length : 0) : '';
     els.whenNote.hidden = !K.DAY_WHEN.includes(state.f.when) || !n;
     els.whenNote.textContent = els.whenNote.hidden ? '' : t(C.holidaysKnown(C.whenDates(state.f.when) || []) ? 'note.whenRegularKnown' : 'note.whenRegular');
     // body of the results
@@ -303,7 +306,7 @@
     markTab('today'); panelTitles(true);
     retryCardText();
     els.viewTitle.hidden = true; els.childcareBox.hidden = true; els.childcareBox.innerHTML = '';
-    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.whenNote, els.contentNote, els.nearNote,
+    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.meetNote, els.whenNote, els.contentNote, els.nearNote,
       els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
@@ -464,7 +467,7 @@
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = CV.filterChips(chips);
     els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none');
-    els.countNote.hidden = true; els.whenNote.hidden = true;
+    els.countNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true;
     // In German or French: said once at the top while some texts of the places are English (all of them until translations exist).
     const covered = status || I.lang() === 'en' ? null : CH.coverage();
     els.contentNote.hidden = !covered || covered.translated === covered.total;
@@ -576,7 +579,7 @@
   // The quick conditions of the list; a button that is no longer offered changes nothing.
   function quickFilter(key) {
     const f = state.f; if (!C.quickFilters(f).includes(key)) return;
-    if (key === 'indoor') f.indoor = true; else if (key === 'fmt:group') f.formats.add('group'); else f.preset = 'walkin';
+    if (key === 'indoor') f.indoor = true; else if (key === 'fmt:meet') f.formats.add('meet'); else f.preset = 'walkin';
     state.limit = PAGE; render(); $(`[data-remove="${key === 'preset:walkin' ? 'preset' : key}"]`, els.fchips)?.focus({preventScroll: true});
   }
   function setAge(n) {
@@ -853,6 +856,7 @@
     'sync-disconnect': () => { sync.disconnect(); els.utility.close(); toast(t('sync.disconnected')); },
     'sync-use-remote': () => sync.takeRemote().then(r => { if (r === 'applied') els.utility.close(); }).catch(error => toast(syncError(error))),
     'sync-use-local': () => sync.keepLocal().then(r => { if (r === 'applied') els.utility.close(); }).catch(error => toast(syncError(error))),
+    'meet-ask': () => { state.f.preset = 'bookask'; state.limit = PAGE; render(); $('[data-remove="preset"]', els.fchips)?.focus({preventScroll: true}); },
     'include-unknown': () => { state.f.includeUnknownAge = true; render(); },
     'add-child': () => {
       const host = $('#family-children'); if (!host || host.children.length >= 6) return;

@@ -1088,7 +1088,7 @@ test('filter state restored from the session rejects unknown values',()=>{
   }
   // Every value the module itself writes is accepted again.
   const every=K.defaultFilters();
-  every.place='d:sense';every.categories=new Set(K.CATEGORY_KEYS);every.formats=new Set(K.FORMAT_KEYS);every.languages=new Set(K.LANGUAGE_KEYS);every.days=new Set(K.DAY_KEYS);every.needs=new Set(P.needKeys);
+  every.place='d:sense';every.categories=new Set(K.CATEGORY_KEYS);every.formats=new Set(K.FORMAT_FILTER_KEYS);every.languages=new Set(K.LANGUAGE_KEYS);every.days=new Set(K.DAY_KEYS);every.needs=new Set(P.needKeys);
   Object.assign(every,{when:'weekend',price:'course',status:'check',scenario:'course',preset:'walkin',indoor:true,sort:'date',planStatus:'booked',parentMatch:true,includeUnknownAge:false,query:'swim'});
   const again=C.restoreFilters(JSON.parse(JSON.stringify(C.serializeFilters(every))));
   assert.deepEqual(JSON.parse(JSON.stringify(C.serializeFilters(again))),JSON.parse(JSON.stringify(C.serializeFilters(every))));
