@@ -902,7 +902,7 @@ test('detail presentation preserves every note, finding, question, price and sou
 });
 
 test('cafe, class and event keep their own facts and keep essential questions outside disclosures',()=>{
-  const {V,t,byId}=load({age:AGE});
+  const {V,t,byId,F}=load({age:AGE});
   const open=(html,part)=>count(html.slice(0,html.indexOf(part)),'<details')-count(html.slice(0,html.indexOf(part)),'</details>');
   const cafe=V.detail(byId.get('alice-marly'));
   assert.ok(cafe.includes(V.esc(t('category.dining'))));
@@ -916,7 +916,7 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   // The unknown age is named once in the sentence of what to ask (December 2026: no separate warning) and once as a note for the chosen age.
   assert.equal(count(cafe,V.esc(t('warning.ageNotPublished'))),0);
   assert.equal(count(cafe,'class="verdict ask"'),1);
-  assert.equal(count(cafe,V.esc(t('fit.unknown',{age:AGE}))),1);
+  assert.equal(count(cafe,V.esc(t('fit.unknown',{age:F.ageBare(AGE)}))),1);
   const course=V.detail(byId.get('swim-tentlingen'));
   assert.ok(course.includes(V.esc(t('fact.courseHint'))),'a course price is labelled as a course price');
   assert.ok(course.includes(V.esc(t('fact.languages'))));

@@ -155,7 +155,7 @@
     }
     function askMark(a, {noTimes = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ask = [F.bounds(a) || fits ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
+      const ask = [F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
       return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
     }
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
@@ -167,15 +167,15 @@
       // The age slot holds an age: without a published bound it says so (or that the chosen age fits, "from birth" for example); the card
       // page keeps the organiser's wording.
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ageText = F.bounds(a) ? F.ageShort(a) : fits && C.ageSure(a, a0) ? t('fit.yes', {age: F.ageBare(a0)}) : t('age.notPublished');
-      const ageMark = F.bounds(a) ? fitMark(a) : fits && C.ageSure(a, a0) ? ICON.tick(14) : '';
+      const rec = P.ageRecommended(a), ageText = F.bounds(a) ? F.ageShort(a) : rec ? t('age.recommended', rec) : fits && C.ageSure(a, a0) ? t('fit.yes', {age: F.ageBare(a0)}) : t('age.notPublished');
+      const ageMark = F.bounds(a) || rec ? fitMark(a) : fits && C.ageSure(a, a0) ? ICON.tick(14) : '';
       // The table's "Next date" column needs no "Next:" before each date; the phone line keeps it.
       const season = when === null && !next && seasonLine(a), more = when === null && !next && !season && moreHours(a);
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
       const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
-      const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + bookingMark(a) + askMark(a, {noTimes: noSchedule});
+      const marks = (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         : next ? esc(next) : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
@@ -183,7 +183,7 @@
       const S = when === null && summaryFor(a);
       if (S) {
         const place = String(a.name).split(' · ')[0], ok = C.ageSure(a, age());
-        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
+        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         const act = S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
         const unknown = [S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
@@ -195,7 +195,7 @@
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
         `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(placeLine(a))}</span></span>` +
-        `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
+        `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || rec || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
         `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${ended ? `<span class="r-ended">${ended}. </span>` : ''}${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
@@ -300,7 +300,7 @@
       const fits = Number.isFinite(a0) && C.ageFit(a, a0) === true, price = F.priceShort(a);
       const priceMark = a.priceKind === 'free' ? t('today.free') : a.priceKind === 'donation' ? t('today.donation') : '';
       const agePlain = fits && F.bounds(a) ? F.ageShort(a) : '';
-      return (fits && C.ageSure(a, a0) ? `<span class="r-mark ok">${ICON.tick(14)} ${esc(t('today.fits', {age: F.ageLabel(a0)}))}</span>` : agePlain ? `<span class="r-mark plain">${esc(agePlain)}</span>` : '') + bookingMark(a) +
+      return (fits && C.ageSure(a, a0) ? `<span class="r-mark ok">${ICON.tick(14)} ${esc(t('today.fits', {age: F.ageLabel(a0)}))}</span>` : agePlain ? `<span class="r-mark plain">${esc(agePlain)}</span>` : '') + weightMark(a) + bookingMark(a) +
         (priceMark ? `<span class="r-mark plain">${esc(priceMark)}</span>` : a.priceKind === 'visit' && !F.noPrice(a) && price.length <= 28 ? `<span class="r-mark plain"${en}>${esc(price)}</span>` : '') +
         (a.practical?.indoor?.value === true ? `<span class="r-mark plain">${esc(t('today.indoors'))}</span>` : '') + askMark(a, {noTimes: !p.start && !['regular', 'open'].includes(p.kind)});
     }
@@ -533,7 +533,9 @@
       const ageButtons = [0, 1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="chip age" data-age="${n}" aria-pressed="false" aria-label="${esc(n === 0 ? `0 (${F.ageLabel(0)})` : F.ageLabel(n))}">${n}</button>`).join('');
       return `<fieldset class="group" id="g-age"><legend class="glabel">${esc(t('filter.age'))}</legend>` +
         `<div class="agebox"><input class="field" id="age" type="number" inputmode="numeric" min="0" max="6" step="1" placeholder="${esc(t('common.any'))}" aria-label="${esc(t('filter.ageInput'))}" aria-describedby="ageHint"><span class="unit">${esc(t('filter.ageUnit'))}</span></div>` +
-        `<div class="chips ages" role="group" aria-label="${esc(t('filter.agePick'))}">${ageButtons}</div><p class="hint" id="ageHint" data-text="${esc(hint)}">${esc(hint)}</p>` + extra + '</fieldset>';
+        `<div class="chips ages" role="group" aria-label="${esc(t('filter.agePick'))}">${ageButtons}</div>` +
+        `<div id="ageMonthsRow" class="agemonths" hidden><label for="ageMonths">${esc(t('filter.ageMonths'))}</label><span class="select"><select class="field" id="ageMonths" aria-describedby="ageHint"></select></span></div>` +
+        `<p class="hint" id="ageHint" data-text="${esc(hint)}">${esc(hint)}</p>` + extra + '</fieldset>';
     }
     function panel() {
       const count = key => C.activities.filter(a => !['closed', 'excluded'].includes(a.status) && a[key.field] === key.value).length;
@@ -596,15 +598,21 @@
       const a = shown(card), on = personal().favorites.includes(a.id);
       return `<button type="button" class="iconbtn save-button${on ? ' saved' : ''}" data-save="${esc(a.id)}" aria-pressed="${on}" aria-label="${esc(t(on ? 'card.unsave' : 'card.save'))}${F.colon()} ${esc(a.name)}" title="${esc(t(on ? 'card.unsave' : 'card.save'))}">${on ? ICON.bookmarkOn(20) : ICON.bookmark(20)}</button>`;
     }
+    // The age as the price field takes it, in half years already reached: 30 months is 2.5, 4 months 0.
+    const halfYears = age => Number.isFinite(age) ? Math.floor(age * 2 + 1e-9) / 2 : null;
+    // A minimum weight beside the age: said wherever the age matches, because the age alone decides nothing.
+    const weightText = a => P.ageKilos(a) ? t('fit.weightFrom', {kg: P.ageKilos(a)}) : t('fit.weight');
+    const weightMark = a => Number.isFinite(age()) && P.ageWeight(a) && C.ageFit(a, age()) === true ? `<span class="r-mark ask">${esc(P.ageKilos(a) ? t('row.weight', {kg: P.ageKilos(a)}) : t('row.weightAsk'))}</span>` : '';
     function ageFitNote(a) {
       const a0 = age();
       if (!Number.isFinite(a0)) return '';
-      const fit = C.ageFit(a, a0);
+      const fit = C.ageFit(a, a0), rec = P.ageRecommended(a);
+      if (rec && fit === null) return `<span class="fitnote unknown" id="detail-age-fit">${esc(t('fit.admitted', rec))}</span>`;
       // Found by the year, but not sure for every child of it: the limit in months, and a weight if one is asked for, instead of a tick.
       const part = fit === true && P.agePart(a, a0), weight = fit === true && P.ageWeight(a);
       if (part || weight) {
         const short = part ? F.ageShort({...a, min: part.from ?? null, max: part.upTo ?? null}) : '', limit = short.charAt(0).toLowerCase() + short.slice(1);
-        return `<span class="fitnote unknown" id="detail-age-fit">${esc([limit && t('fit.part', {limit, age: F.ageBare(a0)}), weight && t('fit.weight')].filter(Boolean).join(' '))}</span>`;
+        return `<span class="fitnote unknown" id="detail-age-fit">${esc([limit && t('fit.part', {limit, age: F.ageBare(a0)}), weight && weightText(a)].filter(Boolean).join(' '))}</span>`;
       }
       if (fit === true && !P.ageAssumed(a)) return `<span class="fitnote" id="detail-age-fit">${ICON.tick(14)}${esc(t('fit.yes', {age: F.ageBare(a0)}))}</span>`;
       if (fit === false) return `<span class="fitnote mismatch" id="detail-age-fit">${esc(t('fit.no', {age: F.ageBare(a0)}))}</span>`;
@@ -631,9 +639,9 @@
     function cost(a) {
       const tariff = a.practical?.tariff;
       if (!tariff) return a.priceKind === 'course' ? section(t('cost.title'), `<p>${esc(t('cost.courseNote'))}</p>`, 'cost-section') : '';
-      const result = P.familyPrice(a, age(), 1);
+      const result = P.familyPrice(a, halfYears(age()), 1);
       return section(t('cost.title'), `<div class="costbox"><label class="costl" for="family-adults">${esc(t('cost.adults'))}<input class="field short" id="family-adults" type="number" min="1" max="4" step="1" value="1"></label>` +
-        `<div id="family-children"><label class="costl">${esc(t('cost.childAge'))}<input class="field short family-child-age" type="number" min="0" max="15" step="0.5" value="${esc(age() ?? '')}"></label></div>` +
+        `<div id="family-children"><label class="costl">${esc(t('cost.childAge'))}<input class="field short family-child-age" type="number" min="0" max="15" step="0.5" value="${esc(halfYears(age()) ?? '')}"></label></div>` +
         `<button type="button" class="linkbtn" data-action="add-child">${esc(t('cost.addChild'))}</button>` +
         `<p id="family-total" class="family-total" role="status" aria-live="polite">${result ? 'CHF ' + F.amount(result.total) : esc(t('cost.unknownAge'))}</p><p id="family-breakdown" class="hint">${result ? esc(t('cost.breakdown', {adults: F.amount(result.adultTotal), children: result.childTotals.map(F.amount).join(' + ')})) : ''}</p>` +
         `<p class="hint">${esc(tariff.note)}</p>${link(tariff.source, esc(t('cost.tariffSource')) + ICON.out(14), 'inline-link')}</div>`, 'cost-section');
@@ -776,7 +784,7 @@
       const entries = Object.entries(personal().visits).filter(([, v]) => v.date === day && v.booking !== 'cancelled').sort(([, a], [, b]) => a.time.localeCompare(b.time));
       const cards = entries.map(([id, v]) => {
         const card = C.byId.get(v.activity), a = shown(card), where = P.visitPlace(a, v.date);
-        const backup = Number.isFinite(a0) && C.activities.find(c => c.id !== a.id && c.town === a.town && !C.isArchive(c) && P.scenario(c) === 'visit' && P.ageFrom(c, a0) && (c.max === null || a0 <= c.max));
+        const backup = Number.isFinite(a0) && C.activities.find(c => c.id !== a.id && c.town === a.town && !C.isArchive(c) && P.scenario(c) === 'visit' && C.ageFit(c, a0) === true);
         const packing = v.bring.split('\n').map((line, i) => line.trim() ? `<li>${v['pack' + i] ? '✓ ' : ''}${esc(line.trim())}</li>` : '').join('');
         return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, false, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
       }).join('');

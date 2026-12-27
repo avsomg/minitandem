@@ -69,7 +69,7 @@ test('with age 0 a minimum in months is a match of the age filter, not a promise
     const S=loadStack({...clock,lang,local:{'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age:0}}}),a=S.byId.get('swim-courtepin-babies');
     assert.ok(a.min>0&&a.min<1&&S.C.ageFit(a,0)===true,lang);
     const html=S.V.detail(a),note=html.match(/id="detail-age-fit">(?:<svg[\s\S]*?<\/svg>)?([^<]*)</)[1];
-    assert.equal(note,S.V.esc(S.t('fit.part',{limit:low(S.t('age.fromMonths',{n:4})),age:S.F.ageBare(0)})+' '+S.t('fit.weight')),lang);
+    assert.equal(note,S.V.esc(S.t('fit.part',{limit:low(S.t('age.fromMonths',{n:4})),age:S.F.ageBare(0)})+' '+S.t('fit.weightFrom',{kg:'6'})),lang);
     assert.ok(html.includes(S.V.esc(S.F.ageShort(a))),lang+': the minimum in months is on the page');
     const row=S.V.row(a);
     assert.ok(row.includes(S.V.esc(S.F.ageShort(a)))&&!row.includes(S.V.esc(S.t('fit.sr',{age:S.F.ageBare(0)}))),lang+': the row gives the months and no tick');
@@ -152,4 +152,69 @@ test('an upper limit that is published in words only ("until kindergarten") is u
   assert.equal(C.ageFit({...byId.get('elki-plaffeien'),max:5},5),true);
   // The German and French cards follow the same English text.
   for(const lang of ['de','fr']){const S=loadStack({lang});assert.equal(S.C.ageFit(S.byId.get('elki-plaffeien'),6),null,lang);}
+});
+
+// ---- The exact age in months ----
+const month=(S,n)=>S.P.ageOfMonths(n),familyOf=age=>({'minitandem-family-v1':{version:1,favorites:[],notes:{},statuses:{},age}});
+
+test('an exact age is a month and never a year: 12 and 24 months are not the whole years 1 and 2',()=>{
+  const {P,F}=loadStack(clock);
+  for(let n=0;n<36;n++){const age=P.ageOfMonths(n);assert.equal(P.ageMonths(age),n);assert.equal(P.ageYear(age),Math.floor(n/12));assert.equal(P.ageMonths(JSON.parse(JSON.stringify(age))),n);}
+  for(const year of [0,1,2,3,6]){assert.equal(P.ageMonths(year),null);assert.equal(P.ageYear(year),year);}
+  assert.equal(P.ageMonths(null),null);assert.equal(P.ageYear(null),null);assert.equal(P.ageMonths(2.5),30,'an old backup with 2.5 years is 30 months');
+  assert.deepEqual([4,24,30].map(n=>F.ageLabel(P.ageOfMonths(n))),['4 months','24 months','30 months']);
+});
+
+test('the choices beside the year never read as a sum, in three languages',()=>{
+  const want={en:['0 months','4 months','1 year','1 year and 11 months','2 years','2 years and 6 months','2 years and 11 months'],
+    de:['0 Monate','4 Monate','1 Jahr','1 Jahr und 11 Monate','2 Jahre','2 Jahre und 6 Monate','2 Jahre und 11 Monate'],
+    fr:['0 mois','4 mois','1 an','1 an et 11 mois','2 ans','2 ans et 6 mois','2 ans et 11 mois']};
+  for(const lang of ['en','de','fr'])assert.deepEqual([0,4,12,23,24,30,35].map(loadStack({...clock,lang}).F.ageExact),want[lang],lang);
+});
+
+test('limits keep the unit the organiser counts in: "36 months" is not the year of 3, "4 years" is the whole year of 4, 4.5 years is 54 months',()=>{
+  const cards=[card('months36',{min:1.5,max:3,age:'18–36 months'}),card('years4',{min:2,max:4,age:'2–4 years'}),card('half',{min:2,max:4.5,age:'2–4.5 years'}),card('m4',{min:.33,max:4,age:'From 4 months to 4 years'})];
+  const S=over(cards),at=(id,age)=>[S.C.ageFit(S.C.byId.get(id),age),S.C.ageSure(S.C.byId.get(id),age)],m=n=>month(S,n);
+  assert.deepEqual([17,18,35,36,37].map(n=>at('months36',m(n))[0]),[false,true,true,true,false]);
+  assert.deepEqual(at('months36',3),[true,false],'some of the year of 3 only');assert.deepEqual(at('months36',2),[true,true]);
+  assert.deepEqual([48,54,59,60].map(n=>at('years4',m(n))[0]),[true,true,true,false]);
+  assert.deepEqual([54,55].map(n=>at('half',m(n))[0]),[true,false]);assert.deepEqual(at('half',4),[true,false]);
+  assert.deepEqual([3,4].map(n=>at('m4',m(n))[0]),[false,true]);
+  const real=loadStack(clock);
+  for(const [id,text] of [['swim-tentlingen','18–36 months'],['swim-buissonnets','24–36 months']]){const a=real.byId.get(id);assert.equal(real.F.ageShort(a),text);assert.equal(real.C.ageSure(a,3),false,id);assert.equal(real.C.ageFit(a,3),true,id);}
+});
+
+test('one answer everywhere: the list, Today, a plan, the reasons and the Daycare places use the same comparison, and every card is counted once',()=>{
+  const S=loadStack(clock),{C,P,CH}=S,live=C.activities.filter(a=>!C.isArchive(a)),f=S.state.f;
+  for(const age of [0,1,2,3,...[0,3,4,5,11,12,18,23,24,30,32,35,36,37].map(P.ageOfMonths)]){
+    const kept=new Set(C.filter(f,{age}).map(a=>a.id));
+    for(const a of live)assert.equal(kept.has(a.id),C.ageFit(a,age)!==false,a.id+' '+age);
+    for(const p of C.dayPicks('2026-10-19',{age,limit:Infinity}).picks)assert.notEqual(C.ageFit(p.card,age),false);
+    for(const a of live)if(C.ageSure(a,age)&&!a.ageException)assert.ok(P.matchReasons(a,age,false,false,null).includes('ageInRange'),a.id);
+    const places=new Set(CH.filter(S.state.cf||S.window.MinitandemChildcare.defaultFilters(),{age}).map(p=>p.id));
+    for(const p of CH.places)assert.equal(places.has(p.id),CH.ageFit(p,age)!==false,p.id+' '+age);
+  }
+  // A month never finds more than its whole year.
+  for(let n=0;n<36;n++)for(const a of live)if(C.ageFit(a,P.ageOfMonths(n))===true)assert.notEqual(C.ageFit(a,Math.floor(n/12)),false,a.id+' '+n);
+});
+
+test('swimming from 4 months and 6 kg: gone at 3 months, at 4 months found with the weight and without a tick',()=>{
+  for(const lang of ['en','de','fr'])for(const [n,found] of [[3,false],[4,true]]){
+    const age=loadStack(clock).P.ageOfMonths(n),S=loadStack({...clock,lang,local:familyOf(age)}),a=S.byId.get('swim-courtepin-babies');
+    assert.equal(S.store.personal.age,age,'the month is kept');assert.equal(S.list().includes(a),found,lang+' '+n);
+    if(!found)continue;
+    const row=S.V.row(a),html=S.V.detail(a),yes=S.V.esc(S.t('fit.yes',{age:S.F.ageBare(age)}));
+    assert.ok(row.includes(S.V.esc(S.t('row.weight',{kg:'6'})))&&html.includes(S.V.esc(S.t('fit.weightFrom',{kg:'6'}))),lang);
+    assert.ok(!row.includes('class="sr">'+S.V.esc(S.t('fit.sr',{age:S.F.ageBare(age)})))&&!html.includes(yes),lang);
+  }
+});
+
+test('admitted is not recommended: the museum recommends 3–7, a baby may come and gets no promise',()=>{
+  for(const lang of ['en','de','fr'])for(const [age,sure] of [[0,false],[2,false],[2.5,false],[3,true],[6,true]]){
+    const S=loadStack({...clock,lang,local:familyOf(age)}),a=S.byId.get('museum'),row=S.V.row(a),html=S.V.detail(a);
+    assert.equal(S.C.ageSure(a,age),sure);assert.ok(S.C.ageFit(a,age)!==false,'admitted, so never left out');assert.ok(S.list().includes(a));
+    assert.ok(row.includes(S.V.esc(S.t('age.recommended',{min:3,max:7}))),lang);
+    assert.equal(html.includes(S.V.esc(S.t('fit.admitted',{min:3,max:7}))),!sure,lang+age);
+    assert.equal(html.includes(S.V.esc(S.t('fit.yes',{age:S.F.ageBare(age)}))),sure,lang+age);
+  }
 });

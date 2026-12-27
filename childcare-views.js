@@ -91,7 +91,7 @@
     // A row in the shape of the activity rows (styles.css .row): kind of care and distance, name, town, age, hours, subsidy and approach,
     // and the family's own status of an application.
     function row(p) {
-      const a0 = store.personal.age, fit = Number.isFinite(a0) && CH().ageFit(p, a0) === true, d = distanceText(p), mine = application(p.id), hours = times(p);
+      const a0 = store.personal.age, fit = CH().ageSure(p, a0), d = distanceText(p), mine = application(p.id), hours = times(p);
       return `<li><a class="row c-childcare" href="${esc(V.hashFor(p.id, 'childcare'))}" data-place="${esc(p.id)}">${icon(p.type)}` +
         `<span class="r-main"><span class="r-cat"><span class="r-catname">${esc(typeLabel(p))}</span>${d ? `<span class="r-dist">${esc(d)}</span>` : ''}</span>` +
         `<span class="r-name"><span>${V.nm(p.name)}</span></span>${p.town ? `<span class="r-town-d">${esc(p.town)}</span>` : ''}</span>` +
@@ -175,11 +175,18 @@
         : from.months === 0 ? t('childcare.age.fromBirth') : t('age.fromMonths', {n: from.months})};
       return [first, to?.text ? CH().factText(p, 'ageTo') : null].filter(Boolean);
     }
+    // Found by the age, but not for every child of it: the limit is to be compared, in place of a tick.
+    function agePartText(p) {
+      const a0 = store.personal.age, part = CH().ageFit(p, a0) === true && CH().agePart(p, a0);
+      if (!part) return '';
+      const short = ageShort(p);
+      return t(window.MinitandemPlanning.ageMonths(a0) === null ? 'fit.part' : 'fit.partMonth', {limit: short.charAt(0).toLowerCase() + short.slice(1), age: F.ageBare(a0)});
+    }
     const dayRange = days => { const s = [...days].sort((a, b) => a - b); return s.length > 1 && s.every((d, i) => !i || d === s[i - 1] + 1) ? `${t('weekday.' + s[0])}–${t('weekday.' + s.at(-1))}` : s.map(d => t('weekday.' + d)).join(', '); };
     function facts(p) {
       const v = key => value(p, key), sub = text => `<span class="sub">${esc(text)}</span>`, one = key => () => [CH().factText(p, key)];
       const rows = {
-        age: () => factRow(p, t('childcare.fact.age'), ['ageFrom', 'ageTo'], () => ageText(p)),
+        age: () => factRow(p, t('childcare.fact.age'), ['ageFrom', 'ageTo'], () => ageText(p), () => agePartText(p) ? `<span class="sub" id="cc-age-fit">${esc(agePartText(p))}</span>` : ''),
         hours: () => v('hours') ? factRow(p, t('childcare.fact.hours'), ['hours'], one('hours')) :
           v('days') ? fr(t('childcare.fact.hours'), esc(dayRange(v('days'))) + sourceLine(M().sources(p, 'days'))) : factRow(p, t('childcare.fact.hours'), ['hours', 'days'], () => []),
         closures: () => factRow(p, t('childcare.fact.closures'), ['closures'], one('closures')),

@@ -69,6 +69,31 @@ try{
     assert.equal(await page.locator('#list .row[data-id="swim-tentlingen"]').count(),0,'A card for 18-36 months does not fit under 1');
     await page.locator('#q').fill('');
 
+    // Under 3 years an exact age can be chosen: the closed filter says the months, the list follows, a reload keeps it, and the field never
+    // cuts the choice off. A year chosen again is the whole year.
+    await filters(true);
+    assert.equal(await page.locator('#ageMonthsRow').isVisible(),true);
+    const underOne=await count();
+    await page.locator('#ageMonths').selectOption('3');
+    assert(await count()<underOne,'3 months leaves out what starts at 4 months');
+    await page.locator('.chip.age[data-age="2"]').click();
+    for(const n of ['23','30','35']){
+      if(n==='23')await page.locator('.chip.age[data-age="1"]').click();else await page.locator('#age').fill('2');
+      await page.locator('#ageMonths').selectOption(n);
+      const field=await page.locator('#ageMonths').evaluate(select=>{const style=getComputedStyle(select),context=document.createElement('canvas').getContext('2d');context.font=style.font;
+        return {text:context.measureText(select.selectedOptions[0].textContent).width,room:select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)};});
+      assert(field.text<=field.room,`${name}: the age ${n} is cut off in its field`);
+    }
+    await noOverflow();await filters(false);
+    assert.equal(await page.locator('#fpAgeV').textContent(),'35 months');
+    await page.reload();await page.waitForSelector('#list .row');
+    assert.equal(await page.locator('#fpAgeV').textContent(),'35 months');
+    await filters(true);
+    assert.equal(await page.locator('#age').inputValue(),'2');assert.equal(await page.locator('#ageMonths').inputValue(),'35');
+    await page.locator('.chip.age[data-age="4"]').click();assert.equal(await page.locator('#ageMonthsRow').isHidden(),true);
+    await page.locator('.chip.age[data-age="0"]').click();assert.equal(await page.locator('#ageMonths').inputValue(),'');assert.equal(await count(),underOne);
+    await filters(false);
+
     // Unknown ages: included by default, then only cards with a published limit that fits.
     await filters(true);
     const withUnknown=await count();
@@ -103,5 +128,5 @@ try{
     assert.deepEqual(errors,[]);
     await context.close();
   }
-  console.log(JSON.stringify({result:'PASS',engine,checks:['fresh profile has no assumed age','ages 0-6 through chips','tapping a chosen age clears it','Under 1 and published limits','unknown-age switch','wrong entry refused','age remembered across reload','clearing removes the filter','no overflow or JS errors'],screenshots},null,2));
+  console.log(JSON.stringify({result:'PASS',engine,checks:['fresh profile has no assumed age','ages 0-6 through chips','tapping a chosen age clears it','exact age in months','Under 1 and published limits','unknown-age switch','wrong entry refused','age remembered across reload','clearing removes the filter','no overflow or JS errors'],screenshots},null,2));
 }finally{if(browser)await browser.close();await fixture.close();}

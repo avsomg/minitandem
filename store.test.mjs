@@ -383,3 +383,13 @@ test('reaching the visit limit is not reported as unavailable storage',()=>{
   assert.equal(s.store.persist(),false);
   assert.equal(s.store.storageAvailable,true,'the storage works; the plan is simply too large');
 });
+
+test('an exact age in months survives saving, a backup and an older version of the page, and nothing but the age is kept',()=>{
+  const s=load({...base}),{ageOfMonths,ageMonths}=s.window?.MinitandemPlanning||loadStack().P;
+  for(const n of [0,4,12,24,30,35]){
+    s.store.personal.age=ageOfMonths(n);assert.equal(s.store.persist(),true);
+    const saved=s.localStorage.read(FAMILY);assert.equal(ageMonths(saved.age),n);
+    assert.equal(ageMonths(s.store.validateBackup(JSON.parse(JSON.stringify(saved))).age),n);
+    assert.deepEqual(Object.keys(saved).sort(),['age','favorites','notes','origin','statuses','tracked','version','visits'],'no date of birth, weight or new field');
+  }
+});

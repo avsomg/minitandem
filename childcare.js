@@ -33,13 +33,16 @@
   }
   const maxYears = p => { const v = value(p, 'ageTo'); return Number.isFinite(v?.years) ? v.years : null; };
   // As for the activities (catalogue.js ageFit): true when the published limits include the age, false when they exclude it, null when no
-  // minimum is published. A whole age stands for that birthday, 0 for the first year: every minimum under 12 months is reached.
+  // minimum is published. The same comparison as theirs (planning.js ageWithin): a whole age is that year of life, an age in months that month.
   function ageFit(p, age) {
     if (!Number.isFinite(age)) return null;
-    const min = minMonths(p), max = maxYears(p);
-    if ((min !== null && !(age === 0 ? min < 12 : min <= age * 12)) || (max !== null && age > max)) return false;
-    return min === null ? null : true;
+    const limits = ageLimits(p);
+    return !window.MinitandemPlanning.ageWithin(limits, age).fits ? false : limits.from === null ? null : true;
   }
+  const ageLimits = p => { const max = maxYears(p); return {from: minMonths(p), until: max === null ? null : Number.isInteger(max) ? (max + 1) * 12 : max * 12 + 1}; };
+  // The limits hold for every child of the chosen age, so a tick may be shown; agePart: 'from' or 'until' when they hold for some of them only.
+  const agePart = (p, age) => Number.isFinite(age) ? window.MinitandemPlanning.ageWithin(ageLimits(p), age).part : '';
+  const ageSure = (p, age) => ageFit(p, age) === true && !agePart(p, age);
   function approaches(p) {
     const v = value(p, 'pedagogy');
     return v ? [v.montessori === 'full' && 'montessori', v.montessori === 'partial' && 'montessoriElements', v.nature === true && 'nature', v.bilingual === true && 'bilingual'].filter(Boolean) : [];
@@ -153,8 +156,8 @@
     // The latest date a place or a commune was checked, said once at the top of the tab.
     const checkedOn = () => [...places, ...communes].reduce((d, r) => r.checked > d ? r.checked : d, '');
     return {places, communes, byId, communeById, loaded: Boolean(data), today, distance, matches, sort, filter, active, toggle, remove, anyFilter, typeCounts,
-      communeOptions, renewMonths, addressLine, mapItem, checkedOn, ageFit, approaches, value, sources, pending, text, factText, ruleText, communeName, coverage};
+      communeOptions, renewMonths, addressLine, mapItem, checkedOn, ageFit, ageSure, agePart, approaches, value, sources, pending, text, factText, ruleText, communeName, coverage};
   }
-  window.MinitandemChildcare = {create, defaultFilters, value, sources, pending, ageFit, approaches, minMonths, maxYears, addMonths, nextRenewal, emptyApplication, isEmptyApplication, textId, translator,
+  window.MinitandemChildcare = {create, defaultFilters, value, sources, pending, ageFit, ageSure, agePart, approaches, minMonths, maxYears, addMonths, nextRenewal, emptyApplication, isEmptyApplication, textId, translator,
     TYPE_KEYS, SUBSIDY_KEYS, LANGUAGE_KEYS, APPROACH_KEYS, OPENS_KEYS, CLOSES_KEYS, APPLICATION_KEYS, VIEW_KEYS, DETAIL_ROWS, RULE_KEYS, GUIDE_KEYS};
 })();

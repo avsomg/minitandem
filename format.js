@@ -22,10 +22,12 @@
     const first = s => String(s).split(';')[0].trim();
     const bounds = a => (a.min !== null && a.min > 0) || a.max !== null;
     // A bound under 2 years that is not a whole year reads in months (0.33 is 4 months, 1.5 is 18 months); from 2 years on it stays in years.
-    const inMonths = n => n !== null && n < 2 && !Number.isInteger(n), months = n => Math.round(n * 12);
+    const inMonths = n => n !== null && n < 2 && !Number.isInteger(n), months = n => Math.round(n * 12), P = () => window.MinitandemPlanning;
     // 'From 3 years', 'Up to 5 years', '2–4 years', 'From 4 months', '4 months–4 years', '4–12 months'; without a real bound, the organiser's own first phrase.
     function ageShort(a) {
       if (bounds(a)) {
+        // An organiser who counts in months to the end ("18–36 months") is quoted in months: "3 years" would include the year of 3.
+        if (P().maxInMonths(a)) return a.min ? t('age.rangeMonths', {min: months(a.min), max: months(a.max), n: months(a.max)}) : t('age.upToMonths', {n: months(a.max)});
         if (a.max === null) return inMonths(a.min) ? t('age.fromMonths', {n: months(a.min)}) : t('age.from', {n: a.min});
         if (a.min === null || a.min === 0) return inMonths(a.max) ? t('age.upToMonths', {n: months(a.max)}) : t('age.upTo', {n: a.max});
         if (inMonths(a.min) || inMonths(a.max)) return a.max < 2 ? t('age.rangeMonths', {min: months(a.min), max: months(a.max), n: months(a.max)}) : t('age.rangeMonthsYears', {min: months(a.min), max: a.max, n: a.max});
@@ -43,8 +45,12 @@
     const noPrice = a => a.priceKind === 'unknown' && NO_PRICE.test(String((a.english || a).price ?? '').trim());
     const priceShort = a => noPrice(a) ? t('price.notPublished') : first(a.price);
     // The age as a bare number for sentences such as 'Fits age 3'.
-    const ageBare = age => age === 0 ? t('age.underOne') : String(age);
-    const ageLabel = age => !Number.isFinite(age) ? t('common.any') : age === 0 ? t('age.under1') : t('age.years', {n: age});
+    const inFullMonths = age => t('age.months', {n: P().ageMonths(age)});
+    const ageBare = age => P().ageMonths(age) !== null ? inFullMonths(age) : age === 0 ? t('age.underOne') : String(age);
+    // A choice of the exact age, beside the years already chosen: '4 months', '2 years', '2 years and 6 months'. Never the total, so nobody
+    // adds the two up, and short enough for the field on a phone 320 px wide.
+    const ageExact = n => { const years = Math.floor(n / 12), rest = n % 12, own = t('age.months', {n: rest}); return !years ? own : t('age.years', {n: years}) + (rest ? ` ${t('common.and')} ${own}` : ''); };
+    const ageLabel = age => !Number.isFinite(age) ? t('common.any') : P().ageMonths(age) !== null ? inFullMonths(age) : age === 0 ? t('age.under1') : t('age.years', {n: age});
     const parentLong = a => a.parentDetails || t('parent.' + (['yes', 'no'].includes(a.parent) ? a.parent : 'unknown') + '.long');
     const parentShort = a => t('parent.' + (['yes', 'no'].includes(a.parent) ? a.parent : 'unknown') + '.short');
     const langText = a => a.languages.length ? a.languages.map(l => l === 'none' ? t('lang.none') : l === 'DE/FR' ? t('lang.bilingual') : l === 'DE' ? t('lang.de') : l === 'FR' ? t('lang.fr') : l).join(' · ') : null;
@@ -63,7 +69,7 @@
     const NBSP = String.fromCharCode(160);
     const mark = sign => (/^fr\b/.test(locale()) ? NBSP : '') + sign;
     const colon = () => mark(':'), semicolon = () => mark(';');
-    return {dateLabel, shortDate, dayDate, dayLong, dayMonth, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
+    return {dateLabel, shortDate, dayDate, dayLong, dayMonth, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, ageExact, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
   }
   window.MinitandemFormat = {create};
 })();

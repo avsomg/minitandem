@@ -515,8 +515,16 @@
   function syncPanel() {
     const f = state.f, a0 = age(), panel = els.panel;
     const ageIn = $('#age', panel); if (!ageIn) return;
-    if (document.activeElement !== ageIn) ageIn.value = Number.isFinite(a0) ? a0 : '';
-    for (const b of $$('.chip.age', panel)) b.setAttribute('aria-pressed', String(a0 === Number(b.dataset.age)));
+    if (document.activeElement !== ageIn) ageIn.value = P.ageYear(a0) ?? '';
+    for (const b of $$('.chip.age', panel)) b.setAttribute('aria-pressed', String(P.ageYear(a0) === Number(b.dataset.age)));
+    // Under 3 years the completed months can be said as well; without them the whole year counts.
+    const months = $('#ageMonths', panel), year = P.ageYear(a0), offered = year !== null && year < P.MONTHS_UNTIL_AGE;
+    $('#ageMonthsRow', panel).hidden = !offered;
+    if (offered && months.dataset.year !== String(year)) {
+      months.innerHTML = `<option value="">${esc(t('filter.ageMonthsAny'))}</option>` + Array.from({length: 12}, (_, i) => year * 12 + i).map(n => `<option value="${n}">${esc(F.ageExact(n))}</option>`).join('');
+      months.dataset.year = String(year);
+    }
+    if (offered) months.value = String(P.ageMonths(a0) ?? '');
     const town = $('#nearTown', panel), note = $('#nearState', panel);
     if (document.activeElement !== town) town.value = state.near?.kind === 'town' ? state.near.name : '';
     note.textContent = state.nearStatus === 'locating' ? t('near.locating') : state.nearStatus === 'failed' ? t('near.failed')
@@ -588,6 +596,7 @@
     });
     panel.addEventListener('change', e => {
       if (e.target.id === 'age') { const hint = $('#ageHint', panel); hint.textContent = hint.dataset.text; hint.classList.remove('err'); syncPanel(); }
+      else if (e.target.id === 'ageMonths') setAge(e.target.value === '' ? P.ageYear(age()) : P.ageOfMonths(Number(e.target.value)));
       else if (e.target.id === 'place') { state.f.place = e.target.value; if (state.f.place && state.f.radius) { state.f.radius = 0; toast(t('near.radiusCleared')); } state.limit = PAGE; render(); }
       else if (e.target.id === 'nearRadius') setRadius(Number(e.target.value));
       else if (e.target.id === 'sort') { state.f.sort = e.target.value; render(); }
@@ -596,7 +605,7 @@
     });
     panel.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(age() === n ? null : n); }
+      if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(P.ageYear(age()) === n ? null : n); }
       else if (b.dataset.kind) togglePanelValue(b.dataset.kind, b.dataset.val);
       else if (b.dataset.ckind) { CH.toggle(state.cf, b.dataset.ckind, b.dataset.val); state.cLimit = PAGE; render(); }
       else if (b.id === 'unk') { state.f.includeUnknownAge = !state.f.includeUnknownAge; render(); }

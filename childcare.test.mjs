@@ -22,7 +22,13 @@ test('the age: a minimum in weeks or months and an upper bound in years, read li
   const M=stack().window.MinitandemChildcare;
   const fit=(facts,age)=>M.ageFit(placeWith(facts),age);
   assert.equal(fit({ageFrom:{weeks:12},ageTo:{years:4}},0),true,'age 0 stands for the first year: 12 weeks is reached');
-  assert.equal(fit({ageFrom:{months:30}},2),false,'30 months is not reached at 2');
+  // A whole age is the whole year of life, as in the activity list: at 2 a place from 30 months is found, but no tick says that it fits.
+  const p30=placeWith({ageFrom:{months:30}}),{ageOfMonths}=stack().P;
+  assert.equal(fit({ageFrom:{months:30}},2),true);assert.equal(M.ageSure(p30,2),false);assert.equal(M.agePart(p30,2),'from');
+  assert.deepEqual([24,29,30,35].map(n=>M.ageFit(p30,ageOfMonths(n))),[false,false,true,true]);assert.equal(M.ageSure(p30,ageOfMonths(30)),true);
+  // Weeks and months are not rounded into each other: 14 weeks fall inside the fourth month, so 3 months has to be asked.
+  const w14=placeWith({ageFrom:{weeks:14}});
+  assert.deepEqual([2,3,4].map(n=>[M.ageFit(w14,ageOfMonths(n)),M.ageSure(w14,ageOfMonths(n))]),[[false,false],[true,false],[true,true]]);
   assert.equal(fit({ageFrom:{months:30}},3),true);
   assert.equal(fit({ageFrom:{months:24},ageTo:{years:4}},5),false,'over the upper bound');
   assert.equal(fit({ageFrom:{months:24},ageTo:{years:4.5}},4),true);

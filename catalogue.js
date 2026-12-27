@@ -672,13 +672,14 @@
     // true: the published limits include this age; false: they exclude it; null: nothing published that decides it.
     function ageFit(a, age) {
       if (!Number.isFinite(age)) return null;
-      if ((a.min !== null && !P.ageFrom(a, age)) || (a.max !== null && age > a.max)) return false;
+      if (!P.ageInside(a, age)) return false;
       if (P.ageUncertain(a, age)) return null;
-      if (a.ageException) return true;
+      // Admitted is not recommended: outside the recommended ages nothing published says that it suits the child.
+      if (a.ageException) { const r = P.ageRecommended(a), at = r && P.ageWithin({from: r.min * 12, until: (r.max + 1) * 12}, age); return !at || (at.fits && !at.part) ? true : null; }
       if (a.min === null) return null;
       return true;
     }
-    // The published limits hold for the whole year of life that was chosen, they are published and not assumed, and no weight is asked for: only then is a tick shown.
+    // The published limits hold for every child of the chosen age (a year of life, or a month), they are published and not assumed, and no weight is asked for: only then is a tick shown.
     const ageSure = (a, age) => ageFit(a, age) === true && !P.agePart(a, age) && !P.ageAssumed(a) && !P.ageWeight(a);
     const ageRank = (a, age) => { const fit = ageFit(a, age); return fit === true ? 0 : fit === null ? 1 : 2; };
     // Nothing is left of today for a card: every session of the day has ended, or its weekly hours have. A session without a published end
