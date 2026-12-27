@@ -28,6 +28,20 @@
     Schwarzsee: 'Lac Noir', Giffers: 'Chevrilles', Tentlingen: 'Tinterin', Rechthalten: 'Dirlaret', 'St. Ursen': 'Saint-Ours', 'St. Antoni': 'Saint-Antoine',
     'Estavayer-le-Lac': 'Stäffis am See', 'Gruyères': 'Greyerz', Romont: 'Remund'};
   const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // Search ignores accents and finds parts of words. Three families of words need more than that:
+  // - "ferme" (a farm) is "fermé" (closed) without its accent. The searchable text keeps a mark when it has the word itself, not the verb of
+  //   "ferme à 18:00" or "ferme-t-elle"; typed with the accent, or as another part of the word, it is searched like any other.
+  // - "Tier" also ends Quartier, sentier and garantiert: it has to begin a word or end one of the usual German compounds. "tiers" is French.
+  // - animaux, Tiere and animals also find the cards of the category horses, whose texts name only horses and ponies. It is a search word, no
+  //   statement that a child may touch an animal.
+  const FARM = '\u0001', HORSES = '\u0002', FARM_WORD = /(?<!\p{L})fermes?(?!\p{L}|-t-|\s+à\s+\d)/iu;
+  const searchable = text => norm(text) + (FARM_WORD.test(String(text).normalize('NFC')) ? FARM : '');
+  const animal = word => new RegExp(`(?:(?<!\\p{L})|hof|haus|nutz|wild|wald|stall|zoo|streichel|jung|sauge|raub|reit|zug|last|herden|weide|klein|huf|wasser)${word}(?!s(?!\\p{L})|ce)`, 'u');
+  const TIER = animal('tier'), TIERE = animal('tiere'), pony = text => text.includes('pony') || text.includes('ponies');
+  const farm = (text, typed) => text.includes(norm(typed) === typed.toLowerCase() ? FARM : norm(typed));
+  const WORDS = new Map([['ferme', farm], ['fermes', farm], ['pony', pony], ['ponies', pony], ['tier', text => TIER.test(text)],
+    ['tiere', text => TIERE.test(text) || text.includes(HORSES)], ...['animaux', 'animals'].map(word => [word, text => text.includes(word) || text.includes(HORSES)])]);
+  const findsWord = (text, typed) => { const word = norm(typed), own = WORDS.get(word); return own ? own(text, typed) : text.includes(word); };
   const swissNow = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
   const defaultClock = () => ({today: () => {const p = swissNow(); return `${p.year}-${p.month}-${p.day}`;}, nowHm: () => {const p = swissNow(); return `${p.hour}:${p.minute}`;}});
   const canonicalId = id => id === 'memo-musik' ? 'memo-musik-entdecken-2026-09-29' : id;
@@ -684,12 +698,12 @@
     // The card's text in the interface language, when a translation is shown (set by app.js): search finds both it and the English.
     let localText = () => '';
     const setLocalText = fn => { localText = typeof fn === 'function' ? fn : () => ''; };
-    const searchText = (a, note = '') => norm([localText(a), a.name, a.town, regions[a.region], a.address, a.age, a.schedule, a.price, a.intro || '', a.parentDetails || '',
+    const searchText = (a, note = '') => searchable([localText(a), a.name, a.town, regions[a.region], a.address, a.age, a.schedule, a.price, a.intro || '', a.parentDetails || '',
       /ludo/i.test(a.name) ? 'toy library ludothek ludotheque' : '', /elki|muki|vaki/i.test(a.name) ? 'parent child eltern kind' : '',
       a.category === 'music' ? 'music musik rhythmique chansons' : '', ...a.notes, ...(a.research?.findings || []).map(f => f.text), ...(a.research?.remaining || []),
       ...Object.values(a.practical || {}).map(f => f?.text).filter(Boolean),
-      t('category.' + a.category), ALIASES[a.town] || '', note].join(' '));
-    const matchesSearch = (text, query) => norm(query.trim()).split(/\s+/).every(q => text.includes(q));
+      t('category.' + a.category), ALIASES[a.town] || '', note].join(' ')) + (a.category === 'horses' ? HORSES : '');
+    const matchesSearch = (text, query) => query.trim().split(/\s+/).every(word => findsWord(text, word));
 
     function matches(a, f, {age = null, view = 'catalog', personal = null, venueId = '', sharedIds = [], near = null} = {}) {
       if (view === 'venue') return Boolean(venues.find(v => v.id === venueId)?.members.includes(a.id));
@@ -724,7 +738,7 @@
       if (f.parentMatch && a.parent !== 'yes') return false;
       if (f.query.trim()) {
         const text = searchText(a, personal?.notes?.[a.id] || '');
-        if (!matchesSearch(text, f.query) && !a.events.some(e => matchesSearch(text + ' ' + norm(e.title || ''), f.query))) return false;
+        if (!matchesSearch(text, f.query) && !a.events.some(e => matchesSearch(text + ' ' + searchable(e.title || ''), f.query))) return false;
       }
       return true;
     }
