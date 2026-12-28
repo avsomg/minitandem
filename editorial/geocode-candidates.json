@@ -7678,5 +7678,17 @@
         "lon": 7.154677867889404
       }
     ]
+  },
+  "Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot": {
+    "query": "Route de Chantemerle 66 1763 Granges-Paccot",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Route de Chantemerle 66 1763 Granges-Paccot",
+        "lat": 46.820167541503906,
+        "lon": 7.1388840675354
+      }
+    ]
   }
 }

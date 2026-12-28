@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:11:13.124Z",
+  "generatedAt": "2026-12-28T22:20:17.786Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1453,7 +1453,8 @@
         "aef-estavayer-cafe",
         "aef-domino",
         "aef-romont",
-        "aef-bulle"
+        "aef-bulle",
+        "aef-granges-paccot"
       ],
       "regions": [
         "sarine",
@@ -1476,7 +1477,8 @@
         "Additional check: Dates and registration",
         "Additional check: Dates and times",
         "AEF calendar feed: all seven dates",
-        "AEF calendar feed: all dates"
+        "AEF calendar feed: all dates",
+        "AEF calendar feed: five dates, two of them also listed by the library"
       ],
       "monitoring": "not-configured"
     },
@@ -1957,7 +1959,8 @@
         "ateliers-familles-courtepin",
         "aef-domino",
         "aef-romont",
-        "aef-bulle"
+        "aef-bulle",
+        "aef-granges-paccot"
       ],
       "regions": [
         "sarine",
@@ -7737,6 +7740,22 @@
       ],
       "labels": [
         "City of Fribourg: dates, time and age"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-ea0c04800aa8",
+      "url": "https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event",
+      "recordIds": [
+        "ne-pour-lire-granges-paccot",
+        "aef-granges-paccot"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Library of Granges-Paccot: dates, places and conditions",
+        "Library of Granges-Paccot: dates, place, age and conditions"
       ],
       "monitoring": "not-configured"
     }

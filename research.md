@@ -13586,3 +13586,79 @@ To confirm before visiting:
 
 - Duration: One meeting runs from 16:00 to 16:30, 30 minutes. [Source](https://www.ville-fribourg.ch/agenda/marchen-mit-nicole-8)
 - Coordinates of the address (not the entrance): 46.805633544921875, 7.154872894287109. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
+
+## Né·e pour lire · Granges-Paccot
+
+- Status: Current information available
+- Place: Granges-Paccot
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- Age: 0–4 years
+- Adult: An adult shares the books and nursery rhymes with the child.
+- Language: To be confirmed
+- Schedule: 09:15–09:45 on four listed dates in 2027: Thursdays 21 January and 18 March at the Espace Jean-Perriard, Saturdays 20 February and 17 April at the library.
+- Price: Price not published
+- Date: 2027-01-21 09:15–09:45 · Espace Jean-Perriard, Route de Chantemerle 60, 1763 Granges-Paccot
+- Date: 2027-02-20 09:15–09:45 · Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- Date: 2027-03-18 09:15–09:45 · Espace Jean-Perriard, Route de Chantemerle 60, 1763 Granges-Paccot
+- Date: 2027-04-17 09:15–09:45 · Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- No registration is needed.
+- The place changes with the date: on 21 January and 18 March it is the Espace Jean-Perriard, Route de Chantemerle 60; on 20 February and 17 April it is the library, Route de Chantemerle 66.
+- On 20 February and 17 April a parent-child café follows at the library from 10:00 to 11:00.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The library lists four meetings from 21 January to 17 April 2027, two at the library and two at the Espace Jean-Perriard. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- **Age** (Organiser source): The library gives the age as 0 to 4 years. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+
+To confirm before visiting:
+- Does it cost anything?
+- Is the rhyme time held only in French?
+
+- [Library of Granges-Paccot: dates, places and conditions](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+
+### Visit conditions
+
+- Booking: Families can come freely, without registering. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- Duration: One meeting runs from 09:15 to 09:45, 30 minutes. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- Coordinates of the address (not the entrance): 46.820167541503906, 7.1388840675354. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326)
+
+## Café parents-enfants · Granges-Paccot
+
+- Status: Current information available
+- Place: Granges-Paccot
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- Age: 0–7 years
+- Adult: Adults share questions about bringing up children over a coffee and snack and practise it with the children there.
+- Language: To be confirmed
+- Schedule: Saturdays 10:00–11:00 on two listed dates in 2027: 20 February and 17 April.
+- Price: Price not published
+- Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
+- Date: 2027-02-20 10:00–11:00 · Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- Date: 2027-04-17 10:00–11:00 · Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot
+- No registration is needed.
+- The library gives its address as Route de Chantemerle 66; the AEF calendar prints 60 for the same series.
+- The café follows the reading time Né·e pour lire for children aged 0 to 4, which the library lists for 20 February and 17 April from 09:15 to 09:45.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The library lists two Saturdays in 2027, 20 February and 17 April, each from 10:00 to 11:00; the AEF calendar gives the same times. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- **Age** (Organiser source): The library gives the age as 0 to 7 years. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+
+To confirm before visiting:
+- Are the meetings on 19 June, 18 September and 20 November 2027 held at the library too? Only the AEF calendar lists them; it names the library but prints house number 60, not 66.
+- Does it cost anything?
+- Which language is spoken?
+
+- [Library of Granges-Paccot: dates, place, age and conditions](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- [AEF calendar feed: five dates, two of them also listed by the library](https://tockify.com/api/feeds/ics/educationfamiliale)
+- [AEF: contact](https://www.educationfamiliale.ch/fr/activites-familles)
+
+### Visit conditions
+
+- Booking: Families can come freely, without registering. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- Duration: One meeting runs from 10:00 to 11:00, 60 minutes. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
+- Coordinates of the address (not the entrance): 46.820167541503906, 7.1388840675354. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326)

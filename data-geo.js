@@ -1584,6 +1584,30 @@
       "checked": "2026-12-28",
       "precision": "address"
     }
+  },
+  {
+    "id": "ne-pour-lire-granges-paccot",
+    "address": "Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot",
+    "geo": {
+      "label": "Route de Chantemerle 66 1763 Granges-Paccot",
+      "lat": 46.820167541503906,
+      "lon": 7.1388840675354,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "aef-granges-paccot",
+    "address": "Bibliothèque communale, Route de Chantemerle 66, 1763 Granges-Paccot",
+    "geo": {
+      "label": "Route de Chantemerle 66 1763 Granges-Paccot",
+      "lat": 46.820167541503906,
+      "lon": 7.1388840675354,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
   }
 ];
   const byId=new Map(window.ACTIVITIES.map(a=>[a.id,a]));
