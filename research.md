@@ -6198,22 +6198,25 @@ To confirm before visiting:
 - Age: 0–4 years
 - Adult: Parents attend with their toddler. The workshop aims to encourage parents and grandparents to tell stories and read books together with the child.
 - Language: To be confirmed
-- Schedule: Upcoming sessions: Fri 8 Jan 2027, Thu 4 Feb 2027 and Tue 2 Mar 2027, 09:30 to 11:00.
+- Schedule: Mornings, 09:30 to 11:00, on the published dates listed under events.
 - Price: Price not published
 - Contact: Bibliothèque publique, Estavayer-le-Lac; 026 / 663 95 08
-- Date: 2027-01-08 09:30–11:00 · Né pour lire toddler discovery workshop (0 to 4) with parents
-- Date: 2027-02-04 09:30–11:00 · Né pour lire toddler discovery workshop (0 to 4) with parents
-- Date: 2027-03-02 09:30–11:00 · Né pour lire toddler discovery workshop (0 to 4) with parents
-- Three sessions are published: Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30–11:00.
-- The library publishes age 0–4 for toddlers and their parents; it does not describe how actively the adult takes part.
-- Booking is through the form on the library page, where a date is chosen.
+- Date: 2027-01-08 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-02-04 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-03-02 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-04-14 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-05-03 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-06-08 09:30–11:00 · Atelier Né·e pour lire à Estavayer · Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Registration is made through the library's booking form on estabiblio.ch; choose one date in the form.
+- The organiser's calendar lists six dates (8 January to 8 June 2027); the library's booking page lists only the first four. Check the booking page before attending.
+- The workshop price, session language, group size and leader are not published on the pages checked.
 
-### Additional check: 2026-12-11
+### Additional check: 2026-12-28
 
 - **Address and contact** (Organiser source): The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08. [Source](https://estabiblio.ch/)
 - **Programme aim** (Organiser source): The Né pour lire workshops aim to encourage parents and grandparents to talk with their young children, tell them stories and discover books with them. [Source](https://estabiblio.ch/nepourlire)
 - **Session length and cost** (Organiser source): The library page gives the session hours as 9:30 to 11:00 (90 minutes). It publishes no workshop fee; the only free offer it mentions is the Né pour lire library membership for children aged 0 to 1, which is not a workshop fee. [Source](https://estabiblio.ch/nepourlire)
-- **Dates and registration** (Organiser source): As of 10 December 2026 the library's workshop page lists three upcoming meetings: Friday 8 January 2027, Thursday 4 February 2027 and Tuesday 2 March 2027, 9:30 to 11:00. The sign-up form offers the same three dates. The 10 December 2026 session is no longer listed. [Source](https://estabiblio.ch/nepourlire)
+- **Dates and registration** (Organiser source): As of 28 December 2026 the organiser's calendar lists six workshop dates, from 8 January to 8 June 2027, each 09:30 to 11:00 at the library on Route de la Chapelle 33. The library's workshop page lists the first four dates (the last being Wednesday 14 April 2027), gives the hours as 9:30 to 11:00, and has a sign-up form where one date is chosen. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - Check availability of places, cost and language of the specific session.
@@ -6227,11 +6230,13 @@ To confirm before visiting:
 - Where exactly does the workshop take place?
 - Does the workshop take place indoors, and where exactly in the library is it held?
 - Where exactly in the library does the workshop take place?
-- The partner calendar page listed as a card source could not be opened, so it has not been checked.
+- Which weekdays do the workshops fall on? The six listed dates fall on a Friday, Thursday, Tuesday, Wednesday, Monday and Tuesday.
+- Is the workshop free or paid, and in which language is it held?
 
 - [Library: age, dates and booking form](https://estabiblio.ch/nepourlire)
 - [Library: address and telephone](https://estabiblio.ch/)
 - [AEF: programme and times](https://tockify.com/educationfamiliale/detail/779/1791185400000)
+- [Additional check: Dates and registration](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
 

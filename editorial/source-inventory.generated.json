@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:59:47.287Z",
+  "generatedAt": "2026-12-28T18:48:56.107Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1449,6 +1449,7 @@
         "aef-attalens-alimentation",
         "creer-aef",
         "ateliers-familles-courtepin",
+        "ne-pour-lire-estavayer",
         "aef-estavayer-cafe"
       ],
       "regions": [
@@ -1467,6 +1468,7 @@
         "AEF calendar: separate title and date",
         "Next dates",
         "Topics of the next meetings",
+        "Additional check: Dates and registration",
         "Additional check: Dates and times"
       ],
       "monitoring": "not-configured"

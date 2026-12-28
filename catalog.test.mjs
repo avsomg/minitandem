@@ -180,9 +180,11 @@ test('new AEF cafes keep exact dated sessions, and an unknown age is never a mat
 test('Estavayer reading workshop has dated bookable sessions for ages 0 to 4',()=>{
   const {list,state,byId}=load({age:AGE});
   const workshop=byId.get('ne-pour-lire-estavayer');
-  // The approved update of 11 December 2026 lists the three sessions the library still publishes, 8 January to 2 March 2027
-  // (the 10 December 2026 session is no longer listed).
-  assert.deepEqual(Array.from(workshop.events,e=>e.date),['2027-01-08','2027-02-04','2027-03-02']);
+  // AEF lists six workshops. On 28 December the library form showed only the first four.
+  assert.deepEqual(Array.from(workshop.events,e=>e.date),['2027-01-08','2027-02-04','2027-03-02','2027-04-14','2027-05-03','2027-06-08']);
+  assert.ok(workshop.events.every(e=>e.start==='09:30'&&e.end==='11:00'));
+  assert.deepEqual(Array.from(workshop.days),[]);
+  assert.ok(workshop.notes.some(note=>note.includes('only the first four')));
   assert.equal(workshop.practical.booking.value,true);
   assert.equal(workshop.max,4);
   assert.equal(workshop.priceKind,'unknown');
