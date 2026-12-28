@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:08:39.021Z",
+  "generatedAt": "2026-12-28T21:58:11.821Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1978,13 +1978,16 @@
       "recordIds": [
         "jouons",
         "encore-jura",
-        "encore-schonberg"
+        "encore-schonberg",
+        "geschichtenwinter-duedingen"
       ],
       "regions": [
-        "sarine"
+        "sarine",
+        "sense"
       ],
       "labels": [
-        "Official source"
+        "Official source",
+        "LivrEchange: dates and conditions"
       ],
       "monitoring": "not-configured"
     },
@@ -2121,7 +2124,8 @@
         "memo-buchstart",
         "memo-eveil-musical-2027-02-16",
         "memo-musik-entdecken-2027-03-16",
-        "memo-est-ce-que-ca-joue"
+        "memo-est-ce-que-ca-joue",
+        "memo-maerchen-schweizerdeutsch"
       ],
       "regions": [
         "sarine"
@@ -2129,7 +2133,8 @@
       "labels": [
         "New MEMO programme",
         "MEMO programme November 2026 – March 2027",
-        "MEMO seasonal programme"
+        "MEMO seasonal programme",
+        "MEMO programme: price, address and contact"
       ],
       "monitoring": "not-configured"
     },
@@ -7690,6 +7695,34 @@
       ],
       "labels": [
         "AEF calendar: first meeting"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-f9cb9f4a6bc1",
+      "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687",
+      "recordIds": [
+        "geschichtenwinter-duedingen"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Commune of Düdingen: first meeting"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-598693789d48",
+      "url": "https://www.ville-fribourg.ch/agenda/marchen-mit-nicole-8",
+      "recordIds": [
+        "memo-maerchen-schweizerdeutsch"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "City of Fribourg: dates, time and age"
       ],
       "monitoring": "not-configured"
     }

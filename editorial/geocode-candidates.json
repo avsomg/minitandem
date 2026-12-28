@@ -7640,5 +7640,43 @@
         "lon": 7.0382866859436035
       }
     ]
+  },
+  "Singsaal Wolfacker, 3186 Düdingen": {
+    "query": "Singsaal Wolfacker 3186 Düdingen",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Singsaal+Wolfacker+3186+D%C3%BCdingen&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": []
+  },
+  "MEMO, Rue de l’Hôpital 2, 1700 Fribourg": {
+    "query": "Rue de l’Hôpital 2 1700 Fribourg",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Rue de l'Hôpital 2 1700 Fribourg",
+        "lat": 46.805633544921875,
+        "lon": 7.154872894287109
+      },
+      {
+        "label": "Rue de l'Hôpital 2b 1700 Fribourg",
+        "lat": 46.805267333984375,
+        "lon": 7.15457820892334
+      },
+      {
+        "label": "Rue de l'Hôpital 21a 1700 Fribourg",
+        "lat": 46.80612564086914,
+        "lon": 7.154947280883789
+      },
+      {
+        "label": "Rue de l'Hôpital 21 1700 Fribourg",
+        "lat": 46.805973052978516,
+        "lon": 7.154747486114502
+      },
+      {
+        "label": "Rue de l'Hôpital 23 1700 Fribourg",
+        "lat": 46.80599594116211,
+        "lon": 7.154677867889404
+      }
+    ]
   }
 }

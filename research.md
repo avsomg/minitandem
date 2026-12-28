@@ -13511,3 +13511,75 @@ To confirm before visiting:
 
 - Duration: One meeting runs from 15:00 to 17:00, 120 minutes. [Source](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
 - Coordinates of the address (not the entrance): 46.613983154296875, 7.0382866859436035. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Vevey+260+1630+Bulle&type=locations&origins=address&limit=5&sr=4326)
+
+## Geschichtenwinter · Düdingen
+
+- Status: Current information available
+- Place: Düdingen
+- District: Sense / Singine
+- Checked: 2026-12-28
+- Address: Singsaal Wolfacker, 3186 Düdingen (descriptive area, exact entrances not established)
+- Age: For the whole family; no age is published
+- Adult: The meeting is announced as an activity for the whole family. Whether a child may stay without an adult is not stated.
+- Language: To be confirmed
+- Schedule: Wednesdays 15:00–16:30 on four listed dates in 2027: 6 January, 3 February, 10 March and 14 April.
+- Price: Free
+- Contact: LivrEchange; 026 422 25 85; info@livrechange.ch
+- Date: 2027-01-06 15:00–16:30
+- Date: 2027-02-03 15:00–16:30
+- Date: 2027-03-10 15:00–16:30
+- Date: 2027-04-14 15:00–16:30
+- No registration is needed.
+- The pages name the Singsaal Wolfacker without a street or house number.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): LivrEchange and the commune list the same four Wednesdays in 2027, each from 15:00 to 16:30. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
+- **Activity** (Organiser source): Families hear and tell stories, discover languages, play, read and make things; there is a snack. [Source](https://www.duedingen.ch/anlaesseaktuelles/7759687)
+
+To confirm before visiting:
+- For which ages is the afternoon best suited?
+- Which languages are spoken on each date?
+- What is the street address of the singing hall?
+
+- [LivrEchange: dates and conditions](https://www.livrechange.ch/fr/activites-regulieres.html)
+- [Commune of Düdingen: first meeting](https://www.duedingen.ch/anlaesseaktuelles/7759687)
+
+### Visit conditions
+
+- Booking: No registration is needed. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
+- Duration: One meeting runs from 15:00 to 16:30, 90 minutes. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
+
+## MEMO · Märchen auf Schweizerdeutsch
+
+- Status: Current information available
+- Place: Fribourg
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: MEMO, Rue de l’Hôpital 2, 1700 Fribourg
+- Age: From 4 years
+- Adult: The meeting is announced for the whole family. Whether a child may stay without an adult is not stated.
+- Language: DE
+- Schedule: Wednesdays 16:00–16:30 on three listed dates in 2027: 6 January, 10 February and 10 March.
+- Price: Free. MEMO states that all its programme events are free of charge.
+- Contact: MEMO - biblio&ludo+; 026 351 71 44; memo@ville-fr.ch
+- Date: 2027-01-06 16:00–16:30
+- Date: 2027-02-10 16:00–16:30
+- Date: 2027-03-10 16:00–16:30
+- The event page does not mention registration. MEMO says that some events of its programme need it, so check before you go.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The city’s calendar lists three Wednesdays in 2027: 6 January, 10 February and 10 March, each from 16:00 to 16:30. [Source](https://www.ville-fribourg.ch/agenda/marchen-mit-nicole-8)
+- **Price** (Organiser source): MEMO states that all its programme events are free of charge. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
+
+To confirm before visiting:
+- Is registration needed?
+
+- [City of Fribourg: dates, time and age](https://www.ville-fribourg.ch/agenda/marchen-mit-nicole-8)
+- [MEMO programme: price, address and contact](https://www.ville-fribourg.ch/pssst-ecoute-voir)
+
+### Visit conditions
+
+- Duration: One meeting runs from 16:00 to 16:30, 30 minutes. [Source](https://www.ville-fribourg.ch/agenda/marchen-mit-nicole-8)
+- Coordinates of the address (not the entrance): 46.805633544921875, 7.154872894287109. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
