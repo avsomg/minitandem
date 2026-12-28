@@ -8,7 +8,7 @@ export function runtimeContractRevision(base=here){
   const files={};
   for(const name of fs.readdirSync(base).sort()){
     if(name.endsWith('.mjs')&&!name.endsWith('.test.mjs')||
-      ['agent-policy.json','agent-output.schema.json','package.json','package-lock.json'].includes(name)){
+      ['agent-policy.json','agent-output.schema.json','calendar-series.json','package.json','package-lock.json'].includes(name)){
       files[name]=digest(fs.readFileSync(path.join(base,name)).toString('base64'));
     }
   }

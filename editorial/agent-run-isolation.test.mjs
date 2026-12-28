@@ -60,3 +60,16 @@ test('without a stand-in runJobs still starts the real QA run, and the check abo
   const after=fileState(copy);
   assert.deepEqual(Object.keys(after).filter(file=>after[file]!==before[file]),[MARKER]);
 });
+test('a change of calendar-series.json while a model works stops the commit; the same run without a change commits',t=>{
+  const {base,copy}=copyRepository(t);
+  const script=`import fs from 'node:fs';import {JobQueue} from './editorial/jobs.mjs';import {runJobs} from './editorial/agent-run.mjs';
+    const [directory,change]=process.argv.slice(1),queue=new JobQueue(directory+'/'+change+'.sqlite'),file='editorial/calendar-series.json';let commits=0;
+    queue.enqueue({kind:'verify-facts',cardId:'card',inputRevision:'one',payload:{card:{id:'card'},bundle:{claims:[]}}});
+    const {results}=await runJobs({queue,role:'verify',limit:1,syncImpl:()=>{},reportFile:directory+'/report.json',prepareImpl:async job=>({...job,payload:{...job.payload,preparedEvidence:[]}}),
+      worker:async()=>{if(change==='yes'){const registry=JSON.parse(fs.readFileSync(file,'utf8'));registry.links.pop();fs.writeFileSync(file,JSON.stringify(registry));}return {result:{verdicts:[]},usage:{}};},
+      commitImpl:()=>{commits++;return {};}});
+    queue.close();console.log(JSON.stringify({commits,error:results[0].error||null}));`;
+  const run=change=>{const result=node(copy,['--input-type=module','-e',script,base,change]);assert.equal(result.status,0,result.stderr);return JSON.parse(result.stdout);};
+  assert.deepEqual(run('no'),{commits:1,error:null});
+  const changed=run('yes');assert.equal(changed.commits,0);assert.match(changed.error,/Editorial runtime changed/);
+});

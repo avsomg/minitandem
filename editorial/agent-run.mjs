@@ -12,7 +12,8 @@ import {sourceRevision} from './release.mjs';
 import {newCardsUnreviewed} from './external-review.mjs';
 import {readPolicy,createClient,judgeBatch} from './typesafe.mjs';
 import {fieldDictionary,CRITICAL_FIELDS} from './field-contract.mjs';
-import {calendarEvidence} from './calendar-evidence.mjs';
+import {calendarEvidence,calendarClaimProblem,sameSessions,SELECTED_PARSER} from './calendar-evidence.mjs';
+import {seriesLink,strayCalendar} from './calendar-series.mjs';
 import {workerOutputSchema,decodeWorkerOutput} from './worker-schema.mjs';
 import {imageFile} from './image-evidence.mjs';
 import {runtimeContractRevision,assertRuntimeCurrent} from './runtime-contract.mjs';
@@ -114,6 +115,29 @@ export function watchFor(url,{sources=null,hostIgnore=null,records=[]}={}){
   const wanted=normUrl(url),source=sources.find(item=>normUrl(item.url)===wanted);
   return source?{source,hostIgnore:hostIgnore??{},records}:null;
 }
+// A quote from the feed of a linked card is only ever checked against the filtered sessions. A repeated capture therefore passes the same
+// filter; the raw feed holds the neighbouring activities and would confirm their words for this card.
+function scopeCapture(evidence,card){
+  if(evidence?.parser!=='calendar-raw-v1')return evidence;
+  if(seriesLink(card,evidence.url))return calendarEvidence(evidence,card).evidence;
+  if(strayCalendar(card,evidence.url))throw Error('Calendar of a linked card under another address');
+  return evidence;
+}
+// What was approved from a linked calendar has to hold in the capture made for the present job. A cancellation, a new time or a withdrawn
+// date between two roles stops the job here, whatever the model answered.
+export function assertCalendarCurrent(job,preparedEvidence,result,date=today()){
+  const card=job.payload.card,payload=job.payload,rows=[];
+  if(job.kind==='verify-facts')rows.push(...(payload.bundle?.claims||[]).filter(claim=>result.verdicts?.some(v=>v.key===claim.key&&v.verdict==='approve')));
+  else if(['integrate','editorial'].includes(job.kind)||job.kind==='review-patch'&&result.verdict==='approve'){
+    const draft=job.kind==='review-patch'?payload.draft:result.draft,used=new Set((draft?.bindings||[]).map(binding=>binding.claimKey).filter(Boolean));
+    rows.push(...(payload.approved||[]).filter(claim=>used.has(claim.key)),...(draft?.bindings||[]).map(({source,quote,field})=>({source,quote,field,value:draft.patch?.[field]})));
+  }
+  for(const row of rows){
+    if(!row.source||!seriesLink(card,row.source))continue;
+    const problem=calendarClaimProblem(preparedEvidence.find(item=>item.url===row.source&&item.parser===SELECTED_PARSER),row,date);
+    if(problem)throw Error(`Calendar changed or unproven for ${row.field}: ${problem}`);
+  }
+}
 export async function captureClaims(bundle,card,{captureImpl=captureUrl,prepared=[],saveImpl=saveSnapshot,queue=null,signal,assertActive=()=>{}}={}){
   assertActive();
   if(!bundle||!Array.isArray(bundle.claims))throw Error('Missing claims');
@@ -151,7 +175,7 @@ export async function captureClaims(bundle,card,{captureImpl=captureUrl,prepared
     if(!bySource.has(claim.source)){
       try{
         const evidence=prepared.filter(e=>e.url===claim.source);
-        if(!evidence.length)evidence.push(await captureImpl(claim.source,{watch:watchFor(claim.source,{records:[card]}),signal}));
+        if(!evidence.length)evidence.push(scopeCapture(await captureImpl(claim.source,{watch:watchFor(claim.source,{records:[card]}),signal}),card));
         // A capture and the other views of it (the monitor's) are all saved and registered; a quote may be found in any of them, the capture first.
         const set=evidence.flatMap(capturedSet);
         for(const item of set){assertActive();await saveImpl(path.join(here,'typesafe-runtime'),item);assertActive();if(queue)registerCaptured(queue,item);}
@@ -159,7 +183,11 @@ export async function captureClaims(bundle,card,{captureImpl=captureUrl,prepared
       }catch{assertActive();bySource.set(claim.source,[]);}
     }
     const evidence=bySource.get(claim.source).find(e=>locateQuote(e,claim.quote));
-    if(!evidence||!locateQuote(evidence,claim.quote)){
+    const outside=evidence&&seriesLink(card,claim.source)?calendarClaimProblem(evidence,claim,today()):null;
+    if(outside){
+      claim.rejectedValue=claim.value;claim.value=null;claim.status='unknown';claim.snapshotId=evidence.id;
+      claim.controllerRejection=`Calendar: ${outside}; the proposed value is not approved.`;claim.note=(claim.note||'')+' '+claim.controllerRejection;
+    }else if(!evidence||!locateQuote(evidence,claim.quote)){
       claim.rejectedValue=claim.value;claim.value=null;claim.status='unknown';claim.snapshotId=evidence?.id||null;
       claim.note=(claim.note||'')+' Controller could not establish the supplied quote in a current captured source; the proposed value is not approved.';
     }else{snapshots.set(evidence.id,evidence);claim.snapshotId=evidence.id;claim.note||='Captured official excerpt; exact offer semantics require independent verification.';}
@@ -251,7 +279,8 @@ export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveS
   const records=[job.payload.card].filter(Boolean),watch=url=>watchFor(url,{sources,hostIgnore:hostIgnore??{},records});
   // Everything a capture holds is saved and registered (the capture and the monitor's view of it); only the capture goes to the worker.
   const keep=async item=>{for(const part of capturedSet(item)){await saveImpl(path.join(here,'typesafe-runtime'),part);if(queue)registerCaptured(queue,part);}};
-  const feeds=sources.filter(source=>source.type==='ics'&&source.recordIds.includes(job.payload.card?.id));
+  // A card with a declared series link reads that feed too, although the monitor does not watch the feed for it.
+  const feeds=sources.filter(source=>source.type==='ics'&&(source.recordIds.includes(job.payload.card?.id)||seriesLink(job.payload.card,source.url)));
   for(const source of feeds){
     try{
       const raw=await captureImpl(source.url,{type:'ics',watch:watch(source.url),signal});assertActive();await keep(raw);assertActive();
@@ -261,7 +290,8 @@ export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveS
   }
   for(const url of [...new Set(urls)].filter(Boolean).slice(0,5)){
     if(feeds.some(source=>source.url===url))continue;
-    try{assertActive();const snapshot=await captureImpl(url,{watch:watch(url),signal});assertActive();await keep(snapshot);assertActive();evidence.push(snapshot);}
+    try{assertActive();const snapshot=await captureImpl(url,{watch:watch(url),signal});assertActive();await keep(snapshot);assertActive();
+      const scoped=scopeCapture(snapshot,job.payload.card);if(scoped!==snapshot)await keep(scoped);assertActive();evidence.push(scoped);}
     catch{assertActive();failures.push({url,status:'capture-unavailable'});}
   }
   if(queue)for(const previous of job.payload.bundle?.snapshots||[]){
@@ -276,7 +306,7 @@ export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveS
     const at=queue?queue.now():new Date().toISOString();
     evidence.forEach((current,index)=>{
       const same=(job.payload.draft?.snapshots||[]).find(previous=>previous.url===current.url&&previous.parser===current.parser&&
-        previous.textHash===current.textHash&&!evidenceProblem(previous,at,7));
+        (previous.textHash===current.textHash||sameSessions(previous,current))&&!evidenceProblem(previous,at,7));
       if(!same)return;
       if(queue)registerCaptured(queue,same);
       evidence[index]=same;
@@ -284,14 +314,14 @@ export async function prepareEvidence(job,{captureImpl=captureUrl,saveImpl=saveS
   }
   return {...job,payload:{...job.payload,preparedEvidence:evidence,evidenceFailures:failures}};
 }
-export async function captureDraft(draft,prepared,queue,{captureImpl=captureUrl,saveImpl=saveSnapshot,signal,assertActive=()=>{}}={}){
+export async function captureDraft(draft,prepared,queue,{card=null,captureImpl=captureUrl,saveImpl=saveSnapshot,signal,assertActive=()=>{}}={}){
   assertActive();
   if(!Array.isArray(draft.bindings))throw Error('Editor did not provide evidence bindings');
   const snapshots=new Map(),fetched=new Map();
   for(const binding of draft.bindings){
     let evidence=prepared.flatMap(capturedSet).find(e=>e.url===binding.source&&locateQuote(e,binding.quote));
     if(!evidence){
-      if(!fetched.has(binding.source))fetched.set(binding.source,await captureImpl(binding.source,{watch:watchFor(binding.source),signal}));
+      if(!fetched.has(binding.source))fetched.set(binding.source,scopeCapture(await captureImpl(binding.source,{watch:watchFor(binding.source),signal}),card));
       const set=capturedSet(fetched.get(binding.source));
       evidence=set.find(e=>locateQuote(e,binding.quote))??set[0];
     }
@@ -463,9 +493,10 @@ export async function runJobs({role=null,limit=4,chain=false,holdQa=false,queue=
             await captureClaims(output.result.bundle,job.payload.card,{prepared:prepared.payload.preparedEvidence,...evidenceOptions});active.check();
             if(policy.semanticPrecheck)output.result.bundle.semanticAdvisory=await semanticClaims(output.result.bundle,job.payload.card);
           }
-          if(['editorial','integrate'].includes(job.kind))await captureDraft(output.result.draft,prepared.payload.preparedEvidence,queue,evidenceOptions);
+          if(['editorial','integrate'].includes(job.kind))await captureDraft(output.result.draft,prepared.payload.preparedEvidence,queue,{card:job.payload.card,...evidenceOptions});
           active.check();
           assertRuntimeCurrent(loadedRuntimeRevision);
+          assertCalendarCurrent(job,prepared.payload.preparedEvidence,output.result);
           const result=commitImpl(queue,{jobId:job.id,token:job.token,role:assignedRole,result:output.result});
           queue.event(job.id,'usage',output.usage);
           return result;

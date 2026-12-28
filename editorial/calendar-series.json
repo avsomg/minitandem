@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "note": "Declared continuations of calendar series, one per card. Add a link only when one feed capture, or two captures of the same calendar, show the old and the new series with exactly the same title and place. See calendar-series.mjs.",
+  "links": [
+    {
+      "cardId": "cafe-marly",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "756",
+      "series": "804",
+      "title": "Café Parents-Enfants à Marly",
+      "location": "Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/756/1797408000000",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/804/1799222400000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-villars",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "782",
+      "series": "809",
+      "title": "Café Parents-Enfants à Villars-Vert",
+      "location": "Centre d'animation \"Le Milieu\", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/782/1797580800000",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/809/1799395200000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-mpe",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "755",
+      "series": "803",
+      "title": "Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg",
+      "location": "Maison de la Petite Enfance, Rte des Arsenaux 23A, 1700 Fribourg, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/755/1797321600000",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/803/1799136000000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-schonberg",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "758",
+      "series": "808",
+      "title": "Café Parents-Enfants au Schönberg (Fribourg)",
+      "location": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/758/1797408000000",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/808/1799222400000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-centre",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "754",
+      "series": "802",
+      "title": "Café Parents-Enfants à Fribourg Centre",
+      "location": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/754/1797494400000",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/802/1799308800000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-passerelles",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "790",
+      "series": "806",
+      "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+      "location": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/790/1797429600000/3",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/806/1801058400000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-attalens",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "751",
+      "series": "799",
+      "title": "Café Parents-Enfants à Attalens",
+      "location": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/751/1797408000000/8",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/799/1799827200000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "aef-estavayer-cafe",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "778",
+      "series": "801",
+      "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+      "location": "Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/778/1797928200000/3",
+        "previousSnapshot": "7b34601f72d3c25a760b97438d61851d479b68a901cd1a67d6bca1eef10ddd7d",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/801/1800952200000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    },
+    {
+      "cardId": "ne-pour-lire-estavayer",
+      "feed": "https://tockify.com/api/feeds/ics/educationfamiliale",
+      "provider": "https://tockify.com/educationfamiliale",
+      "calendarUid": "5bd61a52df82fe66d608d8aa",
+      "previousSeries": "779",
+      "series": "833",
+      "title": "Atelier Né·e pour lire à Estavayer",
+      "location": "Bibliothèque publique de la Broye, Route de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland",
+      "evidence": {
+        "checked": "2026-12-28",
+        "previousOccurrence": "https://tockify.com/educationfamiliale/detail/779/1796891400000/2",
+        "previousSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769",
+        "nextOccurrence": "https://tockify.com/educationfamiliale/detail/833/1799397000000",
+        "nextSnapshot": "e1fb1ea8416f51f4f37c64c2d354522649b5b97a29ffe9d2aa695b2b77ac5769"
+      }
+    }
+  ]
+}

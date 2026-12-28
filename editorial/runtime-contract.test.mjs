@@ -20,4 +20,7 @@ test('running editorial workers detect code or policy changes, but not normal qu
   const next=runtimeContractRevision(base);
   fs.writeFileSync(path.join(base,'agent-policy.json'),'{"maxJobsPerRun":2}');
   assert.throws(()=>assertRuntimeCurrent(next,base),/runtime changed/);
+  const linked=runtimeContractRevision(base);
+  fs.writeFileSync(path.join(base,'calendar-series.json'),'{"schema":1,"links":[]}');
+  assert.throws(()=>assertRuntimeCurrent(linked,base),/runtime changed/);
 });
