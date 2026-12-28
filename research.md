@@ -13662,3 +13662,38 @@ To confirm before visiting:
 - Booking: Families can come freely, without registering. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
 - Duration: One meeting runs from 10:00 to 11:00, 60 minutes. [Source](https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event)
 - Coordinates of the address (not the entrance): 46.820167541503906, 7.1388840675354. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Chantemerle+66+1763+Granges-Paccot&type=locations&origins=address&limit=5&sr=4326)
+
+## MEMO · Contes d’hier et d’aujourd’hui
+
+- Status: Current information available
+- Place: Fribourg
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: MEMO, Rue de l’Hôpital 2, 1700 Fribourg
+- Age: From 4 years
+- Adult: The meeting is announced for the whole family. Whether a child may stay without an adult is not stated.
+- Language: To be confirmed
+- Schedule: Wednesdays 16:00–16:30 on three listed dates in 2027: 20 January, 24 February and 24 March.
+- Price: Free. MEMO states that all its programme events are free of charge.
+- Contact: MEMO - biblio&ludo+; 026 351 71 44; memo@ville-fr.ch
+- Date: 2027-01-20 16:00–16:30
+- Date: 2027-02-24 16:00–16:30
+- Date: 2027-03-24 16:00–16:30
+- The event page does not mention registration. MEMO says that some events of its programme need it, so check before you go.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The city’s calendar lists three Wednesdays in 2027: 20 January, 24 February and 24 March, each from 16:00 to 16:30. [Source](https://www.ville-fribourg.ch/agenda/contes-de-caroline-9)
+- **Price** (Organiser source): MEMO states that all its programme events are free of charge. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
+
+To confirm before visiting:
+- Is registration needed?
+- Is the storytelling held in French? The page is in French but does not say it.
+
+- [City of Fribourg: dates, time and age](https://www.ville-fribourg.ch/agenda/contes-de-caroline-9)
+- [MEMO programme: price, address and contact](https://www.ville-fribourg.ch/pssst-ecoute-voir)
+
+### Visit conditions
+
+- Duration: One meeting runs from 16:00 to 16:30, 30 minutes. [Source](https://www.ville-fribourg.ch/agenda/contes-de-caroline-9)
+- Coordinates of the address (not the entrance): 46.805633544921875, 7.154872894287109. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:20:17.786Z",
+  "generatedAt": "2026-12-28T22:24:09.722Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -2128,7 +2128,8 @@
         "memo-eveil-musical-2027-02-16",
         "memo-musik-entdecken-2027-03-16",
         "memo-est-ce-que-ca-joue",
-        "memo-maerchen-schweizerdeutsch"
+        "memo-maerchen-schweizerdeutsch",
+        "memo-contes-hier-aujourdhui"
       ],
       "regions": [
         "sarine"
@@ -7756,6 +7757,20 @@
       "labels": [
         "Library of Granges-Paccot: dates, places and conditions",
         "Library of Granges-Paccot: dates, place, age and conditions"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-0d024d4630a2",
+      "url": "https://www.ville-fribourg.ch/agenda/contes-de-caroline-9",
+      "recordIds": [
+        "memo-contes-hier-aujourdhui"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "City of Fribourg: dates, time and age"
       ],
       "monitoring": "not-configured"
     }
