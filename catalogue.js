@@ -70,9 +70,33 @@
   const placeKey = (region, name) => `${region}|${name}`;
   // Only a real bound counts as a published age limit; 'from 0 years' with no upper limit says nothing about who may come.
   const bounded = a => (a.min !== null && a.min > 0) || a.max !== null;
-  // A card the map plots: one confirmed address point, not a descriptive area, and no date with an address of its own. The map (map.js)
-  // and its caption and address lists (views.js mapBox) use this one rule, so that the counts match the points.
-  const onMap = a => Boolean(a.geo) && a.addressPrecision !== 'area' && !a.events.some(e => e.address && e.address !== a.address);
+  // A calendar often prefixes the building name. Accept a spelling variant only when
+  // both full postal addresses independently match the same verified street point.
+  // Keep the event's own wording for directions, room details and calendar exports.
+  const postalText = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+    .replace(/\s+/g, ' ').replace(/^rte\.? /, 'route ').replace(/^av\.? /, 'avenue ');
+  function atPoint(address, label) {
+    const parts = address.split(',').map(s => s.trim());
+    if (/^switzerland$/i.test(parts.at(-1))) parts.pop();
+    const town = parts.pop(), street = parts.pop();
+    if (!/^\d{4} .+$/u.test(town || '') || !/ \d+[a-z]?$/i.test(street || '') || parts.some(s => /\d/.test(s))) return false;
+    return postalText(street + ' ' + town) === label;
+  }
+  // The map, its caption, the distance filter and sorting share one test.
+  function onMap(a) {
+    if (!a.geo || a.addressPrecision === 'area') return false;
+    const card = a.english || a;
+    let label;
+    return card.events.every(e => {
+      if (!e.address || e.address === card.address) return true;
+      if (a.geo.precision !== 'address' || !a.geo.label || !card.address) return false;
+      if (!label) {
+        label = postalText(a.geo.label);
+        if (!atPoint(card.address, label)) return false;
+      }
+      return atPoint(e.address, label);
+    });
+  }
   function defaultFilters() {
     return {query: '', place: '', categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', price: '', status: '',
       scenario: '', preset: '', indoor: false, radius: 0, parentMatch: false, includeUnknownAge: true, planStatus: '', sort: 'default'};
@@ -596,7 +620,7 @@
     const townCentre = name => { const c = Object.hasOwn(towns, name) ? towns[name] : null; return c && Number.isFinite(c.lat) && Number.isFinite(c.lon) ? c : null; };
     // The point a card is measured to: its checked address point (the same rule as the map: not an area, not an address that
     // changes by date), else the centre of its town, approximate. null: no point at all, the distance is unknown.
-    const exactPoint = a => a.geo && a.addressPrecision !== 'area' && !a.events.some(e => e.address && e.address !== a.address) ? a.geo : null;
+    const exactPoint = a => onMap(a) ? a.geo : null;
     // A date counts for a card when a dated session falls on it (today: one not over yet), or when the card has no dated sessions, names
     // that weekday, its schedule has not run out by then and does not limit that weekday (restrictedOn: "first Tue", every other week,
     // listed or unconfirmed dates). Such a card stays findable through the weekday filter but is not claimed for a particular day.

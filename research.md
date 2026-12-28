@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-17. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-28. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -1620,114 +1620,129 @@ To confirm before visiting:
 - Checked: 2026-09-28
 - Address: Maison de quartier, Route des Écoles 32, 1723 Marly
 - Age: No child age range is published; open to all parents or anyone concerned with a child's upbringing
-- Adult: Together with an adult
+- Adult: Parents and children attend together, with an early childhood professional present. The calendar text mentions a coffee and a goûter for exchange between adults on the theme of education.
 - Language: To be confirmed
-- Schedule: Wednesday 09:00–11:00
+- Schedule: Weekly on Wednesdays, 09:00–11:00, at the Maison de quartier (Route des Écoles 32), per the commune page. Individually dated sessions in the organiser calendar feed run from 2027-01-06 to 2027-07-07.
 - Price: Free
 - Contact: Marly pour tous; 026 435 50 80; marlypourtous@marly.ch
-- Date: 2026-09-30 09:00–11:00
-- Date: 2026-10-07 09:00–11:00
-- Date: 2026-10-14 09:00–11:00
-- Date: 2026-10-21 09:00–11:00
-- Date: 2026-10-28 09:00–11:00
-- Date: 2026-11-04 09:00–11:00
-- Date: 2026-11-11 09:00–11:00
-- Date: 2026-11-18 09:00–11:00
-- Date: 2026-11-25 09:00–11:00
-- Date: 2026-12-02 09:00–11:00
-- Date: 2026-12-09 09:00–11:00
-- Date: 2026-12-16 09:00–11:00
+- Date: 2027-01-06 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-01-13 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-01-20 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-01-27 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-02-03 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-02-10 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-02-17 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-02-24 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-03-03 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-03-10 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-03-17 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-03-31 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-04-07 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-04-14 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-04-21 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-04-28 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-05-05 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-05-12 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-05-19 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-05-26 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-06-02 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-06-09 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-06-16 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-06-23 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-06-30 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
+- Date: 2027-07-07 09:00–11:00 · Café Parents-Enfants à Marly · Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland
 - No registration. Play together, with an early childhood specialist taking part.
 - Dates are published in the calendar of the AEF (Association pour l’Éducation Familiale). Check for changes before you travel, especially during school holidays.
 
-### Additional check: 2026-12-10
+### Additional check: 2026-12-28
 
 - **Participation** (Organiser source): The municipality confirms a free café without registration on Wednesdays 09:00–11:00, with shared play and an early childhood specialist present. Unlike the separate Espace des familles, the café description is addressed to all parents and accompanying adults, without restriction to residents of Marly. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Age** (Organiser source): The municipal page addresses the café to all parents or anyone concerned with a child's upbringing and publishes no age range for the children. The 0–4 range on the same page belongs to the separate Friday family space. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Format** (Organiser source): The municipality runs the parent-child café every Wednesday from 09:00 to 11:00 at the Maison de quartier together with the Association Education familiale, with an early-childhood professional present. The offer is free, needs no registration and is addressed to all parents or anyone concerned with a child's upbringing. The page gives no end date or school-holiday arrangement. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Cost and audience** (Organiser source): The municipal page states that the parent-child café is free and needs no registration, and that it is open to all parents or anyone concerned with a child's upbringing. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Schedule, venue and cost** (Organiser source): The municipality of Marly, in collaboration with the Association Education familiale, offers the parent-child café every Wednesday from 9:00 to 11:00 at the Maison de quartier, with an early-childhood professional present. The offer is free and needs no registration. The building's published address is Rte des Ecoles 32, 1723 Marly. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
-- **Schedule, venue and cost** (Organiser source): On the municipal page, the parent-child café is offered every Wednesday from 9:00 to 11:00 at the Maison de quartier, run with the Association Education familiale, with an early-childhood professional present. The offer is free and needs no registration. The page gives an opening window only, not a length for one session. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - **Cost** (Organiser source): The municipal page, rechecked on 10 December 2026, states that the parent-child café on Wednesdays from 9:00 to 11:00 is free and needs no registration. It publishes no other costs. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
+- **Dates** (Organiser source): The organiser's calendar lists dated café sessions starting at 09:00 from 6 January 2027 to 7 July 2027 at Marly pour tous, Rte des Ecoles 32, 1723 Marly. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - Whether it takes place during school holidays, and whether a German-speaking staff member is present at a chosen session, is not confirmed.
 - What age range of children is the café meant for? The official page publishes none.
 - In which language is the café held? The official page does not say.
 - Is the café held indoors in the Maison de quartier? The official page only names the venue.
-- The individual dates and the end of the published schedule could not be confirmed, because the calendar page was unavailable. Check with Marly pour tous before you travel.
-- Are individual dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.
 - Do the café sessions take place during school holidays, and until what date is the schedule published? The calendar page could not be opened, so check with Marly pour tous before you travel.
-- Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with Marly pour tous before you travel.
-- Is there a fixed length for one session? The official page gives only the 9:00–11:00 opening window.
-- The individual session dates and the end of the published schedule could not be confirmed, because the organiser's calendar page could not be opened. Check with Marly pour tous before you travel.
+- In which language is the café held?
+- Are the café and goûter mentioned in the calendar text included in the free offer?
+- Does the café take place during school holidays?
 
 - [Official source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - [AEF calendar: Café Parents-Enfants à Marly](https://tockify.com/educationfamiliale/detail/756/1790751600000)
+- [Additional check: Dates](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
 
 - Booking: No registration [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Course payment: Free meeting [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
-- Duration: The official page gives the café opening window (Wednesday 09:00–11:00) but no length for one session. Is there a fixed session length? [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
+- Duration: One session runs from 09:00 to 11:00 (120 minutes). [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Indoors: Held at the Maison de quartier; the official page does not say whether the activity is indoors [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
-- Cost calculation: No fee is published, and no registration is needed. No CHF amount, per-session price or extra costs are stated. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
+- Cost calculation: Free offer per the commune page. Whether the café and goûter mentioned in the calendar text are included, and any other charge, is not stated. [Source](https://www.marly.ch/social-et-sante/cohesion-sociale)
 - Coordinates of the address (not the entrance): 46.782806396484375, 7.146188735961914. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+des+%C3%89coles+32+1723+Marly&type=locations&origins=address&limit=5&sr=4326)
 
 ## Café parents-enfants · Villars-Vert
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Villars-sur-Glâne
 - District: Sarine / Saane
 - Checked: 2026-09-28
 - Address: Route de Villars-Vert 26, 1752 Villars-sur-Glâne
 - Age: Age for the Friday café is not specified
-- Adult: Parents or accompanying adults take part in play with their children. The café is also a space to talk over child-rearing questions over coffee and a snack, in the presence of an Éducation Familiale staff member.
+- Adult: Parents or accompanying adults attend with their children, and a staff member of the family education service is present. The sources do not state whether adults must stay for the whole session or take an active part in play.
 - Language: To be confirmed
-- Schedule: Fri 09:00–11:00 · published dates until 18.12.2026
+- Schedule: Fridays 09:00–11:00 at the Centre d'animation "Le Milieu", Route de Villars-Vert 26, Villars-sur-Glâne. Nineteen individually listed dates run from 8 January 2027 to 9 July 2027; not every Friday is listed.
 - Price: Price not published
 - Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-10-02 09:00–11:00
-- Date: 2026-10-09 09:00–11:00
-- Date: 2026-10-30 09:00–11:00
-- Date: 2026-11-06 09:00–11:00
-- Date: 2026-11-13 09:00–11:00
-- Date: 2026-11-20 09:00–11:00
-- Date: 2026-11-27 09:00–11:00
-- Date: 2026-12-04 09:00–11:00
-- Date: 2026-12-11 09:00–11:00
-- Date: 2026-12-18 09:00–11:00
-- A play meeting for a child with an adult, and a conversation between parents and a member of staff from Éducation Familiale.
-- The price, registration, language and any separate age limits for the Friday meeting are not specified in the current programme. Not to be confused with the separate free Tilou group on Mondays in the same premises.
-- Only the dates published by AEF are listed here; school holidays are excluded.
+- Date: 2027-01-08 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-01-15 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-01-22 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-01-29 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-02-05 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-02-19 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-02-26 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-03-12 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-03-19 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-04-16 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-04-23 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-04-30 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-05-14 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-05-21 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-06-04 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-06-18 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-06-25 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-07-02 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- Date: 2027-07-09 09:00–11:00 · Café Parents-Enfants à Villars-Vert · Centre d'animation "Le Milieu", Rte de Villars-Vert 26, 1752 Villars-sur-Glâne
+- The organiser's calendar lists 19 Friday dates from 8 January to 9 July 2027.
+- The 0 to 5 age range and the free, no-registration wording on the commune page belong to the separate Monday Tilou group, not to this Friday café.
 
-### Additional check: 2026-12-17
+### Additional check: 2026-12-28
 
-- **Published meetings** (Organiser source): The AEF calendar lists Friday meetings from 09:00 to 11:00 at Le Milieu until 18 December 2026. There is a break in October. [Source](https://tockify.com/educationfamiliale/detail/782/1790924400000)
 - **Venue and format** (Organiser source): The commune describes the AEF Friday café as children playing with adults and a conversation with a member of staff from Éducation Familiale at Route de Villars-Vert 26. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Venue and format** (Organiser source): The commune page describes the Friday café as a space for play between children and their parents or accompanying adults, with a member of staff from Éducation Familiale present, at the Le Milieu activity centre, Route de Villars-Vert 26. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
-- **Published dates** (Organiser source): The commune page lists the Friday café as every Friday 9:00–11:00 from 8 September to 22 December, except 20 and 27 October and 8 December, without stating a year. The 2026 dates are therefore not confirmed by this page. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Venue address** (Organiser source): The commune page gives the location of the Friday café as the Le Milieu activity centre, Route de Villars-Vert 26. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Venue and format** (Organiser source): The commune page describes the Friday café as a play space for children and their parents or accompanying adults, with an Éducation Familiale staff member present, and as a chance to share questions about children’s upbringing over a coffee and snack. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
-- **Published dates** (Organiser source): The commune page prints the Friday café as every Friday 9:00–11:00, 8 September to 22 December (except 20 and 27 October and 8 December), with no year. Other entries on the same page carry dates from 2023 and 2024, so the page may not describe the 2026 season and does not confirm the 2026 dates listed on this card. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
-- **Published dates** (Organiser source): The commune page prints the Friday café as every Friday 9:00–11:00, from 8 September to 22 December (except 20 and 27 October and 8 December), with no year. The page does not say which year these dates belong to, so the 2026 dates on this card could not be re-confirmed from it. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
-- **Published dates** (Organiser source): The commune page, rechecked on 10 December 2026, still lists the Friday café as every Friday 9:00–11:00, from 8 September to 22 December except 20 and 27 October and 8 December, with no year. It therefore does not confirm the 2026 dates on this card. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - **Indoor or outdoor** (Organiser source): The commune page describes the Friday café only as a space for play between children and their parents or accompanying adults. It does not say whether the café takes place indoors. [Source](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
+- **Published meetings** (Organiser source): The organiser's calendar lists Friday-morning café meetings from 09:00 to 11:00 at the Centre d'animation "Le Milieu" from 8 January 2027 to 9 July 2027. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - For the Friday café, the age limits, cost, registration and language need to be checked separately; the conditions of the Monday Tilou group do not necessarily apply.
-- Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year and excludes 20 and 27 October.
 - Does the café take place indoors? The commune page names the centre but does not say.
-- Is the Friday café running on the dates currently listed? Please confirm with Éducation Familiale, as the commune page prints dates without a year.
-- Is the Friday café running on the dates currently listed for autumn 2026? The commune page prints its dates without a year, so please confirm with Éducation Familiale.
 - For the Friday café, the age limits, cost, registration, language and whether it is indoors are not published on the commune page; they need checking separately.
-- Which Friday dates in autumn 2026 does the café run? The commune page lists dates without a year, so please confirm with Éducation Familiale.
 - For the Friday café, the age limits, cost, registration, language and whether it takes place indoors are not published on the commune page; they need checking separately.
 - Does the Friday café take place indoors? The commune page does not say, so please confirm with Éducation Familiale.
-- Is the Friday café running on the dates currently listed for autumn 2026? The commune page prints its dates without a year.
+- Which Fridays between 8 January and 9 July 2027 does the café not run? Not every Friday is listed, so please confirm with Éducation Familiale.
+- What are the age range, cost, registration rule and session language of the Friday café? They are not published in the sources for this café, so please ask Éducation Familiale.
 
 - [AEF: autumn meetings and address](https://tockify.com/educationfamiliale/detail/782/1790924400000)
 - [Commune: format with a parent and address](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
+- [Additional check: Published meetings](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
 

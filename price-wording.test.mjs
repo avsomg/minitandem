@@ -102,7 +102,7 @@ test('"1 activity" and "2 activities": the counted sentences have a singular and
 test('the map caption and its address lists count what the map plots: an area or an address that changes by date is not on the map',()=>{
   const S=loadStack(clock),K=S.window.MinitandemCatalogue,mpe=S.byId.get('mpe');
   const area={...S.byId.get('beaches'),geo:{lat:46.67,lon:7.28}};
-  const moving=S.records.find(a=>a.geo&&a.events.some(e=>e.address&&e.address!==a.address));
+  const moving={...S.byId.get('cafe-marly'),events:[{date:'2027-01-06',address:'Route des Écoles 34, 1723 Marly'}]};
   assert.ok(mpe.geo&&K.onMap(mpe));assert.equal(K.onMap(area),false);assert.ok(moving,'a card with a point and an address by date');assert.equal(K.onMap(moving),false);
   const html=S.V.mapBox([mpe,area,moving]);
   assert.ok(html.includes(`<p class="hint">${S.V.esc(S.t('map.caption',{located:1,total:3,n:3}))}</p>`),'1 of 3, not 3 of 3: two of them have a point that the map does not plot');
