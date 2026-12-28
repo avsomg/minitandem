@@ -158,7 +158,8 @@
   // A group paid for the year or the season: one visit cannot be bought, whatever the booking rule is.
   const byYear=a=>a.format!=='self'&&a.priceKind==='year';
   // Hours at which not everyone is let in ("entry between 06:00 and 08:00 only with a subscription"): the parts of the schedule that say so,
-  // for one day of the week when a date is given. The English schedule decides; a translation with other parts is shown whole.
+  // for one day of the week when a date is given. The English schedule decides. Its part is found in the
+  // translation by its place or, when one of them has lost a past sentence, by its hours; only without either is the text shown whole.
   const ENTRY_RULE=/\bonly (?:with|for|by)\b|\breserved for\b|\bmembers only\b/i,DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function entryRules(a,date='') {
     const parts=String((a.english||a).schedule??'').split(';'),shown=String(a.schedule??'').split(';'),day=date?DAY_NAMES[new Date(date+'T12:00:00Z').getUTCDay()]:'';
@@ -166,7 +167,9 @@
     if(!hits.length)return [];
     // "Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with …)": the day and the rule; the day's full hours stand in the schedule.
     const brief=(part,i)=>{const m=part.trim().match(/^(\D+?)\s*\d.*\(([^()]+)\)\.?$/);return m&&ENTRY_RULE.test(parts[i].match(/\(([^()]+)\)/)?.[1]??'')?`${m[1].trim()}: ${m[2].trim()}`:part.trim();};
-    return shown.length===parts.length?hits.map(({i})=>brief(shown[i],i)):[String(a.schedule).trim()];
+    const times=text=>(text.match(TIMES)||[]).join(),same=i=>{const found=shown.filter(text=>times(text)&&times(text)===times(parts[i]));return found.length===1?found[0]:'';};
+    const texts=hits.map(({i})=>shown.length===parts.length?shown[i]:same(i));
+    return texts.every(Boolean)?hits.map(({i},n)=>brief(texts[n],i)):[String(a.schedule).trim()];
   }
   // A sentence of the English card that says such a rule once more: its hours are all in one. The card then says it once, at the top.
   const TIMES=/\b\d{1,2}[:.]\d\d\b/g;
@@ -179,9 +182,11 @@
     const add=(code,first=false)=>result[first?'unshift':'push']({code});
     if(a.status==='closed')add('closed',true);
     if(a.status==='excluded')add('archived',true);
-    if(a.scheduleValidThrough&&a.scheduleValidThrough<date)add('scheduleExpired');
+    // The last date the hours are confirmed for, which is not a closure (METHOD.md): the text names the date.
+    const ran=()=>result.push({code:'scheduleExpired',date:a.scheduleValidThrough});
+    if(a.scheduleValidThrough&&a.scheduleValidThrough<date)ran();
     else if(a.events.length&&a.events.every(e=>e.date<date))add('datesPassed');
-    else if(over)add(a.events.length?'datesPassed':'scheduleExpired');
+    else if(over)a.events.length?add('datesPassed'):ran();
     if(a.reviewAfter&&a.reviewAfter<date)add('reviewDue');
     if(a.practical?.booking?.value===true)add('bookingRequired');
     if(a.addressPrecision==='area')add('entranceUnknown');

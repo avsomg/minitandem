@@ -173,7 +173,9 @@ test('planning returns codes or card text only, never interface wording',()=>{
   for(const a of records)for(const date of ['2026-09-27','2026-12-31','2030-01-01'])for(const w of P.warnings(a,date)){
     assert.equal(Boolean(w.code),!w.text,a.id+': a warning is either a code or card text');
     if(w.code)assert.ok(known.has(w.code),a.id+': unknown code '+w.code);
-    assert.deepEqual(Object.keys(w),[w.code?'code':'text'],a.id);
+    // The one code that carries a value: the last day the hours are confirmed for, as a date, not as wording.
+    if(w.code==='scheduleExpired')assert.ok(P.validDate(w.date),a.id);
+    assert.deepEqual(Object.keys(w),w.code==='scheduleExpired'?['code','date']:[w.code?'code':'text'],a.id);
   }
   const mpe=shared.byId.get('mpe');
   assert.deepEqual(Array.from(P.matchReasons(mpe,2,true,true,null)),['ageInRange','adultJoins','noBookingBySource']);

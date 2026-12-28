@@ -116,7 +116,9 @@
       if (id) p.set(view === 'childcare' ? 'place' : 'activity', id);
       return '#' + p.toString();
     };
-    const warningText = w => w.code ? t('warning.' + w.code) : w.text;
+    const warningText = w => w.code ? t('warning.' + w.code, w.date ? {date: F.dateLabel(w.date)} : {}) : w.text;
+    // Hours without session dates that are confirmed only up to a day: what comes after is open, not over. How one gets in still counts then.
+    const hoursRanOut = a => C.isOver(a) && !C.isArchive(a) && !a.events.length && Boolean(a.scheduleValidThrough), gone = a => C.isOver(a) && !hoursRanOut(a);
     // A row has room for the first part of a schedule only. When the text goes on with more days or times, the line says so, so that
     // "Mon 14:00–21:00" never reads as the whole opening hours. The English schedule decides (a translated card keeps it in a.english);
     // a translation without a ";" is shown whole.
@@ -155,12 +157,12 @@
     // The marks of a phone row (and of the start screen): booking said as an action, and what is not published named once ("Ask: …").
     function bookingMark(a) {
       const access = P.access(a), over = C.isOver(a);
-      return (access === 'book' || ['course', 'full'].includes(access) && !over ? `<span class="r-mark ask">${esc(t('row.' + access))}</span>` : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
-        (P.entryRules(a).length && !over ? `<span class="r-mark ask">${esc(t('row.entryRule'))}</span>` : '');
+      return (access === 'book' || ['course', 'full'].includes(access) && !gone(a) ? `<span class="r-mark ask">${esc(t('row.' + access))}</span>` : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
+        (P.entryRules(a).length && !gone(a) ? `<span class="r-mark ask">${esc(t('row.entryRule'))}</span>` : '');
     }
     function askMark(a, {noTimes = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ask = [P.access(a) === 'ask' && !C.isOver(a) ? 'booking' : '', F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
+      const ask = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
       return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
     }
     // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
@@ -181,7 +183,7 @@
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
-      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended')) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
+      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended', {date: F.shortDate(a.scheduleValidThrough)})) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
       const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
@@ -196,13 +198,13 @@
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         // The checked fact decides; the short text's own word is used only where the card has nothing to settle.
         const act = P.access(a) ? bookingMark(a) : S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
-        const unknown = [P.access(a) === 'ask' && !C.isOver(a) ? 'booking' : '', S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
+        const unknown = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
         // Every published date is over: said before the short fields, whose times would otherwise read as current.
         const over = !upcoming.length && C.isOver(a) && C.past(a).length ? `<span class="r-mark r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : '';
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
           `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
           `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
-          `<span class="r-l3"><span class="r-marks">${over}${ended && !C.isOver(a) ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
+          `<span class="r-l3"><span class="r-marks">${over}${ended ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
       }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
@@ -734,16 +736,16 @@
       // With every published date over, that comes first and nothing green says "just come".
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));
       // First what decides the trip: whether a family can just come and what to do before. What else is not published follows in the same box.
-      const asks = access === 'ask' && !C.isOver(card), askBox = asks ? `<p class="verdict ask"><b>${esc(sentence(F.accessText(a)))}</b>${unknown.length ? ' ' + esc(t('verdict.also', {what: unknown.join(', ')})) : ''}</p>` : '';
+      const ranOut = hoursRanOut(card), asks = access === 'ask' && (!over || ranOut), askBox = asks ? `<p class="verdict ask"><b>${esc(sentence(F.accessText(a)))}</b>${unknown.length ? ' ' + esc(t('verdict.also', {what: unknown.join(', ')})) : ''}</p>` : '';
       let settle = '';
-      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && !over ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b>${esc(F.yearText(a))}</p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b>${esc(F.yearText(a))}</p>` : '') +
+      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && (!over || ranOut) ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b>${esc(F.yearText(a))}</p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b>${esc(F.yearText(a))}</p>` : '') +
         askBox + (unknown.length && !asks ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
       // The generic "price to be confirmed" gives way to the card's own sentence about what is open in the price.
       const priceSaid = ((card.english || card).practical?.warnings || []).some(text => /\b(?:price|ticket|fee|tariff|cost)s?\b/i.test(text));
       const warnings = all.filter(w => w !== over && !(w.code === 'priceUnclear' && priceSaid) && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (!over) for (const rule of P.entryRules(a)) warnings.unshift({text: F.ruleText(rule), card: true});
+      if (!over || ranOut) for (const rule of P.entryRules(a)) warnings.unshift({text: F.ruleText(rule), card: true});
       if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
       else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));

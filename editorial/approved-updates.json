@@ -450000,6 +450000,749 @@
           }
         ]
       }
+    },
+    {
+      "jobId": "bc194eee-9c07-4a69-a821-6e28fa7e0c5d",
+      "editorJobId": "3c40757c-421b-4293-9dba-c71473ee9807",
+      "approvalArtifact": "1562767c9c6831afa1d232b478db215e5a0f9a724017cf69d205e1d31b98eb70",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "f4d0964f16e058899aab98ff7e982e7625d0cf3d0f8ef63a533ea9e61c4e5413",
+        "checkedFields": [
+          "parent",
+          "parentDetails",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "parent",
+          "parentDetails",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "f6bd3af061122e82318b0d381eda60ff24e68fa894b894c3d346163c57351944",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age not published",
+        "parent": "unknown",
+        "languages": [],
+        "schedule": "Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; reopens Sunday 3 Jan 2027, 09:30-18:00. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Lausannestrasse 2, 3280 Murten",
+        "price": "Adults CHF 8; students, apprentices, AVS/AI CHF 7; children aged 6–15 CHF 5. The regional page does not state the unit or period, and lists no price for children under 6.",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Piscine couverte, piscine et plage Morat",
+            "phone": "+41 26 672 36 36",
+            "email": ""
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "label": "Pool, family area, address, hours and tariff"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "label": "Additional check: schedule"
+          }
+        ],
+        "notes": [
+          "Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027.",
+          "Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.",
+          "In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.",
+          "The beach and outdoor area open in summer; the indoor pool's opening hours do not guarantee that they are open."
+        ],
+        "checked": "2026-11-08",
+        "reviewAfter": "2026-10-28",
+        "id": "murten-family-pool",
+        "region": "see",
+        "name": "Piscine de Morat · family swimming",
+        "category": "water",
+        "town": "Murten",
+        "intro": "Covered heated pool in Murten with a family pool (Bassin ludique) that the venue describes as suited to families and children. In summer an outdoor area with lake beach access and a children's play area opens.",
+        "research": {
+          "date": "2026-12-28",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "price",
+              "kind": "official",
+              "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "practical.indoor",
+              "kind": "official",
+              "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+              "url": "https://www.schwimmbad-murten.ch/de/"
+            },
+            {
+              "field": "scheduleValidThrough",
+              "kind": "official",
+              "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+              "url": "https://www.schwimmbad-murten.ch/de/"
+            }
+          ],
+          "remaining": [
+            "The depth of the play pool and the ticket for a child under six are not stated.",
+            "Is the admission price per visit or per period, and what does a child under 6 pay?",
+            "Are there age limits or rules for adults staying with children in the family pool?",
+            "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?"
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "The family pool (Bassin ludique) is listed in the covered pool section. The summer outdoor area is a separate part of the venue.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          },
+          "warnings": [
+            "The depth of the play pool and the ticket for a child under six are not stated."
+          ],
+          "playArea": {
+            "value": true,
+            "text": "The pool lists a children's play area in its summer outdoor space; no hours or age rules are published for it.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-11-08"
+          },
+          "costNote": {
+            "value": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "text": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          }
+        },
+        "parentDetails": "Conditions for adult participation not published",
+        "scheduleValidThrough": "2027-01-03",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Lausannestrasse 2 3280 Murten",
+          "lat": 46.926544189453125,
+          "lon": 7.110995769500732,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "bf0008cc37bfa7aad6b4921c8f77fde92dce9ef340c2573be2fe1dd16f7e7c87",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "price",
+            "kind": "official",
+            "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "practical.indoor",
+            "kind": "official",
+            "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "The pool regulations say children under 10 are admitted only with an adult or a young person aged 16 or older, and that parents or legal guardians are responsible for their children. They publish no age range for the family visit itself.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf"
+          }
+        ],
+        "remaining": [
+          "The depth of the play pool and the ticket for a child under six are not stated.",
+          "Is the admission price per visit or per period, and what does a child under 6 pay?",
+          "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?"
+        ]
+      },
+      "draft": {
+        "cardId": "murten-family-pool",
+        "patch": {
+          "parent": "yes",
+          "parentDetails": "Children under 10 are admitted only when accompanied by an adult or a young person aged 16 or older. The pool regulations state that parents or legal guardians are responsible for their children."
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "The pool regulations say children under 10 are admitted only with an adult or a young person aged 16 or older, and that parents or legal guardians are responsible for their children. They publish no age range for the family visit itself.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf"
+          }
+        ],
+        "remaining": [],
+        "resolvedQuestions": [
+          {
+            "question": "Are there age limits or rules for adults staying with children in the family pool?",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "reason": "The pool regulations state that children under 10 are admitted only with an adult or a young person aged 16 or older."
+          }
+        ],
+        "reviewLimitations": [
+          "The operator's tariff page only links PDFs whose exact URLs were not captured, so the price unit or period and any under-6 rate could not be verified.",
+          "The operator ticket page was not captured as evidence.",
+          "The pool regulations state an accompaniment rule for children under 10, but no age range for the family visit is stated.",
+          "Full review is not complete; this is a partial update of the adult-accompaniment fields only."
+        ],
+        "bindings": [
+          {
+            "field": "parent",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Kinder unter 10 Jahren haben nur in Begleitung von Erwachsenen oder Jugendlichen ab 16 Jahren Zutritt.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee"
+          },
+          {
+            "field": "parentDetails",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Kinder unter 10 Jahren haben nur in Begleitung von Erwachsenen oder Jugendlichen ab 16 Jahren Zutritt.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee"
+          },
+          {
+            "field": "parentDetails",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Für die Kinder sind die Eltern oder ihre gesetzlichen Vertreter verantwortlich!",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Kinder unter 10 Jahren haben nur in Begleitung von Erwachsenen oder Jugendlichen ab 16 Jahren Zutritt.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Für die Kinder sind die Eltern oder ihre gesetzlichen Vertreter verantwortlich!",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "06c593a2e908b9a1caac54f01fe19e42b7a76147ef18e415b62ea2b6d4278bee",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "finalUrl": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "fetchedAt": "2026-12-28T21:05:46.845Z",
+            "contentType": "application/pdf",
+            "parser": "pdftotext-layout-v1",
+            "textHash": "497c86013c99fa78ff1d796f74dfbe7c2f3ba904b9ae51ccd2480ff58d0fc3b0",
+            "rawHash": "58fbb0c7f8f2b6a2790b3123e068987bc920a4865661e8a503131d9642b15464",
+            "text": "Badeordnung: Hallenbad und Freibad\nHerzlich Willkommen, Sie sind bei uns Gast und wir freuen uns sehr über Ihren Besuch. Bitte verhalten Sie sich\nin unserem Bad so, wie Sie es von anderen Badegästen auch erwarten. Damit Ihre Erwartungen auch mit unseren\nübereinstimmen, machen wir Sie mit unserer Badeordnung bekannt.\n\nDie untenstehende Badeordnung dient der Sicherheit, der Ordnung und der Sauberkeit der Anlage. Sie ist für alle\nBadegäste verbindlich. Mit dem Eintritt ins Bad anerkennt jeder Badegast die Bestimmungen der Badeordnung.\n\n\nDie Öffnungszeiten und die Gebühren finden Sie auf unseren Tafeln beim Eingang und auf unserer Website:\nwww.schwimmbad-murten.ch\n\n\n    Für die Benützung der Anlagen gelten folgende Bestimmungen:\n\n   1. 30 Minuten vor Badschliessung ist der Eintritt nicht mehr gestattet.\n      20 Minuten vor Badschliessung ist das Wasser zu verlassen.\n      Bei schlechter Witterung können die Öffnungszeiten im Freibad verkürzt oder das Freibad ganz geschlossen\n      werden. Das Hallenbad kann während der Sommersaison nur noch eingeschränkt geöffnet sein (Jahresrevision).\n\n   2. Kinder unter 10 Jahren haben nur in Begleitung von Erwachsenen oder Jugendlichen ab 16 Jahren Zutritt.\n\n   3. Fundgegenstände sind an der Kasse abzugeben.\n\n   4. Aus hygienischen Gründen ist das Duschen vor dem Schwimmen und Baden in allen Becken obligatorisch.\n\n   5. Das Schwimmen und Baden in den Becken ist ausschliesslich nur mit Bad- und Schwimmkleidern erlaubt.\n\n   6. Das Planschbecken ist nur für Kleinkinder reserviert.\n\n   7. Personen, die das Schwimmbad benützen, jedoch an chronischen Krankheiten wie z.B. Epilepsie, Herzkrankheit,\n      Störungen des Gleichgewichts, Zuckerkrankheit etc. leiden, wollen dies zu ihrer eigenen Sicherheit beim\n      diensthabenden Personal melden.\n\n   8. Das Erteilen von Schwimmunterricht und anderen Kursen bleibt der Schwimmschule Murten vorbehalten. Über\n      Gesuche zum Durchführen von Anlässen entscheidet die Betriebsleitung.\n\n   9. Die Schwimmbecken können bei Bedarf für die Schulen reserviert werden. Der Lehrer trägt die Verantwortung,\n      dass die Schulklasse das Bad geschlossen betritt/verlässt und die Badeordnung eingehalten wird. Für die\n      Sportvereine gilt eine spezielle Regelung.\n\n   10. Grillieren ist nur auf der vorhandenen Grillstelle westlich in der Anlage gestattet. Holz kann bei uns an der Kasse\n       gekauft werden.\n\n   11. Das benutzen von Mobilgeräte/ -telefone, Foto- und Videokameras ist in der ganzen Barfusszone VERBOTEN.\n\f      Unzulässig sind:\n\n       Der Besuch der Badeanlage durch Personen unter Suchtmittel- und Alkoholeinfluss.\n\n       Das Betreten der Barfusszone mit Strassenbekleidung, Schuhen und ohne zu Duschen.\n\n       Rauchen, Essen, Trinken und Kaugummi kauen in den Beckenumgängen und im Wasser.\n\n       Das Hineinwerfen oder Hineinstossen von anderen Badenden in die Becken und in den See.\n\n       Das Benützen des Schwimmerbeckens durch Nichtschwimmer, inkl. Schwimmhilfen jeglicher Art.\n\n       Jede Verunreinigung der Anlage, wie z.B. Ausspucken, Liegenlassen von Abfall, Zigarettenstummeln usw.\n\n       Lärmen und unanständiges Benehmen, das Abspielen von Bild und Ton aus mitgebrachten Geräten.\n\n       Fussball und Ballspiele, ausser im westlichen Teil der Freibad-Anlage beim Beachvolleyballfeld.\n\n       Das Befahren der Anlage mit Velo, Rollbretter, Trottinet, usw. und das Mitbringen von Tieren.\n\n\n\n      Haftung:\n\n       Die Verursacher haben Beschädigungen oder Verunreinigungen unverzüglich dem Personal zu melden.\n\n       Für Schädigungen oder Verunreinigungen haften die Fehlbaren. Bei Minderjährigen haften die Eltern oder deren\n        gesetzlicher Vertreter und bei Schulklassen die Lehrer.\n\n       Schwimmen und Baden im See geschieht auf eigene Verantwortung!\n\n       Das Hineinspringen in die Becken und in den See geschieht auf eigene Verantwortung. Springer haben sich zu\n        vergewissern, dass der Sprung ohne Selbstgefährdung und Gefährdung Dritter ausgeführt werden kann.\n\n       Die Benutzung der Rutschbahn geschieht auf eigene Verantwortung, die Hinweistafeln sind strikte zu befolgen!\n\n       Die Badegäste haben ihre Eigenverantwortung, eine lückenlose Badaufsicht kann nicht gewährleistet werden!\n\n       Für die Kinder sind die Eltern oder ihre gesetzlichen Vertreter verantwortlich!\n\n       Sie benützen unsere Anlage auf eigene Verantwortung und auf eigene Gefahr. Bei Unfällen tritt eine Haftung des\n        Betreibers nur dann in Kraft, wenn Werksmangel, Vorsatz und grobe Fahrlässigkeit nachgewiesen werden kann.\n\n       Den Anordnungen und Weisungen unseres Personals ist uneingeschränkt Folge zu leisten! Wir behalten uns\n        das Recht vor, Badegäste, die unsere Bedingungen nicht einhalten, von unserer Anlage zu verweisen und falls\n        nötig, rechtliche Schritte einzuleiten. Bei grober Widerhandlung oder Straftatbeständen wird die Polizei\n        beigezogen und Anzeige erstattet.\n\n       Beschwerden sind schriftlich an die Betriebsleitung zu richten.\n\n\nMurten, März 2023\n\nDie Betriebsleitung",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "7a202ab3-1127-4b30-bf23-2c94c30def68",
+      "editorJobId": "4d1fbed1-b0cb-4533-b85b-42cf7261f17b",
+      "approvalArtifact": "119489b41f84387fd3fd4467705affc6977374e12599c9d9c771587f054c0dec",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "a92e276e5077a4c2a5299cc058df89cbd4de45a2dad8aecb4428e6d75e0a8153",
+        "checkedFields": [
+          "schedule",
+          "notes",
+          "scheduleValidThrough",
+          "practical.booking",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "schedule",
+          "notes",
+          "research.findings.0",
+          "research.findings.1"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "bf0008cc37bfa7aad6b4921c8f77fde92dce9ef340c2573be2fe1dd16f7e7c87",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age not published",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; reopens Sunday 3 Jan 2027, 09:30-18:00. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Lausannestrasse 2, 3280 Murten",
+        "price": "Adults CHF 8; students, apprentices, AVS/AI CHF 7; children aged 6–15 CHF 5. The regional page does not state the unit or period, and lists no price for children under 6.",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Piscine couverte, piscine et plage Morat",
+            "phone": "+41 26 672 36 36",
+            "email": ""
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "label": "Pool, family area, address, hours and tariff"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "label": "Additional check: schedule"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "label": "Additional check: parentDetails"
+          }
+        ],
+        "notes": [
+          "Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027.",
+          "Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.",
+          "In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.",
+          "The beach and outdoor area open in summer; the indoor pool's opening hours do not guarantee that they are open."
+        ],
+        "checked": "2026-11-08",
+        "reviewAfter": "2026-10-28",
+        "id": "murten-family-pool",
+        "region": "see",
+        "name": "Piscine de Morat · family swimming",
+        "category": "water",
+        "town": "Murten",
+        "intro": "Covered heated pool in Murten with a family pool (Bassin ludique) that the venue describes as suited to families and children. In summer an outdoor area with lake beach access and a children's play area opens.",
+        "research": {
+          "date": "2026-12-28",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "price",
+              "kind": "official",
+              "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "practical.indoor",
+              "kind": "official",
+              "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+              "url": "https://www.schwimmbad-murten.ch/de/"
+            },
+            {
+              "field": "scheduleValidThrough",
+              "kind": "official",
+              "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+              "url": "https://www.schwimmbad-murten.ch/de/"
+            },
+            {
+              "field": "parentDetails",
+              "kind": "official",
+              "text": "The pool regulations say children under 10 are admitted only with an adult or a young person aged 16 or older, and that parents or legal guardians are responsible for their children. They publish no age range for the family visit itself.",
+              "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf"
+            }
+          ],
+          "remaining": [
+            "The depth of the play pool and the ticket for a child under six are not stated.",
+            "Is the admission price per visit or per period, and what does a child under 6 pay?",
+            "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?"
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "The family pool (Bassin ludique) is listed in the covered pool section. The summer outdoor area is a separate part of the venue.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          },
+          "warnings": [
+            "The depth of the play pool and the ticket for a child under six are not stated."
+          ],
+          "playArea": {
+            "value": true,
+            "text": "The pool lists a children's play area in its summer outdoor space; no hours or age rules are published for it.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-11-08"
+          },
+          "costNote": {
+            "value": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "text": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          }
+        },
+        "parentDetails": "Children under 10 are admitted only when accompanied by an adult or a young person aged 16 or older. The pool regulations state that parents or legal guardians are responsible for their children.",
+        "scheduleValidThrough": "2027-01-03",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Lausannestrasse 2 3280 Murten",
+          "lat": 46.926544189453125,
+          "lon": 7.110995769500732,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "50930ec32afc7175151d115f90c7fc754562685325bd9a4170ecfacbde08f138",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "price",
+            "kind": "official",
+            "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "practical.indoor",
+            "kind": "official",
+            "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "The pool regulations say children under 10 are admitted only with an adult or a young person aged 16 or older, and that parents or legal guardians are responsible for their children. They publish no age range for the family visit itself.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's website says that on Tuesday between 06:00 and 08:00 entry is possible only with a subscription, a 12-entry card or an online ticket. This replaces the earlier wording that mentioned only a subscription or 12-entry card. The page also offers online tickets but does not say whether advance booking is needed at other times.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's page shows a dated Christmas and New Year table ending Sunday 3 Jan 2027, and a separate weekly indoor pool table that names no end date. 3 Jan 2027 is kept only as the last dated entry published, not as the end of the regular hours.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "remaining": [
+          "The depth of the play pool and the ticket for a child under six are not stated.",
+          "Is the admission price per visit or per period, and what does a child under 6 pay?",
+          "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?",
+          "Do families need to reserve in advance for a normal visit, or can they buy a ticket at the desk?"
+        ]
+      },
+      "draft": {
+        "cardId": "murten-family-pool",
+        "patch": {
+          "schedule": "Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription, a 12-entry card or an online ticket); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; Sunday 3 Jan 2027, 09:30-18:00. The weekly hours table names no end date. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.",
+          "notes": [
+            "Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027. This applies to the restaurant only, not to the pool.",
+            "Tuesday early swimming, 06:00-08:00: entry only with a subscription, a 12-entry card or an online ticket.",
+            "In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.",
+            "The paddling pool is reserved for toddlers."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's website says that on Tuesday between 06:00 and 08:00 entry is possible only with a subscription, a 12-entry card or an online ticket. This replaces the earlier wording that mentioned only a subscription or 12-entry card. The page also offers online tickets but does not say whether advance booking is needed at other times.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's page shows a dated Christmas and New Year table ending Sunday 3 Jan 2027, and a separate weekly indoor pool table that names no end date. 3 Jan 2027 is kept only as the last dated entry published, not as the end of the regular hours.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "remaining": [
+          "Do families need to reserve in advance for a normal visit, or can they buy a ticket at the desk?"
+        ],
+        "supersededFindings": [
+          "96c8bbfae0759c15f43bc97774ec4b69ea508a7575eb1d5d533be72f7a1b4e2b"
+        ],
+        "bindings": [
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Montag 14.00 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Dienstag 06.00 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Mittwoch 09.30 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag / Freitag 09.30 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Samstag / Sonntag 09.30 – 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo, 12er Karte oder Online-Ticket möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "24.12. bis 26.12.2026 geschlossen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "31.12.2026 bis 02.01.2027 geschlossen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Öffnungszeiten Hallenbad Wochentag Zeit Montag 14.00 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Das Wasser muss 20 Minuten vor Schliessung verlassen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Während der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Restaurant: Betriebsferien vom 24.12.2026 - 03.01.2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-9b316bcb786f",
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo, 12er Karte oder Online-Ticket möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-9b1a9742934c",
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Während der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-a12637e5bb01",
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "quote": "Das Planschbecken ist nur für Kleinkinder reserviert.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-eb3bb686d643",
+            "snapshotId": "53699193d370e66c34a13b6c32b64e7ecb7d1928bde1dee934092a0907a8311d"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo, 12er Karte oder Online-Ticket möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Online-Tickets kaufen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Öffnungszeiten Hallenbad Wochentag Zeit Montag 14.00 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "e19a6b21c8b28dddc1bc6c86eaeb370477d8a548170882ba32ead45a71699457",
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "finalUrl": "https://www.schwimmbad-murten.ch/de/",
+            "fetchedAt": "2026-12-28T22:00:32.586Z",
+            "contentType": "text/html; charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "c6f036ed8e3f5e03c1c9c801ffe414dcedca92644cd2a84842ebd5b0e16f1e5b",
+            "rawHash": "8416059b538d61334f30d10d5a9e8426ef23c39299914f63ba3a116f79ae5a15",
+            "text": "Bitte warten\nIhre Anfrage wird bearbeitet\nAktualisieren Sie die Seite nicht\nGerman\nFrench\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nKategorien\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nHallen-, Schwimm- und Strandbad der Region Murten\nWir danken Ihnen für Ihre Treue und wünschen Ihnen Frohe Weihnachten und einen guten Rutsch ins 2027\nRestaurant: Betriebsferien vom 24.12.2026 - 03.01.2027\nFrühschwimmen am Dienstag NEU: Einlass nur noch mit Abo, 12er Karte oder Online-Ticket möglich zwischen 06.00-08.00 Uhr\nOnline-Tickets kaufen\nVirtuelle Tour\nÖffnungszeiten Weihnacht und Neujahr\nWochentag\nZeit\nMontag, 21.12.2026\n14.00 - 21.00\nDienstag, 22.12.2026\nMittwoch, 23.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n24.12. bis 26.12.2026\ngeschlossen\nSonntag, 27.12.2026\n09.30 - 18.00\nMontag, 28.12.2026\n14.00 - 21.00\nDienstag, 29.12.2026\nMittwoch, 30.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n31.12.2026 bis 02.01.2027\ngeschlossen\nSonntag, 03.01.2027\n09.30 - 18.00\nÖffnungszeiten Hallenbad\nWochentag\nZeit\nMontag\n14.00 – 21.00\nDienstag\n06.00 – 21.00\nMittwoch\n09.30 – 21.00\nDonnerstag / Freitag\n09.30 – 21.00\nSamstag / Sonntag\n09.30 – 18.00\nDas Wasser muss 20 Minuten vor Schliessung verlassen werden.\nWährend der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.\nDas Wasser vom Nichtschwimmer- / Planschbecken wird jeweils Dienstag und Samstag auf 33 Grad erwärmt.\nÖffnungszeiten Sauna und Sanarium\nWochentag\nZeit\nMontag\nSanarium Damen\n14.00 - 17.00\nMontag\nSanarium Herren\n17.00 - 20.45\nDienstag bis Donnerstag\nSanarium gemischt\n09.30 - 14.00\nDienstag bis Donnerstag\nSauna gemischt\n14.00 - 20.45\nFreitag\nSauna Herren\n09.30 - 14.00\nFreitag\nSauna Frauen\n14.00 - 20.45\nSamstag + Sonntag\nSauna gemischt\n09.30 - 17.45\nInformation\nAllgemeine Geschäftsbedingungen\nDatenschutzerklärung\nImpressum\nKontakt\nKundendienst\nSuche\nKürzlich angesehene Produkte\nNeuheiten\nMein Konto\nMein Konto\nAufträge\nAdressen\nWarenkorb\nWunschliste\nFolgen Sie uns\nNewsletter abonnieren\nBitte warten...\nCopyright © 2026 Schwimmbad Murten. Alle Rechte vorbehalten.\nPowered by n-tree",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "53699193d370e66c34a13b6c32b64e7ecb7d1928bde1dee934092a0907a8311d",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "finalUrl": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+            "fetchedAt": "2026-12-28T22:00:33.293Z",
+            "contentType": "application/pdf",
+            "parser": "pdftotext-layout-v1",
+            "textHash": "497c86013c99fa78ff1d796f74dfbe7c2f3ba904b9ae51ccd2480ff58d0fc3b0",
+            "rawHash": "58fbb0c7f8f2b6a2790b3123e068987bc920a4865661e8a503131d9642b15464",
+            "text": "Badeordnung: Hallenbad und Freibad\nHerzlich Willkommen, Sie sind bei uns Gast und wir freuen uns sehr über Ihren Besuch. Bitte verhalten Sie sich\nin unserem Bad so, wie Sie es von anderen Badegästen auch erwarten. Damit Ihre Erwartungen auch mit unseren\nübereinstimmen, machen wir Sie mit unserer Badeordnung bekannt.\n\nDie untenstehende Badeordnung dient der Sicherheit, der Ordnung und der Sauberkeit der Anlage. Sie ist für alle\nBadegäste verbindlich. Mit dem Eintritt ins Bad anerkennt jeder Badegast die Bestimmungen der Badeordnung.\n\n\nDie Öffnungszeiten und die Gebühren finden Sie auf unseren Tafeln beim Eingang und auf unserer Website:\nwww.schwimmbad-murten.ch\n\n\n    Für die Benützung der Anlagen gelten folgende Bestimmungen:\n\n   1. 30 Minuten vor Badschliessung ist der Eintritt nicht mehr gestattet.\n      20 Minuten vor Badschliessung ist das Wasser zu verlassen.\n      Bei schlechter Witterung können die Öffnungszeiten im Freibad verkürzt oder das Freibad ganz geschlossen\n      werden. Das Hallenbad kann während der Sommersaison nur noch eingeschränkt geöffnet sein (Jahresrevision).\n\n   2. Kinder unter 10 Jahren haben nur in Begleitung von Erwachsenen oder Jugendlichen ab 16 Jahren Zutritt.\n\n   3. Fundgegenstände sind an der Kasse abzugeben.\n\n   4. Aus hygienischen Gründen ist das Duschen vor dem Schwimmen und Baden in allen Becken obligatorisch.\n\n   5. Das Schwimmen und Baden in den Becken ist ausschliesslich nur mit Bad- und Schwimmkleidern erlaubt.\n\n   6. Das Planschbecken ist nur für Kleinkinder reserviert.\n\n   7. Personen, die das Schwimmbad benützen, jedoch an chronischen Krankheiten wie z.B. Epilepsie, Herzkrankheit,\n      Störungen des Gleichgewichts, Zuckerkrankheit etc. leiden, wollen dies zu ihrer eigenen Sicherheit beim\n      diensthabenden Personal melden.\n\n   8. Das Erteilen von Schwimmunterricht und anderen Kursen bleibt der Schwimmschule Murten vorbehalten. Über\n      Gesuche zum Durchführen von Anlässen entscheidet die Betriebsleitung.\n\n   9. Die Schwimmbecken können bei Bedarf für die Schulen reserviert werden. Der Lehrer trägt die Verantwortung,\n      dass die Schulklasse das Bad geschlossen betritt/verlässt und die Badeordnung eingehalten wird. Für die\n      Sportvereine gilt eine spezielle Regelung.\n\n   10. Grillieren ist nur auf der vorhandenen Grillstelle westlich in der Anlage gestattet. Holz kann bei uns an der Kasse\n       gekauft werden.\n\n   11. Das benutzen von Mobilgeräte/ -telefone, Foto- und Videokameras ist in der ganzen Barfusszone VERBOTEN.\n\f      Unzulässig sind:\n\n       Der Besuch der Badeanlage durch Personen unter Suchtmittel- und Alkoholeinfluss.\n\n       Das Betreten der Barfusszone mit Strassenbekleidung, Schuhen und ohne zu Duschen.\n\n       Rauchen, Essen, Trinken und Kaugummi kauen in den Beckenumgängen und im Wasser.\n\n       Das Hineinwerfen oder Hineinstossen von anderen Badenden in die Becken und in den See.\n\n       Das Benützen des Schwimmerbeckens durch Nichtschwimmer, inkl. Schwimmhilfen jeglicher Art.\n\n       Jede Verunreinigung der Anlage, wie z.B. Ausspucken, Liegenlassen von Abfall, Zigarettenstummeln usw.\n\n       Lärmen und unanständiges Benehmen, das Abspielen von Bild und Ton aus mitgebrachten Geräten.\n\n       Fussball und Ballspiele, ausser im westlichen Teil der Freibad-Anlage beim Beachvolleyballfeld.\n\n       Das Befahren der Anlage mit Velo, Rollbretter, Trottinet, usw. und das Mitbringen von Tieren.\n\n\n\n      Haftung:\n\n       Die Verursacher haben Beschädigungen oder Verunreinigungen unverzüglich dem Personal zu melden.\n\n       Für Schädigungen oder Verunreinigungen haften die Fehlbaren. Bei Minderjährigen haften die Eltern oder deren\n        gesetzlicher Vertreter und bei Schulklassen die Lehrer.\n\n       Schwimmen und Baden im See geschieht auf eigene Verantwortung!\n\n       Das Hineinspringen in die Becken und in den See geschieht auf eigene Verantwortung. Springer haben sich zu\n        vergewissern, dass der Sprung ohne Selbstgefährdung und Gefährdung Dritter ausgeführt werden kann.\n\n       Die Benutzung der Rutschbahn geschieht auf eigene Verantwortung, die Hinweistafeln sind strikte zu befolgen!\n\n       Die Badegäste haben ihre Eigenverantwortung, eine lückenlose Badaufsicht kann nicht gewährleistet werden!\n\n       Für die Kinder sind die Eltern oder ihre gesetzlichen Vertreter verantwortlich!\n\n       Sie benützen unsere Anlage auf eigene Verantwortung und auf eigene Gefahr. Bei Unfällen tritt eine Haftung des\n        Betreibers nur dann in Kraft, wenn Werksmangel, Vorsatz und grobe Fahrlässigkeit nachgewiesen werden kann.\n\n       Den Anordnungen und Weisungen unseres Personals ist uneingeschränkt Folge zu leisten! Wir behalten uns\n        das Recht vor, Badegäste, die unsere Bedingungen nicht einhalten, von unserer Anlage zu verweisen und falls\n        nötig, rechtliche Schritte einzuleiten. Bei grober Widerhandlung oder Straftatbeständen wird die Polizei\n        beigezogen und Anzeige erstattet.\n\n       Beschwerden sind schriftlich an die Betriebsleitung zu richten.\n\n\nMurten, März 2023\n\nDie Betriebsleitung",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
     }
   ]
 }

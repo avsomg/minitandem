@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {loadStack} from './test-support.mjs';
+import {languageLayer} from './place-languages.mjs';
 import {generatePublicPages} from './public-pages.mjs';
 import {pointedDays,shownUntil,summaryProblems} from './editorial/summary-contract.mjs';
 
@@ -32,6 +33,23 @@ test('a summary is shown until the first day it points to, and a new one may not
   assert.deepEqual(summaryProblems(summary,card),[],'an approved one stays valid and is cut off instead');
   assert.deepEqual(summaryProblems({...summary,verdict:'Just come.'},card,{today:'2026-12-07'}),[]);
 });
+// The two first lines of a card whose dates or confirmed hours are behind us; the second names the last confirmed day.
+const endLines=(s,a)=>[s.t('warning.datesPassed'),...(a.scheduleValidThrough?[s.t('warning.scheduleExpired',{date:s.F.dateLabel(a.scheduleValidThrough)})]:[])];
+test('hours confirmed only up to a day are not a closure: the pool of Murten on 4 January 2027 names the day and keeps its rules',()=>{
+  for(const lang of ['en','de','fr']){
+    const s=stack('2027-01-04',lang),a=s.records.find(a=>a.id==='murten-family-pool');
+    if(a.scheduleValidThrough!=='2027-01-03')return; // The editors may confirm later hours: then there is nothing to say here.
+    const own=languageLayer(lang).cards(s.records).shown(a),html=s.V.detail(own),row=s.V.rows([own]),esc=s.V.esc;
+    assert.ok(html.includes(esc(s.t('warning.scheduleExpired',{date:s.F.dateLabel('2027-01-03')}))),lang);
+    assert.ok(html.includes(esc(s.t('ask.booking')))||html.includes(esc(s.F.accessText(a))),lang+': how one gets in');
+    const rule=s.P.entryRules(own);
+    assert.equal(rule.length,1);assert.match(rule[0],/06:00.*08:00/,lang+': the rule of Tuesday morning');assert.ok(rule[0].length<160&&!rule[0].includes('09:30'),lang+': the rule, not the whole timetable: '+rule[0]);
+    assert.ok(html.includes(esc(s.F.ruleText(rule[0]))),lang);
+    assert.ok(row.includes(esc(s.t('row.ended',{date:s.F.shortDate('2027-01-03')}))),lang+': the list');
+    assert.ok(!html.includes(esc(s.t('card.todayClosed'))),lang+': no closure is claimed');
+    assert.ok(!s.C.repeatsOn(a,'2027-01-05'),lang+': nor is a later day promised');
+  }
+});
 for(const lang of ['en','de','fr'])test(`${lang}: after the last date no card invites, before it the card is as written`,()=>{
   const before=stack(BUILD,lang),after=stack('2026-12-25',lang),later=stack('2027-04-01',lang);
   const card=(s,id)=>s.records.find(a=>a.id===id),detail=(s,id)=>s.V.detail(card(s,id));
@@ -42,7 +60,7 @@ for(const lang of ['en','de','fr'])test(`${lang}: after the last date no card in
     assert.ok(over.length>10);
     for(const a of over){
       const verdicts=verdictOf(s.V.detail(a));
-      assert.ok(['scheduleExpired','datesPassed'].some(code=>verdicts[0]?.[1]===s.V.esc?.(s.t('warning.'+code))||verdicts[0]?.[1]===s.t('warning.'+code)),`${a.id}: ${JSON.stringify(verdicts)}`);
+      assert.ok(endLines(s,a).some(text=>[s.V.esc?.(text),text].includes(verdicts[0]?.[1])),`${a.id}: ${JSON.stringify(verdicts)}`);
       assert.ok(verdicts.every(([tone])=>tone==='ask'),a.id);
       assert.ok(!s.V.rows([a]).includes(s.t('row.noBooking')),a.id);
     }
@@ -83,7 +101,7 @@ for(const lang of ['en','de','fr'])test(`${lang}: on the last day the advice end
   assert.equal(late.C.isOver(card),true);assert.equal(late.C.statusOf(card),'check');
   assert.ok(!late.html(PL).includes(summary(late,PL)));
   assert.ok(verdictOf(late.html(PL)).every(([tone])=>tone==='ask')&&verdictOf(late.html(PL)).length>0);
-  assert.ok(['scheduleExpired','datesPassed'].some(code=>late.html(PL).includes(late.V.esc(late.t('warning.'+code)))));
+  assert.ok(endLines(late,card).some(text=>late.html(PL).includes(late.V.esc(text))));
   assert.ok(!late.line(PL).includes(late.t('row.noBooking')));
   // MiniMove at 19:00: the session of the 13th is over, those from January are not.
   const early=at('2026-12-13','10:00'),mini=at('2026-12-13','19:00'),move=mini.byId.get(MM);

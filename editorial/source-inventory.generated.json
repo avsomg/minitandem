@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:58:11.821Z",
+  "generatedAt": "2026-12-28T22:11:13.124Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -5444,6 +5444,20 @@
       ],
       "labels": [
         "Additional check: schedule"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-27b07b9fe6d7",
+      "url": "https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf",
+      "recordIds": [
+        "murten-family-pool"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: parentDetails"
       ],
       "monitoring": "not-configured"
     },
