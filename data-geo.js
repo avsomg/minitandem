@@ -387,13 +387,13 @@
   },
   {
     "id": "aef-schonberg",
-    "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg",
+    "address": "Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland",
     "geo": {
       "label": "Route Mon-Repos 9 1700 Fribourg",
       "lat": 46.8084831237793,
       "lon": 7.1737518310546875,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rte+Mon-Repos+9+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-10-31",
+      "checked": "2026-12-28",
       "precision": "address"
     }
   },
