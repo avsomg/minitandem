@@ -13752,7 +13752,7 @@ To confirm before visiting:
 - Language: To be confirmed
 - Schedule: Thursdays 10:00–10:30 on ten listed dates in 2027: 21 January, 18 February, 18 March, 22 April, 20 May, 17 June, 16 September, 14 October, 18 November and 16 December.
 - Price: Price not published
-- Contact: Bibliothek Düdingen; 026 493 18 48; bibliothek-duedingen@sensemail.ch
+- Contact: Schul- und Gemeindebibliothek Düdingen; 026 493 18 48; bibliothek-duedingen@sensemail.ch
 - Date: 2027-01-21 10:00–10:30
 - Date: 2027-02-18 10:00–10:30
 - Date: 2027-03-18 10:00–10:30
