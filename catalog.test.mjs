@@ -1015,14 +1015,15 @@ test('search also finds German and French place names, category names and the vi
 });
 
 test('every filter option selects only cards that have the property, and some cards',()=>{
-  const {C,K,list,state}=load();
+  const {C,K,P,list,state}=load();
   const weekday=date=>new Date(date+'T12:00:00Z').getUTCDay()||7;
   // 14 October 2026 is a Wednesday and the test clock stands at 10:00, so the weekend is 17 and 18 October.
   const dated=(a,from,to)=>a.events.some(e=>e.date>=from&&e.date<=to&&(e.date!=='2026-10-14'||!e.end||e.end>='10:00'));
   // Today, this weekend and the next 7 days also count a card without dated sessions on its weekdays while its schedule is valid and does
   // not limit that weekday ("1st and 3rd Wed", every other week, dates not confirmed: K.restrictedOn, tested on its own in near-week.test.mjs),
   // and does not rule the date out itself (closed in the school holidays, out of season: C.hoursOn, tested in day-hours.test.mjs).
-  const repeats=(a,dates)=>!a.events.length&&dates.some(d=>a.days.includes(weekday(d))&&(!a.scheduleValidThrough||a.scheduleValidThrough>=d)&&!K.restrictedOn(a.schedule,weekday(d))&&C.hoursOn(a,d).state!=='closed');
+  const repeats=(a,dates)=>!a.events.length&&dates.some(d=>a.days.includes(weekday(d))&&(!a.scheduleValidThrough||a.scheduleValidThrough>=d)&&!K.restrictedOn(a.schedule,weekday(d))&&C.hoursOn(a,d).state!=='closed'
+    &&!(d==='2026-10-14'&&a.format==='group'&&P.admission(a)!=='course'&&C.hoursOn(a,d).state!=='unsure'&&C.doneToday(a)));
   const days=(from,n)=>Array.from({length:n},(_,i)=>new Date(Date.parse(from+'T12:00:00Z')+i*864e5).toISOString().slice(0,10));
   const cases=[
     ['category',f=>f.categories.add('water'),a=>a.category==='water'],

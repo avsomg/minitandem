@@ -701,8 +701,16 @@
       if (!all) return null;
       const dates = f.days?.size ? [...all.filter(d => f.days.has(weekdayOf(d))), ...all.filter(d => !f.days.has(weekdayOf(d)))] : all;
       for (const date of dates) if (sessionsOn(a, date).length) return {date, kind: 'session'};
-      for (const date of dates) if (repeatsOn(a, date)) return {date, kind: a.format === 'self' ? 'place' : 'regular'};
+      for (const date of dates) if (listedOn(a, date)) return {date, kind: a.format === 'self' ? 'place' : 'regular'};
       return null;
+    }
+    // A weekly group (not a course) whose certain hours of today have all ended, by the clock of Zurich: the day filters and today's row
+    // of the week leave it out from the minute of the end, like dayPicks. No time, unsure hours or a range later today: it stays.
+    function listedOn(a, date) {
+      if (!repeatsOn(a, date)) return false;
+      if (a.format !== 'group' || date !== today() || P.admission(a) === 'course') return true;
+      const {state, slot} = hoursOn(a, date);
+      return state === 'unsure' || timing(slotRanges(slot), clock.nowHm()).state !== 'over';
     }
     function distanceOf(a, from) {
       if (!from) return null;
@@ -856,7 +864,7 @@
         const date = addDays(start, offset), weekday = weekdayOf(date);
         if ((f.days.size && !f.days.has(weekday)) || date < from || date > to) continue;
         const sessions = items.flatMap(a => a.events.map((e, index) => ({a, e, index}))).filter(({e}) => e.date === date && inFuture(e)).sort(byTime);
-        const repeating = items.filter(a => repeatsOn(a, date));
+        const repeating = items.filter(a => listedOn(a, date));
         days.push({date, weekday, offset, holidays: holidaysOn(date), sessions, regular: sortItems(repeating.filter(a => a.format !== 'self'), f, {age, near}),
           places: sortItems(repeating.filter(a => a.format === 'self'), f, {age, near})});
       }
@@ -921,7 +929,7 @@
       }
       // What the week view lists for this date with no filter but the age: dated sessions (each), regular offers, places.
       const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
-      const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => repeatsOn(a, date));
+      const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => listedOn(a, date));
       const places = repeating.filter(a => a.format === 'self').length, others = sessions + repeating.length - places;
       const shownPlaces = picks.filter(p => p.kind === 'place').length, shownOthers = picks.filter(p => ['session', 'regular'].includes(p.kind)).length;
       return {date, picks, count: unique.length, more: Math.max(0, others - shownOthers), places: Math.max(0, places - shownPlaces)};

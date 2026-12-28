@@ -32,6 +32,27 @@ test('today counts dated sessions not over yet and cards that repeat on this wee
   assert.deepEqual(filtered(C,'upcoming'),['dated on wed','later']);
 });
 
+test('a weekly group whose hours of today have ended leaves today from the minute of the end; its next days and the weekday stay',()=>{
+  const TUE='2026-10-13',FRI='2026-10-16',hours={days:[2,5],schedule:'Tue, Fri 09:00–11:00'};
+  const cards=[card('group',hours),card('place',{...hours,format:'self'}),card('course',{...hours,priceKind:'course'}),card('no time',{days:[2,5]}),
+    card('unsure',{...hours,schedule:'Tue, Fri 09:00–11:00, weather permitting'}),card('again later',{...hours,schedule:'Tue, Fri 09:00–11:00 and 14:00–16:00'}),
+    card('dated',{events:[{date:TUE,start:'10:00',end:'12:00'}]})];
+  for(const [nowHm,on] of [['10:59',true],['11:00',false],['11:01',false]]){
+    const C=at(cards,TUE,nowHm),group=C.byId.get('group'),where=nowHm;
+    const onlyGroup=at([group],TUE,nowHm);
+    assert.equal(onlyGroup.dayPicks(TUE,{limit:0}).more,Number(on),where+' weekly offer count behind the link');
+    assert.equal(C.doneToday(group),!on,where+' doneToday');
+    assert.equal(C.dayPicks(TUE,{limit:99,only:()=>true}).picks.some(p=>p.card.id==='group'),on,where+' dayPicks');
+    assert.equal(filtered(C,'today').includes('group'),on,where+' today filter');
+    assert.deepEqual(plain(C.whenInfo(group,{when:'week'})),{date:on?TUE:FRI,kind:'regular'},where+' next 7 days');
+    const week=C.week(C.activities,K.defaultFilters());
+    assert.equal(week[0].regular.includes(group),on,where+' today in the week');
+    assert.ok(week.find(d=>d.date===FRI).regular.includes(group),where+' Friday stays');
+    assert.ok(filtered(C,'').includes('group')&&filtered(C,'',{days:new Set([2])}).includes('group'),where+' list and weekday');
+    assert.deepEqual(filtered(C,'today'),on?['again later','course','dated','group','no time','place','unsure']:['again later','course','dated','no time','place','unsure'],where+' the others are unchanged');
+  }
+});
+
 test('this weekend: Saturday and Sunday ahead; on a Saturday both days; on a Sunday only that day',()=>{
   const cards=[card('sat',{days:[6]}),card('sun',{days:[7]}),card('mon',{days:[1]}),card('sat session',{events:[{date:'2026-10-17',start:'10:00'}]})];
   assert.deepEqual(plain(at(cards,'2026-10-14').whenDates('weekend')),['2026-10-17','2026-10-18']);
