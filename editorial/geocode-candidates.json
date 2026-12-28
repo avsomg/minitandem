@@ -7690,5 +7690,37 @@
         "lon": 7.1388840675354
       }
     ]
+  },
+  "Chaumière de la chauve-souris, Bois de Moncor, 1752 Villars-sur-Glâne": {
+    "query": "Chaumière de la chauve-souris Bois de Moncor 1752 Villars-sur-Glâne",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chaumi%C3%A8re+de+la+chauve-souris+Bois+de+Moncor+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Bois de Moncor 1 1752 Villars-sur-Glâne",
+        "lat": 46.79875946044922,
+        "lon": 7.114471435546875
+      },
+      {
+        "label": "Bois de Moncor 2 1752 Villars-sur-Glâne",
+        "lat": 46.80064392089844,
+        "lon": 7.114417552947998
+      },
+      {
+        "label": "Bois de Moncor 3 1752 Villars-sur-Glâne",
+        "lat": 46.79960250854492,
+        "lon": 7.1135711669921875
+      },
+      {
+        "label": "Bois de Moncor 4 1752 Villars-sur-Glâne",
+        "lat": 46.79803466796875,
+        "lon": 7.115355014801025
+      },
+      {
+        "label": "Bois de Moncor 4c 1752 Villars-sur-Glâne",
+        "lat": 46.79789733886719,
+        "lon": 7.118119239807129
+      }
+    ]
   }
 }

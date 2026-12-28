@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:24:09.722Z",
+  "generatedAt": "2026-12-28T22:28:29.265Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -7771,6 +7771,48 @@
       ],
       "labels": [
         "City of Fribourg: dates, time and age"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-81453c0cac9f",
+      "url": "https://www.fr.ch/mhnf/la-chaumiere-de-la-chauve-souris",
+      "recordIds": [
+        "mhnf-chaumiere"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Natural History Museum: dates, times and place"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-2625ee4778e6",
+      "url": "https://www.fr.ch/mhnf/evenements/la-chaumiere-sanime-5",
+      "recordIds": [
+        "mhnf-chaumiere"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Natural History Museum: price and booking"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-af7eff86f326",
+      "url": "https://auboisdemoncoeur.ch/acces/",
+      "recordIds": [
+        "mhnf-chaumiere"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Au Bois de mon Cœur: getting there"
       ],
       "monitoring": "not-configured"
     }

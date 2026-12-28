@@ -13697,3 +13697,45 @@ To confirm before visiting:
 
 - Duration: One meeting runs from 16:00 to 16:30, 30 minutes. [Source](https://www.ville-fribourg.ch/agenda/contes-de-caroline-9)
 - Coordinates of the address (not the entrance): 46.805633544921875, 7.154872894287109. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
+
+## La Chaumière s’anime · Moncor forest
+
+- Status: Current information available
+- Place: Villars-sur-Glâne
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: Chaumière de la chauve-souris, Bois de Moncor, 1752 Villars-sur-Glâne (descriptive area, exact entrances not established)
+- Age: For families; no age is published
+- Adult: The day is for families. Whether a child may stay without an adult is not stated.
+- Language: To be confirmed
+- Schedule: On the last Sunday of the month, 11:00–16:30, without fixed starting times. Listed dates in 2027: 31 January, 28 February, 28 March, 25 April, 30 May, 27 June and 25 July.
+- Price: Free
+- Contact: Musée d'histoire naturelle Fribourg; +41 26 305 89 00; museumfribourg@fr.ch
+- Date: 2027-01-31 11:00–16:30
+- Date: 2027-02-28 11:00–16:30
+- Date: 2027-03-28 11:00–16:30
+- Date: 2027-04-25 11:00–16:30
+- Date: 2027-05-30 11:00–16:30
+- Date: 2027-06-27 11:00–16:30
+- Date: 2027-07-25 11:00–16:30
+- No registration is needed.
+- From Fribourg station take bus 2 to the stop Moncor. Motor vehicles may not drive up to the hut.
+- Outside there is a picnic corner with a table and a fireplace, and a play fountain.
+- The hut has dry toilets.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The museum lists seven Sundays from 31 January to 25 July 2027, from 11:00 to 16:30 without fixed starting times. [Source](https://www.fr.ch/mhnf/la-chaumiere-de-la-chauve-souris)
+- **Access** (Organiser source): The forest site says that access to the hut is guaranteed for everyone, and that two parking spaces for people with reduced mobility are at the eastern entrance. [Source](https://auboisdemoncoeur.ch/acces/)
+
+To confirm before visiting:
+- From what age are the activities suitable?
+- Can the path to the hut be used with a pushchair in winter?
+
+- [Natural History Museum: dates, times and place](https://www.fr.ch/mhnf/la-chaumiere-de-la-chauve-souris)
+- [Natural History Museum: price and booking](https://www.fr.ch/mhnf/evenements/la-chaumiere-sanime-5)
+- [Au Bois de mon Cœur: getting there](https://auboisdemoncoeur.ch/acces/)
+
+### Visit conditions
+
+- Booking: The day is open without registration. [Source](https://www.fr.ch/mhnf/evenements/la-chaumiere-sanime-5)
