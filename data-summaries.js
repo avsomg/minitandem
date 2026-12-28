@@ -2,52 +2,6 @@
    reviewed (editorial/summary-contract.mjs). Each is also put on its card as card.summary, so that it is part of the card's translation
    unit (catalogue-i18n.js) and is shown in German and French with the rest of the card. */
 window.MINITANDEM_SUMMARIES = Object.freeze({
- "aef-attalens": {
-  "kind": "Parent-child café with coffee and parenting chat",
-  "when": "09:00–11:00 on listed dates only",
-  "price": null,
-  "priceNote": "Price not published",
-  "age": "Age to be confirmed",
-  "verdict": "Ask the organiser first: age, price and registration are not published, and the commune page showed no upcoming session.",
-  "action": "ask",
-  "good": [
-   "Described as a café where adults have coffee and a snack, talk about education and practise it with the children on the spot; children's attendance is to be confirmed.",
-   "Dates from the organiser's calendar as of 7 November: 11 and 25 November, 2 and 16 December 2026. The commune page on 20 November showed only a past session on 17 June.",
-   "Said to be indoors in the AES hall of the Aviateur school building, to be confirmed. School car park is for teachers; visitors can park towards the Hôtel de Ville."
-  ],
-  "ask": [
-   "Confirm the age range, price, whether registration is needed and the language of the session.",
-   "Do children attend the session in person, or is it a meeting for adults only?",
-   "Are the sessions on 25 November and 2 and 16 December 2026 still going ahead? The organiser's calendar could not be checked on 20 November 2026.",
-   "Is the meeting held indoors in the school hall?"
-  ],
-  "until": "2026-12-16"
- },
- "aef-centre": {
-  "kind": "Parent-child café with a children's corner",
-  "when": "Thursdays 9:00–11:00",
-  "price": null,
-  "priceNote": null,
-  "age": "Age to be confirmed",
-  "verdict": "Dated sessions are listed only up to 17 Dec 2026. Ask whether the café continues, and about age and price, before you go.",
-  "action": "ask",
-  "good": [
-   "Parents and children come together: the children play while the adults talk and exchange information. It is not supervision without a parent.",
-   "Held in the Coop restaurant, level 4 of Fribourg Centre.",
-   "Visitor toilets are on levels 2 and -1.",
-   "Paid underground car park with 120 spaces; first hour CHF 1.50 at standard rates."
-  ],
-  "ask": [
-   "What age is the meeting intended for?",
-   "How much does participation cost?",
-   "Is advance registration required?",
-   "In what language is the meeting held, and is German available?",
-   "Must an adult stay with the child throughout the meeting?",
-   "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
-   "Are there sessions after 17 December 2026, which dates are confirmed, and until when does the weekly café run?"
-  ],
-  "until": "2026-12-17"
- },
  "aef-passerelles": {
   "kind": "Parent-child café with coffee and a snack",
   "when": "16 December 2026, 15:00–17:00",
