@@ -39,7 +39,7 @@
       if (e.start) { lines.push(`DTSTART;TZID=Europe/Zurich:${date}T${e.start.replace(':', '')}00`); if (e.end) lines.push(`DTEND;TZID=Europe/Zurich:${date}T${e.end.replace(':', '')}00`); }
       else lines.push(`DTSTART;VALUE=DATE:${date}`, `DTEND;VALUE=DATE:${dayAfter(e.date)}`);
       const course = P.admission(a) === 'course';
-      const participation = t('admission.' + P.admission(a)) + (course ? format.semicolon() + ' ' + t('ics.courseJoin') : '');
+      const participation = (course ? t('admission.course') : format.accessText(a)) + (course ? format.semicolon() + ' ' + t('ics.courseJoin') : '');
       lines.push(`SUMMARY:${icsEscape((course ? t('ics.coursePrefix') + ' · ' : '') + (e.title ? e.title + ' · ' : '') + a.name + (e.start ? '' : ' ' + t('ics.timeTbc')))}`,
         ...place(P.destination(a, e)), `DESCRIPTION:${icsEscape([e.title || a.name, P.eventAddress(a, e) ? '' : t('ics.addressTbc', {town: a.town}), participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url)].filter(Boolean).join('\n'))}`, 'END:VEVENT');
       return lines;
@@ -93,7 +93,7 @@
     }
     function addressesFile(items) {
       const text = [t('addresses.title'), t('addresses.saved', {date: format.dateLabel(today())}), t('addresses.noPrivate'), '',
-        ...items.map(current).flatMap(a => [a.name, P.address(a) || t('common.addressTbc'), a.schedule, a.price, t('addresses.participation', {value: t('admission.' + P.admission(a))}), t('addresses.age', {value: a.age}), t('addresses.adult', {value: format.parentLong(a)}),
+        ...items.map(current).flatMap(a => [a.name, P.address(a) || t('common.addressTbc'), a.schedule, a.price, t('addresses.participation', {value: format.accessText(a)}), t('addresses.age', {value: a.age}), t('addresses.adult', {value: format.parentLong(a)}),
           ...a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' · ')), t('addresses.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url), ''])].join('\n');
       return {name: `minitandem-addresses-${today()}.txt`, text, type: 'text/plain;charset=utf-8'};
     }

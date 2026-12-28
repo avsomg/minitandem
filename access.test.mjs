@@ -1,0 +1,89 @@
+// What a family must settle before it goes (planning.js access) is one rule, shown in the lists, the card, the plan, the calendar file and
+// the public page, in every language. Real cards, so a fact that stops reaching the family fails here.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {loadStack} from './test-support.mjs';
+import {languageLayer} from './place-languages.mjs';
+import {placePage} from './public-pages.mjs';
+
+const TODAY = '2026-12-28', LANGS = ['en', 'de', 'fr'];
+const esc = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+const stacks = Object.fromEntries(LANGS.map(lang => { const S = loadStack({today: TODAY, lang, summaries: true}); return [lang, {...S, text: languageLayer(lang).cards(S.records)}]; }));
+const {P, list} = stacks.en, active = list({});
+const plain = html => html.replace(/<[^>]+>/g, ' ');
+// The kind is given, not read from today's data: a correction of one card must not turn the rule red.
+const like = (id, booking, more = {}) => { const a = stacks.en.byId.get(id); return {...a, ...more, practical: {...a.practical, booking: {...a.practical?.booking, value: booking}}}; };
+
+test('one rule: a price is no booking rule, silence is said where it matters and only there', () => {
+  assert.equal(P.access(like('swim-marly', false)), 'course', 'a course is never "no booking"');
+  assert.equal(P.access(like('murten-family-pool', null)), 'ask', 'a pool that sells an entry and is silent on booking');
+  assert.equal(P.access(like('murten-family-pool', false)), 'free');
+  assert.equal(P.access(like('danse-turin', null)), 'ask'); assert.equal(P.access(like('danse-turin', true)), 'book');
+  for (const id of ['gumefens-beach', 'biblio-marly', 'sentier-botanique-vully', 'kinderfeier', 'neyruz-les-simon']) assert.equal(P.access(like(id, null)), '', id + ': no false warning');
+  const full = {notes: ['The group is currently full for the 2026-2027 season and registrations are closed.']};
+  assert.equal(P.access(like('fsg-domdidier-parent', null, full)), 'full'); assert.equal(P.access(like('fsg-domdidier-parent', false, full)), 'full');
+  assert.notEqual(P.access(like('firstflow-meyriez-2026', null, {notes: ['At the time of checking, MINIS 2 was full; the other two groups still had places.']})), 'full', 'one full group of three');
+});
+
+test('a pool stays uncertain without a price, and a beach stays quiet with one', () => {
+  for (const id of ['murten-family-pool', 'piscine-chatel', 'epicentre-pataugeoire-romont', 'charmey-family-pool', 'broc-outdoor-pool', 'hostellerie'])
+    for (const price of [{price: 'Price not published', priceKind: 'unknown'}, {price: 'Adults CHF 8', priceKind: 'visit'}, {price: 'Free', priceKind: 'free'}]) {
+      assert.equal(P.access(like(id, null, price)), 'ask', `${id}: ${price.price}`); assert.equal(P.access(like(id, false, price)), 'free'); assert.equal(P.access(like(id, true, price)), 'book');
+    }
+  for (const id of ['gumefens-beach', 'plage-cheyres', 'nant-beach'])
+    for (const price of ['Price not published', 'Free', 'CHF 5 for the car park']) assert.equal(P.access(like(id, null, {price})), '', `${id}: ${price}`);
+});
+
+test('a full group is not offered for today; a course with one full group is not called full', () => {
+  const MONDAY = '2027-01-11', full = {notes: ['The group is currently full for the 2026-2027 season and registrations are closed.']};
+  const offered = record => { const S = loadStack({today: MONDAY, nowHm: '08:00'}), i = S.records.findIndex(a => a.id === record.id);
+    const C = S.K.create({activities: S.records.map((a, n) => n === i ? record : a), venues: [], regions: S.regions, towns: S.window.CATALOG_TOWNS, coverage: S.window.CATALOG_COVERAGE, planning: S.P, clock: {today: () => MONDAY, nowHm: () => '08:00'}, t: S.t, holidays: S.window.MINITANDEM_HOLIDAYS, traits: S.window.MINITANDEM_TRAITS});
+    return [...C.dayPicks(MONDAY, {limit: 400, only: () => true}).picks].some(p => p.card.id === record.id); };
+  const base = {...stacks.en.byId.get('fsg-domdidier-parent'), status: 'active', days: [1], schedule: 'Mondays, 17:00 to 18:00.', scheduleValidThrough: '2027-06-30', notes: [], practical: {booking: {value: true}}};
+  assert.equal(P.access({...base, practical: {booking: {value: true}, warnings: ['No places available for the current season']}}), 'full', 'said in the warnings only');
+  assert.equal(offered(base), true, 'the same group with places is offered'); assert.equal(offered({...base, ...full}), false, 'full: not today');
+  for (const text of ['At the time of checking, MINIS 2 was full; the other two groups still had places.', 'The MINIS 2 group is full.', 'If the group is full, ask for a waiting list.'])
+    assert.equal(P.access(like('firstflow-meyriez-2026', null, {notes: [text]})), 'course', text);
+  assert.equal(P.access(stacks.en.byId.get('firstflow-meyriez-2026')), 'course', 'the card as it is');
+});
+
+test('early swimming in Murten on Tuesday: the hours that are not open to everyone are told apart by day', () => {
+  const a = like('murten-family-pool', null, {schedule: 'Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00.'});
+  assert.equal(P.entryRules(a).length, 1); assert.match(P.entryRules(a)[0], /^Tuesday 06:00/);
+  assert.equal(P.entryRules(a, '2027-01-05').length, 1, 'a Tuesday'); assert.equal(P.entryRules(a, '2027-01-06').length, 0, 'a Wednesday');
+  assert.deepEqual([...P.entryRules({...a, english: a, schedule: 'Dienstag nur mit Abo'})], ['Dienstag nur mit Abo'], 'a translation with other parts is shown whole');
+});
+
+test('every active card says the same in the list, the card, the calendar file and the page, in three languages', () => {
+  for (const lang of LANGS) {
+    const {V, F, t, text, regions} = stacks[lang];
+    for (const english of active) {
+      const a = text.shown(english), access = P.access(english), label = `${lang} ${english.id}`;
+      assert.equal(P.access(a), access, label + ': a translation does not change the rule');
+      if (!access || stacks[lang].C.isOver(english)) continue;
+      const row = plain(V.row(english)), detail = plain(V.detail(a)), page = placePage(english, regions, TODAY, lang, text);
+      const mark = {book: 'row.book', course: 'row.course', full: 'row.full', free: 'row.noBooking', ask: 'ask.booking'}[access];
+      assert.ok(row.includes(esc(t(mark))), `${label}: ${access} in the list`);
+      assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
+      // A short text that itself opens with the registration (action "book") is the card's own first line.
+      const own = access !== 'full' && stacks[lang].window.MINITANDEM_SUMMARIES[english.id]?.action === 'book';
+      if (access !== 'free' && !own) assert.ok(detail.includes(esc(t(access === 'ask' ? 'ask.booking' : 'verdict.' + access))), `${label}: ${access} in the card`);
+      for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(t('card.entryRule', {rule}))), label + ': the special hours in the card');
+    }
+  }
+});
+
+test('"No booking" finds only places whose page says so, never a course, a silent card or a full group', () => {
+  const {state} = stacks.en; state.f.preset = 'walkin'; const found = list(); state.f.preset = '';
+  assert.ok(found.length > 10);
+  for (const a of found) { assert.equal(a.practical.booking.value, false, a.id); assert.equal(P.access(a), 'free', a.id); }
+});
+
+test('a card that says registration is needed carries the fact, not only the sentence', () => {
+  // A sentence in a note reaches neither the list nor the filter. These wait for a check of their source (corrections of 28 December 2026).
+  const WAITING = new Set(['danse-turin', 'fsg-domdidier-parent', 'swim-marly', 'billens-kids-natation', 'fsg-chatel-parent-remaufens', 'jolimont', 'krabbel-kerzers', 'elki-schmitten-treff', 'maison-petits-villarlod']);
+  const SAYS = /\b(?:registration|enrolment|booking) (?:is |are )?(?:required|needed|compulsory|binding|confirmed by|becomes effective)\b|\b(?:must|has to|have to) (?:register|be registered|be booked)\b|\bby registration only\b/i;
+  const missing = active.filter(a => a.format !== 'self' && typeof a.practical?.booking?.value !== 'boolean')
+    .filter(a => [a.schedule, a.price, a.intro, a.practical?.booking?.text, ...a.notes, ...(a.practical?.warnings || [])].some(text => String(text ?? '').split(/(?<=[.;]) /).some(part => SAYS.test(part) && !/\bwhether\b|\bnot (?:stated|published)\b/i.test(part)))).map(a => a.id).filter(id => !WAITING.has(id));
+  assert.deepEqual([...missing], []);
+});

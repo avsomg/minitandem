@@ -943,7 +943,8 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   assert.ok(course.includes(V.esc(t('cost.title'))));
   const event=V.detail(byId.get('christmas-plaffeien'));
   assert.ok(event.includes(V.esc(t('dates.title'))));
-  assert.ok(event.includes(V.esc(t('admission.unknown'))));
+  // A public feast with no booking rule on its page: said as that, without telling the family to ask first (planning.js access).
+  assert.ok(event.includes(V.esc(t('admission.self'))));
   assert.equal(count(event,'data-plan-event='),7);
   assert.equal(count(event,'data-ics='),7);
   const club=V.detail(byId.get('elki-plaffeien'));

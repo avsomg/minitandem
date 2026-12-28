@@ -862,6 +862,7 @@
     // The weather plays no part, neither in the order nor in what is left out: it may rain at home and be dry at the lake. Who wants to stay
     // indoors has the list's own filter for it.
     // only: a test a card must pass (the suggestions of views.js outings); all of a category may then be shown.
+    // A group its organiser calls full is no plan for the day either; the week and the list keep it, with that mark.
     // Returns {date, picks, count, more, places}: count is every candidate (one per card), more and places what the day lists beyond the
     // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
     function dayPicks(date, {age = null, near = null, limit = 5, only = null} = {}) {
@@ -869,7 +870,7 @@
       const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : kind === 'open' ? 1 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
       const band = d => !near ? 0 : !d ? 2 : d.km <= 10 ? 0 : d.km <= 25 ? 1 : 2;
       for (const a of activities) {
-        if (isArchive(a) || a.status === 'future' || P.admission(a) === 'course' || (byAge && ageFit(a, age) === false) || (only && !only(a))) continue;
+        if (isArchive(a) || a.status === 'future' || P.admission(a) === 'course' || P.access(a) === 'full' || (byAge && ageFit(a, age) === false) || (only && !only(a))) continue;
         const add = (kind, ranges, extra) => {
           const clockNow = now ? timing(ranges, now) : {state: ''}, usual = extra.hours === 'usual';
           if (clockNow.state === 'over') return;

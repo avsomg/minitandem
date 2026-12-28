@@ -154,12 +154,13 @@
     }
     // The marks of a phone row (and of the start screen): booking said as an action, and what is not published named once ("Ask: …").
     function bookingMark(a) {
-      const booking = a.practical?.booking?.value;
-      return booking === true ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : booking === false && !C.isOver(a) ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+      const access = P.access(a), over = C.isOver(a);
+      return (access === 'book' || ['course', 'full'].includes(access) && !over ? `<span class="r-mark ask">${esc(t('row.' + access))}</span>` : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
+        (P.entryRules(a).length && !over ? `<span class="r-mark ask">${esc(t('row.entryRule'))}</span>` : '');
     }
     function askMark(a, {noTimes = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ask = [F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
+      const ask = [P.access(a) === 'ask' && !C.isOver(a) ? 'booking' : '', F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : ''].filter(Boolean).map(k => t('ask.' + k));
       return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
     }
     // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
@@ -193,8 +194,9 @@
         const place = String(a.name).split(' · ')[0], ok = C.ageSure(a, age());
         const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), scheduleMark(a, status, when), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
-        const act = S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
-        const unknown = [S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
+        // The checked fact decides; the short text's own word is used only where the card has nothing to settle.
+        const act = P.access(a) ? bookingMark(a) : S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+        const unknown = [P.access(a) === 'ask' && !C.isOver(a) ? 'booking' : '', S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
         // Every published date is over: said before the short fields, whose times would otherwise read as current.
         const over = !upcoming.length && C.isOver(a) && C.past(a).length ? `<span class="r-mark r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : '';
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
@@ -678,7 +680,7 @@
       // Upcoming dates first; dates that have passed are folded away unless they are all there is.
       const coming = events.filter(C.inFuture), gone = events.filter(e => !C.inFuture(e));
       const head = coming.slice(0, 8), rest = coming.slice(8);
-      return `<p class="admission ${P.admission(a)}">${esc(t('admission.' + P.admission(a)))}${P.admission(a) === 'course' ? '. ' + esc(t('admission.courseJoin')) : ''}</p>` +
+      return `<p class="admission ${P.admission(a)}">${esc(F.accessText(a))}</p>` +
         (head.length ? `<ul class="dlist">${head.map(line).join('')}</ul>` : '') +
         (rest.length ? `<details class="more"><summary>${esc(t('dates.showAll', {n: coming.length}))}</summary><ul class="dlist">${rest.map(line).join('')}</ul></details>` : '') +
         (coming.length && feedOn() && !C.isArchive(a) ? `<p class="dfeed"><button type="button" class="linkbtn" data-action="calendar-card">${ICON.calPlus(18)}${esc(t('feed.card'))}</button></p>` : '') +
@@ -697,7 +699,7 @@
     function visitRows(entries) {
       return entries.map(([id, v]) => {
         const a = shown(C.byId.get(v.activity)), label = visitLabel(v);
-        return `<div class="visit-row"><div><strong>${esc(label)}</strong><p>${esc(a.name)}</p><p class="hint">${esc(t('booking.' + v.booking))}${v.outcome ? ' · ' + esc(t('outcome.' + v.outcome)) : ''}</p></div><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}${F.colon()} ${esc(a.name)}, ${esc(label)}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div>`;
+        return `<div class="visit-row"><div><strong>${esc(label)}</strong><p>${esc(a.name)}</p><p class="hint">${esc(t('booking.' + v.booking))}${v.outcome ? ' · ' + esc(t('outcome.' + v.outcome)) : ''}</p>${!v.date || v.date >= C.today() ? beforeYouGo(a, v) : ''}</div><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}${F.colon()} ${esc(a.name)}, ${esc(label)}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div>`;
       }).join('');
     }
     const visitLabel = v => (v.date ? F.dateLabel(v.date) : t('visit.noDate')) + (v.time ? ' · ' + v.time : '');
@@ -728,14 +730,16 @@
       const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
       // A published amount can still leave payment terms open. Keep the specific warning beside the price in that case.
       if (has('priceUnclear') && a.price?.trim() && !F.noPrice(a)) delete ASK.priceUnclear;
-      const unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k])), booking = a.practical?.booking?.value;
+      const access = P.access(a), unknown = [...(access === 'ask' && !C.isOver(card) ? [t('ask.booking')] : []), ...Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k]))];
       // With every published date over, that comes first and nothing green says "just come".
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));
-      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (booking === true ? `<p class="verdict ask"><b>${esc(t('verdict.book'))}</b></p>` : booking === false && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
+      let settle = '';
+      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && !over ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b></p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
         (unknown.length ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
       const warnings = all.filter(w => w !== over && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
+      if (!over) for (const rule of P.entryRules(a)) warnings.unshift({text: t('card.entryRule', {rule}), card: true});
       if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
       else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
@@ -765,7 +769,7 @@
         `<div class="d-body" tabindex="-1" autofocus>` +
         `<p class="d-kicker">${categoryIcon(a.category, 84)}${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (S.action === 'book' ? '' : settle || (access === 'ask' && !over ? `<p class="verdict ask">${esc(t('verdict.ask', {what: t('ask.booking')}))}</p>` : '')) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
         (S ? `<dl class="tiles">` + tile(t('fact.age'), S.age ? esc(S.age) : np2, ageFitNote(a)) + tile(t('tile.when'), S.when ? esc(S.when) : np2) +
           tile(t('fact.price'), S.price ? esc(S.price) : np2, S.priceNote ? `<span class="sub">${esc(S.priceNote)}</span>` : '') +
@@ -832,6 +836,10 @@
       const body = changed.map(({a, previous, changes}) => `<details class="more"><summary>${esc(shown(a).name)}</summary><p class="hint">${esc(t('saved.changesSince', {date: F.dateLabel(previous.date), checked: F.dateLabel(a.checked)}))}</p><dl class="changes">${changes.map(c => `<div><dt>${esc(t('tracked.' + c.key))}</dt><dd><span>${esc(t('saved.was'))}</span> ${esc(c.key === 'status' ? t('status.' + c.before + '.long') : c.before || t('common.notPublished'))}</dd><dd><span>${esc(t('saved.now'))}</span> ${esc(c.key === 'status' ? t('status.' + c.after + '.long') : c.after || t('common.notPublished'))}</dd></div>`).join('')}</dl><div class="rowbtns"><button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button><button type="button" class="ghost" data-ack="${esc(a.id)}">${ICON.check(16)}${esc(t('saved.markRead'))}</button></div></details>`).join('');
       return {count: changed.length, html: changed.length ? `<section class="dsec" id="saved-changes" tabindex="-1"><h3>${esc(t('saved.changes'))} · ${changed.length}</h3>${body}</section>` : `<section class="dsec" id="saved-changes" tabindex="-1"><h3>${esc(t('saved.changes'))}</h3><p class="hint">${esc(t('saved.noChanges'))}</p></section>`};
     }
+    const sentence = text => /[.!?]$/.test(text) ? text : text + '.';
+    // Beside a planned visit: what still has to be settled, until the family has noted an answer; and a rule for that day's hours.
+    const beforeYouGo = (a, v) => [['book', 'course', 'full', 'ask'].includes(P.access(a)) && ['unconfirmed', 'requested'].includes(v.booking) ? sentence(F.accessText(a)) : '',
+      ...P.entryRules(a, v.date).map(rule => t('card.entryRule', {rule}))].filter(Boolean).map(text => `<p class="verdict ask before-go">${esc(text)}</p>`).join('');
     function outing() {
       const day = state().outingDate, a0 = age();
       const entries = Object.entries(personal().visits).filter(([, v]) => v.date === day && v.booking !== 'cancelled').sort(([, a], [, b]) => a.time.localeCompare(b.time));
@@ -839,7 +847,7 @@
         const card = C.byId.get(v.activity), a = shown(card), where = P.visitPlace(a, v.date);
         const backup = Number.isFinite(a0) && C.activities.find(c => c.id !== a.id && c.town === a.town && !C.isArchive(c) && P.scenario(c) === 'visit' && C.ageFit(c, a0) === true);
         const packing = v.bring.split('\n').map((line, i) => line.trim() ? `<li>${v['pack' + i] ? '✓ ' : ''}${esc(line.trim())}</li>` : '').join('');
-        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
+        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${beforeYouGo(a, v)}${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
       }).join('');
       return `<section class="dsec outing"><h3>${esc(t('outing.title'))}</h3><label class="glabel" for="outing-date">${esc(t('outing.date'))}</label><input class="field short" id="outing-date" type="date" value="${esc(day)}">${cards || `<p class="hint">${esc(t('outing.empty'))}</p>`}</section>`;
     }
@@ -933,7 +941,7 @@
       const select = (k, label, keys, prefix) => `<label class="glabel" for="visit-${k}">${esc(label)}</label><span class="select"><select class="field" id="visit-${k}" name="${k}">${keys.map(v => `<option value="${v}" ${draft[k] === v ? 'selected' : ''}>${esc(keyed(prefix, v))}</option>`).join('')}</select></span>`;
       const lines = draft.bring.split('\n').slice(0, 20);
       const packed = lines.filter(line => line.trim());
-      return {title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(t('admission.' + P.admission(a)))}. ${P.admission(a) === 'course' ? esc(t('admission.courseJoin')) + ' ' : ''}${esc(t('visit.formNote'))}</p>` +
+      return {title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(sentence(F.accessText(a)))} ${esc(t('visit.formNote'))}</p>` + P.entryRules(a, draft.date).map(rule => `<p class="notice">${esc(t('card.entryRule', {rule}))}</p>`).join('') +
         `<p class="hint">${esc(t('visit.formAge', {age: a.age, parent: F.parentShort(a)}))}</p><form id="visit-form" class="visit-form"><div class="two"><div>${field('date', t('visit.date'), 'date')}</div><div>${field('time', t('visit.time'), 'time')}</div></div>` +
         select('booking', t('visit.booking'), P.bookingStateKeys, 'booking') + text('reply', t('visit.reply'), 2000) + text('bring', t('visit.bring'), 1000) +
         (packed.length ? `<fieldset class="group packing"><legend class="glabel">${esc(t('visit.packed'))}</legend>${lines.map((line, i) => line.trim() ? `<label class="tickrow"><input type="checkbox" name="pack${i}" ${draft['pack' + i] ? 'checked' : ''}><span>${esc(line)}</span></label>` : '').join('')}</fieldset>` : '') +

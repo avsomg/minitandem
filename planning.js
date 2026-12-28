@@ -95,7 +95,7 @@
   function matches(a,preset) {
     if(!preset)return true;
     if(preset==='indoor')return a.practical?.indoor?.value===true;
-    if(preset==='walkin')return a.practical?.booking?.value===false;
+    if(preset==='walkin')return access(a)==='free';
     if(preset==='booked')return a.practical?.booking?.value===true;
     // Neither said: not known, so it is no invitation to come unannounced.
     if(preset==='bookask')return typeof a.practical?.booking?.value!=='boolean';
@@ -137,6 +137,32 @@
     return days>=0?days:null;
   }
   const checkStale=(a,today)=>{const d=checkAge(a,today);return d!==null&&d>STALE_CHECK_DAYS;};
+  // What a family has to settle before it sets out, one rule for the lists, the card, the plans, the files and the pages:
+  // 'free' no booking needed (the page says so), 'book' booking needed, 'course' a place in a course, 'ask' nothing is published although it
+  // matters, 'full' no place when the page was last read, '' nothing to settle (a playground, a trail, a library, a feast open to all). A price is no booking rule, and open registration is no free place.
+  // Silence matters for a group, an event or a lesson, and for a pool or an indoor play hall. What such a place is decides, not its price: a
+  // pool whose price is not published is no less uncertain. A beach has nothing to book; a pool is named as one or is indoors.
+  const POOL=/\b(?:pool|piscine|pataugeoire|hallenbad|schwimmbad|freibad)\b/i;
+  const admits=a=>a.format==='self'&&(a.category==='water'?a.practical?.indoor?.value===true||POOL.test((a.english||a).name):a.practical?.indoor?.value===true&&['play','movement'].includes(a.category));
+  // The whole group, not one of several ("MINIS 2 was full; the other two groups still had places"), and not a condition ("if the group is
+  // full"). The English card decides, as everywhere.
+  const FULL=/(?:\b(?:the|this) (?:current )?|\()(?:group|course|class) (?:is )?(?:currently |now )?(?:full|fully booked)\b|^no places available\b|\bregistrations? (?:for [\d–-]+ )?(?:is|are) (?:currently |now )?closed\b/i;
+  const PARTLY=/\b(?:if|when|once|unless)\b|\bother (?:\w+ )?(?:groups?|courses?|classes)\b/i;
+  const full=a=>a.format!=='self'&&(e=>[e.schedule,e.practical?.booking?.text,...e.notes||[],...e.practical?.warnings||[]].some(text=>FULL.test(text??'')&&!PARTLY.test(text)))(a.english||a);
+  function access(a) {
+    if(full(a))return 'full';
+    if(admission(a)==='course')return 'course';
+    const booking=a.practical?.booking?.value;
+    return booking===true?'book':booking===false?'free':(a.format==='event'&&a.category==='events'?/\d/.test(String((a.english||a).price??'')):a.format!=='self'||admits(a))?'ask':'';
+  }
+  // Hours at which not everyone is let in ("entry between 06:00 and 08:00 only with a subscription"): the parts of the schedule that say so,
+  // for one day of the week when a date is given. The English schedule decides; a translation with other parts is shown whole.
+  const ENTRY_RULE=/\bonly (?:with|for|by)\b|\breserved for\b|\bmembers only\b/i,DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function entryRules(a,date='') {
+    const parts=String((a.english||a).schedule??'').split(';'),shown=String(a.schedule??'').split(';'),day=date?DAY_NAMES[new Date(date+'T12:00:00Z').getUTCDay()]:'';
+    const hits=parts.map((part,i)=>({part,i})).filter(({part})=>ENTRY_RULE.test(part)&&(!day||part.includes(day)||!DAY_NAMES.some(name=>part.includes(name))));
+    return !hits.length?[]:shown.length===parts.length?hits.map(({i})=>shown[i].trim()):[String(a.schedule).trim()];
+  }
   const informationKeys=['','enough','missing'];
   // Each warning is {code} (generated here, worded by the interface) or {text} (published card content, shown as written).
   // over: the published dates ran out earlier today (catalogue.js isOver knows the hour, a date alone does not).
@@ -382,5 +408,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={access,entryRules,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

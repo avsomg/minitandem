@@ -198,13 +198,12 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const facts=[[t('fact.age'),own(a.age)+(bounded&&!sameAge?`<br><span class="field-note">${esc(t('fact.publishedLimits',{value:limits}))}</span>`:'')],
     [t('fact.parent'),a.parentDetails?own(a.parentDetails):esc(F.parentLong(a))],
     [t('fact.languages'),langs?esc(langs):esc(t('common.notStated'))],
-    [t('fact.schedule'),own(a.schedule)],[t('fact.price'),own(a.price)],[t('fact.address'),addressHtml]];
+    ...(P.access(a)?[[t('filter.booking'),esc(F.accessText(a))]]:[]),[t('fact.schedule'),own(a.schedule)],[t('fact.price'),own(a.price)],[t('fact.address'),addressHtml]];
   const conditions=layer.practicalOrder.filter(key=>a.practical?.[key]?.text).map(key=>{const f=a.practical[key];return `<div><dt>${esc(t('practical.'+key))}</dt><dd>${own(f.text)}${/^https:\/\//i.test(f.source||'')?' '+link(f.source,t('card.source')):''}</dd></div>`;}).join('')
     +(a.notes.length?`<div><dt>${esc(t('card.goodToKnow'))}</dt><dd><ul${en}>${a.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></dd></div>`:'');
   // The warnings the page has always shown: the card's own and the two about dates that are over or details that are due for a new check.
   const warnings=P.warnings(a,date).filter(w=>w.text||['scheduleExpired','datesPassed','reviewDue'].includes(w.code)).map(w=>w.text?`<li${en}>${esc(w.text)}</li>`:`<li>${esc(t('warning.'+w.code))}</li>`);
   const future=a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||'')));
-  const admission=P.admission(a);
   const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}${varyingAddress&&where&&P.placeTarget(a,e)?` · ${link(googleSearch(P.placeTarget(a,e).query),`${t('card.map')}${colon(lang)} ${F.dateLabel(e.date)}`)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
   const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
@@ -224,7 +223,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
     +`<dl class="public-facts">${facts.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>`
     +`<div class="public-actions"><a class="go" href="/?lang=${lang}#view=catalog&amp;activity=${esc(a.id)}">${esc(t('saved.openCard'))}</a>${mapLink}</div>`
     +(conditions?`<section><h2>${esc(t('card.practical'))}</h2><dl class="visit-conditions">${conditions}</dl></section>`:'')
-    +(future.length?`<section><h2>${esc(t('dates.title'))}</h2><p class="field-note">${esc(t('admission.'+admission)+(admission==='course'?'. '+t('admission.courseJoin'):''))}</p><ul class="public-dates">${datesMarkup}</ul></section>`:'')
+    +(future.length?`<section><h2>${esc(t('dates.title'))}</h2><p class="field-note">${esc(F.accessText(a))}</p><ul class="public-dates">${datesMarkup}</ul></section>`:'')
     +(a.research?.remaining.length?`<section><h2>${esc(t('card.toConfirm'))}</h2><ul${en}>${a.research.remaining.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`:'')
     +`<section><h2>${esc(t('card.contacts'))}</h2>${a.contacts.length?a.contacts.map(c=>`<p>${c.name?own(c.name):''}${c.phone?`${c.name?'<br>':''}<a href="tel:${esc(c.phone.replace(/[^+\d]/g,'').replace(/^0(?=\d{9}$)/,'+41').replace(/^\+410(?=\d{9}$)/,'+41'))}">${esc(c.phone)}</a>`:''}${c.email?`<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`).join(''):`<p>${esc(t('card.noContact'))}</p>`}</section>`
     +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${liveURL(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(LINKS()[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
