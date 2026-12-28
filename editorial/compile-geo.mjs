@@ -7,7 +7,7 @@ const context={window:{},structuredClone};
 for(const file of ['data.js','data-reviewed.js','data-practical.js','regions.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const cache=JSON.parse(fs.readFileSync(path.join(root,'editorial/geocode-candidates.json'),'utf8'));
 // The federal address search answers with the German name of Murten only; a card may carry the French one.
-const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\brte\b/g,'route').replace(/\bimp\b/g,'impasse').replace(/\bmorat\b/g,'murten');
+const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\brte\b/g,'route').replace(/\bav\b/g,'avenue').replace(/\bimp\b/g,'impasse').replace(/\bmorat\b/g,'murten');
 const contains=(text,part)=>(' '+normal(text)+' ').includes(' '+normal(part)+' ');
 const matches=[];
 for(const a of context.window.ACTIVITIES){

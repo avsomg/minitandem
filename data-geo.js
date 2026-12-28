@@ -398,6 +398,18 @@
     }
   },
   {
+    "id": "aef-centre",
+    "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland",
+    "geo": {
+      "label": "Avenue de la Gare 10 1700 Fribourg",
+      "lat": 46.80301284790039,
+      "lon": 7.152565956115723,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Av.+de+la+Gare+10+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-10-26",
+      "precision": "address"
+    }
+  },
+  {
     "id": "aef-passerelles",
     "address": "Rue de Locarno 3, 1700 Fribourg",
     "geo": {
@@ -478,6 +490,18 @@
       "lon": 7.150356769561768,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Esplanade+de+l%27Ancienne+Gare+3&type=locations&origins=address&limit=5&sr=4326",
       "checked": "2026-11-08",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "minimove-jura",
+    "address": "Deutschsprachige Orientierungsschule Freiburg (Halles de gym), Av. du Général-Guisan 61a, 1700 Fribourg, Suisse",
+    "geo": {
+      "label": "Avenue du Général-Guisan 61a 1700 Fribourg",
+      "lat": 46.811763763427734,
+      "lon": 7.147415637969971,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Av.+du+G%C3%A9n%C3%A9ral-Guisan+61a+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-11-30",
       "precision": "address"
     }
   },

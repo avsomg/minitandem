@@ -47,3 +47,19 @@ test('a floor in brackets or the French name of Murten does not cost a card its 
   vm.runInNewContext(fs.readFileSync(new URL('../data-geo.js',import.meta.url),'utf8'),{window});
   for(const a of window.ACTIVITIES)assert.equal(a.geo?.precision,'address',a.id);
 });
+
+test('Av. must match Avenue at the same street number, town and postcode in the compiled map',t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-avenue-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(dir,'editorial'));
+  fs.copyFileSync(new URL('./compile-geo.mjs',import.meta.url),path.join(dir,'editorial/compile-geo.mjs'));
+  const address='Restaurant (4e étage), Av. de la Gare 10, 1700 Fribourg';
+  const cards=[address,address.replace('10,','11,'),address.replace('1700','1701'),address.replace('Fribourg','Bulle')].map((address,i)=>({id:'av-'+i,address}));
+  fs.writeFileSync(path.join(dir,'data.js'),'window.ACTIVITIES='+JSON.stringify(cards));
+  for(const name of ['data-reviewed.js','data-practical.js','regions.js'])fs.writeFileSync(path.join(dir,name),'');
+  const results=[{label:'Avenue de la Gare 10 1700 Fribourg',lat:46.8,lon:7.15}];
+  fs.writeFileSync(path.join(dir,'editorial/geocode-candidates.json'),JSON.stringify(Object.fromEntries(cards.map(a=>[a.address,{results}]))));
+  const run=spawnSync(process.execPath,['editorial/compile-geo.mjs'],{cwd:dir,encoding:'utf8',timeout:5000});
+  assert.equal(run.status,0,run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout).map(item=>item.id),['av-0']);
+});
