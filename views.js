@@ -724,6 +724,8 @@
       // What is not published is one sentence with the way out (ask), booking is one line; the other warnings stay a list.
       const all = P.warnings(a, C.today(), C.isOver(card)), has = code => all.some(w => w.code === code);
       const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
+      // A published amount can still leave payment terms open. Keep the specific warning beside the price in that case.
+      if (has('priceUnclear') && a.price?.trim() && !F.noPrice(a)) delete ASK.priceUnclear;
       const unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k])), booking = a.practical?.booking?.value;
       // With every published date over, that comes first and nothing green says "just come".
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));

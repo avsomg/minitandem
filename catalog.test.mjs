@@ -1211,3 +1211,20 @@ test('the status filter "for when older" lists the cards flagged for later while
   assert.ok(list().every(a=>C.statusOf(a,6)==='future'));
   assert.ok(list().length<flagged.length);
 });
+
+test('a published contribution with unknown terms is not described as an unpublished price',()=>{
+  for(const lang of ['en','fr','de']){
+    const {V,t,byId}=loadStack({lang,today:'2027-01-04'});
+    const group=byId.get('krabbel-flamatt');
+    const partial={...group,summary:null,priceKind:'unknown',price:'CHF 5 per family; frequency not stated.'};
+    const warning=V.esc(t('warning.priceUnclear'));
+    const price=t('ask.price'),banner=html=>html.match(/<p class="verdict ask">.*?<\/p>/g)?.join(' ')||'';
+    const html=V.detail(partial);
+    assert.ok(html.includes('CHF 5')&&html.includes(warning),lang);
+    assert.ok(!banner(html).includes(price)&&banner(html).includes(t('ask.language')),lang);
+    const missing=V.detail({...partial,price:'Price not published.'});
+    assert.ok(banner(missing).includes(price)&&!missing.includes(warning),lang);
+    const free=V.detail({...partial,price:'Free',priceKind:'free'});
+    assert.ok(!banner(free).includes(price)&&!free.includes(warning),lang);
+  }
+});
