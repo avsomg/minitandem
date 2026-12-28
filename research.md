@@ -2278,6 +2278,7 @@ To confirm before visiting:
 - Parking: Paid underground car park at Fribourg Centre, 120 spaces (first hour CHF 1.50 at standard rates). [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - Toilet: Visitor toilets are available on levels 2 and -1 of the centre. [Source](https://fribourg-centre.com/le-centre/services/)
 - Play area: A children's corner is in the Coop restaurant on level 4, where the café is held. [Source](https://fribourg-centre.com/le-centre/services/)
+- Coordinates of the address (not the entrance): 46.80301284790039, 7.152565956115723. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Av.+de+la+Gare+10+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
 
 ## Café AEF · Passerelles
 
@@ -2694,6 +2695,7 @@ To confirm before visiting:
 - Duration: Each session runs from 09:00 to 11:30 [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura)
 - Indoors: Sports hall; bring indoor sports shoes [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-fribourg-jura)
 - Cost calculation: Free entry. [Source](https://www.ville-fribourg.ch/agenda/minimove-jura)
+- Coordinates of the address (not the entrance): 46.811763763427734, 7.147415637969971. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Av.+du+G%C3%A9n%C3%A9ral-Guisan+61a+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
 
 ## MiniMove Schönberg
 
