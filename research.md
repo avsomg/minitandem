@@ -2066,34 +2066,49 @@ To confirm before visiting:
 - Checked: 2026-09-28
 - Address: Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
 - Age: Check the age
-- Adult: Parent-child café: an adult comes with the child. Conditions for the adult's active participation are not published.
+- Adult: Parent-child café: the adult attends with the child. The session is described as adults exchanging together while practising education with the children present. Whether an adult must stay throughout, and whether the children join in actively, is not stated.
 - Language: To be confirmed
-- Schedule: Listed sessions run from 09:00 to 11:00 on the individual dates published in the organiser's calendar; no weekly pattern is stated.
+- Schedule: Tuesdays 09:00–11:00 (Europe/Zurich), on the 24 dates listed in the organiser's feed from 5 January to 29 June 2027. The feed does not list 23 March or 11 May 2027, which are Tuesdays; they are not added. The host venue's own opening hours are not used as this café's schedule.
 - Price: Price not published
-- Contact: Association pour l’Éducation Familiale; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-10-27 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-11-03 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-11-10 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-11-17 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-11-24 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-12-01 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
-- Date: 2026-12-15 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance,Rte des Arsenaux 23A, 1700 Fribourg, Switzerland
+- Contact: AEF – Association pour l'Éducation Familiale; 026 321 48 70; contact@educationfamiliale.ch
+- Date: 2027-01-05 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-01-12 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-01-19 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-01-26 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-02-02 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-02-09 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-02-16 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-02-23 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-03-02 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-03-09 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-03-16 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-03-30 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-04-06 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-04-13 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-04-20 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-04-27 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-05-04 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-05-18 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-05-25 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-06-01 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-06-08 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-06-15 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-06-22 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
+- Date: 2027-06-29 09:00–11:00 · Café Parents-Enfants à la Maison de la Petite Enfance à Fribourg · Maison de la Petite Enfance, Route des Arsenaux 23A, 1700 Fribourg
 - A meeting for adults and children together. The price, the age limit and the language of the individual facilitator are not stated. A French-language card does not guarantee German.
 - A place in the group has not been checked.
 - Only the dates from the published AEF programme have been added to the calendar.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-28
 
 - **Adult** (Organiser source): At the meeting, adults discuss parenting over coffee and try interacting with the children here and now. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **Autumn series** (Organiser source): The organiser's calendar lists this café at the Maison de la Petite Enfance in Fribourg on 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026, each from 09:00 to 11:00. The description presents a coffee and snack with exchanges between adults on the theme of education. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **Published dates** (Organiser source): As of 23 October 2026 the organiser's calendar lists seven upcoming sessions of this café, all from 09:00 to 11:00: 27 October, 3, 10, 17 and 24 November, and 1 and 15 December 2026. No session is listed for 8 December. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **status** (Organiser source): The organiser's calendar, read on 31 October 2026, lists a session of the Parents-Children café at the Maison de la Petite Enfance in Fribourg on 3 November 2026. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **venue** (Organiser source): The Maison de la Petite Enfance, which hosts this café, describes its own open-access format for children aged 0 to 4 completed, accompanied by an adult. This is the venue's general offer; the café's own age range is not stated there. [Source](https://maison-petite-enfance.ch/)
 - **venue** (Organiser source): The Maison de la Petite Enfance in Fribourg, which hosts this café, publishes its own general open-access hours for its play space: Monday, Tuesday, Thursday and Friday 14:00–18:00, Wednesday 08:30–11:30, without appointment. These are the venue's general hours, not the café's session times. [Source](https://maison-petite-enfance.ch/)
 - **Address** (Organiser source): The Maison de la Petite Enfance, the venue that hosts this café, publishes its visitor address as Route des Arsenaux 23A, 1700 Fribourg. [Source](https://maison-petite-enfance.ch/)
 - **contacts** (Organiser source): The association that publishes the calendar lists its public contact details: telephone 026 321 48 70 and the address contact@educationfamiliale.ch. The calendar page itself shows no event details, so families can ask there about the café. [Source](https://www.educationfamiliale.ch/fr/agenda)
 - **sources** (Organiser source): The organiser's agenda page presents its calendar of events across the canton, with details of each event opening on click. The café's dates and times should be confirmed there before a visit. [Source](https://www.educationfamiliale.ch/fr/agenda)
 - **sources** (Organiser source): The organiser's agenda page describes a calendar of events across the canton that can be shown as a list or as a monthly calendar, with the details of each event opening on click. The individual café entries are not part of the page text that could be read, so the café's current dates should be confirmed with the organiser. [Source](https://www.educationfamiliale.ch/fr/agenda)
+- **Schedule** (Organiser source): The organiser's calendar lists this café on Tuesdays from 09:00 to 11:00 at the Maison de la Petite Enfance in Fribourg, with dates from 5 January to 29 June 2027. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - The cost, age limits, registration and a German-speaking facilitator are not stated in the calendar. This is a joint meeting, not childcare without a parent.
@@ -2112,6 +2127,7 @@ To confirm before visiting:
 - Is the café still scheduled on the dates currently listed, and is there a session after 15 December 2026?
 - Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?
 - Is the café still held on the dates currently listed, and is there a session after 15 December 2026?
+- Is there a session on 23 March or 11 May 2027, which are Tuesdays not listed in the calendar?
 
 - [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/755/1790665200000)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
