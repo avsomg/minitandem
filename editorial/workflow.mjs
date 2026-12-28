@@ -312,7 +312,8 @@ export function validateBindings(queue,draft,approved=[]){
     if(field==='price'){
       const numbers=String(draft.patch.price).match(/\d+(?:[.,]\d+)?/g)||[];
       const quoted=bindings.flatMap(b=>b.quote.match(/\d+(?:[.,]\d+)?/g)||[]);
-      if(numbers.some(n=>!quoted.includes(n)))throw Error('New price numbers require explicit source evidence, not a translation of another claim');
+      const missing=[...new Set(numbers.filter(n=>!quoted.includes(n)))];
+      if(missing.length)throw Error(`New price numbers require explicit source evidence, not a translation of another claim: no quote bound to price writes ${missing.join(', ')}`);
     }
   }
   const unbound=citationProblems(draft);
