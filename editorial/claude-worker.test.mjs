@@ -8,6 +8,8 @@ import {JobQueue,failureCategory} from './jobs.mjs';
 import {runClaude,modelRoute,runModel,gatedRoles,assertWorkerPolicy,modelPreflight} from './agent-run.mjs';
 import {cliProjectFolder,claudeEnvironment,claudeSettings,requireClaudeSubscription,claudeUsage,claudeLoginProbe,assertClaudeReady,failureDetail,workerRoot,requireClaudeCli,wrapText,readableEvidence,claudeSchema,claudeEnvelope} from './claude-worker.mjs';
 import {snapshot,locateQuote,normalizeQuote} from './evidence.mjs';
+import {validateCandidate} from './external-pipeline.mjs';
+import Ajv from 'ajv';
 const job={id:'migration-contract-job',kind:'verify-facts',input_revision:'migration-contract-revision',payload:{bundle:{claims:[],snapshots:[]}}};
 const policy={workerProvider:'claude',roles:{verify:{model:'retained-codex-model',claudeModel:'sonnet',effort:'low',criticalEffort:'medium'}},maxToolCallsPerJob:3};
 const envelope={project:'vmeste',jobId:job.id,inputRevision:job.input_revision,result:{verdicts:[]}};
@@ -174,6 +176,24 @@ test('large evidence becomes a pageable text file whose quotes still match the o
     child.stdin.end=prompt=>{seen={prompt};end();};return child;
   }});
   assert.doesNotMatch(seen.prompt,/EVIDENCE FILES IN THIS WORKER/);
+});
+test('a search answer without its candidate fields does not pass the schema the CLI checks',()=>{
+  const card={id:'krabbel-flamatt',name:'Krabbelgruppe Kunterbunt Flamatt',town:'Wünnewil-Flamatt',address:'Austrasse 8, 3175 Flamatt'};
+  const search={id:'search-job',kind:'search',card_id:card.id,input_revision:'r',payload:{card}},schema=claudeSchema(search).properties.result;
+  const valid=new Ajv({strict:true,strictRequired:false}).compile(schema);
+  // Answers the CLI accepted while the schema was only {type:'object'}: 28 December, 8 to 15 December and 9 December 2026.
+  for(const stub of [{candidate:{schema:1}},{candidate:{schema:1,id:card.id}},{}])assert.equal(valid(stub),false,JSON.stringify(stub));
+  const channel={status:'limited',queries:['Krabbelgruppe Flamatt Erfahrungen'],results:[{url:'https://example.ch/a',query:'Krabbelgruppe Flamatt Erfahrungen',title:'A page',suspectedScope:'uncertain'}],note:'Nothing about this group.'};
+  const candidate={schema:1,id:card.id,revision:'flamatt-1',collectedOn:'2026-12-28',reviewAfter:'2027-03-28',identityUrl:'https://example.ch/',name:card.name,town:card.town,address:card.address,
+    channels:{reviews:channel,ratings:channel,photos:channel,community:{...channel,results:[]}}};
+  assert.equal(valid({candidate}),true,JSON.stringify(valid.errors));assert.equal(validateCandidate(candidate,card,new Map()),candidate);
+  // A card without a published address, and the contract's error answer, still pass.
+  assert.equal(valid({candidate:{...candidate,address:''}}),true);assert.equal(valid({error:'No address can be established.'}),true);
+  // Every field the controller requires is required here too.
+  for(const name of Object.keys(candidate)){const {[name]:_,...rest}=candidate;assert.equal(valid({candidate:rest}),false,name);assert.throws(()=>{
+    if(rest.name!==card.name||rest.town!==card.town||rest.address===undefined)throw Error('Candidate must carry the card name and town');validateCandidate(rest,card,new Map());},name);}
+  for(const name of Object.keys(candidate.channels)){const {[name]:_,...rest}=candidate.channels;assert.equal(valid({candidate:{...candidate,channels:rest}}),false,name);}
+  assert.equal(valid({candidate:{...candidate,id:'another-card'}}),false);
 });
 test('a non-fact result travels as an object and is encoded by code, never hand-escaped by the model',async()=>{
   const schema=claudeSchema(job);

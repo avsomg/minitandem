@@ -5,6 +5,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';
 import {workerOutputSchema,decodeWorkerOutput} from './worker-schema.mjs';
 import {validateSnapshot} from './evidence.mjs';
 import {assertWorkerInput} from './worker-input.mjs';
+import {CHANNELS} from './external-review.mjs';
 
 export function claudeEnvironment(source=process.env){
   const env=Object.fromEntries(['PATH','HOME','TMPDIR','USER','LOGNAME','SHELL','LANG','LC_ALL','TZ'].filter(k=>source[k]).map(k=>[k,source[k]]));
@@ -115,6 +116,19 @@ export function claudeArgs(directory,route,schema,settingsFile){
     '--allowedTools',`${readRule(directory)},WebSearch,WebFetch`,
     '--permission-mode','dontAsk','--settings',settingsFile,...isolationArgs];
 }
+// A search answers with one large candidate. While its schema said only "object", the CLI took a stub such as {"candidate":{"schema":1}} for a
+// finished answer, and the job lost an attempt to the controller's check (seen since November 2026, last on 28 December). The
+// fields validateCandidate and commitResult require are therefore named here, so the CLI asks the model for them in the same run; the checks themselves stay.
+const text={type:'string',minLength:1},day={type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'},https={type:'string',pattern:'^https://'};
+const required=properties=>({type:'object',properties,required:Object.keys(properties)});
+function searchResultSchema(card){
+  const one=(...values)=>({type:'string',enum:values}),found=required({url:https,query:text,suspectedScope:one('exact-card','venue-only','uncertain')});
+  Object.assign(found.properties,{title:{type:'string'},snippet:{type:'string'}});
+  const channel=required({status:one('searched','limited','blocked'),queries:{type:'array',items:text,minItems:1},results:{type:'array',items:found},note:text});
+  const candidate=required({schema:{type:'integer',enum:[1]},id:one(card.id),revision:text,collectedOn:day,reviewAfter:day,identityUrl:https,
+    name:one(card.name),town:one(card.town),address:{type:'string'},channels:required(Object.fromEntries(CHANNELS.map(name=>[name,channel])))});
+  return {type:'object',anyOf:[required({candidate}),required({error:text})]};
+}
 // The shared envelope carries a non-fact result as a JSON string, a form the
 // earlier provider's closed schemas required. Hand-escaped JSON inside a string
 // is where a model slips, so here the result travels as an object and code encodes it.
@@ -122,7 +136,7 @@ export function claudeSchema(job){
   const schema=workerOutputSchema(job);
   if(!schema.properties.resultJson)return schema;
   const {resultJson,...properties}=schema.properties;
-  return {...schema,properties:{...properties,result:{type:'object'}},required:schema.required.map(name=>name==='resultJson'?'result':name)};
+  return {...schema,properties:{...properties,result:job.kind==='search'?searchResultSchema(job.payload.card):{type:'object'}},required:schema.required.map(name=>name==='resultJson'?'result':name)};
 }
 export function claudeEnvelope(structured,job){
   if(!workerOutputSchema(job).properties.resultJson)return structured;
