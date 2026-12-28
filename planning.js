@@ -161,8 +161,14 @@
   function entryRules(a,date='') {
     const parts=String((a.english||a).schedule??'').split(';'),shown=String(a.schedule??'').split(';'),day=date?DAY_NAMES[new Date(date+'T12:00:00Z').getUTCDay()]:'';
     const hits=parts.map((part,i)=>({part,i})).filter(({part})=>ENTRY_RULE.test(part)&&(!day||part.includes(day)||!DAY_NAMES.some(name=>part.includes(name))));
-    return !hits.length?[]:shown.length===parts.length?hits.map(({i})=>shown[i].trim()):[String(a.schedule).trim()];
+    if(!hits.length)return [];
+    // "Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with …)": the day and the rule; the day's full hours stand in the schedule.
+    const brief=(part,i)=>{const m=part.trim().match(/^(\D+?)\s*\d.*\(([^()]+)\)\.?$/);return m&&ENTRY_RULE.test(parts[i].match(/\(([^()]+)\)/)?.[1]??'')?`${m[1].trim()}: ${m[2].trim()}`:part.trim();};
+    return shown.length===parts.length?hits.map(({i})=>brief(shown[i],i)):[String(a.schedule).trim()];
   }
+  // A sentence of the English card that says such a rule once more: its hours are all in one. The card then says it once, at the top.
+  const TIMES=/\b\d{1,2}[:.]\d\d\b/g;
+  const repeatsRule=(a,text)=>{const times=String(text??'').match(TIMES)||[];return times.length>0&&ENTRY_RULE.test(text)&&entryRules(a.english||a).some(rule=>times.every(time=>rule.includes(time)));};
   const informationKeys=['','enough','missing'];
   // Each warning is {code} (generated here, worded by the interface) or {text} (published card content, shown as written).
   // over: the published dates ran out earlier today (catalogue.js isOver knows the hour, a date alone does not).
@@ -408,5 +414,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={access,entryRules,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={access,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

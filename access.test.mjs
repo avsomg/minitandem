@@ -49,7 +49,7 @@ test('a full group is not offered for today; a course with one full group is not
 
 test('early swimming in Murten on Tuesday: the hours that are not open to everyone are told apart by day', () => {
   const a = like('murten-family-pool', null, {schedule: 'Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00.'});
-  assert.equal(P.entryRules(a).length, 1); assert.match(P.entryRules(a)[0], /^Tuesday 06:00/);
+  assert.equal(P.entryRules(a).length, 1); assert.equal(P.entryRules(a)[0], 'Tuesday: entry between 06:00 and 08:00 only with a subscription or 12-entry card', 'the day and the rule, not the whole day');
   assert.equal(P.entryRules(a, '2027-01-05').length, 1, 'a Tuesday'); assert.equal(P.entryRules(a, '2027-01-06').length, 0, 'a Wednesday');
   assert.deepEqual([...P.entryRules({...a, english: a, schedule: 'Dienstag nur mit Abo'})], ['Dienstag nur mit Abo'], 'a translation with other parts is shown whole');
 });
@@ -67,10 +67,20 @@ test('every active card says the same in the list, the card, the calendar file a
       assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
       // A short text that itself opens with the registration (action "book") is the card's own first line.
       const own = access !== 'full' && stacks[lang].window.MINITANDEM_SUMMARIES[english.id]?.action === 'book';
-      if (access !== 'free' && !own) assert.ok(detail.includes(esc(t(access === 'ask' ? 'ask.booking' : 'verdict.' + access))), `${label}: ${access} in the card`);
-      for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(t('card.entryRule', {rule}))), label + ': the special hours in the card');
+      if (access !== 'free' && !own) assert.ok(detail.includes(esc(access === 'ask' ? F.accessText(a) : t('verdict.' + access))), `${label}: ${access} in the card`);
+      for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(F.ruleText(rule))), label + ': the special hours in the card');
     }
   }
+});
+
+test('Murten says each condition once above the details, and the first line is what to do', () => {
+  const rule = 'Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.';
+  const a = like('murten-family-pool', null, {notes: [rule, 'The water must be left 20 minutes before closing.'], schedule: 'Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card)'});
+  a.practical.warnings = ['The depth of the play pool and the ticket for a child under six are not stated.'];
+  const {V, F, t} = stacks.en, html = plain(V.detail(a)), top = html.slice(0, html.indexOf(t('fact.age')));
+  assert.ok(top.indexOf(F.accessText(a)) > 0 && top.indexOf(F.accessText(a)) < top.indexOf('Tuesday'), 'what to do comes first');
+  assert.equal(top.split('only with a subscription').length, 2, 'the Tuesday rule once at the top'); assert.ok(!html.includes(rule), 'and not again as a note');
+  assert.ok(html.includes('The water must be left'), 'another note stays'); assert.ok(!top.includes(t('warning.priceUnclear')), 'the price is spoken of once');
 });
 
 test('"No booking" finds only places whose page says so, never a course, a silent card or a full group', () => {

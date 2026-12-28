@@ -730,20 +730,24 @@
       const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
       // A published amount can still leave payment terms open. Keep the specific warning beside the price in that case.
       if (has('priceUnclear') && a.price?.trim() && !F.noPrice(a)) delete ASK.priceUnclear;
-      const access = P.access(a), unknown = [...(access === 'ask' && !C.isOver(card) ? [t('ask.booking')] : []), ...Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k]))];
+      const access = P.access(a), unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k]));
       // With every published date over, that comes first and nothing green says "just come".
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));
+      // First what decides the trip: whether a family can just come and what to do before. What else is not published follows in the same box.
+      const asks = access === 'ask' && !C.isOver(card), askBox = asks ? `<p class="verdict ask"><b>${esc(sentence(F.accessText(a)))}</b>${unknown.length ? ' ' + esc(t('verdict.also', {what: unknown.join(', ')})) : ''}</p>` : '';
       let settle = '';
       const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && !over ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b></p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
-        (unknown.length ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
-      const warnings = all.filter(w => w !== over && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+        askBox + (unknown.length && !asks ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
+      // The generic "price to be confirmed" gives way to the card's own sentence about what is open in the price.
+      const priceSaid = ((card.english || card).practical?.warnings || []).some(text => /\b(?:price|ticket|fee|tariff|cost)s?\b/i.test(text));
+      const warnings = all.filter(w => w !== over && !(w.code === 'priceUnclear' && priceSaid) && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (!over) for (const rule of P.entryRules(a)) warnings.unshift({text: t('card.entryRule', {rule}), card: true});
+      if (!over) for (const rule of P.entryRules(a)) warnings.unshift({text: F.ruleText(rule), card: true});
       if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
       else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
       const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : seasonLine(a) || F.first(a.schedule).split(' · ')[0];
+      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : seasonLine(a) || F.first(a.schedule).split(' · ')[0] + (moreHours(a) ? ' ' + t('time.more') : '');
       const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);
       // A tile keeps the organiser's own words; a placeholder ("Price not published") is set quieter, never replaced.
       const quiet = (text, on) => on ? `<span class="np"${en}>${esc(text)}</span>` : cardText(text), sub = text => `<span class="sub"${en}>${esc(text)}</span>`;
@@ -769,7 +773,7 @@
         `<div class="d-body" tabindex="-1" autofocus>` +
         `<p class="d-kicker">${categoryIcon(a.category, 84)}${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (S.action === 'book' ? '' : settle || (access === 'ask' && !over ? `<p class="verdict ask">${esc(t('verdict.ask', {what: t('ask.booking')}))}</p>` : '')) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (S.action === 'book' ? '' : settle || askBox) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
         (S ? `<dl class="tiles">` + tile(t('fact.age'), S.age ? esc(S.age) : np2, ageFitNote(a)) + tile(t('tile.when'), S.when ? esc(S.when) : np2) +
           tile(t('fact.price'), S.price ? esc(S.price) : np2, S.priceNote ? `<span class="sub">${esc(S.priceNote)}</span>` : '') +
@@ -781,7 +785,7 @@
       // With short fields, everything the card says follows in one closed block: nothing is dropped, only folded.
       const cut = out.length;
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);
-      const notes = a.notes.filter(take);
+      const englishNotes = (a.english || a).notes, notes = a.notes.filter((text, i) => !(!over && englishNotes.length === a.notes.length && P.repeatsRule(a, englishNotes[i])) && take(text));
       if (notes.length) out += section(t('card.goodToKnow'), bullets(notes, en));
       const groups = [];
       for (const k of PRACTICAL_ORDER) {
@@ -839,7 +843,7 @@
     const sentence = text => /[.!?]$/.test(text) ? text : text + '.';
     // Beside a planned visit: what still has to be settled, until the family has noted an answer; and a rule for that day's hours.
     const beforeYouGo = (a, v) => [['book', 'course', 'full', 'ask'].includes(P.access(a)) && ['unconfirmed', 'requested'].includes(v.booking) ? sentence(F.accessText(a)) : '',
-      ...P.entryRules(a, v.date).map(rule => t('card.entryRule', {rule}))].filter(Boolean).map(text => `<p class="verdict ask before-go">${esc(text)}</p>`).join('');
+      ...P.entryRules(a, v.date).map(rule => F.ruleText(rule))].filter(Boolean).map(text => `<p class="verdict ask before-go">${esc(text)}</p>`).join('');
     function outing() {
       const day = state().outingDate, a0 = age();
       const entries = Object.entries(personal().visits).filter(([, v]) => v.date === day && v.booking !== 'cancelled').sort(([, a], [, b]) => a.time.localeCompare(b.time));
@@ -941,7 +945,7 @@
       const select = (k, label, keys, prefix) => `<label class="glabel" for="visit-${k}">${esc(label)}</label><span class="select"><select class="field" id="visit-${k}" name="${k}">${keys.map(v => `<option value="${v}" ${draft[k] === v ? 'selected' : ''}>${esc(keyed(prefix, v))}</option>`).join('')}</select></span>`;
       const lines = draft.bring.split('\n').slice(0, 20);
       const packed = lines.filter(line => line.trim());
-      return {title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(sentence(F.accessText(a)))} ${esc(t('visit.formNote'))}</p>` + P.entryRules(a, draft.date).map(rule => `<p class="notice">${esc(t('card.entryRule', {rule}))}</p>`).join('') +
+      return {title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(sentence(F.accessText(a)))} ${esc(t('visit.formNote'))}</p>` + P.entryRules(a, draft.date).map(rule => `<p class="notice">${esc(F.ruleText(rule))}</p>`).join('') +
         `<p class="hint">${esc(t('visit.formAge', {age: a.age, parent: F.parentShort(a)}))}</p><form id="visit-form" class="visit-form"><div class="two"><div>${field('date', t('visit.date'), 'date')}</div><div>${field('time', t('visit.time'), 'time')}</div></div>` +
         select('booking', t('visit.booking'), P.bookingStateKeys, 'booking') + text('reply', t('visit.reply'), 2000) + text('bring', t('visit.bring'), 1000) +
         (packed.length ? `<fieldset class="group packing"><legend class="glabel">${esc(t('visit.packed'))}</legend>${lines.map((line, i) => line.trim() ? `<label class="tickrow"><input type="checkbox" name="pack${i}" ${draft['pack' + i] ? 'checked' : ''}><span>${esc(line)}</span></label>` : '').join('')}</fieldset>` : '') +

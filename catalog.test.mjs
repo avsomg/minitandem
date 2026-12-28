@@ -887,7 +887,7 @@ test('default ordering puts published ages first and then sorts by name without 
 test('detail presentation preserves every note, finding, question, price and source for all records',()=>{
   // With the short fields too (summaries:true): they fold the card's text away, never drop it.
   for(const [age,summaries] of [[null,false],[AGE,false],[null,true],[AGE,true]]){
-    const {records,V,t,P,C}=load({age,summaries,...(summaries?{today:'2026-12-02'}:{})});
+    const {records,V,t,P,C,F}=load({age,summaries,...(summaries?{today:'2026-12-02'}:{})});
     // Whatever is not a notice that is over (past-notices.test.mjs) is shown: a text keeps all its clauses but the obsolete ones.
     const kept=text=>P.withoutPastNotices(text,C.today());
     // The renderer's own key in detail() (views.js, take()): a text whose key was already shown is shown once.
@@ -895,7 +895,10 @@ test('detail presentation preserves every note, finding, question, price and sou
     for(const a of records){
       const html=V.detail(a);
       const questions=a.research?.remaining||[];
-      const texts=[...a.notes,a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
+      // A note that only repeats a rule for some hours (planning.js repeatsRule) is said once, by the rule itself at the top and by the schedule.
+      const repeated=C.isOver(a)?[]:a.notes.filter(note=>P.repeatsRule(a,note));
+      if(repeated.length)for(const rule of P.entryRules(a))assert.ok(html.includes(V.esc(F.ruleText(rule))),a.id+': the rule a note repeated is shown');
+      const texts=[...a.notes.filter(note=>!repeated.includes(note)),a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
         ...Object.values(a.practical||{}).map(f=>f?.text).filter(Boolean),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
       // An address that differs by date is shown with each date instead of once at the top.
       if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(P.hasAddress(a)?a.address:t('common.addressTbc'));
