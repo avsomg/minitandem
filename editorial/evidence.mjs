@@ -16,6 +16,13 @@ import {toolCommand} from './local-tools.mjs';
 
 const runFile=promisify(execFile);
 export const MAX_PDF_BYTES=20_000_000;
+const MAX_PAGE_BYTES=2_000_000;
+// Single official pages that are larger than the limit and state a fact no smaller official page states. The ceiling holds for this exact
+// address only: asked for and answered from it, as HTML. Every other page, a query, a redirect to or from it keep the usual limit.
+// Vitromusée (28 December 2026): 2.9 MB of markup for 1 January and the other holiday hours.
+const LARGE_PAGES=new Map([['https://vitromusee.ch/infos-pratiques/',3*1024*1024]]);
+export const pageLimit=(url,destination,contentType,maxBytes)=>maxBytes===MAX_PAGE_BYTES&&url===destination&&/^text\/html\b/i.test(contentType)?
+  LARGE_PAGES.get(url)??maxBytes:maxBytes;
 export const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 export const normalizeQuote=value=>String(value).normalize('NFC').replace(/\s+/gu,' ').trim();
 export const validInstant=value=>typeof value==='string'&&Number.isFinite(Date.parse(value))&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(value);
@@ -123,7 +130,7 @@ function monitorViews(watch,{raw,text,contentType,url,finalUrl,now,rawHash}){
 
 // With the default fetchImpl the connection is pinned to the addresses checked here (see pinnedResponse): the name is not resolved a second time.
 // A fetchImpl that is passed in (tests, demo) is the caller's own transport and is used as given.
-export async function captureUrl(url,{now=new Date().toISOString(),fetchImpl=fetch,lookupImpl=lookup,requestImpl=https.request,type='html',required=[],timeoutMs=15000,maxBytes=2_000_000,ocrImpl=recognizeImage,pdfImpl=pdfText,fallbackImpl=curlResponse,watch=null,signal}={}){
+export async function captureUrl(url,{now=new Date().toISOString(),fetchImpl=fetch,lookupImpl=lookup,requestImpl=https.request,type='html',required=[],timeoutMs=15000,maxBytes=MAX_PAGE_BYTES,ocrImpl=recognizeImage,pdfImpl=pdfText,fallbackImpl=curlResponse,watch=null,signal}={}){
   signal?.throwIfAborted();
   url=publicUrl(url);let destination=url;
   for(let redirects=0;redirects<=4;redirects++){
@@ -152,7 +159,7 @@ export async function captureUrl(url,{now=new Date().toISOString(),fetchImpl=fet
     if(!pdf&&!calendar&&!image&&!/text\/(html|plain)|application\/xhtml\+xml/i.test(contentType)){
       await response.body?.cancel();throw Error('Unsupported source content type');
     }
-    const bytes=await readBytes(response,pdf?MAX_PDF_BYTES:maxBytes);
+    const bytes=await readBytes(response,pdf?MAX_PDF_BYTES:pageLimit(url,destination,contentType,maxBytes));
     const recognized=image?await ocrImpl(bytes,contentType):null;
     const decoded=recognized||pdf?null:decodeBytes(bytes,contentType);
     const text=recognized?recognized.text:pdf?await pdfImpl(bytes):/html/i.test(contentType)?bodyText(decoded):decoded.trim();
