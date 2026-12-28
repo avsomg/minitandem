@@ -127,8 +127,21 @@ function searchResultSchema(card){
   const channel=required({status:one('searched','limited','blocked'),queries:{type:'array',items:text,minItems:1},results:{type:'array',items:found},note:text});
   const candidate=required({schema:{type:'integer',enum:[1]},id:one(card.id),revision:text,collectedOn:day,reviewAfter:day,identityUrl:https,
     name:one(card.name),town:one(card.town),address:{type:'string'},channels:required(Object.fromEntries(CHANNELS.map(name=>[name,channel])))});
-  return {type:'object',anyOf:[required({candidate}),required({error:text})]};
+  return {type:'object',anyOf:[required({candidate}),required({error:{anyOf:[text,{type:'object',minProperties:1}]}})]};
 }
+// The same for the receipt of an external review. Its four channels came back as a nameless list in 7 answers since October 2026, all refused as
+// "Incomplete reviews check", and corrections came without schema:1 or under another id. A dispute keeps its own checks in validateDispute.
+function verifyResultSchema(job){
+  const {card,candidate}=job.payload,one=(...values)=>({type:'string',enum:values});
+  const channel=required({result:one('found','no-usable-evidence','blocked'),queries:{type:'array',items:text,minItems:1},urls:{type:'array',items:https},note:text});
+  const receipt=required({id:one(card.id),candidateRevision:one(candidate.revision),checkedOn:day,reviewAfter:day,identityUrl:https,
+    evidenceOutcome:one('card-supported','venue-context-only','no-usable-external-evidence'),conclusion:text,conflicts:{type:'array'},
+    channels:required(Object.fromEntries(CHANNELS.map(name=>[name,channel])))});
+  const correction=required({schema:{type:'integer',enum:[1]},id:one(card.id),proposedOn:day,status:one('proposed'),source:https,issue:text,proposal:text});
+  const answer=required({receipt});answer.properties.corrections={type:'array',items:correction};
+  return {type:'object',anyOf:[required({dispute:{type:'object'}}),answer]};
+}
+const resultSchema=job=>job.kind==='search'?searchResultSchema(job.payload.card):job.kind==='verify'?verifyResultSchema(job):{type:'object'};
 // The shared envelope carries a non-fact result as a JSON string, a form the
 // earlier provider's closed schemas required. Hand-escaped JSON inside a string
 // is where a model slips, so here the result travels as an object and code encodes it.
@@ -136,7 +149,7 @@ export function claudeSchema(job){
   const schema=workerOutputSchema(job);
   if(!schema.properties.resultJson)return schema;
   const {resultJson,...properties}=schema.properties;
-  return {...schema,properties:{...properties,result:job.kind==='search'?searchResultSchema(job.payload.card):{type:'object'}},required:schema.required.map(name=>name==='resultJson'?'result':name)};
+  return {...schema,properties:{...properties,result:resultSchema(job)},required:schema.required.map(name=>name==='resultJson'?'result':name)};
 }
 export function claudeEnvelope(structured,job){
   if(!workerOutputSchema(job).properties.resultJson)return structured;

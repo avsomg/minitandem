@@ -9,6 +9,7 @@ import {runClaude,modelRoute,runModel,gatedRoles,assertWorkerPolicy,modelPreflig
 import {cliProjectFolder,claudeEnvironment,claudeSettings,requireClaudeSubscription,claudeUsage,claudeLoginProbe,assertClaudeReady,failureDetail,workerRoot,requireClaudeCli,wrapText,readableEvidence,claudeSchema,claudeEnvelope} from './claude-worker.mjs';
 import {snapshot,locateQuote,normalizeQuote} from './evidence.mjs';
 import {validateCandidate} from './external-pipeline.mjs';
+import {validateReceipt} from './external-review.mjs';
 import Ajv from 'ajv';
 const job={id:'migration-contract-job',kind:'verify-facts',input_revision:'migration-contract-revision',payload:{bundle:{claims:[],snapshots:[]}}};
 const policy={workerProvider:'claude',roles:{verify:{model:'retained-codex-model',claudeModel:'sonnet',effort:'low',criticalEffort:'medium'}},maxToolCallsPerJob:3};
@@ -189,11 +190,31 @@ test('a search answer without its candidate fields does not pass the schema the 
   assert.equal(valid({candidate}),true,JSON.stringify(valid.errors));assert.equal(validateCandidate(candidate,card,new Map()),candidate);
   // A card without a published address, and the contract's error answer, still pass.
   assert.equal(valid({candidate:{...candidate,address:''}}),true);assert.equal(valid({error:'No address can be established.'}),true);
+  // 28 accepted answers of October and November 2026 gave the reason as an object.
+  assert.equal(valid({error:{code:'address-unresolved',message:'No address can be established.'}}),true);assert.equal(valid({error:{}}),false);assert.equal(valid({error:''}),false);
   // Every field the controller requires is required here too.
   for(const name of Object.keys(candidate)){const {[name]:_,...rest}=candidate;assert.equal(valid({candidate:rest}),false,name);assert.throws(()=>{
     if(rest.name!==card.name||rest.town!==card.town||rest.address===undefined)throw Error('Candidate must carry the card name and town');validateCandidate(rest,card,new Map());},name);}
   for(const name of Object.keys(candidate.channels)){const {[name]:_,...rest}=candidate.channels;assert.equal(valid({candidate:{...candidate,channels:rest}}),false,name);}
   assert.equal(valid({candidate:{...candidate,id:'another-card'}}),false);
+});
+test('a receipt whose channels are a nameless list does not pass the schema the CLI checks',()=>{
+  const card={id:'minimove-villars-sur-glane',sources:[{url:'https://example.ch/minimove'}]},candidate={revision:'r2'};
+  const verify={id:'verify-job',kind:'verify',card_id:card.id,input_revision:'r',payload:{card,candidate}};
+  const valid=new Ajv({strict:true,strictRequired:false}).compile(claudeSchema(verify).properties.result);
+  const channel={result:'no-usable-evidence',queries:['MiniMove avis'],urls:[],note:'Nothing found.'};
+  const receipt={id:card.id,candidateRevision:'r2',checkedOn:'2026-12-28',reviewAfter:'2027-01-25',identityUrl:card.sources[0].url,evidenceOutcome:'no-usable-external-evidence',
+    conclusion:'The programme page confirms the card.',conflicts:[],channels:{reviews:channel,ratings:channel,photos:channel,community:channel}};
+  assert.equal(valid({receipt,corrections:[]}),true,JSON.stringify(valid.errors));assert.equal(valid({receipt}),true);
+  assert.doesNotThrow(()=>validateReceipt(receipt,card));
+  // The answer of 28 December 2026: all four channels are there, without their names.
+  const listed={...receipt,channels:Object.values(receipt.channels)};
+  assert.equal(valid({receipt:listed,corrections:[]}),false);assert.throws(()=>validateReceipt(listed,card),/Incomplete reviews check/);
+  assert.equal(valid({receipt:{...receipt,candidateRevision:'r1'}}),false);assert.equal(valid({}),false);
+  const correction={schema:1,id:card.id,proposedOn:'2026-12-28',status:'proposed',source:card.sources[0].url,issue:'Address',proposal:'Use the page address',requiredFields:['address']};
+  assert.equal(valid({receipt,corrections:[correction]}),true);assert.equal(valid({receipt,corrections:[{...correction,id:'minimove-address'}]}),false);
+  const {schema:_,...unversioned}=correction;assert.equal(valid({receipt,corrections:[unversioned]}),false);
+  assert.equal(valid({dispute:{schema:1,id:card.id}}),true);
 });
 test('a non-fact result travels as an object and is encoded by code, never hand-escaped by the model',async()=>{
   const schema=claudeSchema(job);
