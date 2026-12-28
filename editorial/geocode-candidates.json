@@ -7485,6 +7485,28 @@
       }
     ]
   },
+  "Villars-Vert primary school, Route de Villars-Vert 50, 1752 Villars-sur-Glâne": {
+    "query": "Route de Villars-Vert 50 1752 Villars-sur-Glâne",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+50+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Route de Villars-Vert 50 1752 Villars-sur-Glâne",
+        "lat": 46.80007553100586,
+        "lon": 7.131546974182129
+      },
+      {
+        "label": "Route de Villars-Vert 50a 1752 Villars-sur-Glâne",
+        "lat": 46.79961395263672,
+        "lon": 7.131243705749512
+      },
+      {
+        "label": "Route de Villars-Vert 50b 1752 Villars-sur-Glâne",
+        "lat": 46.79972839355469,
+        "lon": 7.131526470184326
+      }
+    ]
+  },
   "Buvette of the Turnhalle Flamatt, Austrasse 8, 3175 Flamatt": {
     "query": "Austrasse 8 3175 Flamatt",
     "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Austrasse+8+3175+Flamatt&type=locations&origins=address&limit=5&sr=4326",

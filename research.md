@@ -13207,6 +13207,52 @@ To confirm before visiting:
 - Feeding: MEMO lists a breastfeeding cushion and a comfortable space for visitors. [Source](https://www.ville-fribourg.ch/memo)
 - Cost calculation: Free according to the organiser; no CHF price is published for the MEMO or L'Atelier activities. The reduced parent price at MAHF and Espace Tinguely applies to those other venues, not to this card. [Source](https://www.ville-fribourg.ch/de/familientag-am-nikolaustag-2026)
 
+## MiniMove Villars-sur-Glâne
+
+- Status: Current information available
+- Place: Villars-sur-Glâne
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: Villars-Vert primary school, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Age: Preschool age, with an adult reference person
+- Adult: The offer is for children together with one adult reference person. The page does not say whether that adult takes part actively or only watches.
+- Language: To be confirmed
+- Schedule: Sundays, 09:30–12:00, on the individually listed dates (next: 10 January 2027; last listed: 14 March 2027).
+- Price: Free
+- Contact: Fondation IdéeSport; 062 286 01 55; romandie@ideesport.ch
+- Date: 2027-01-10 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-01-17 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-01-24 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-01-31 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-02-07 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-02-14 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-02-21 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-02-28 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-03-07 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- Date: 2027-03-14 09:30–12:00 · Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne
+- For preschool children with an adult reference person. No registration.
+- Bring indoor shoes and sports clothes.
+- The organiser takes photos and videos in the hall for its own communication. Insurance is up to the participants.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The organiser lists ten Sunday sessions from 10 January to 14 March 2027, each from 09:30 to 12:00. The table marks 24 January as a special event on resilience, 31 January as an event with Pedibus and 7 March as a special event on relaxation. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- **Participation** (Organiser source): Taking part is free and needs no registration. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+
+To confirm before visiting:
+- From what age is the hall suitable? The page says only "preschool age".
+- Which language is spoken in the sessions?
+- Does the adult join in the activities or mainly watch?
+
+- [Organiser's programme page](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+
+### Visit conditions
+
+- Booking: No registration is needed. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- Duration: One session runs from 09:30 to 12:00, about 150 minutes. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- Indoors: The sessions take place in a sports hall; indoor shoes are needed. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- Coordinates of the address (not the entrance): 46.80007553100586, 7.131546974182129. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+50+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326)
+
 ## Krabbelgruppe Wünnewil
 
 - Status: Current information available

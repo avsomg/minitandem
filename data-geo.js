@@ -1490,6 +1490,18 @@
     }
   },
   {
+    "id": "minimove-villars-sur-glane",
+    "address": "Villars-Vert primary school, Route de Villars-Vert 50, 1752 Villars-sur-Glâne",
+    "geo": {
+      "label": "Route de Villars-Vert 50 1752 Villars-sur-Glâne",
+      "lat": 46.80007553100586,
+      "lon": 7.131546974182129,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+50+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
+  },
+  {
     "id": "krabbel-wuennewil",
     "address": "Krabbelzimmer, basement of the former library, Dorfstrasse 26, 3184 Wünnewil",
     "geo": {

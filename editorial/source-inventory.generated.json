@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:17:20.876Z",
+  "generatedAt": "2026-12-28T15:59:47.287Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -7516,6 +7516,20 @@
       ],
       "labels": [
         "City games listing"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-cb1ae1ab6c08",
+      "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+      "recordIds": [
+        "minimove-villars-sur-glane"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Organiser's programme page"
       ],
       "monitoring": "not-configured"
     },
