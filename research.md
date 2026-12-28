@@ -13206,3 +13206,86 @@ To confirm before visiting:
 - Toilet: MEMO has visitor toilets on the first floor. [Source](https://www.ville-fribourg.ch/memo)
 - Feeding: MEMO lists a breastfeeding cushion and a comfortable space for visitors. [Source](https://www.ville-fribourg.ch/memo)
 - Cost calculation: Free according to the organiser; no CHF price is published for the MEMO or L'Atelier activities. The reduced parent price at MAHF and Espace Tinguely applies to those other venues, not to this card. [Source](https://www.ville-fribourg.ch/de/familientag-am-nikolaustag-2026)
+
+## Krabbelgruppe Wünnewil
+
+- Status: Current information available
+- Place: Wünnewil-Flamatt
+- District: Sense / Singine
+- Checked: 2026-12-28
+- Address: Krabbelzimmer, basement of the former library, Dorfstrasse 26, 3184 Wünnewil
+- Age: 0–4 years
+- Adult: Children come with a mum, dad or another accompanying adult. Whether the adult takes part in the play is not stated.
+- Language: To be confirmed
+- Schedule: Tuesdays and Fridays 09:00–11:00 from September; no meetings during school holidays (the source does not list the holiday dates)
+- Price: CHF 5 per family as a contribution to costs, including a small snack; the source does not say whether this is charged per meeting. The trial session is free.
+- The Krabbelzimmer is directly to the left of the large grey municipal building.
+- No meetings during school holidays. The source does not list the holiday dates.
+- Meetings restarted after the 2026 summer holidays on 1 September 2026.
+- Bring slippers or non-slip socks for the child.
+- Families can join at any time, and a trial session is free.
+- Staff from Familienbegleitung Fribourg and the Mütter- und Väterberatung take turns at a regular parents' café in the Krabbelgruppen for questions about bringing up children. Its dates are not published.
+- The session language is not stated.
+
+### Additional check: 2026-12-28
+
+- **Format and schedule** (Organiser source): The municipality lists the Krabbelgruppe Wünnewil on Tuesday and Friday mornings 09:00–11:00 from September, except during school holidays, in the Krabbelzimmer in the basement of the former library at Dorfstrasse 26. Children aged 0 to 4 come with a mum, dad or another accompanying adult; no registration is needed and the contribution is CHF 5 per family including a small snack. [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- **Joining and trial** (Organiser source): The municipal flyer says that families can join at any time and offers a free trial session. [Source](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+
+To confirm before visiting:
+- Session language.
+- Dates of the school holidays without meetings.
+- Whether the CHF 5 contribution is charged per meeting.
+- Pushchair access to the basement room.
+
+- [Municipality: Krabbelgruppen, days, times, place and contribution](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- [Municipal flyer: age, registration, contribution and trial session](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+
+### Visit conditions
+
+- Booking: No registration is needed [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Trial: Free trial session [Source](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+- Duration: The meeting runs 09:00–11:00; the option to leave early is not stated [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Indoors: Krabbelzimmer in the basement of the former library [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Coordinates of the address (not the entrance): 46.875, 7.275626182556152. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Dorfstrasse+26+3184+W%C3%BCnnewil&type=locations&origins=address&limit=5&sr=4326)
+
+## Krabbelgruppe Kunterbunt Flamatt
+
+- Status: Current information available
+- Place: Wünnewil-Flamatt
+- District: Sense / Singine
+- Checked: 2026-12-28
+- Address: Buvette of the Turnhalle Flamatt, Austrasse 8, 3175 Flamatt
+- Age: 0–4 years
+- Adult: Children come with a mum, dad or another accompanying adult. Whether the adult takes part in the play is not stated.
+- Language: To be confirmed
+- Schedule: Thursdays 08:45–10:45; no meetings during school holidays (the source does not list the holiday dates)
+- Price: CHF 5 per family as a contribution to costs, including a small snack; the source does not say whether this is charged per meeting. The trial session is free.
+- No meetings during school holidays. The source does not list the holiday dates.
+- The municipal page gives no start date for this group's current season.
+- Bring slippers or non-slip socks for the child.
+- Families can join at any time, and a trial session is free.
+- Staff from Familienbegleitung Fribourg and the Mütter- und Väterberatung take turns at a regular parents' café in the Krabbelgruppen for questions about bringing up children. Its dates are not published.
+- The session language is not stated.
+
+### Additional check: 2026-12-28
+
+- **Format and schedule** (Organiser source): The municipality lists the Krabbelgruppe Kunterbunt Flamatt every Thursday morning 08:45–10:45, except during school holidays, in the Buvette of the Turnhalle Flamatt at Austrasse 8. Children aged 0 to 4 come with a mum, dad or another accompanying adult; no registration is needed and the contribution is CHF 5 per family including a small snack. [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- **Joining and trial** (Organiser source): The municipal flyer says that families can join at any time and offers a free trial session. [Source](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+
+To confirm before visiting:
+- Session language.
+- Dates of the school holidays without meetings and the start of the current season.
+- Whether the CHF 5 contribution is charged per meeting.
+- Pushchair access to the Buvette.
+
+- [Municipality: Krabbelgruppen, day, time, place and contribution](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- [Municipal flyer: age, registration, contribution and trial session](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+
+### Visit conditions
+
+- Booking: No registration is needed [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Trial: Free trial session [Source](https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf)
+- Duration: The meeting runs 08:45–10:45; the option to leave early is not stated [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Indoors: Buvette of the Turnhalle Flamatt [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
+- Coordinates of the address (not the entrance): 46.89046859741211, 7.312708854675293. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Austrasse+8+3175+Flamatt&type=locations&origins=address&limit=5&sr=4326)

@@ -7484,5 +7484,54 @@
         "lon": 7.153146743774414
       }
     ]
+  },
+  "Buvette of the Turnhalle Flamatt, Austrasse 8, 3175 Flamatt": {
+    "query": "Austrasse 8 3175 Flamatt",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Austrasse+8+3175+Flamatt&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Austrasse 8 3175 Flamatt",
+        "lat": 46.89046859741211,
+        "lon": 7.312708854675293
+      },
+      {
+        "label": "Austrasse 8a 3175 Flamatt",
+        "lat": 46.89068603515625,
+        "lon": 7.312910556793213
+      },
+      {
+        "label": "Austrasse 8b 3175 Flamatt",
+        "lat": 46.89030838012695,
+        "lon": 7.312706470489502
+      },
+      {
+        "label": "Austrasse 80 3175 Flamatt",
+        "lat": 46.89164352416992,
+        "lon": 7.321895122528076
+      },
+      {
+        "label": "Austrasse 80a 3175 Flamatt",
+        "lat": 46.89163589477539,
+        "lon": 7.321981430053711
+      }
+    ]
+  },
+  "Krabbelzimmer, basement of the former library, Dorfstrasse 26, 3184 Wünnewil": {
+    "query": "Dorfstrasse 26 3184 Wünnewil",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Dorfstrasse+26+3184+W%C3%BCnnewil&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Dorfstrasse 26 3184 Wünnewil",
+        "lat": 46.875,
+        "lon": 7.275626182556152
+      },
+      {
+        "label": "Dorfstrasse 26a 3184 Wünnewil",
+        "lat": 46.87507629394531,
+        "lon": 7.275694370269775
+      }
+    ]
   }
 }

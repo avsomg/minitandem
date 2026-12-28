@@ -1488,6 +1488,30 @@
       "checked": "2026-10-31",
       "precision": "address"
     }
+  },
+  {
+    "id": "krabbel-wuennewil",
+    "address": "Krabbelzimmer, basement of the former library, Dorfstrasse 26, 3184 Wünnewil",
+    "geo": {
+      "label": "Dorfstrasse 26 3184 Wünnewil",
+      "lat": 46.875,
+      "lon": 7.275626182556152,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Dorfstrasse+26+3184+W%C3%BCnnewil&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "krabbel-flamatt",
+    "address": "Buvette of the Turnhalle Flamatt, Austrasse 8, 3175 Flamatt",
+    "geo": {
+      "label": "Austrasse 8 3175 Flamatt",
+      "lat": 46.89046859741211,
+      "lon": 7.312708854675293,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Austrasse+8+3175+Flamatt&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
   }
 ];
   const byId=new Map(window.ACTIVITIES.map(a=>[a.id,a]));
