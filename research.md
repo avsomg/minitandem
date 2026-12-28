@@ -2206,29 +2206,45 @@ To confirm before visiting:
 - Place: Fribourg
 - District: Sarine / Saane
 - Checked: 2026-09-28
-- Address: Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Address: Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg
 - Age: Age to be confirmed
 - Adult: Parent-child café: the adult attends together with the child, and the organiser describes practising education with the children together during the session. Whether the adult must stay for the whole session is not published.
 - Language: To be confirmed
 - Schedule: Every Thursday morning, 9:00–11:00, at Restaurant Coop (level 4), Fribourg Centre
 - Price: Price not published
 - Contact: Association pour l’Éducation Familiale; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-11-05 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-11-12 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-11-19 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-11-26 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-12-03 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-12-10 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
-- Date: 2026-12-17 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-01-07 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-01-14 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-01-21 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-01-28 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-02-04 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-02-11 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-02-18 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-02-25 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-03-04 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-03-11 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-03-18 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-03-25 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-04-01 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-04-08 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-04-15 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-04-22 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-04-29 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-05-13 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-05-20 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-06-03 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-06-10 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-06-17 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-06-24 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-07-01 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
+- Date: 2027-07-08 09:00–11:00 · Café Parents-Enfants à Fribourg Centre · Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland
 - A meeting for adults and children together. The price, the age limit and the language of the individual leader are not stated. A French-language listing does not guarantee German.
 - Coop restaurant on the 4th floor.
 - Only the dates from the published AEF programme have been entered in the calendar.
 
-### Additional check: 2026-12-17
+### Additional check: 2026-12-28
 
-- **Published dates** (Organiser source): The official AEF calendar currently lists seven upcoming Parent-Child Café sessions at Fribourg Centre, from 5 November to 17 December 2026, each 09:00–11:00 in the Coop restaurant (4th floor), Av. de la Gare 10, Fribourg. None is marked as cancelled. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Play area** (Organiser source): The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1. [Source](https://fribourg-centre.com/le-centre/services/)
-- **Schedule** (Organiser source): The Fribourg Centre page says the parent-child café takes place every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4. The organizer's calendar currently lists dated sessions from 5 November to 17 December 2026; earlier sessions have passed and nothing after 17 December is published. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **Schedule** (Organiser source): The Fribourg Centre page describes the parent-child café as a weekly meeting every Thursday morning from 09:00 to 11:00, where the children play together while the adults talk and exchange information. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **research.findings** (Organiser source): On 3 November 2026 the Fribourg Centre page for the parent-child café still describes a meeting in the Coop restaurant on level 4, with the children playing together while adults talk and exchange information, every Thursday morning from 09:00 to 11:00. The page links to the Education Familiale agenda. It gives no age range, price or registration information. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **Schedule** (Organiser source): On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
@@ -2237,6 +2253,7 @@ To confirm before visiting:
 - **Parking** (Organiser source): The Fribourg Centre services page, read on 3 December 2026, lists a covered public car park with 120 spaces. The first hour costs CHF 1.50. [Source](https://fribourg-centre.com/le-centre/services/)
 - **Parking** (Organiser source): On 10 December 2026 the Fribourg Centre page for the parent-child café says the centre car park has 120 spaces and is entered from Grand-Places 12a, 1700 Fribourg. The centre's own address is Avenue de la Gare 10. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 - **Schedule** (Organiser source): On 17 December 2026 the Fribourg Centre café page lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00, and says the children play together while adults talk and exchange information. The page gives no age range, price, language, registration information or list of dated sessions. [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
+- **Published dates** (Organiser source): The organizer's calendar lists 25 Parent-Child Café sessions at Fribourg Centre, from 7 January to 8 July 2027, each 09:00–11:00 in the Coop restaurant (level 4), Av. de la Gare 10. None is marked as cancelled. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.
@@ -2246,11 +2263,8 @@ To confirm before visiting:
 - In what language is the meeting held, and is German available?
 - Must an adult stay with the child throughout the meeting?
 - Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?
-- Are there sessions after 17 December 2026?
-- Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?
 - Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?
-- Which dates are confirmed for the parent-child café after 3 December 2026, and until when does the weekly café run?
-- Which dates are confirmed after 17 December 2026, and until when does the weekly café run?
+- Are there sessions after 8 July 2027?
 
 - [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/754/1790838000000)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
@@ -2430,21 +2444,24 @@ To confirm before visiting:
 - Age: Age to be confirmed
 - Adult: Described as a parent-child café: adults practise education together with their children at the session. Attendance conditions beyond this are not published in the sources reviewed.
 - Language: To be confirmed
-- Schedule: Individual sessions published in the organiser's calendar from 09:00 to 11:00 on the listed dates; no regular weekly pattern is stated.
+- Schedule: Individually listed sessions, 09:00–11:00 each: 2027-01-13, 2027-02-03, 2027-03-10, 2027-04-21, 2027-05-12, 2027-06-09, 2027-07-07.
 - Price: Price not published
 - Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-11-11 09:00–11:00
-- Date: 2026-11-25 09:00–11:00
-- Date: 2026-12-02 09:00–11:00
-- Date: 2026-12-16 09:00–11:00
+- Date: 2027-01-13 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-02-03 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-03-10 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-04-21 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-05-12 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-06-09 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
+- Date: 2027-07-07 09:00–11:00 · Café Parents-Enfants à Attalens · Salle AES, Bâtiment "Aviateur" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens
 - Parking: the school car park is reserved for teachers; visitors can park towards the Hôtel de Ville.
 
-### Additional check: 2026-11-20
+### Additional check: 2026-12-28
 
 - **Address and parking** (Organiser source): Salle AES in the Aviateur building, Rue de l’Eglise 26. AEF warns that the school car park is reserved for teachers and suggests parking at the Hôtel de Ville. [Source](https://tockify.com/educationfamiliale/detail/751/1791356400000/2)
 - **Format** (Organiser source): The organiser's calendar describes the café as a coffee and a snack for adults to exchange on education, with the education practised together with the children on the spot. Age, price, registration and language are not stated in the calendar entries. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **Published dates** (Organiser source): As of 7 November 2026 the organiser's calendar lists four upcoming parent-child café sessions in Attalens, at Rue de l'Eglise 26: 11 and 25 November and 2 and 16 December 2026, each 09:00–11:00. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Commune listing** (Organiser source): On 20 November 2026 the Attalens commune event page for this café showed only one session, 17 June 2026, 9:00 to 11:00, marked as past, organised by Education familiale in the AES hall of the Aviateur school building. No upcoming session was listed on that page. [Source](https://www.attalens.ch/evenement/cafe-parents-enfants-8/)
+- **Published dates** (Organiser source): As of 28 December 2026 the organiser's calendar lists seven upcoming parent-child café sessions in Attalens, in the AES hall at Rue de l'Eglise 26: 13 January, 3 February, 10 March, 21 April, 12 May, 9 June and 7 July 2027, each 09:00–11:00. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - Confirm the age, price, registration and language.
@@ -6230,36 +6247,39 @@ To confirm before visiting:
 - Checked: 2026-09-28
 - Address: Route de la Chapelle 33, 1470 Estavayer-le-Lac
 - Age: Children aged 0 to 7, accompanied by a parent
-- Adult: Children aged 0 to 7 are listed as accompanied by a parent. The café is a meeting where parents and grandparents talk with professionals while the children play. Adults may also come without children. The page does not state that the adult must actively join the children's play.
+- Adult: Children aged 0 to 7 are published as accompanied by a parent. The page says the children play, experiment and socialise while parents talk with professionals, so the adult is present rather than taking part in an activity. The calendar description calls the sessions 'ateliers en famille', but active co-participation is not stated.
 - Language: To be confirmed
-- Schedule: Meets at 9:30 on the published dates: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. No regular weekly pattern or session length is published.
+- Schedule: Individual sessions on the dates listed in events; 09:30 to 11:00 per the organiser calendar. Tuesdays and Thursdays. No regular weekly pattern is published.
 - Price: The library page lists participation as open ("libre"); no amount is published.
 - Contact: Bibliothèque publique, Estavayer-le-Lac; 026 / 663 95 08
-- Date: 2027-01-26 09:30 · Route de la Chapelle 33, 1470 Estavayer-le-Lac
-- Date: 2027-02-25 09:30 · Route de la Chapelle 33, 1470 Estavayer-le-Lac
-- Date: 2027-03-23 09:30 · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-01-26 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-02-25 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-03-23 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-04-27 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-05-25 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
+- Date: 2027-06-24 09:30–11:00 · Café (Grands-)Parents-Enfants à Estavayer-le-Lac · Route de la Chapelle 33, 1470 Estavayer-le-Lac
 - Adults may also attend without children, according to the library page.
 - The café is supported by the social action service (SASoc).
 
-### Additional check: 2026-12-10
+### Additional check: 2026-12-28
 
 - **Address and contact** (Organiser source): The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08. [Source](https://estabiblio.ch/)
 - **Age and accompaniment** (Organiser source): The library's café page gives the age as children from 0 to 7 accompanied by a parent, and says adults may also come without children. It does not say whether the adult takes part actively or stays in the room. [Source](https://estabiblio.ch/cafeparent)
-- **Dates and participation** (Organiser source): As of 8 December 2026 the library's café page lists three upcoming meetings, all at 9:30: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. No end time is given. Participation is described as open ("libre") with no amount stated. [Source](https://estabiblio.ch/cafeparent)
-- **Dates and format** (Organiser source): As of 10 December 2026 the library's café page lists three upcoming meetings at the library, all at 9:30: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. It describes a meeting space where parents talk with professionals while children play. [Source](https://estabiblio.ch/cafeparent)
+- **Dates and times** (Organiser source): As of 28 December 2026 the organiser's calendar lists meetings of this café at the public library in Estavayer-le-Lac from 26 January 2027 to 24 June 2027, each from 9:30 to 11:00. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - Check the language of the meeting, whether registration is required and whether free participation means a voluntary contribution is possible.
-- What time does each meeting end?
 - Is a voluntary contribution expected? The page only says participation is open ("libre") without an amount.
 - Is registration required?
 - Which language is the meeting held in?
 - Is participation free of charge, or is a contribution expected? The page only says "libre" without an amount.
 - Is the meeting held indoors, and in which room of the library?
+- Is a contribution expected? The page only says participation is open ("libre") without an amount.
 
 - [Library: dates, age, format and participation](https://estabiblio.ch/cafeparent)
 - [Library: address and telephone](https://estabiblio.ch/)
 - [AEF: time, address and series](https://tockify.com/educationfamiliale/detail/778/1790667000000)
+- [Additional check: Dates and times](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
 

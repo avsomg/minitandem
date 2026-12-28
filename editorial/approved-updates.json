@@ -446662,6 +446662,1418 @@
           }
         ]
       }
+    },
+    {
+      "jobId": "75360399-50c6-4d2a-8ac7-f802e52b5514",
+      "editorJobId": "a09c2186-aac3-4d1a-8cd7-be7eb468ccf9",
+      "approvalArtifact": "0f013352aa236ebac1546c7c5831387c2843fc2956c8a31744eba894915340ac",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "c7dfe1b35f5cb68d88afc4ebb8251689a17dce216758120f113d559e6f2c5ab6",
+        "checkedFields": [
+          "events",
+          "scheduleValidThrough",
+          "address",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "events",
+          "scheduleValidThrough",
+          "address",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "081dae074c997c7101161f49623bd12ffca322bbfc0b5f1384acbf2f633ca264",
+      "baseRecord": {
+        "id": "aef-centre",
+        "name": "Café AEF · Fribourg Centre",
+        "category": "play",
+        "town": "Fribourg",
+        "route": "fribourg",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age to be confirmed",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Every Thursday morning, 9:00–11:00, at Restaurant Coop (level 4), Fribourg Centre",
+        "days": [
+          4
+        ],
+        "events": [
+          {
+            "date": "2026-11-05",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-11-12",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-11-19",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-11-26",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-12-03",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-12-10",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          },
+          {
+            "date": "2026-12-17",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Café Parents-Enfants à Fribourg Centre",
+            "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland"
+          }
+        ],
+        "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland",
+        "price": "Price not published",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Association pour l’Éducation Familiale",
+            "phone": "026 321 48 70",
+            "email": "contact@educationfamiliale.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tockify.com/educationfamiliale/detail/754/1790838000000",
+            "label": "AEF programme and published dates"
+          },
+          {
+            "url": "https://www.educationfamiliale.ch/fr/agenda",
+            "label": "AEF calendar"
+          },
+          {
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "label": "Additional check: Autumn series"
+          },
+          {
+            "url": "https://fribourg-centre.com/le-centre/services/",
+            "label": "Additional check: practical.playArea"
+          },
+          {
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/",
+            "label": "Additional check: schedule"
+          }
+        ],
+        "notes": [
+          "A meeting for adults and children together. The price, the age limit and the language of the individual leader are not stated. A French-language listing does not guarantee German.",
+          "Coop restaurant on the 4th floor.",
+          "Only the dates from the published AEF programme have been entered in the calendar."
+        ],
+        "checked": "2026-09-28",
+        "scheduleValidThrough": "2026-12-17",
+        "reviewAfter": "2026-10-09",
+        "research": {
+          "date": "2026-12-17",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "events",
+              "kind": "official",
+              "text": "The official AEF calendar currently lists seven upcoming Parent-Child Café sessions at Fribourg Centre, from 5 November to 17 December 2026, each 09:00–11:00 in the Coop restaurant (4th floor), Av. de la Gare 10, Fribourg. None is marked as cancelled.",
+              "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+            },
+            {
+              "field": "practical.playArea",
+              "kind": "official",
+              "text": "The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1.",
+              "url": "https://fribourg-centre.com/le-centre/services/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The Fribourg Centre page says the parent-child café takes place every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4. The organizer's calendar currently lists dated sessions from 5 November to 17 December 2026; earlier sessions have passed and nothing after 17 December is published.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The Fribourg Centre page describes the parent-child café as a weekly meeting every Thursday morning from 09:00 to 11:00, where the children play together while the adults talk and exchange information.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "research.findings",
+              "kind": "official",
+              "text": "On 3 November 2026 the Fribourg Centre page for the parent-child café still describes a meeting in the Coop restaurant on level 4, with the children playing together while adults talk and exchange information, every Thursday morning from 09:00 to 11:00. The page links to the Education Familiale agenda. It gives no age range, price or registration information.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "On 20 November 2026 the Fribourg Centre page still lists the parent-child café every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4 of Fribourg Centre. The page gives no end date or list of dated sessions.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "On 30 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4 of Fribourg Centre, every Thursday morning from 09:00 to 11:00. The page gives no list of dated sessions.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "practical.parking",
+              "kind": "official",
+              "text": "The Fribourg Centre services page, read on 3 December 2026, lists a covered public car park with 120 spaces. The first hour costs CHF 1.50.",
+              "url": "https://fribourg-centre.com/le-centre/services/"
+            },
+            {
+              "field": "practical.parking",
+              "kind": "official",
+              "text": "On 10 December 2026 the Fribourg Centre page for the parent-child café says the centre car park has 120 spaces and is entered from Grand-Places 12a, 1700 Fribourg. The centre's own address is Avenue de la Gare 10.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "On 17 December 2026 the Fribourg Centre café page lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00, and says the children play together while adults talk and exchange information. The page gives no age range, price, language, registration information or list of dated sessions.",
+              "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+            }
+          ],
+          "remaining": [
+            "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+            "What age is the meeting intended for?",
+            "How much does participation cost?",
+            "Is advance registration required?",
+            "In what language is the meeting held, and is German available?",
+            "Must an adult stay with the child throughout the meeting?",
+            "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
+            "Are there sessions after 17 December 2026?",
+            "Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?",
+            "Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?",
+            "Which dates are confirmed for the parent-child café after 3 December 2026, and until when does the weekly café run?",
+            "Which dates are confirmed after 17 December 2026, and until when does the weekly café run?"
+          ]
+        },
+        "practical": {
+          "scenario": "event",
+          "duration": {
+            "value": 120,
+            "text": "Each session runs 09:00–11:00 (about 2 hours).",
+            "source": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/",
+            "checked": "2026-10-31"
+          },
+          "parking": {
+            "value": true,
+            "text": "Paid underground car park at Fribourg Centre, 120 spaces (first hour CHF 1.50 at standard rates).",
+            "source": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/",
+            "checked": "2026-12-17"
+          },
+          "toilet": {
+            "value": true,
+            "text": "Visitor toilets are available on levels 2 and -1 of the centre.",
+            "source": "https://fribourg-centre.com/le-centre/services/",
+            "checked": "2026-12-03"
+          },
+          "playArea": {
+            "value": true,
+            "text": "A children's corner is in the Coop restaurant on level 4, where the café is held.",
+            "source": "https://fribourg-centre.com/le-centre/services/",
+            "checked": "2026-12-03"
+          }
+        },
+        "region": "sarine",
+        "addressPrecision": "exact",
+        "parentDetails": "Parent-child café: the adult attends together with the child, and the organiser describes practising education with the children together during the session. Whether the adult must stay for the whole session is not published.",
+        "intro": "While the children play together, adults hold discussions and exchange information at a weekly Thursday-morning café at Restaurant Coop, level 4 of Fribourg Centre."
+      },
+      "appliedRecordRevision": "9556f66aeaa2818a8650b04e4d7ca26d7b0a803bc52c3b57196fec633b8f3da1",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "practical.playArea",
+            "kind": "official",
+            "text": "The Fribourg Centre venue page places the parent-child café in the Coop restaurant on level 4, and the centre's services page lists a children's corner in the Coop restaurant on level 4. Visitor toilets are listed on levels 2 and -1.",
+            "url": "https://fribourg-centre.com/le-centre/services/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The Fribourg Centre page describes the parent-child café as a weekly meeting every Thursday morning from 09:00 to 11:00, where the children play together while the adults talk and exchange information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "research.findings",
+            "kind": "official",
+            "text": "On 3 November 2026 the Fribourg Centre page for the parent-child café still describes a meeting in the Coop restaurant on level 4, with the children playing together while adults talk and exchange information, every Thursday morning from 09:00 to 11:00. The page links to the Education Familiale agenda. It gives no age range, price or registration information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 6 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00. The page gives no age range, price or registration information.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 20 November 2026 the Fribourg Centre page still lists the parent-child café every Thursday morning from 09:00 to 11:00 in the Coop restaurant on level 4 of Fribourg Centre. The page gives no end date or list of dated sessions.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 30 November 2026 the Fribourg Centre page still lists the parent-child café in the Coop restaurant on level 4 of Fribourg Centre, every Thursday morning from 09:00 to 11:00. The page gives no list of dated sessions.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "practical.parking",
+            "kind": "official",
+            "text": "The Fribourg Centre services page, read on 3 December 2026, lists a covered public car park with 120 spaces. The first hour costs CHF 1.50.",
+            "url": "https://fribourg-centre.com/le-centre/services/"
+          },
+          {
+            "field": "practical.parking",
+            "kind": "official",
+            "text": "On 10 December 2026 the Fribourg Centre page for the parent-child café says the centre car park has 120 spaces and is entered from Grand-Places 12a, 1700 Fribourg. The centre's own address is Avenue de la Gare 10.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 17 December 2026 the Fribourg Centre café page lists the parent-child café in the Coop restaurant on level 4, every Thursday morning from 09:00 to 11:00, and says the children play together while adults talk and exchange information. The page gives no age range, price, language, registration information or list of dated sessions.",
+            "url": "https://fribourg-centre.com/le-centre/cafes-parents-enfants/"
+          },
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The organizer's calendar lists 25 Parent-Child Café sessions at Fribourg Centre, from 7 January to 8 July 2027, each 09:00–11:00 in the Coop restaurant (level 4), Av. de la Gare 10. None is marked as cancelled.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+          "What age is the meeting intended for?",
+          "How much does participation cost?",
+          "Is advance registration required?",
+          "In what language is the meeting held, and is German available?",
+          "Must an adult stay with the child throughout the meeting?",
+          "Is there a baby changing table, a breastfeeding space and a stroller-friendly route to the café?",
+          "Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?",
+          "Are there sessions after 8 July 2027?"
+        ]
+      },
+      "draft": {
+        "cardId": "aef-centre",
+        "patch": {
+          "events": [
+            {
+              "date": "2027-01-07",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-01-14",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-01-21",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-01-28",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-02-04",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-02-11",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-02-18",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-02-25",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-03-04",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-03-11",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-03-18",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-03-25",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-04-01",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-04-08",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-04-15",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-04-22",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-04-29",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-05-13",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-05-20",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-06-03",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-06-10",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-06-17",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-06-24",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-07-01",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-07-08",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Fribourg Centre",
+              "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland"
+            }
+          ],
+          "scheduleValidThrough": "2027-07-08",
+          "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg"
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The organizer's calendar lists 25 Parent-Child Café sessions at Fribourg Centre, from 7 January to 8 July 2027, each 09:00–11:00 in the Coop restaurant (level 4), Av. de la Gare 10. None is marked as cancelled.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "supersededFindings": [
+          "e57aa70d739915ecec6037c66900a943eaf4a547322ebe041f5eee70aa5a2431",
+          "38761c76b29ff718c517d94b56d62e57517a0902442ef307db2f8f7f0e80a370"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "Are there sessions after 17 December 2026?",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "reason": "The organizer's calendar now lists sessions from 7 January to 8 July 2027."
+          },
+          {
+            "question": "Is there a published list of dated sessions after the sessions already shown, and are there sessions after 17 December 2026?",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "reason": "The organizer's calendar now lists 25 dated sessions from 7 January to 8 July 2027."
+          },
+          {
+            "question": "Which dates are confirmed for the parent-child café after 3 December 2026, and until when does the weekly café run?",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "reason": "The organizer's calendar now lists dated sessions through 8 July 2027."
+          },
+          {
+            "question": "Which dates are confirmed after 17 December 2026, and until when does the weekly café run?",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "reason": "The organizer's calendar now lists dated sessions through 8 July 2027."
+          }
+        ],
+        "remaining": [
+          "Are there sessions after 8 July 2027?",
+          "What age is the meeting intended for?",
+          "How much does participation cost?",
+          "Is advance registration required?"
+        ],
+        "bindings": [
+          {
+            "field": "events",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-07\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-583f210f48c7",
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-07-08\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-2b962a52a1ca",
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "address",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "address-4384cbc2af1d",
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-07\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-07-08\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"09:00\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"11:00\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"cancelled\": false",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192"
+          }
+        ],
+        "reviewLimitations": [
+          "The information flyer linked from the AEF feed (SharePoint) could not be captured, so age, price, registration and language details in it are unverified. This is a partial update of dates and address only; the full review is not complete."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "d9164853013a9aafead437ef0b0c1bea8c78f7c0cead7d4a138901b4ad0eb192",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "finalUrl": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "fetchedAt": "2026-12-28T13:41:06.737Z",
+            "contentType": "application/json",
+            "parser": "calendar-selected-zurich-v1",
+            "textHash": "9ac6fca234ec77ab5ab8644b932640d3500b60e9ce37fed48534aeaf3666d518",
+            "rawHash": "bce625e9cea3682a627b534fdeae9636806456dd7aeaf1aed43f5aaa1507cf58",
+            "text": "{\n  \"provenance\": {\n    \"sourceSnapshotId\": \"1b2f2be89ab27c1ec68e3db9f1400eb6cff21ee98ba5a57e83a8859a97f74c93\",\n    \"parser\": \"ical.js\",\n    \"timeZone\": \"Europe/Zurich\",\n    \"interpretation\": \"Selected source events; dates and times converted by code, not verbatim source quotations.\",\n    \"seriesLink\": {\n      \"provider\": \"https://tockify.com/educationfamiliale\",\n      \"previousSeries\": \"754\",\n      \"series\": \"802\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"checked\": \"2026-12-28\",\n      \"otherActivitiesLeftOut\": 0\n    }\n  },\n  \"events\": [\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1799308800000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-07\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-07\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1799913600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-14\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-14\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1800518400000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-21\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-21\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1801123200000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-28\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-28\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1801728000000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-04\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-04\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1802332800000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-11\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-11\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1802937600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-18\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-18\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1803542400000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-25\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-25\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1804147200000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-04\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-04\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1804752000000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-11\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-11\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1805356800000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-18\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-18\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1805961600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-25\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-25\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1806562800000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-01\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-01\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1807167600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-08\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-08\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1807772400000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-15\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-15\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1808377200000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-22\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-22\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1808982000000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-29\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-29\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1810191600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-13\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-13\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1810796400000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-20\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-20\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1812006000000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-03\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-03\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1812610800000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-10\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-10\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1813215600000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-17\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-17\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1813820400000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-24\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-24\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1814425200000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-07-01\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-07-01\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/802/1815030000000\",\n      \"title\": \"Café Parents-Enfants à Fribourg Centre\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqBPF26n9s1Qo_F9N4Ln74MEgUDy7O2ELJaitOGRoumeZfe1Q\",\n      \"location\": \"Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-07-08\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-07-08\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    }\n  ]\n}"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "b3faa23f-bd60-4f4b-bcfb-abde4828de14",
+      "editorJobId": "1526aaf0-21ee-4217-b33a-40e95a68c586",
+      "approvalArtifact": "85bf1579b26fc905520a4d5ae07a2f7382076d577eb7fcf60382700e9f93b45b",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "a8aa8a676b95c7d14e37b2d2508d24fe0e600d7bb21cd10b5284d7a3078dd73b",
+        "checkedFields": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "bacd870310e1b158dc44d73e326d106b86411950c58ce6b615425919b53cfe03",
+      "baseRecord": {
+        "id": "aef-attalens",
+        "name": "Café parents-enfants · Attalens",
+        "category": "play",
+        "town": "Attalens",
+        "route": "fribourg",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age to be confirmed",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Individual sessions published in the organiser's calendar from 09:00 to 11:00 on the listed dates; no regular weekly pattern is stated.",
+        "days": [
+          3
+        ],
+        "events": [
+          {
+            "date": "2026-11-11",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2026-11-25",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2026-12-02",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": ""
+          },
+          {
+            "date": "2026-12-16",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": ""
+          }
+        ],
+        "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens",
+        "price": "Price not published",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33",
+            "phone": "026 321 48 70",
+            "email": "contact@educationfamiliale.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "label": "AEF calendar: six dates"
+          },
+          {
+            "url": "https://tockify.com/educationfamiliale/detail/751/1791356400000/2",
+            "label": "AEF: venue and format"
+          },
+          {
+            "url": "https://www.attalens.ch/evenement/cafe-parents-enfants-8/",
+            "label": "Commune: same hall and organiser"
+          }
+        ],
+        "notes": [
+          "Parking: the school car park is reserved for teachers; visitors can park towards the Hôtel de Ville."
+        ],
+        "checked": "2026-09-28",
+        "region": "veveyse",
+        "intro": "A café for parents and children on parenting topics: over coffee and a snack, adults exchange on education and practise it with the children on the spot.",
+        "scheduleValidThrough": "2026-12-16",
+        "reviewAfter": "2026-10-06",
+        "practical": {
+          "scenario": "event",
+          "indoor": {
+            "value": true,
+            "text": "The meeting takes place in the AES hall of the Aviateur school building.",
+            "source": "https://tockify.com/educationfamiliale/detail/751/1791356400000/2",
+            "checked": "2026-09-28"
+          }
+        },
+        "research": {
+          "date": "2026-11-20",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Address and parking",
+              "kind": "official",
+              "text": "Salle AES in the Aviateur building, Rue de l’Eglise 26. AEF warns that the school car park is reserved for teachers and suggests parking at the Hôtel de Ville.",
+              "url": "https://tockify.com/educationfamiliale/detail/751/1791356400000/2"
+            },
+            {
+              "field": "Format",
+              "kind": "official",
+              "text": "The organiser's calendar describes the café as a coffee and a snack for adults to exchange on education, with the education practised together with the children on the spot. Age, price, registration and language are not stated in the calendar entries.",
+              "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+            },
+            {
+              "field": "Published dates",
+              "kind": "official",
+              "text": "As of 7 November 2026 the organiser's calendar lists four upcoming parent-child café sessions in Attalens, at Rue de l'Eglise 26: 11 and 25 November and 2 and 16 December 2026, each 09:00–11:00.",
+              "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+            },
+            {
+              "field": "Commune listing",
+              "kind": "official",
+              "text": "On 20 November 2026 the Attalens commune event page for this café showed only one session, 17 June 2026, 9:00 to 11:00, marked as past, organised by Education familiale in the AES hall of the Aviateur school building. No upcoming session was listed on that page.",
+              "url": "https://www.attalens.ch/evenement/cafe-parents-enfants-8/"
+            }
+          ],
+          "remaining": [
+            "Confirm the age, price, registration and language.",
+            "Confirm the age range, price, whether registration is needed and the language of the session.",
+            "Is the meeting held indoors in the school hall?",
+            "Do children attend the session in person, or is it a meeting for adults only?",
+            "Are the parent-child café sessions in Attalens on 25 November and 2 and 16 December 2026 still going ahead? The organiser's calendar could not be checked on 20 November 2026."
+          ]
+        },
+        "addressPrecision": "exact",
+        "parentDetails": "Described as a parent-child café: adults practise education together with their children at the session. Attendance conditions beyond this are not published in the sources reviewed.",
+        "geo": {
+          "label": "Rue de l'Eglise 26 1616 Attalens",
+          "lat": 46.51081085205078,
+          "lon": 6.850430488586426,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27Eglise+26+1616+Attalens&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-11-01",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "70e9b7c2638c1070a8eecc5219fa354bf99c30ab692b6ac9e231ed644ff7bc68",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Address and parking",
+            "kind": "official",
+            "text": "Salle AES in the Aviateur building, Rue de l’Eglise 26. AEF warns that the school car park is reserved for teachers and suggests parking at the Hôtel de Ville.",
+            "url": "https://tockify.com/educationfamiliale/detail/751/1791356400000/2"
+          },
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "The organiser's calendar describes the café as a coffee and a snack for adults to exchange on education, with the education practised together with the children on the spot. Age, price, registration and language are not stated in the calendar entries.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Commune listing",
+            "kind": "official",
+            "text": "On 20 November 2026 the Attalens commune event page for this café showed only one session, 17 June 2026, 9:00 to 11:00, marked as past, organised by Education familiale in the AES hall of the Aviateur school building. No upcoming session was listed on that page.",
+            "url": "https://www.attalens.ch/evenement/cafe-parents-enfants-8/"
+          },
+          {
+            "field": "Published dates",
+            "kind": "official",
+            "text": "As of 28 December 2026 the organiser's calendar lists seven upcoming parent-child café sessions in Attalens, in the AES hall at Rue de l'Eglise 26: 13 January, 3 February, 10 March, 21 April, 12 May, 9 June and 7 July 2027, each 09:00–11:00.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "Confirm the age, price, registration and language.",
+          "Confirm the age range, price, whether registration is needed and the language of the session.",
+          "Is the meeting held indoors in the school hall?",
+          "Do children attend the session in person, or is it a meeting for adults only?",
+          "Are the parent-child café sessions in Attalens on 25 November and 2 and 16 December 2026 still going ahead? The organiser's calendar could not be checked on 20 November 2026."
+        ]
+      },
+      "draft": {
+        "cardId": "aef-attalens",
+        "patch": {
+          "events": [
+            {
+              "date": "2027-01-13",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-02-03",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-03-10",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-04-21",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-05-12",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-06-09",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            },
+            {
+              "date": "2027-07-07",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Café Parents-Enfants à Attalens",
+              "address": "Salle AES, Bâtiment \"Aviateur\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens"
+            }
+          ],
+          "schedule": "Individually listed sessions, 09:00–11:00 each: 2027-01-13, 2027-02-03, 2027-03-10, 2027-04-21, 2027-05-12, 2027-06-09, 2027-07-07.",
+          "scheduleValidThrough": "2027-07-07"
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Published dates",
+            "kind": "official",
+            "text": "As of 28 December 2026 the organiser's calendar lists seven upcoming parent-child café sessions in Attalens, in the AES hall at Rue de l'Eglise 26: 13 January, 3 February, 10 March, 21 April, 12 May, 9 June and 7 July 2027, each 09:00–11:00.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "Confirm the age range, price, whether registration is needed and the language of the session.",
+          "Is the meeting held indoors in the school hall?"
+        ],
+        "supersededFindings": [
+          "ec524ba1b9bead352cad6af1febbcfa4cf2b7a8009935d327f10ba76e0659cad"
+        ],
+        "reviewLimitations": [
+          "The information flyer for this café could not be opened, so age, price, registration and language may be published there and remain unconfirmed.",
+          "The Tockify detail page for the earlier series could not be captured. This is a partial review, not a full one."
+        ],
+        "bindings": [
+          {
+            "field": "events",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "2027-01-13",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-c17a3644bd47",
+            "snapshotId": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352"
+          },
+          {
+            "field": "schedule",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "2027-07-07",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-de150e09c8c2",
+            "snapshotId": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "2027-07-07",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-8cef1bb40e75",
+            "snapshotId": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "2027-01-13",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "2027-07-07",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "08584076deb0c352120de5c951d011f6517e207898faf3411166d5044c6b2352",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "finalUrl": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "fetchedAt": "2026-12-28T14:02:39.611Z",
+            "contentType": "application/json",
+            "parser": "calendar-selected-zurich-v1",
+            "textHash": "137020a162ab7146f715ef1d998d7e48d904f26e62838f4b635ddef77859c129",
+            "rawHash": "17346b660b015322dc7a0dfb39dc82fe07678c26f5ebd8d3a6dbed6ddc686000",
+            "text": "{\n  \"provenance\": {\n    \"sourceSnapshotId\": \"39c87da4a2600d3f86e78940cc285c5122e7d43ed952e6cbd19f549b8e0df695\",\n    \"parser\": \"ical.js\",\n    \"timeZone\": \"Europe/Zurich\",\n    \"interpretation\": \"Selected source events; dates and times converted by code, not verbatim source quotations.\",\n    \"seriesLink\": {\n      \"provider\": \"https://tockify.com/educationfamiliale\",\n      \"previousSeries\": \"751\",\n      \"series\": \"799\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"checked\": \"2026-12-28\",\n      \"otherActivitiesLeftOut\": 0\n    }\n  },\n  \"events\": [\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1799827200000\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-13\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-13\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1801641600000/1\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-03\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-03\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1804665600000/2\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-10\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-10\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1808290800000/3\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-21\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-21\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1810105200000/4\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-12\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-12\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1812524400000/5\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-09\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-09\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/799/1814943600000/6\",\n      \"title\": \"Café Parents-Enfants à Attalens\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqsHJHVMly1RLyIP-VJm8hlEgUD8imViEC20HZ9Uc3H0tdCfw\\n\\nNOTE : Le parking de l’école étant réservé aux enseignant·es, vous pouvez parquer vers l’Hôtel de Ville.\",\n      \"location\": \"Salle AES, Bâtiment \\\"Aviateur\\\" de l'école d'Attalens, Rue de l'Eglise 26, 1616 Attalens, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-07-07\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-07-07\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    }\n  ]\n}"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "83c5eb31-553a-4f70-8cdd-fc4f622ffdca",
+      "editorJobId": "caa7c3b0-a965-4fcc-93e7-5b12d0e838a9",
+      "approvalArtifact": "2e6cd2af63b95e4996495a08aefe36eea3fad063d7154244db4421a2dcac4dc1",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "65380ee9bcb97d9716550ba8d7c88d4275b86101f312f7d0c5220bc8c4e82b2f",
+        "checkedFields": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "parentDetails",
+          "intro",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "parentDetails",
+          "intro",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "f59cefb1a8e4f979814bd2fcee98bf131458f17eac217766c74dba6fb39a5be9",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "active",
+        "min": 0,
+        "max": 7,
+        "age": "Children aged 0 to 7, accompanied by a parent",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Meets at 9:30 on the published dates: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. No regular weekly pattern or session length is published.",
+        "days": [
+          2,
+          4
+        ],
+        "events": [
+          {
+            "date": "2027-01-26",
+            "start": "09:30",
+            "end": "",
+            "title": "",
+            "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+          },
+          {
+            "date": "2027-02-25",
+            "start": "09:30",
+            "end": "",
+            "title": "",
+            "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+          },
+          {
+            "date": "2027-03-23",
+            "start": "09:30",
+            "end": "",
+            "title": "",
+            "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+          }
+        ],
+        "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac",
+        "price": "The library page lists participation as open (\"libre\"); no amount is published.",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Bibliothèque publique, Estavayer-le-Lac",
+            "phone": "026 / 663 95 08",
+            "email": ""
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://estabiblio.ch/cafeparent",
+            "label": "Library: dates, age, format and participation"
+          },
+          {
+            "url": "https://estabiblio.ch/",
+            "label": "Library: address and telephone"
+          },
+          {
+            "url": "https://tockify.com/educationfamiliale/detail/778/1790667000000",
+            "label": "AEF: time, address and series"
+          }
+        ],
+        "notes": [
+          "Adults may also attend without children, according to the library page.",
+          "The café is supported by the social action service (SASoc)."
+        ],
+        "checked": "2026-09-28",
+        "reviewAfter": "2026-10-09",
+        "id": "aef-estavayer-cafe",
+        "region": "broye",
+        "name": "Café (grands-)parents-enfants · Estavayer",
+        "category": "play",
+        "town": "Estavayer-le-Lac",
+        "parentDetails": "Children aged 0 to 7 are listed as accompanied by a parent. The café is a meeting where parents and grandparents talk with professionals while the children play. Adults may also come without children. The page does not state that the adult must actively join the children's play.",
+        "scheduleValidThrough": "2027-03-23",
+        "intro": "A parent café at the Estavayer-le-Lac public library, where parents, grandparents and professionals talk about parenting while children aged 0 to 7 (accompanied by a parent) play and socialise.",
+        "practical": {
+          "scenario": "event",
+          "indoor": {
+            "value": null,
+            "text": "The library page does not say whether the meeting is indoors.",
+            "source": "https://estabiblio.ch/cafeparent",
+            "checked": "2026-11-01"
+          },
+          "commitment": {
+            "value": false,
+            "text": "Participation is described as open (\"libre\"); no course, block or subscription purchase is mentioned.",
+            "source": "https://estabiblio.ch/cafeparent",
+            "checked": "2026-12-08"
+          },
+          "costNote": {
+            "value": "Published only as 'Participation : libre'. No currency, amount or fee is stated, and the page does not say whether a voluntary contribution is requested.",
+            "text": "Published only as 'Participation : libre'. No currency, amount or fee is stated, and the page does not say whether a voluntary contribution is requested.",
+            "source": "https://estabiblio.ch/cafeparent",
+            "checked": "2026-12-08"
+          }
+        },
+        "research": {
+          "date": "2026-12-10",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Address and contact",
+              "kind": "official",
+              "text": "The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08.",
+              "url": "https://estabiblio.ch/"
+            },
+            {
+              "field": "Age and accompaniment",
+              "kind": "official",
+              "text": "The library's café page gives the age as children from 0 to 7 accompanied by a parent, and says adults may also come without children. It does not say whether the adult takes part actively or stays in the room.",
+              "url": "https://estabiblio.ch/cafeparent"
+            },
+            {
+              "field": "Dates and participation",
+              "kind": "official",
+              "text": "As of 8 December 2026 the library's café page lists three upcoming meetings, all at 9:30: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. No end time is given. Participation is described as open (\"libre\") with no amount stated.",
+              "url": "https://estabiblio.ch/cafeparent"
+            },
+            {
+              "field": "Dates and format",
+              "kind": "official",
+              "text": "As of 10 December 2026 the library's café page lists three upcoming meetings at the library, all at 9:30: Tuesday 26 January 2027, Thursday 25 February 2027 and Tuesday 23 March 2027. It describes a meeting space where parents talk with professionals while children play.",
+              "url": "https://estabiblio.ch/cafeparent"
+            }
+          ],
+          "remaining": [
+            "Check the language of the meeting, whether registration is required and whether free participation means a voluntary contribution is possible.",
+            "What time does each meeting end?",
+            "Is a voluntary contribution expected? The page only says participation is open (\"libre\") without an amount.",
+            "Is registration required?",
+            "Which language is the meeting held in?",
+            "Is participation free of charge, or is a contribution expected? The page only says \"libre\" without an amount.",
+            "Is the meeting held indoors, and in which room of the library?"
+          ]
+        },
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Route de la Chapelle 33 1470 Estavayer-le-Lac",
+          "lat": 46.848121643066406,
+          "lon": 6.853948593139648,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+la+Chapelle+33+1470+Estavayer-le-Lac&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "0581326bb54ea433b592c77a1953988663ce9e5c4b3b252ddd2afe9070ef03be",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Address and contact",
+            "kind": "official",
+            "text": "The library is at Route de la Chapelle 33, Estavayer-le-Lac; telephone 026 663 95 08.",
+            "url": "https://estabiblio.ch/"
+          },
+          {
+            "field": "Age and accompaniment",
+            "kind": "official",
+            "text": "The library's café page gives the age as children from 0 to 7 accompanied by a parent, and says adults may also come without children. It does not say whether the adult takes part actively or stays in the room.",
+            "url": "https://estabiblio.ch/cafeparent"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "As of 28 December 2026 the organiser's calendar lists meetings of this café at the public library in Estavayer-le-Lac from 26 January 2027 to 24 June 2027, each from 9:30 to 11:00.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "Check the language of the meeting, whether registration is required and whether free participation means a voluntary contribution is possible.",
+          "Is a voluntary contribution expected? The page only says participation is open (\"libre\") without an amount.",
+          "Is registration required?",
+          "Which language is the meeting held in?",
+          "Is participation free of charge, or is a contribution expected? The page only says \"libre\" without an amount.",
+          "Is the meeting held indoors, and in which room of the library?",
+          "Is a contribution expected? The page only says participation is open (\"libre\") without an amount."
+        ]
+      },
+      "draft": {
+        "cardId": "aef-estavayer-cafe",
+        "patch": {
+          "events": [
+            {
+              "date": "2027-01-26",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            },
+            {
+              "date": "2027-02-25",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            },
+            {
+              "date": "2027-03-23",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            },
+            {
+              "date": "2027-04-27",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            },
+            {
+              "date": "2027-05-25",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            },
+            {
+              "date": "2027-06-24",
+              "start": "09:30",
+              "end": "11:00",
+              "title": "Café (Grands-)Parents-Enfants à Estavayer-le-Lac",
+              "address": "Route de la Chapelle 33, 1470 Estavayer-le-Lac"
+            }
+          ],
+          "schedule": "Individual sessions on the dates listed in events; 09:30 to 11:00 per the organiser calendar. Tuesdays and Thursdays. No regular weekly pattern is published.",
+          "scheduleValidThrough": "2027-06-24",
+          "parentDetails": "Children aged 0 to 7 are published as accompanied by a parent. The page says the children play, experiment and socialise while parents talk with professionals, so the adult is present rather than taking part in an activity. The calendar description calls the sessions 'ateliers en famille', but active co-participation is not stated.",
+          "intro": "A parent-child café held at the Estavayer-le-Lac public library. Parents, grandparents and professionals can talk about child-rearing with professionals present, while children aged 0 to 7 (accompanied by a parent) play, experiment and socialise."
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "As of 28 December 2026 the organiser's calendar lists meetings of this café at the public library in Estavayer-le-Lac from 26 January 2027 to 24 June 2027, each from 9:30 to 11:00.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "Is registration required?",
+          "Which language is the meeting held in?",
+          "Is a contribution expected? The page only says participation is open (\"libre\") without an amount.",
+          "Is the meeting held indoors, and in which room of the library?"
+        ],
+        "bindings": [
+          {
+            "field": "events",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-26\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-98f2baa8ebf5",
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "schedule",
+            "source": "https://estabiblio.ch/cafeparent",
+            "quote": "Mardi 26 janvier 2027 à 9h30 Jeudi 25 février 2027 à 9h30",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-68d88c279bd5",
+            "snapshotId": "64fc2c3217f16a65372c918bf7822cad55c6fbbb3af50e2590bb6d904e48fc35"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-06-24\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-0430705a1aa5",
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "parentDetails",
+            "source": "https://estabiblio.ch/cafeparent",
+            "quote": "accompagnés d’un parent",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "parentDetails-6f6e902fcb3f",
+            "snapshotId": "64fc2c3217f16a65372c918bf7822cad55c6fbbb3af50e2590bb6d904e48fc35"
+          },
+          {
+            "field": "intro",
+            "source": "https://estabiblio.ch/cafeparent",
+            "quote": "espace de rencontre dans lequel les parents peuvent, en présence de professionnel·le·s, discuter en toute simplicité",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "intro-07654452ce8a",
+            "snapshotId": "64fc2c3217f16a65372c918bf7822cad55c6fbbb3af50e2590bb6d904e48fc35"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-26\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-06-24\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"09:30\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"11:00\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e"
+          }
+        ],
+        "supersededFindings": [
+          "c30ce65c3c3af0c6b40db962e8d404d0c99d53d9bc46ad83ef4aa31f9803951c",
+          "2441f5f0502a45d7447fc450b96a1eec730439f214bbd26159176edaff21bb4c"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "What time does each meeting end?",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "reason": "The organiser calendar lists each meeting as ending at 11:00."
+          }
+        ],
+        "reviewLimitations": [
+          "The AEF flyer on SharePoint (price, registration, language, room) could not be captured (capture-unavailable).",
+          "The Tockify detail page for series 778 could not be captured; the feed for series 801 was used instead."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "b3ac8c0bb41aaac583db1123460302a64f81a7fee111859cf57345f1d105d00e",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "finalUrl": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "fetchedAt": "2026-12-28T14:19:12.522Z",
+            "contentType": "application/json",
+            "parser": "calendar-selected-zurich-v1",
+            "textHash": "4db504ae29f7f8862a8706181e433c891659af68c86dff5d6fbe984cdd0dfcdd",
+            "rawHash": "82496b9db11b50d6bf536c0cdb526cae7afce34ef12836dc940b047d0b8a0674",
+            "text": "{\n  \"provenance\": {\n    \"sourceSnapshotId\": \"cbd508e8cf02d00f947edfc31daf4b743af7c7c72979ed36b55b9e8809e35bd6\",\n    \"parser\": \"ical.js\",\n    \"timeZone\": \"Europe/Zurich\",\n    \"interpretation\": \"Selected source events; dates and times converted by code, not verbatim source quotations.\",\n    \"seriesLink\": {\n      \"provider\": \"https://tockify.com/educationfamiliale\",\n      \"previousSeries\": \"778\",\n      \"series\": \"801\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"checked\": \"2026-12-28\",\n      \"otherActivitiesLeftOut\": 0\n    }\n  },\n  \"events\": [\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1800952200000\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-26\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-26\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1803544200000/1\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-25\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-25\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1805790600000/2\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-23\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-23\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1808811000000/3\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-27\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-27\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1811230200000/4\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-25\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-25\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/801/1813822200000/5\",\n      \"title\": \"Café (Grands-)Parents-Enfants à Estavayer-le-Lac\",\n      \"description\": \"Des ateliers en famille, avec la possibilité de partager autour d’un café-goûter toutes questions concernant l’éducation des enfants.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQpUkcYsBROpRLbzlYS5l294EgUDw8EMXNZbvF9QLgL4owlA-g\\n\\n\",\n      \"location\": \"Bibliothèque publique de la Broye, Rte de la Chapelle 33, 1470 Estavayer-le-Lac, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-24\",\n        \"time\": \"09:30\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-24\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    }\n  ]\n}"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "64fc2c3217f16a65372c918bf7822cad55c6fbbb3af50e2590bb6d904e48fc35",
+            "url": "https://estabiblio.ch/cafeparent",
+            "finalUrl": "https://estabiblio.ch/cafeparent",
+            "fetchedAt": "2026-12-28T14:19:14.642Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "e9d66a46ad12c2de8f432c6532b327f4c4c185f8be0d48603f885417afc8fc8a",
+            "rawHash": "d6edfcf99cc9df38d550403c20298ff3bf20d05ddf5f9ccdef160658ca4a90c6",
+            "text": "La bibliothèque et l’association pour l’éducation familiale vous invitent,\nle temps d’un café, à échanger autour du thème de l’éducation.\nLe café { grands-} parents-enfants est un espace de rencontre dans lequel les parents peuvent, en\nprésence de professionnel·le·s, discuter en toute simplicité de leurs expériences et de leurs\npréoccupations. Pendant ce temps, les enfants jouent, font des expériences, se sociabilisent et\ns’amusent.\nVos prochains rendez-vous à la bibliothèque :\nMardi 26 janvier 2027 à 9h30\nJeudi 25 février 2027 à 9h30\nMardi 23 mars 2027 à 9h30\nMardi 27 avril 2027 à 9h30\nÂge : enfants de 0 à 7 ans accompagnés d’un parent\nParticipation : libre\nProjet soutenu par le service de l'action sociale\n(SASoc), le café parents-enfants s'adresse aux familles\n(mamans, papas, grands-parents) et aux\nprofessionnel·le·s qui s'interrogent sur l’éducation et\nle rôle éducatif des adultes. Il est également possible\nde venir sans enfants.\n© 2016 -\nBibliothèque publique, Estavayer-le-Lac\n×\nRèglement de la bibliothèque\nLa bibliothèque publique, Estavayer-le-Lac, se veut un espace accessible, ouvert à toutes et tous. Les livres, revues, journaux et poste informatique peuvent être consultés librement.\nHeures d’ouverture :\nMardi : 15h00 - 19h00\nMercredi : 15h00 - 19h00\nJeudi : 15h00 - 19h00\nVendredi : 15h00 - 19h00\nSamedi : 09h00 - 13h00\nPendant les vacances scolaires, la bibliothèque reste ouverte le mercredi de 15h00 à 19h00\nAbonnements :\nPossibilité d’emprunter jusqu’à 6 livres :\nAdulte : 40 CHF\nEnfant : 15 CHF\nApprenti & étudiant : 20 CHF\nNé pour lire : gratuit pour les petits de 0 à 1 an avec un accès libre à notre sélection parentalité pour les parents.\nPossibilité d’emprunter jusqu’à 20 livres :\nFamille : 50 CHF\nSoutien : 100 CHF\nVotre carte de lecteur vous permet de bénéficier des services de la bibliothèque pendant une année.\nPour les élèves de l'école du Cycle d'orientation de la Broye à Estavayer-le-Lac, la carte de lecteur est établie gratuitement.\nL’accès à la bibliothèque est libre pour les enseignants qui viennent avec leur classe. Les élèves des classes primaires peuvent emprunter gratuitement des livres lors de la visite de leur classe sous la responsabilité de leur enseignant.\nCondition de prêt :\nLa durée des prêts est de 4 semaines. Trois jours avant leur date d’expiration, la bibliothèque vous envoie un avis d’échéance par courriel. Celui-ci sert uniquement à vous informer que vous devez bientôt restituer vos documents.\nProlongation :\nPour autant que vos emprunts ne soient pas réservés, vous pouvez prolonger la durée de votre prêt de 4 semaines. Au maximum 2 prolongations par document restent possibles.\nRéservation :\nVous pouvez réserver jusqu'à trois documents déjà empruntés et commander jusqu'à deux documents présents dans nos rayons. Une fois votre réservation ou commande prête, vous recevez un courriel pour vous avertir que votre ouvrage se trouve à la bibliothèque où il reste à votre disposition pendant une semaine. Après quoi, il sera remis en circulation.\nRappels :\nSi vous n’avez pas ramené vos documents dans le délai d’une semaine après la date d’échéance, une demande de restitution débute avec l’envoi automatique d’un rappel. Les frais sont de 4 CHF par semaine de retard. Sauf demande expresse, les trois premiers rappels sont envoyés uniquement par e-mail. Aucun nouvel emprunt ne sera possible avant le retour de vos prêts.\nPremier rappel : 4 CHF.\nDeuxième rappel : 8 CHF.\nTroisième rappel : 12 CHF.\nQuatrième et dernier rappel : envoi recommandé. 20 CHF + frais de rappel.\nAu terme des 4 rappels, les documents sont considérés comme perdus et facturés à leur valeur d’achat (prix du neuf) augmenté des frais d’équipement. Les ouvrages ne seront plus acceptés en retour.\nDégat et perte :\nVous demeurez responsable de vos emprunts jusqu’au moment où vous les restituez et restez garants des livres que vous prêteriez à une tierce personne. Les emprunts détériorés ou perdus sont facturés au prix d’achat de ceux-ci, augmenté des frais d’équipement.\nPoste informatique :\nNotre poste informatique reste en libre accès pour la recherche, la consultation ou le travail. La suite logicielle Microsoft Office est à disposition pour élaborer vos exposés, mémoires ou courriers.\nImpressions :\nLes impressions et copies noir et blanc coûtent 0,10 CHF pièce, celles en couleur 1 CHF pièce.\nTélécharger au format PDF\nFermer",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
     }
   ]
 }

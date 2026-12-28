@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:17:14.397Z",
+  "generatedAt": "2026-12-28T14:40:10.982Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1448,12 +1448,14 @@
         "aef-attalens",
         "aef-attalens-alimentation",
         "creer-aef",
-        "ateliers-familles-courtepin"
+        "ateliers-familles-courtepin",
+        "aef-estavayer-cafe"
       ],
       "regions": [
         "sarine",
         "veveyse",
-        "see"
+        "see",
+        "broye"
       ],
       "labels": [
         "Additional check: Dates",
@@ -1464,7 +1466,8 @@
         "AEF calendar: six dates",
         "AEF calendar: separate title and date",
         "Next dates",
-        "Topics of the next meetings"
+        "Topics of the next meetings",
+        "Additional check: Dates and times"
       ],
       "monitoring": "not-configured"
     },

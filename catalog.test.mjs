@@ -195,7 +195,7 @@ test('existing Fribourg AEF cafes expose the published series',()=>{
   // The editorial pipeline keeps these series current (16 October 2026: aef-schonberg dropped its past meetings), so the test pins
   // what must hold for any version: the series runs to its published end, every meeting has an exact date and start time, and
   // its last meeting is that end (the data does not keep the meetings in date order; the interface sorts them).
-  for(const [id,last] of [['aef-mpe','2027-06-29'],['aef-schonberg','2027-07-07'],['aef-centre','2026-12-17'],['aef-passerelles','2026-12-16']]){
+  for(const [id,last] of [['aef-mpe','2027-06-29'],['aef-schonberg','2027-07-07'],['aef-centre','2027-07-08'],['aef-passerelles','2026-12-16']]){
     const record=byId.get(id),dates=record.events.map(e=>e.date);
     assert.ok(record.events.length>0,id);
     assert.ok(record.events.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&/^\d{2}:\d{2}$/.test(e.start)),id);
@@ -227,8 +227,8 @@ test('AEF Farvagny and Attalens separate ordinary cafes from the themed workshop
   const workshop=byId.get('aef-attalens-alimentation');
   assert.deepEqual(Array.from(farvagny.events,event=>[event.date,event.start,event.end]),[['2026-10-03','09:30','11:00']]);
   assert.deepEqual(Array.from(attalens.events,event=>event.date),[
-    // The approved update of 7 November 2026 lists the coming dates only; 4 November has passed.
-    '2026-11-11','2026-11-25','2026-12-02','2026-12-16'
+    // The approved update of 28 December 2026: the seven dates the organiser's calendar lists for 2027.
+    '2027-01-13','2027-02-03','2027-03-10','2027-04-21','2027-05-12','2027-06-09','2027-07-07'
   ]);
   assert.deepEqual(Array.from(workshop.events,event=>event.date),['2026-10-28']);
   assert.equal(farvagny.region,'sarine');

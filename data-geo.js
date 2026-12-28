@@ -399,13 +399,13 @@
   },
   {
     "id": "aef-centre",
-    "address": "Fribourg Centre – Restaurant Coop (4e étage),Av. de la Gare 10, 1700 Fribourg, Switzerland",
+    "address": "Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg",
     "geo": {
       "label": "Avenue de la Gare 10 1700 Fribourg",
       "lat": 46.80301284790039,
       "lon": 7.152565956115723,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Av.+de+la+Gare+10+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-10-26",
+      "checked": "2026-12-28",
       "precision": "address"
     }
   },
