@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T18:48:56.107Z",
+  "generatedAt": "2026-12-28T18:50:35.422Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
   "total": 328,
   "catalog": 290,
   "archive": 38,
-  "geocodedCards": 127,
-  "uniqueAddressPoints": 107,
+  "geocodedCards": 128,
+  "uniqueAddressPoints": 108,
   "byRegion": {
     "sense": 57,
     "sarine": 76,
@@ -55,12 +55,12 @@
   "unknownFields": {
     "minAge": 218,
     "parent": 144,
-    "language": 269,
+    "language": 268,
     "price": 185,
     "address": 1
   },
-  "sources": 531,
-  "explicitScheduleEnd": 83,
+  "sources": 533,
+  "explicitScheduleEnd": 84,
   "seeLocalities": [
     "Murten",
     "Kerzers",

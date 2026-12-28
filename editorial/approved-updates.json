@@ -448076,6 +448076,1473 @@
       }
     },
     {
+      "jobId": "10c3cb5c-4755-461f-ace2-bba3b8140e9e",
+      "editorJobId": "50009aae-14b9-4ff2-a593-ebd599ad09aa",
+      "approvalArtifact": "aab841bd98766c2051ae22ad43eea457ea324c6803c7a8d7ce15879ba6840cd5",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "b543cec3b899a922bce3aa9d91eaa122d60c9888d395a85f13ed89f7324e64fe",
+        "checkedFields": [
+          "min",
+          "age",
+          "parentDetails",
+          "languages",
+          "schedule",
+          "scheduleValidThrough",
+          "address",
+          "addressPrecision",
+          "amount",
+          "price",
+          "contacts",
+          "intro",
+          "notes",
+          "practical.booking",
+          "practical.commitment",
+          "practical.parking",
+          "practical.playArea",
+          "practical.warnings",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "min",
+          "age",
+          "parentDetails",
+          "languages",
+          "schedule",
+          "scheduleValidThrough",
+          "address",
+          "addressPrecision",
+          "amount",
+          "price",
+          "contacts",
+          "intro",
+          "notes",
+          "practical.booking",
+          "practical.commitment",
+          "practical.parking",
+          "practical.playArea",
+          "practical.warnings",
+          "research.findings.0",
+          "research.findings.1",
+          "research.findings.2"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "d50efc3e1efb6e8515de5180e177708d2cb4352ead7894cde991cf56218cae7d",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": 0,
+        "max": null,
+        "age": "Children up to 16 with an adult free of charge; a quest for those who can read",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Tue–Sun 10:00–17:00 until 31.10; from November 11:00–17:00",
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Château de Romont, 1680 Romont",
+        "price": "Adult CHF 15; child up to 16 with an adult free of charge",
+        "priceKind": "visit",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Vitromusée",
+            "phone": "026 652 10 95",
+            "email": "info@vitromusee.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "label": "Children's space and quest"
+          },
+          {
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "label": "Entry, address and opening hours"
+          }
+        ],
+        "notes": [
+          "The museum has a separate creative space. The route with questions through the rooms is designed for children who can read; it may not suit younger children.",
+          "Themed workshops and afternoon programmes have their own dates and conditions; a museum ticket is not the same as a workshop booking.",
+          "Before the trip, check whether the castle stairs can be managed with a pushchair."
+        ],
+        "checked": "2026-09-28",
+        "reviewAfter": "2026-10-28",
+        "id": "vitromusee-romont",
+        "region": "glane",
+        "name": "Vitromusée · children's space",
+        "category": "nature",
+        "town": "Romont",
+        "parentDetails": "Family visit; an adult accompanies the child.",
+        "research": {
+          "date": "2026-09-28",
+          "outcome": "enriched",
+          "findings": [
+            {
+              "field": "For children",
+              "kind": "official",
+              "text": "The museum has a children's creative space; the quest through the rooms is designed for children who can already read.",
+              "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+            },
+            {
+              "field": "Entry",
+              "kind": "official",
+              "text": "Children up to 16 with an adult free of charge; adult ticket CHF 15.",
+              "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+            }
+          ],
+          "remaining": [
+            "Check pushchair access to the castle and the age requirements for upcoming workshops."
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "Exhibition in the castle",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-09-28"
+          },
+          "playArea": {
+            "value": true,
+            "text": "Separate creative space for children",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-09-28"
+          },
+          "warnings": [
+            "The printed quest through the rooms is designed for children who can read; workshops are paid for and booked separately"
+          ],
+          "gallery": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+        },
+        "intro": "Glass museum with a children's creative space."
+      },
+      "appliedRecordRevision": "55faf55eb290041547211fe5526d710f1447309bbcfca224ee51b1a4429468e2",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Entry",
+            "kind": "official",
+            "text": "Children up to 16 with an adult free of charge; adult ticket CHF 15.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+          },
+          {
+            "field": "Opening hours",
+            "kind": "official",
+            "text": "Tuesday to Sunday 11:00–16:00 from 1 Oct 2026 to 28 Feb 2027 and 11:00–17:00 from 1 Mar to 30 Sep 2027; closed on Mondays.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+          },
+          {
+            "field": "Children's trail and kits",
+            "kind": "official",
+            "text": "The trail 'Sur la trace des animaux' is for children from age 4 and costs CHF 5. Creative kits cost CHF 10 per activity and can be done on any visit without prior booking.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+          },
+          {
+            "field": "Vitroateliers Kids",
+            "kind": "official",
+            "text": "The museum's 2027 programme lists Vitroatelier Kids workshops; workshops marked with an asterisk are by registration only.",
+            "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf"
+          }
+        ],
+        "remaining": [
+          "Check pushchair access to the castle and the age requirements for upcoming workshops.",
+          "Is the CHF 5 trail price per child or per visit?",
+          "Does an adult need to accompany children on the trail?",
+          "Can a pushchair get around the castle and the museum rooms?",
+          "Which Vitroateliers Kids workshops are on, at what times and for which ages?",
+          "Are there a visitor toilet and a changing table?"
+        ]
+      },
+      "draft": {
+        "cardId": "vitromusee-romont",
+        "patch": {
+          "min": 4,
+          "age": "From age 4 for the trail 'Sur la trace des animaux'; creative kits from age 5 or 6, each with an adult",
+          "parentDetails": "The creative kits (Attrape-soleil from 6 years, Bougeoir and Disque-vitrail from 5 years) are listed as accompanied by an adult; for the trail, whether an adult accompanies or must leave is not stated.",
+          "languages": [
+            "DE",
+            "FR"
+          ],
+          "schedule": "Museum opening hours (the trail and kits follow them): 1 Oct 2026–28 Feb 2027 Tue–Sun 11:00–16:00; 1 Mar–30 Sep 2027 Tue–Sun 11:00–17:00; closed on Mondays.",
+          "scheduleValidThrough": "2027-09-30",
+          "address": "Rue du Château 108b, CH-1680 Romont",
+          "addressPrecision": "exact",
+          "amount": 5,
+          "price": "Trail 'Sur la trace des animaux' CHF 5 (whether per child or per visit is not stated); creative kits CHF 10 per activity; museum admission is separate: adults CHF 15, children up to 16 with an adult free.",
+          "contacts": [
+            {
+              "name": "Vitromusée Romont",
+              "phone": "+41 26 652 10 95",
+              "email": "info@vitromusee.ch"
+            }
+          ],
+          "intro": "Glass museum in the Romont château with children's activities: the trail 'Sur la trace des animaux' (from age 4), where children find animals hidden in the exhibited works to solve a riddle, and creative kits sold at reception (CHF 10 each) that can be done on any visit without prior booking.",
+          "notes": [
+            "The trail price of CHF 5 is listed without saying whether it is per child or per visit.",
+            "The creative kits are listed as accompanied by an adult; no adult rule is stated for the trail.",
+            "Vitroateliers Kids workshops appear in the museum's 2027 programme; workshops marked with an asterisk are by registration only.",
+            "The tourism office's children's page lists different opening hours (Tue–Sun 11:00–17:00 from 1 Nov 2026 to 31 Mar 2027, 10:00–17:00 from 1 Apr to 31 Oct 2027) from the museum page (11:00–16:00 until 28 Feb 2027, 11:00–17:00 from 1 Mar 2027); check before visiting."
+          ]
+        },
+        "practicalPatch": {
+          "booking": {
+            "value": false,
+            "text": "Creative kits can be done on any visit without prior booking; the dated Vitroateliers marked with an asterisk in the programme are by registration only and are separate.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          },
+          "commitment": {
+            "value": false,
+            "text": "Kits are bought one activity at a time (CHF 10 each); no course or subscription is required.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          },
+          "parking": {
+            "value": true,
+            "text": "80 parking places listed; whether parking is free is not stated.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "checked": "2026-12-28"
+          },
+          "playArea": {
+            "value": null,
+            "text": "A children's workshop room is described, but no designated play area at the museum is stated.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          }
+        },
+        "warnings": [
+          "Workshops marked with an asterisk in the 2027 programme are by registration only.",
+          "The creative kits are listed as done with an adult."
+        ],
+        "supersededFindings": [
+          "d2d524a70883f9c36f54777e5788b9f6c8fc3317f4d34ec40e3ad8ea276136b3"
+        ],
+        "findings": [
+          {
+            "field": "Opening hours",
+            "kind": "official",
+            "text": "Tuesday to Sunday 11:00–16:00 from 1 Oct 2026 to 28 Feb 2027 and 11:00–17:00 from 1 Mar to 30 Sep 2027; closed on Mondays.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+          },
+          {
+            "field": "Children's trail and kits",
+            "kind": "official",
+            "text": "The trail 'Sur la trace des animaux' is for children from age 4 and costs CHF 5. Creative kits cost CHF 10 per activity and can be done on any visit without prior booking.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+          },
+          {
+            "field": "Vitroateliers Kids",
+            "kind": "official",
+            "text": "The museum's 2027 programme lists Vitroatelier Kids workshops; workshops marked with an asterisk are by registration only.",
+            "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf"
+          }
+        ],
+        "remaining": [
+          "Is the CHF 5 trail price per child or per visit?",
+          "Does an adult need to accompany children on the trail?",
+          "Can a pushchair get around the castle and the museum rooms?",
+          "Which Vitroateliers Kids workshops are on, at what times and for which ages?",
+          "Are there a visitor toilet and a changing table?"
+        ],
+        "bindings": [
+          {
+            "field": "min",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Dès 4 ans, les enfants peuvent partir à la découverte du musée",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "min-e53c8602685d",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "age",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Dès 4 ans, les enfants peuvent partir à la découverte du musée",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "age",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Attrape-soleil – dès 6 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "age",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Bougeoir – dès 5 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "age",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Disque-vitrail – dès 5 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "parentDetails",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Attrape-soleil – dès 6 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "parentDetails-54b42f1abece",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "languages",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Jeu est disponible en français et en allemand",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "languages-06788efd5a9a",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "schedule",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Du 1 oct. 2026 au 28 févr. 2027 Lundi Fermé Mardi - dimanche 11:00 - 16:00 Du 1 mars au 30 sept. 2027 Lundi Fermé Mardi - dimanche 11:00 - 17:00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-a83119a20f86",
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Du 1 mars au 30 sept. 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-2bc8dfe776ec",
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "address",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "Rue du Château 108b",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "address-079f1b3c3047",
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "addressPrecision",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "Rue du Château 108b",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "addressPrecision-e42e42781c9c",
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "amount",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Activité sur la trace des animaux 5.- CHF",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "amount-a9320e5b8eca",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "price",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Activité sur la trace des animaux 5.- CHF",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "price",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "au prix de CHF 10.– par activité",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "price",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Adultes 15.- CHF",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "price",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Enfant jusqu'à 16 ans, si accompagné d'un adulte Gratuit",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "contacts",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "info@vitromusee.ch",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "contacts-ee7ce054fe17",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "intro",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Installé dans le château de Romont, le Vitromusée Romont invite à découvrir l’histoire du verre et du vitrail",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "intro",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "De salle en salle, ils doivent retrouver des animaux cachés dans les œuvres exposées afin de résoudre une énigme.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "intro",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Dès 4 ans, les enfants peuvent partir à la découverte du musée",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "intro",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Les kits sont disponibles à l’accueil du musée au prix de CHF 10.– par activité.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "intro",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Ces activités peuvent être effectuées lors de n’importe quelle visite, sans réservation préalable.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Activité sur la trace des animaux 5.- CHF",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Disque-vitrail – dès 5 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "notes",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "Vitroatelier Kids avec / mit Magali Kocher *",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "notes",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "* Sur inscription uniquement",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Du 1 nov. 2026 au 31 mars 2027 Mardi - dimanche 11:00 - 17:00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Du 1 avril au 31 oct. 2027 Mardi - dimanche 10:00 - 17:00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Du 1 oct. 2026 au 28 févr. 2027 Lundi Fermé Mardi - dimanche 11:00 - 16:00 Du 1 mars au 30 sept. 2027 Lundi Fermé Mardi - dimanche 11:00 - 17:00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "practical.booking",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Ces activités peuvent être effectuées lors de n’importe quelle visite, sans réservation préalable.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "practical.booking",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "* Sur inscription uniquement",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "practical.booking",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "Vitroatelier Kids avec / mit Magali Kocher *",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "practical.commitment",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "au prix de CHF 10.– par activité",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.commitment-d57b2ef51bf0",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "practical.parking",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "80 places de parc",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.parking-00cc6dfd660f",
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "practical.playArea",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "L’atelier enfants du Vitromusée Romont permet aux jeunes visiteurs de réaliser leurs propres créations autour du verre, des formes et des couleurs.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "transformation": "clear-unconfirmed",
+            "reason": "The page describes a children's workshop room for making creations but does not state a designated play area; the earlier 'separate creative space' value is not a play-area statement.",
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "* Sur inscription uniquement",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Attrape-soleil – dès 6 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Bougeoir – dès 5 ans, accompagné d’un adulte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "quote": "Du 1 oct. 2026 au 28 févr. 2027 Lundi Fermé Mardi - dimanche 11:00 - 16:00 Du 1 mars au 30 sept. 2027 Lundi Fermé Mardi - dimanche 11:00 - 17:00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Dès 4 ans, les enfants peuvent partir à la découverte du musée",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Activité sur la trace des animaux 5.- CHF",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "au prix de CHF 10.– par activité",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "quote": "Ces activités peuvent être effectuées lors de n’importe quelle visite, sans réservation préalable.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace"
+          },
+          {
+            "field": "research.findings.2",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "Vitroatelier Kids avec / mit Magali Kocher *",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          },
+          {
+            "field": "research.findings.2",
+            "source": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "quote": "* Sur inscription uniquement",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "3c1bc1b7e7053ad4f7fcddf5a6175e291b26806a533b63d3d4089ec3283a8ace",
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "finalUrl": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "fetchedAt": "2026-12-28T14:39:22.729Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "4b20e4a2dd20b534fda0aa3757cdfe8b9ab1383d5721aefe7df1e2c72d3e1367",
+            "rawHash": "ce810698222321b201fe439e05ff493b61f339e67796595f828993c8fc2b4873",
+            "text": "Région de Fribourg\nExplorez le canton de Fribourg et laissez-vous surprendre par la diversité de ses paysages, de ses traditions et de son art de vivre.\n© ATB Pierre Cuony Photographies\n© Pierre Cuony Photographies\n© Switzerland Tourism /Silvano Zeiter\n© UFT/FTV\n© UFT/FTV\n© UFT/FTV\nDécouvrir\nChoisissez une région\nLa Gruyère\nFribourg/\nSarine\nEstavayer-le-Lac\nRégion\nRégion\nLac de Morat\nSchwarzsee -\nSenseland\nRomont Région\nLes Paccots\n- La Veveyse\nQue recherchez-vous?\nRechercher\nFR\nDE\nEN\nChoisissez une région\nBienvenue sur le site de Fribourg Région et de ses régions touristiques. Sélectionnez sur la carte la région que vous souhaitez découvrir et parcourez son offre. Nous vous souhaitons de belles découvertes!\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nVous êtes dans la région de\nRecherche\nNewsletter\nAller au menu principal\nTourisme\nVous êtes dans la région de\nNos incontournables\nActivités & expériences\nCircuit Secret Rue\nÉvénements principaux\nRandonnées\nVélo & VTT\nVisites et randonnées guidées\nNature et excursions\nCulture & patrimoine\nRomont, ville médiévale\nRue, ville médiévale\nMusée du Papier Peint\nVitromusée Romont\nTraditions\nAgritourisme\nLaissez-vous inspirer\nTop 5 des activités\nNos balades coup de cœur\nNos forfaits & idées d'escapades\nNos idées cadeaux\nSorties d'entreprise\nQue faire\nHiver\nPrintemps\nEté\nAutomne\nL'hiver à Romont et sa région\nMarchés de Noël\nCircuit secret Rue\nActivités culturelles en famille\nActivités en intérieur\nWellness et détente\nEvénements\nBoutiques\nIdées cadeaux\nLe printemps à Romont et sa région\nPâques à Romont et traditions pascales\nCircuit Secret Rue\nVélo et VTT\nRandonnées\nSentier des fées\nChutes de Chavannettes\nNos balades coups de coeur\nHébergements insolites\nAgritourisme\nÉvénements\nNos forfaits clé en main\nL'été à Romont et sa région\nLa saison culturelle de la Tour du Sauvage\nCircuit Secret Rue\nVélo & VTT\nRandonnées\nLe pied Total\nActivité à la ferme et nature\nChemin de Saint-Jacques de Compostelle\nHébergements insolites\nÉvénements\nNature et excursions\nNos forfaits clé en main\nL'automne à Romont et sa région\nHalloween - Circuit Secret Rue\nCircuit Secret Rue\nVélo & VTT\nRandonnées\nSentier des fées\nActivités culturelles en famille\nActivités en intérieur\nEvénements\nBénichon\nProduits du terroir\nDécouvrez tous les événements de Romont et sa région\nPlus d'expériences\nEn famille\nEn groupe\nSports & Activités de loisirs\nOù dormir\nTous les hébergements\nHôtels\nHébergements insolites\nChambres d'hôtes\nAppartements\nHébergements collectifs\nHébergements pour pèlerins\nEmplacements camping\nAgritourisme\nNos forfaits clé en main\nChoisissez une région\nEstavayer-le-Lac Région\nFribourg et Sarine\nLa Gruyère\nLes Paccots\nMorat\nRomont\nRéserver\nBoire & manger\nGastronomie\nRestaurants\nTea-rooms\nBars & Pubs\nPlaces de pique-nique\nProduits du terroir\nBénichon\nNos forfaits clé en main\nInfos pratiques\nServices\nSalles à louer\nBoutiques\nLocation de voiture\nLocation de vélo\nIdées cadeaux\nSorties d'entreprise\nInfos pratiques\nBrochures\nParkings\nContact et horaires d'ouvertures\nAvantages Carte d'Hôte\nToutes les actualités\nBlog\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nSuivez-nous\nTourisme\nRégion de Fribourg (nos offres cantonales)\nNos régions touristiques\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nTerroir Fribourg\nEconomie\nSport\nFormation\nCulture\nBlog\nShop\nA propos\nLes enfants au Vitromusée\nPascal Gertschen\nPascal Gertschen\nPascal Gertschen\nVitromusée Romont\nCase postale 150\n1680 Romont\n+41 26 652 10 95\ninfo@vitromusee.ch\nvitromusee.ch/\nDescription\nLe Vitromusée Romont propose plusieurs activités pour enfants afin de découvrir les arts du verre en s’amusant. Parcours ludique, bricolages, jeux d’observation et ateliers créatifs permettent aux jeunes visiteurs d’explorer les collections du musée tout en développant leur curiosité et leur imagination.\nEn famille ou lors d’une visite individuelle, les enfants peuvent participer à différentes activités adaptées à leur âge. Certaines sont accessibles librement pendant les heures d’ouverture du musée, tandis que d’autres sont organisées à des dates précises.\nSur la trace des animaux : un parcours ludique au musée\nDès 4 ans, les enfants peuvent partir à la découverte du musée avec le nouveau parcours «Sur la trace des animaux».\nDe salle en salle, ils doivent retrouver des animaux cachés dans les œuvres exposées afin de résoudre une énigme. Une petite surprise les attend à la fin du parcours ! (Jeu est disponible en français et en allemand.)\nActivités créatives en libre accès:\nL’atelier enfants du Vitromusée Romont permet aux jeunes visiteurs de réaliser leurs propres créations autour du verre, des formes et des couleurs. Trois activités sont proposées, chacune avec son kit :\nAttrape-soleil – dès 6 ans, accompagné d’un adulte\nBougeoir – dès 5 ans, accompagné d’un adulte\nDisque-vitrail – dès 5 ans, accompagné d’un adulte\nLes kits sont disponibles à l’accueil du musée au prix de CHF 10.– par activité. Il faut compter environ 30 à 60 minutes pour réaliser une création.\nCes activités peuvent être effectuées lors de n’importe quelle visite, sans réservation préalable.\nJeux et découvertes pour les enfants:\nD’autres propositions invitent les enfants à observer, à jouer et à explorer les collections et les environs du musée :\nLivres pour enfants sur la couleur – à découvrir dans l’atelier enfants\nMemory – un jeu pour apprendre en s’amusant, dans l’atelier enfants\nColoriages – pour exprimer sa créativité dans l’atelier enfants\nExtra Muros – Jeux des détails – une activité d’observation à la Collégiale de Romont\nVitroparcours – un parcours à découvrir à Romont, avec une place de jeux et différents quiz\nCes jeux et activités sont gratuits.\nLes Vitroateliers Kids\nTout au long de l’année, le Vitromusée propose également les Vitroateliers Kids, des ateliers créatifs spécialement conçus pour le jeune public. Ils font partie du programme annuel d’activités du musée et permettent aux enfants de découvrir différentes techniques et thématiques en lien avec le verre et les expositions.\nLe thème et les techniques varient au fil des expositions temporaires. Les dates et les détails des ateliers sont disponibles dans le programme des activités du Vitromusée.\nLe Vitromusée Romont est labellisé Musée Joyeux par l’association Môm’Art. Une reconnaissance qui souligne son engagement à accueillir les familles et à proposer aux enfants une expérience culturelle enrichissante, accessible et pleine de découvertes.\nDates et horaires\nDu 1 nov. 2026 au 31 mars 2027\nMardi - dimanche\n11:00 - 17:00\nDu 1 avril au 31 oct. 2027\nMardi - dimanche\n10:00 - 17:00\nTarifs\nPrix\nActivité sur la trace des animaux\n5.- CHF\nLiens externes\nVitromusée Romont - Information & Visites guidées\nVitromusée Romont - Familles/Enfants\nParticularités\nVitromusée Romont\nCase postale 150\n1680 Romont\n+41 26 652 10 95\ninfo@vitromusee.ch\nvitromusee.ch/\nHoraires\nDu 1 nov. 2026 au 31 mars 2027\nMardi - dimanche\n11:00 - 17:00\nDu 1 avril au 31 oct. 2027\nMardi - dimanche\n10:00 - 17:00\nLiens externes\nVitromusée Romont - Information & Visites guidées\nVitromusée Romont - Familles/Enfants\nReporter une erreur\nReporter une erreur\nJ’accepte la politique de confidentialité.\nPlus d'informations\nEnvoyer\nCela pourrait aussi vous intéresser\nRomont\nVitrofestival Romont\nMézières\nLes enfants au Musée du papier peint\nRomont\nVitromusée Romont\nRomont\nVitromusée – Exposition temporaire: Jochem Poensgen. Clair-obscur\nRomont\nVitrocafé\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nA notre sujet\nTeam\nMédias\nEmploi\nNewsletter\nContact et horaires d'ouverture\nSuivez-nous\nNewsletter\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nRomont — Newsletter — FR\n« * » indique les champs nécessaires\nInscription à la newsletter\nTitre*MadameMonsieur\nPrénom*\nNom*\nAdresse\nCode postal*\nLieu*\nTéléphone\nE-mail*\nPays*SuisseAllemagneFranceItalieAfghanistanAfrique du SudAlbanieAlgérieAndorreAngolaAnguillaAntarctiqueAntigua-et-BarbudaArabie SaouditeArgentineArménieArubaAustralieAutricheAzerbaïdjanBahamasBahreïnBangladeshBelarusBelgiqueBelizeBermudesBhoutanBolivieBonaire, Saint-Eustache et SabaBosnie-HerzégovineBotswanaBrunei DarussalamBrésilBulgarieBurkina FasoBurundiBéninCambodgeCamerounCanadaCap-VertChiliChineChypreColombieComoresCongoCorée (République de)Corée (République populaire démocratique de)Costa RicaCroatieCubaCuraçaoCôte d’IvoireDanemarkDjiboutiDominiqueEspagneEstonieEswatiniFidjiFinlandeFédération RusseGabonGambieGhanaGibraltarGrenadeGroenlandGrèceGuadeloupeGuamGuatemalaGuernseyGuinéeGuinée équatorialeGuinée-BissauGuyaneGuyaneGéorgieGéorgie du Sud et Îles Sandwich du SudHaïtiHondurasHong KongHongrieIndeIndonésieIrakIranIrlandeIslandeIsraëlJamaïqueJaponJerseyJordanieKazakhstanKenyaKirghizistanKiribatiKoweïtLa BarbadeLa RéunionLesothoLettonieLibanLiberiaLibyeLiechtensteinLituanieLuxembourgMacaoMacédoine du NordMadagascarMalaisieMalawiMaldivesMaliMalteMarocMartiniqueMauritanieMayotteMexiqueMicronésieMoldavieMonacoMongolieMontserratMonténégroMozambiqueMyanmarNamibieNauruNicaraguaNigerNigériaNiuéNorvègeNouvelle-CalédonieNouvelle-ZélandeNépalOmanOugandaOuzbékistanPakistanPalauPanamaPapouasie-Nouvelle-GuinéeParaguayPays-BasPhilippinesPolognePolynésie françaisePorto RicoPortugalPérouQatarRoumanieRoyaume-UniRwandaRépublique DominicaineRépublique TchèqueRépublique arabe syrienneRépublique centrafricaineRépublique démocratique du CongoRépublique démocratique populaire du LaosSahara occidentalSaint BarthélemySaint MartinSaint Pierre et MiquelonSaint-Christophe-et-NevisSaint-MarinSaint-SiègeSaint-Vincent-et-les GrenadinesSainte-Hélène, Ascension et Tristan da CunhaSainte-LucieSalvadorSamoaSamoa américainesSao Tomé et PrincipeSerbieSeychellesSierra LeoneSingapourSint MaartenSlovaquieSlovénieSomalieSoudanSoudan du SudSri LankaSurinameSuèdeSénégalTadjikistanTanzanie (République-Unie de)TaïwanTchadTerres Australes FrançaisesTerritoire britannique de l’océan IndienThaïlandeTimor orientalTogoTokelauTongaTrinité et TobagoTunisieTurkménistanTurquieTuvaluUkraineUruguayVanuatuVenezuelaVietnamWallis et FutunaYémenZambieZimbabweÉgypteÉmirats arabes unisÉquateurÉrythréeÉtat palestinienÉtats-UnisÉthiopieÎle BouvetÎle ChristmasÎle MauriceÎle NorfolkÎle de ManÎles CaymanÎles CocosÎles CookÎles FalklandÎles FéroéÎles Heard et McDonaldÎles Mariannes du NordÎles MarshallÎles PitcairnÎles SalomonÎles Turques et CaïquesÎles Vierges américainesÎles Vierges britanniquesÎles de Svalbard et Jan MayenÎles mineures américainesÎles Åland\nRGPD* J’accepte la politique de confidentialité.*\nVoir la politique de confidentialité\nNewsletter\ninscription newsletter\nEnvoyer\nContact\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nNavigation\nA notre sujet\nTeam\nMédias\nEmploi\nNewsletter\nContact et horaires d'ouverture\n© Office du tourisme de Romont et sa région\nPolitique de protection des données\nMentions légales\nCreated by Ethos Digital\nNous utilisons des cookies pour vous offrir une meilleure expérience.\nOK\nPréférences\nA propos des cookies sur ce site\nNous utilisons les cookies pour collecter et analyser des informations sur les performances et pour fournir des fonctionnalités de médias sociaux, newsletters, concours, etc\nPlus d'informations sur notre Politique de protection des données\nOK\nCookies nécessaires\nCertains cookies sont nécessaires pour fournir des fonctionnalités de base. Le site ne fonctionnera pas correctement sans ces cookies et ils sont activés par défaut et ne peuvent pas être désactivés.\nCookies analytiques\nLes cookies analytiques nous aident à améliorer notre site Web en collectant et en rapportant des informations sur son utilisation.\nCookies liés à la publicité (ad_storage)\nCes cookies permettent de gérer les publicités, limiter leur fréquence et mesurer leur efficacité. Ils sont activés uniquement avec votre consentement.\nDonnées des utilisateurs (ad_user_data)\nCes données personnalisent les publicités en fonction de vos interactions et préférences.\nLeur traitement nécessite votre consentement explicite.\nValider\nRefuser\narmAI",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "92eac6723afb442f74b8742ca66ec4f8ecc79b29a3144a70da228b79ff7d6e31",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "finalUrl": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "fetchedAt": "2026-12-28T14:39:21.773Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "6bc173e65968d059f5fd77c9a76a3f27fe7bd87ff994914949981ad3ac9b6fe7",
+            "rawHash": "ede0d096f41b7da9279e17ad320e6ff3365e780cc563b39596b23d81a49a2062",
+            "text": "Région de Fribourg\nExplorez le canton de Fribourg et laissez-vous surprendre par la diversité de ses paysages, de ses traditions et de son art de vivre.\n© ATB Pierre Cuony Photographies\n© Pierre Cuony Photographies\n© Switzerland Tourism /Silvano Zeiter\n© UFT/FTV\n© UFT/FTV\n© UFT/FTV\nDécouvrir\nChoisissez une région\nLa Gruyère\nFribourg/\nSarine\nEstavayer-le-Lac\nRégion\nRégion\nLac de Morat\nSchwarzsee -\nSenseland\nRomont Région\nLes Paccots\n- La Veveyse\nQue recherchez-vous?\nRechercher\nFR\nDE\nEN\nChoisissez une région\nBienvenue sur le site de Fribourg Région et de ses régions touristiques. Sélectionnez sur la carte la région que vous souhaitez découvrir et parcourez son offre. Nous vous souhaitons de belles découvertes!\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nVous êtes dans la région de\nRecherche\nNewsletter\nAller au menu principal\nTourisme\nVous êtes dans la région de\nNos incontournables\nActivités & expériences\nCircuit Secret Rue\nÉvénements principaux\nRandonnées\nVélo & VTT\nVisites et randonnées guidées\nNature et excursions\nCulture & patrimoine\nRomont, ville médiévale\nRue, ville médiévale\nMusée du Papier Peint\nVitromusée Romont\nTraditions\nAgritourisme\nLaissez-vous inspirer\nTop 5 des activités\nNos balades coup de cœur\nNos forfaits & idées d'escapades\nNos idées cadeaux\nSorties d'entreprise\nQue faire\nHiver\nPrintemps\nEté\nAutomne\nL'hiver à Romont et sa région\nMarchés de Noël\nCircuit secret Rue\nActivités culturelles en famille\nActivités en intérieur\nWellness et détente\nEvénements\nBoutiques\nIdées cadeaux\nLe printemps à Romont et sa région\nPâques à Romont et traditions pascales\nCircuit Secret Rue\nVélo et VTT\nRandonnées\nSentier des fées\nChutes de Chavannettes\nNos balades coups de coeur\nHébergements insolites\nAgritourisme\nÉvénements\nNos forfaits clé en main\nL'été à Romont et sa région\nLa saison culturelle de la Tour du Sauvage\nCircuit Secret Rue\nVélo & VTT\nRandonnées\nLe pied Total\nActivité à la ferme et nature\nChemin de Saint-Jacques de Compostelle\nHébergements insolites\nÉvénements\nNature et excursions\nNos forfaits clé en main\nL'automne à Romont et sa région\nHalloween - Circuit Secret Rue\nCircuit Secret Rue\nVélo & VTT\nRandonnées\nSentier des fées\nActivités culturelles en famille\nActivités en intérieur\nEvénements\nBénichon\nProduits du terroir\nDécouvrez tous les événements de Romont et sa région\nPlus d'expériences\nEn famille\nEn groupe\nSports & Activités de loisirs\nOù dormir\nTous les hébergements\nHôtels\nHébergements insolites\nChambres d'hôtes\nAppartements\nHébergements collectifs\nHébergements pour pèlerins\nEmplacements camping\nAgritourisme\nNos forfaits clé en main\nChoisissez une région\nEstavayer-le-Lac Région\nFribourg et Sarine\nLa Gruyère\nLes Paccots\nMorat\nRomont\nRéserver\nBoire & manger\nGastronomie\nRestaurants\nTea-rooms\nBars & Pubs\nPlaces de pique-nique\nProduits du terroir\nBénichon\nNos forfaits clé en main\nInfos pratiques\nServices\nSalles à louer\nBoutiques\nLocation de voiture\nLocation de vélo\nIdées cadeaux\nSorties d'entreprise\nInfos pratiques\nBrochures\nParkings\nContact et horaires d'ouvertures\nAvantages Carte d'Hôte\nToutes les actualités\nBlog\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nSuivez-nous\nTourisme\nRégion de Fribourg (nos offres cantonales)\nNos régions touristiques\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nTerroir Fribourg\nEconomie\nSport\nFormation\nCulture\nBlog\nShop\nA propos\nVitromusée Romont\nPascal Gertschen\nPascal Gertschen\nPascal Gertschen\nAtelier Mamco\nVitromusée Romont\nCase postale 150\n1680 Romont\n+41 26 652 10 95\ninfo@vitromusee.ch\nvitromusee.ch/\nDescription\nInstallé dans le château de Romont, le Vitromusée Romont invite à découvrir l’histoire du verre et du vitrail, du Moyen Âge à la création contemporaine.\nSa collection permanente présente des vitraux historiques et actuels, des œuvres de peinture sous verre, des objets en verre ainsi que les outils et matériaux utilisés par les artisans verriers.\nÀ travers ses collections et ses expositions, le musée dévoile la diversité des arts du verre, leurs techniques et leurs multiples formes d’expression.\nUn parcours à travers les arts du verre\nLe parcours permanent du Vitromusée Romont explore plusieurs facettes de l’art verrier :\nLes vitraux : une collection d’œuvres du Moyen Âge à nos jours, qui témoigne de l’évolution des styles, des techniques et de la création artistique.\nLa peinture sous verre : des œuvres qui mettent en lumière les particularités de cette technique et ses possibilités d’expression.\nL’histoire du verre : des objets datant de l’Antiquité au XXe siècle permettent de découvrir les différentes utilisations du verre, notamment soufflé, moulé et pressé. La collection présente également des réalisations de la Verrerie artistique de Saint-Prex.\nLes techniques verrières : un espace dédié à l’atelier du peintre-verrier présente les outils et les matériaux utilisés pour réaliser un vitrail et permet de mieux comprendre les différentes étapes de fabrication.\nUne galerie virtuelle pour explorer le verre autrement\nLe Vitromusée propose également une galerie virtuelle consacrée à l’histoire du verre. Réalisée en partenariat avec le Centro Studi del Vetro de Venise, elle présente notamment des photographies historiques d’objets en verre issus des archives de l’atelier Seguso Vetri d’Arte.\nDes films du Corning Museum of Glass permettent également de découvrir des gestes et des techniques artisanales, comme le soufflage du verre.\nDes expositions et des activités pour tous les publics\nTout au long de l’année, les expositions temporaires mettent en lumière la création verrière contemporaine et des aspects parfois méconnus du monde du verre.\nLe musée accueille aussi les familles et les enfants. Labellisé Musée Joyeux par l’association Môm’Art, il propose des activités créatives, des visites ludiques et des moments de découverte adaptés au jeune public.\nDes visites guidées et des démonstrations peuvent également être organisées pour les groupes.\nEn 2027, découvrez notamment une programmation autour des liens entre les arts du verre et la culture populaire, ainsi que de nouvelles formes de création numérique.\nFaites une pause au Vitrocafé: Du 20 mars au 3 octobre, le Vitrocafé vous accueille les weekends et jours fériés, de 13h à 17h pour prolonger votre visite autour d'une pause.\nDates et horaires\nJours fériés:\n25 décembre 2027 (Noël)\nDu 1 oct. 2026 au 28 févr. 2027\nLundi\nFermé\nMardi - dimanche\n11:00 - 16:00\nDu 1 mars au 30 sept. 2027\nLundi\nFermé\nMardi - dimanche\n11:00 - 17:00\nTarifs\nEntrée individuelle\nAdultes\n15.- CHF\nEtudiant - militaire - AVS - AI\n12.- CHF\nEnfant jusqu'à 16 ans, si accompagné d'un adulte\nGratuit\nGroupes\nDès 10 personnes\n12.- CHF\nClasses, groupes d'enfants\n3.- CHF\nVisites guidées (groupes de 20 pers. max.)\n1h\n160.- CHF\n1h30\n200.- CHF\n2h\n250.- CHF\nInfos pratiques\nVisites guidées gratuites : Chaque premier dimanche du mois à 14h, le Vitromusée vous propose une visite guidée gratuite de ses expositions (1h).\nVisites guidées pour groupes : En français, allemand et anglais sur réservation au Vitromusée Romont.\nVisites combinées :\nToutes ces visites peuvent être accompagnées d'autres visites : visite de la ville de Romont ou de Rue, visite du Musée du papier peint à Mézières ou selon la demande.\nInformations et réservations des visites combinées auprès de l'Office du Tourisme de Romont et sa région, 026 651 90 55 - info@romontregion.ch.\nDocuments à télécharger\nEsprit des Lieux - Informations sur les sites sacrés fribourgeois\nProgramme 2027 Vitromusée\nLiens externes\nLe Vitromusée fait partie de l'association Musées en Gruyère\nArticle blog: Et la lumière traverse le vitrail!\nLe Vitromusée Romont labellisé Musée Joyeux\nParticularités\nPlus d'informations sur l'accessibilité\nVitromusée\nMeeting / Events\nInformations sur l'établissement\nPlusieurs restaurants à 5 à 10 min à pied\nItinéraire\n80 places de parc\nInformations sur les salles de séminaire\nGalerie d'images\nGallery\nGallery\nSalle St-Luc\n0 m2 | Max. 90 personnes\n50 personnes\n20 personnes\n90 personnes\nOrangerie\n0 m2 | Max. 100 personnes\n100 personnes\nVitromusée Romont\nCase postale 150\n1680 Romont\n+41 26 652 10 95\ninfo@vitromusee.ch\nvitromusee.ch/\nHoraires\nJours fériés:\n25 décembre 2027 (Noël)\nDu 1 oct. 2026 au 28 févr. 2027\nLundi\nFermé\nMardi - dimanche\n11:00 - 16:00\nDu 1 mars au 30 sept. 2027\nLundi\nFermé\nMardi - dimanche\n11:00 - 17:00\nTélécharger les fichiers\nEsprit des Lieux - Informations sur les sites sacrés fribourgeois\nProgramme 2027 Vitromusée\nLiens externes\nLe Vitromusée fait partie de l'association Musées en Gruyère\nArticle blog: Et la lumière traverse le vitrail!\nLe Vitromusée Romont labellisé Musée Joyeux\nReporter une erreur\nReporter une erreur\nJ’accepte la politique de confidentialité.\nPlus d'informations\nEnvoyer\nCela pourrait aussi vous intéresser\nRomont\nLes enfants au Vitromusée\nRomont\nVitrofestival Romont\nRomont\nBoutique du Vitromusée\nRomont\nVitrocafé\nRomont\nVitromusée – Exposition temporaire: Symbiose\nRomont\nVitromusée – Esprit moderne : Carlo Scarpa et le vitrail suisse du XXe siècle\nRomont\nVitromusée – Exposition temporaire: Jochem Poensgen. Clair-obscur\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nA notre sujet\nTeam\nMédias\nEmploi\nNewsletter\nContact et horaires d'ouverture\nSuivez-nous\nNewsletter\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nRomont — Newsletter — FR\n« * » indique les champs nécessaires\nInscription à la newsletter\nTitre*MadameMonsieur\nPrénom*\nNom*\nAdresse\nCode postal*\nLieu*\nTéléphone\nE-mail*\nPays*SuisseAllemagneFranceItalieAfghanistanAfrique du SudAlbanieAlgérieAndorreAngolaAnguillaAntarctiqueAntigua-et-BarbudaArabie SaouditeArgentineArménieArubaAustralieAutricheAzerbaïdjanBahamasBahreïnBangladeshBelarusBelgiqueBelizeBermudesBhoutanBolivieBonaire, Saint-Eustache et SabaBosnie-HerzégovineBotswanaBrunei DarussalamBrésilBulgarieBurkina FasoBurundiBéninCambodgeCamerounCanadaCap-VertChiliChineChypreColombieComoresCongoCorée (République de)Corée (République populaire démocratique de)Costa RicaCroatieCubaCuraçaoCôte d’IvoireDanemarkDjiboutiDominiqueEspagneEstonieEswatiniFidjiFinlandeFédération RusseGabonGambieGhanaGibraltarGrenadeGroenlandGrèceGuadeloupeGuamGuatemalaGuernseyGuinéeGuinée équatorialeGuinée-BissauGuyaneGuyaneGéorgieGéorgie du Sud et Îles Sandwich du SudHaïtiHondurasHong KongHongrieIndeIndonésieIrakIranIrlandeIslandeIsraëlJamaïqueJaponJerseyJordanieKazakhstanKenyaKirghizistanKiribatiKoweïtLa BarbadeLa RéunionLesothoLettonieLibanLiberiaLibyeLiechtensteinLituanieLuxembourgMacaoMacédoine du NordMadagascarMalaisieMalawiMaldivesMaliMalteMarocMartiniqueMauritanieMayotteMexiqueMicronésieMoldavieMonacoMongolieMontserratMonténégroMozambiqueMyanmarNamibieNauruNicaraguaNigerNigériaNiuéNorvègeNouvelle-CalédonieNouvelle-ZélandeNépalOmanOugandaOuzbékistanPakistanPalauPanamaPapouasie-Nouvelle-GuinéeParaguayPays-BasPhilippinesPolognePolynésie françaisePorto RicoPortugalPérouQatarRoumanieRoyaume-UniRwandaRépublique DominicaineRépublique TchèqueRépublique arabe syrienneRépublique centrafricaineRépublique démocratique du CongoRépublique démocratique populaire du LaosSahara occidentalSaint BarthélemySaint MartinSaint Pierre et MiquelonSaint-Christophe-et-NevisSaint-MarinSaint-SiègeSaint-Vincent-et-les GrenadinesSainte-Hélène, Ascension et Tristan da CunhaSainte-LucieSalvadorSamoaSamoa américainesSao Tomé et PrincipeSerbieSeychellesSierra LeoneSingapourSint MaartenSlovaquieSlovénieSomalieSoudanSoudan du SudSri LankaSurinameSuèdeSénégalTadjikistanTanzanie (République-Unie de)TaïwanTchadTerres Australes FrançaisesTerritoire britannique de l’océan IndienThaïlandeTimor orientalTogoTokelauTongaTrinité et TobagoTunisieTurkménistanTurquieTuvaluUkraineUruguayVanuatuVenezuelaVietnamWallis et FutunaYémenZambieZimbabweÉgypteÉmirats arabes unisÉquateurÉrythréeÉtat palestinienÉtats-UnisÉthiopieÎle BouvetÎle ChristmasÎle MauriceÎle NorfolkÎle de ManÎles CaymanÎles CocosÎles CookÎles FalklandÎles FéroéÎles Heard et McDonaldÎles Mariannes du NordÎles MarshallÎles PitcairnÎles SalomonÎles Turques et CaïquesÎles Vierges américainesÎles Vierges britanniquesÎles de Svalbard et Jan MayenÎles mineures américainesÎles Åland\nRGPD* J’accepte la politique de confidentialité.*\nVoir la politique de confidentialité\nNewsletter\ninscription newsletter\nEnvoyer\nContact\nINFORMATIONS TOURISTIQUES\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 55\ninfo@romontregion.ch\nBILLETTERIE\nOffice du tourisme de Romont et sa région\nRue du Château 112\n1680 Romont\ntél. +41 (0)26 651 90 51\nNavigation\nA notre sujet\nTeam\nMédias\nEmploi\nNewsletter\nContact et horaires d'ouverture\n© Office du tourisme de Romont et sa région\nPolitique de protection des données\nMentions légales\nCreated by Ethos Digital\nNous utilisons des cookies pour vous offrir une meilleure expérience.\nOK\nPréférences\nA propos des cookies sur ce site\nNous utilisons les cookies pour collecter et analyser des informations sur les performances et pour fournir des fonctionnalités de médias sociaux, newsletters, concours, etc\nPlus d'informations sur notre Politique de protection des données\nOK\nCookies nécessaires\nCertains cookies sont nécessaires pour fournir des fonctionnalités de base. Le site ne fonctionnera pas correctement sans ces cookies et ils sont activés par défaut et ne peuvent pas être désactivés.\nCookies analytiques\nLes cookies analytiques nous aident à améliorer notre site Web en collectant et en rapportant des informations sur son utilisation.\nCookies liés à la publicité (ad_storage)\nCes cookies permettent de gérer les publicités, limiter leur fréquence et mesurer leur efficacité. Ils sont activés uniquement avec votre consentement.\nDonnées des utilisateurs (ad_user_data)\nCes données personnalisent les publicités en fonction de vos interactions et préférences.\nLeur traitement nécessite votre consentement explicite.\nValider\nRefuser\narmAI",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "5a19e15e4607bb1b25f89676a94948de2a6b509692c9161454cf5ce345d64bd4",
+            "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "finalUrl": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "fetchedAt": "2026-12-28T14:39:23.896Z",
+            "contentType": "application/pdf",
+            "parser": "pdftotext-layout-v1",
+            "textHash": "a68e2aae35e077ca4e2f1b19824d7c373647af964df288fc3749cddeba889020",
+            "rawHash": "ed99149c924865e70a1c2e1635fd156955b7e3053dd075fe2a2395b61dd09256",
+            "text": "2027\n���������������������������������������������������������������������������\n1 Portrait de femme, Chine, vers 1770, Vitrocentre Romont, Collection\nR. & F. Ryser, RY 496. Photo : © Vitrocentre Romont / Yves Eigenmann.\n2 Petrus Gherardus Philippus Colin, Nature morte de fleurs avec nid                                                                                                                                                                                                                                                                                 Programme annuel\n                                                                                                                                                                                                                                                                                                                                                    Jahresprogramm\nd'oiseau et hanneton, vers 1765, Vitrocentre Romont, PSV 2092.\nPhoto : © Vitrocentre Romont / Yves Eigenmann.\n3 Mary Ann « Toots » Zynsky, Untitled de la série Tierra del Fuego,\n1988, Vitromusée Romont, VO 672. © Toots Zynsky ; photo : © Vitromusée\nRomont / Yves Eigenmann.\n4 Martial Clerc, La Tricoteuse, vers 2004. Vitromusée Romont, VMR 908.\n© Ayants droit ; photo : © Vitromusée Romont / Yves Eigenmann.\n5 Marc Chagall, Atelier Simon-Marq, Reims, Le Bouquet de Chagall, 1979.\nVitromusée Romont, VMR 624. © 2026, ProLitteris, Zurich ; photo : ©\nVitromusée Romont / Yves Eigenmann.\n ���������������������������������������������������������������������������\n\n\n\n\n                                                                               1\n\n\n\n\n                                                                                                                                                                 Peter Travaglini, Sans titre, vers 1960–1970, donation hoirie Peter et Hanni Travaglini, VMR 10288. © Héritiers Peter Travaglini ; photo : © Vitromusée Romont / Yves Eigenmann.\n                                                                                                           Vitromusée Romont      11.00 ‒ 17.00\n                                                                                                           Rue du Château 108b    Horaire de mars à septembre\n                                                                                                           Case postale 150       Öffnungszeiten von März bis\n                                                                                       4                   CH-1680 Romont         September\n\n                                                                                                           +41 (0)26 652 10 95\n                                                                                                           info@vitromusee.ch     11.00 ‒ 16.00\n                                                                                                                                  Horaire d′octobre à ​février\n                                                                                   2\n                                                                                                              Vitromusée Romont\n                                                                                                                                  Öffnungszeiten von Oktober\n                                                                                                              @vitromuseeromont\n                                                                                                                                  bis Februar\n                                                                                   3\n                                                                                                              Vitromusée Romont\n\n                                                                                                                                  Fermé les lundis\n                                                                                                                                  Montags geschlossen\n\n\n\n                                                                                                           vitromusee.ch\n\n\n\n\n                                                                                       5\n\n\n\n\n                                                                                                                                                                                                                                                                                                                                                                       Expositions\n                                                                                           Ausstellungen\n                                                                                                                                                                                                                                                                                                                                                                       Ateliers\n                                                                                           Ateliers\n                                                                                           Animationen                                                                                                                                                                                                                                                                 Animations\n                                                                                           Vorführungen                                                                                                                                                                                                                                                                Démonstrations\n                                                                                           Tagungen                                                                                                                                                                                                                                                                    Colloques\n\f                                                                    03 Découvrez le Vitromusée Visite guidée             14.00 - 15.00             02 Découvrez le Vitromusée Visite guidée            14.00 - 15.00                05 Lumière et cyanotype / Licht und               13.30 - 15.30                07 Décorations de Noël : soufflage                          10.00 - 17.00\n                                                                                                                                                                                                                                       Cyanotypie Vitroatelier intergénérationnel                                     et filage de verre au chalumeau\n                                                                    31 Vitromatinée Kids Visite du musée en              11.00 - 13.00             13 Hans Hinz. Pionnier de la photographie en                                        avec / generationsübergreifend mit Audrey                                      Weihnachtsdekorationen: Glasblasen\nLes arts du verre et la pop culture :                    JANVIER       musique en collaboration avec le\n                                                                                                                                            MAI\n                                                                                                                                                      couleur Exposition temporaire dans le cadre                                      Zimmerli *                                                     NOVEMBRE        und -Spinnen am Brenner Vitroatelier\nde Travaglini au numérique                                JANUAR       Conservatoire de Fribourg / Musikalischer\n                                                                       Rundgang durch das Museum mit dem\n                                                                                                                                            MAI       du Festival Photo-Fribourg / Sonderausstellung\n                                                                                                                                                      im Rahmen des Festivals Foto-Freiburg.\n                                                                                                                                                                                                                       SEPTEMBRE\n                                                                                                                                                                                                                       SEPTEMBER\n                                                                                                                                                                                                                                    05 Découvrez le Vitromusée Visite guidée          14.00 - 15.00\n                                                                                                                                                                                                                                                                                                      NOVEMBER        avec / mit Sonja Bischofberger *\n\nDepuis la seconde moitié du XXe siècle, la pop                         Konservatorium Freiburg                                                        Jusqu'au 30 septembre / bis am 30. September                                                                                                                 07 Découvrez le Vitromusée Visite guidée                    14.00 - 15.00\nculture marque de manière significative le quo-                                                                                                                                                                                     12 Journées européennes du patrimoine\n                                                                                                                                                   23 Guirlandes de verre en vitrail Tiffany           10.00 - 17.00                   Europäische Tage des Denkmals                                               13 Nuit des musées / Museumsnacht                           17.00 - 23.00\ntidien et les arts. L′exposition principale de 2027\n                                                                                                                                                      Glasgirlanden in Tiffany-Technik\nest consacrée à ce courant artistique que l′on peut                 07 Découvrez le Vitromusée Visite guidée             14.00 - 15.00                Vitroatelier avec / mit Magali Kocher *                                       26 Peter Travaglini : un artiste du               14.00 - 15.00                21 Noël Surprise en Tiffany                                 10.00 - 17.00\npercevoir jusque dans les arts du verre : l′un de ses                                                                                                                                                                                  Pop art suisse Visite guidée avec la                                           Weihnachtsüberraschung in Tiffany-\n                                                                    28 Entre ombre et lumière. Initiation à la        10.00 - 17.00                30 Vitromatinée Visite du musée en                  11.00 - 13.00                   commissaire Jennifer Burkard                                                   Technik Vitroatelier avec / mit\néminents représentants suisses est l′artiste bernois\n                                                          FÉVRIER      peinture sous verre / Zwischen Schatten                                        musique en collaboration avec le                                                                                                                                Magali Kocher *\nPeter Travaglini – qui aurait fêté cette année son       FEBRUAR       und Licht. Einführung in die Hinterglasmalerei                                 Conservatoire de Fribourg / Musikalischer\ncentenaire. Outre la photographie, qui sera à l′hon-                   Vitroatelier avec / mit Rodica Costianu *                                                                                                                                                                                                   27 Vitrocréation. Conférence et vernissage                  16.00 - 18.00\n                                                                                                                                                      Rundgang durch das Museum mit dem                                             03 Journée des châteaux suisses\nneur au Vitromusée Romont en 2027 dans le cadre                                                                                                       Konservatorium Freiburg                                                          Schweizer Schlössertag                                                         du vitrail de l'artiste Aline Dold / Vortrag\nd′une exposition temporaire consacrée à Hans Hinz,                                                                                                                                                                                                                                                                    und Vernissage des Glasgemäldes der\npionnier de la photographie en couleur, la pop culture                                                                                                                                                                              03 Découvrez le Vitromusée Visite guidée          14.00 - 15.00                   Künstlerin Aline Dold\n                                                                    07 Découvrez le Vitromusée Visite guidée             14.00 - 15.00                                                                                   OCTOBRE\nnumérique occupe une place croissante : elle fera                                                                                                  06 Lumière et cyanotype / Licht und Cyanotypie 13.30 - 15.30          OK TOBER\n                                                                                                                                                                                                                                                                                                                   28 L'empreinte sauvage. Gravure sur verre                   13.00 - 16.00\n                                                                    13 Peter Travaglini : un artiste du Pop art suisse   17.00 - 19.00                                                                                              10 Photophore d'automne en vitrail Tiffany        10.00 - 17.00\nl′objet du nouveau format Vitrocréation, qui ouvrira                                                                                                  Vitroatelier intergénérationnel avec /\n                                                                                                                                                                                                                                       Herbstwindlicht in Tiffany-Technik                                             Die wilde Abdruck. Glasgravur\n                                                                       Inauguration de l'exposition temporaire /                                      generationsübergreifend mit Audrey Zimmerli *\nde nouvelles perspectives sur l′art du vitrail grâce à      MARS                                                                                                                                                                       Vitroatelier avec / mit Magali Kocher *                                        Vitroatelier avec / mit Rodica Costianu *\n                                                            MÄRZ       Eröffnung der Sonderausstellung. Jusqu'au                           JUIN\nun projet numérique de la peintre verrière zurichoise                  13 février 2028 / bis am 13. Februar 2028                           JUNI    06 Découvrez le Vitromusée Visite guidée            14.00 - 15.00\n                                                                                                                                                                                                                                    23 Yanny Petters. Florilèges Inauguration         16.00 - 18.00\nAline Dold.\n                                                                    20 Lancement de la saison du Vitrocafé, ouvert       13.00 - 17.00             20 Démonstration par / Vorführung von               12.00 - 16.00                   de l'exposition temporaire / Eröffnung der                                  01 Boule de Noël personnalisée                              13.30 - 15.30\n                                                                       les week-ends et les jours fériés, jusqu'au                                    Daniel Stettler                                                                  Sonderausstellung. Jusqu'au 30 avril 2028 /                                    Personalisierte Weihnachtskugel\n                                                                                                                                                                                                                                       bis am 30. April 2028\nGlaskunst und Popkultur:                                               3 octobre / Saisonstart des Vitrocafés,\n                                                                                                                                                   26 Initiation à l'art du vitrail / Einführung       10.00 - 17.00\n                                                                                                                                                                                                                                                                                                                      Vitroatelier Kids avec / mit Rodica\n                                                                       am Wochenende und an Feiertagen geöffnet,                                    –                                                                                                                                                                 Costianu *\nvon Travaglini bis zur digitalen Ära                                   bis am 3. Oktober\n                                                                                                                                                   27 in die Glasmalerei Vitroatelier avec /                                        24 Démonstration de la technique de peinture      11.00 - 16.00   DÉCEMBRE\n                                                                                                                                                                                                                                                                                                      DEZEMBER\n                                                                                                                                                      mit Katrin Armsbruster-Seid *                                                    sous verre par l'artiste irlandaise                                         05 Découvrez le Vitromusée Visite guidée                    14.00 - 15.00\nSeit der zweiten Hälfte des 20. Jahrhundert werden                                                                                                                                                                                     Yanny Petters / Vorführung der\n                                                                    21 Tuteurs en vitrail Tiffany                        10.00 - 17.00\nAlltagskultur und Kunst von der Popkultur wesent-                                                                                                                                                                                      Hinterglasmalerei-Technik von der irischen                                  12 Vitromatinée Visite du musée en                          11.00 - 13.00\n                                                                       Pflanzstützen in Tiffany-Technik\nlich mitgeprägt. Die Hauptausstellung 2027 ist die-                    Vitroatelier avec / mit Magali Kocher *                                     04 Découvrez le Vitromusée Visite guidée            14.00 - 15.00\n                                                                                                                                                                                                                                       Künstlerin Yanny Petters                                                       musique en collaboration avec le\nser auch in der Glaskunst spürbaren künstlerischen                                                                                                                                                                                                                                                                    Conservatoire de Fribourg / Musikalischer\n                                                                                                                                                                                                                                    26 Résidence de l'artiste irlandaise Yanny\nStrömung gewidmet, die im Berner Künstler Peter                                                                                                    14 Trencadis « Direction la mer »                   13.30 - 15.30                                                                                                  Rundgang durch das Museum mit dem\n                                                                                                                                                                                                                                       Petters, jusqu'au 29 octobre / Residenz der\n                                                                                                                                                      Trencadis mit Meeresgefühl                                                                                                                                      Konservatorium Freiburg\nTravaglini – der in diesem Jahr seinen 100-jähriges                 04 Découvrez le Vitromusée Visite guidée             14.00 - 15.00                                                                                                 irischen Künstlerin Yanny Petters, bis am\n                                                                                                                                         JUILLET      Vitroatelier Kids avec / mit Magali Kocher *\nJubiläum feiern würde – einen seiner bedeutendsten                                                                                          JULI                                                                                       29. Oktober\nSchweizer Vertreter gefunden hat. Neben der                         07 Pop art sous verre / Pop Art hinter Glas          13.30 - 15.30\n                                                                       Vitroatelier Kids avec / mit Magali Kocher *                                                                                                                 30 Fleurs sous verre / Blumen hinter Glas         10.00 - 17.00                     Expositions temporaires / Sonderausstellungen\nFotografie, die im Rahmen einer 2027 gezeigten              AVRIL\n                                                            APRIL                                                                                  01 Découvrez le Vitromusée Visite guidée            14.00 - 15.00                   Vitroatelier avec l'artiste irlandaise\n                                                                                                                                                                                                                                                                                                                        Vitroactivités & Ateliers créatifs / Vitroaktivitäten & Kreativateliers\nSonderausstellung zum Fotopionier Hans Hinz im                      11 Peinture sur miroir / Malen auf Spiegeln          10.00 - 17.00                                                                                                 Yanny Petters / mit der irischen Künstlerin\nVitromusée Romont vertreten sein wird, spielt die                      Vitroatelier avec / mit Rodica Costianu *                                   11 Trencadis « Souvenirs de vacances »              13.30 - 15.30                   Yanny Petters *                                                                  Visites guidées & Démonstrations / Führungen & Vorführungen\ndigitale Popkultur eine zunehmend wichtige Rolle:                                                                                                     Trencadis mit Feriengefühl\n                                                                    18 Peter Travaglini : un artiste du Pop art suisse   14.00 - 15.00     AOÛT                                                                                                                                                                         Conférences & Colloques / Vorträge & Tagungen\n                                                                                                                                                      Vitroatelier Kids avec / mit Magali Kocher *\nihr wird das neue Format Vitrocréation gewidmet                        Visite guidée avec la commissaire\n                                                                                                                                         AUGUST\n                                                                                                                                                                                                                                    06 Décorations de Noël : soufflage               10.00 - 17.00\nsein, das mittels eines digitalen Kunstprojektes der                   Jennifer Burkard                                                            28 Initiation à l'art du vitrail / Einführung       10.00 - 17.00\n                                                                                                                                                    –                                                                                  et filage de verre au chalumeau\nZürcher Glasmalerin Aline Dold neue Perspektiven                                                                                                   29 in die Glasmalerei Vitroatelier avec /                                           Weihnachtsdekorationen: Glasblasen\nder Glaskunst aufzeigen wird.                                       24 Vitrocréation Démonstration et lancement          14.00 - 17.00                mit Katrin Armsbruster-Seid *\n                                                                                                                                                                                                                       NOVEMBRE        und -Spinnen am Brenner Vitroatelier\n                                                                       du projet d'art d'Aline Dold / Vorführung und                                                                                                                                                                                             * Sur inscription uniquement      Programme sous réserve de modifications\n                                                                                                                                                                                                                       NOVEMBER        avec / mit Sonja Bischofberger *                                          * Nur mit Anmeldung               Programm unter Vorbehalt von Änderungen\n                                                                       Anfang des Kunstprojektes von Aline Dold",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "19d53d76-48ca-4c05-85f3-191cdc18aba1",
+      "editorJobId": "57799da3-5d08-489a-a2f7-3407b8a7b6de",
+      "approvalArtifact": "0f916eed05ecd312fa7d513a95ef31d5ef802cc1b09676218a8478c7d59ac947",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "b89626ca3265eb4be30b5a42a06cfed305c1b3af2fb3da3cf2af43554ce2afb3",
+        "checkedFields": [
+          "schedule",
+          "notes",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "schedule",
+          "notes",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "55faf55eb290041547211fe5526d710f1447309bbcfca224ee51b1a4429468e2",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": 4,
+        "max": null,
+        "age": "From age 4 for the trail 'Sur la trace des animaux'; creative kits from age 5 or 6, each with an adult",
+        "parent": "yes",
+        "languages": [
+          "DE",
+          "FR"
+        ],
+        "schedule": "Museum opening hours (the trail and kits follow them): 1 Oct 2026–28 Feb 2027 Tue–Sun 11:00–16:00; 1 Mar–30 Sep 2027 Tue–Sun 11:00–17:00; closed on Mondays.",
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Rue du Château 108b, CH-1680 Romont",
+        "price": "Trail 'Sur la trace des animaux' CHF 5 (whether per child or per visit is not stated); creative kits CHF 10 per activity; museum admission is separate: adults CHF 15, children up to 16 with an adult free.",
+        "priceKind": "visit",
+        "amount": 5,
+        "contacts": [
+          {
+            "name": "Vitromusée Romont",
+            "phone": "+41 26 652 10 95",
+            "email": "info@vitromusee.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "label": "Children's space and quest"
+          },
+          {
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "label": "Entry, address and opening hours"
+          },
+          {
+            "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+            "label": "Additional check: Vitroateliers Kids"
+          }
+        ],
+        "notes": [
+          "The trail price of CHF 5 is listed without saying whether it is per child or per visit.",
+          "The creative kits are listed as accompanied by an adult; no adult rule is stated for the trail.",
+          "Vitroateliers Kids workshops appear in the museum's 2027 programme; workshops marked with an asterisk are by registration only.",
+          "The tourism office's children's page lists different opening hours (Tue–Sun 11:00–17:00 from 1 Nov 2026 to 31 Mar 2027, 10:00–17:00 from 1 Apr to 31 Oct 2027) from the museum page (11:00–16:00 until 28 Feb 2027, 11:00–17:00 from 1 Mar 2027); check before visiting."
+        ],
+        "checked": "2026-09-28",
+        "reviewAfter": "2026-10-28",
+        "id": "vitromusee-romont",
+        "region": "glane",
+        "name": "Vitromusée · children's space",
+        "category": "nature",
+        "town": "Romont",
+        "parentDetails": "The creative kits (Attrape-soleil from 6 years, Bougeoir and Disque-vitrail from 5 years) are listed as accompanied by an adult; for the trail, whether an adult accompanies or must leave is not stated.",
+        "research": {
+          "date": "2026-12-28",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Entry",
+              "kind": "official",
+              "text": "Children up to 16 with an adult free of charge; adult ticket CHF 15.",
+              "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+            },
+            {
+              "field": "Opening hours",
+              "kind": "official",
+              "text": "Tuesday to Sunday 11:00–16:00 from 1 Oct 2026 to 28 Feb 2027 and 11:00–17:00 from 1 Mar to 30 Sep 2027; closed on Mondays.",
+              "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+            },
+            {
+              "field": "Children's trail and kits",
+              "kind": "official",
+              "text": "The trail 'Sur la trace des animaux' is for children from age 4 and costs CHF 5. Creative kits cost CHF 10 per activity and can be done on any visit without prior booking.",
+              "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+            },
+            {
+              "field": "Vitroateliers Kids",
+              "kind": "official",
+              "text": "The museum's 2027 programme lists Vitroatelier Kids workshops; workshops marked with an asterisk are by registration only.",
+              "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf"
+            }
+          ],
+          "remaining": [
+            "Check pushchair access to the castle and the age requirements for upcoming workshops.",
+            "Is the CHF 5 trail price per child or per visit?",
+            "Does an adult need to accompany children on the trail?",
+            "Can a pushchair get around the castle and the museum rooms?",
+            "Which Vitroateliers Kids workshops are on, at what times and for which ages?",
+            "Are there a visitor toilet and a changing table?"
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "Exhibition in the castle",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-09-28"
+          },
+          "playArea": {
+            "value": null,
+            "text": "A children's workshop room is described, but no designated play area at the museum is stated.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          },
+          "warnings": [
+            "Workshops marked with an asterisk in the 2027 programme are by registration only.",
+            "The creative kits are listed as done with an adult."
+          ],
+          "gallery": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+          "booking": {
+            "value": false,
+            "text": "Creative kits can be done on any visit without prior booking; the dated Vitroateliers marked with an asterisk in the programme are by registration only and are separate.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          },
+          "commitment": {
+            "value": false,
+            "text": "Kits are bought one activity at a time (CHF 10 each); no course or subscription is required.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/",
+            "checked": "2026-12-28"
+          },
+          "parking": {
+            "value": true,
+            "text": "80 parking places listed; whether parking is free is not stated.",
+            "source": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/",
+            "checked": "2026-12-28"
+          }
+        },
+        "intro": "Glass museum in the Romont château with children's activities: the trail 'Sur la trace des animaux' (from age 4), where children find animals hidden in the exhibited works to solve a riddle, and creative kits sold at reception (CHF 10 each) that can be done on any visit without prior booking.",
+        "scheduleValidThrough": "2027-09-30",
+        "addressPrecision": "exact"
+      },
+      "appliedRecordRevision": "20917304e4cb7ca7b91c0eaaedfc05937b95e2e6883438e0ffb6c8f779dc3e44",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Entry",
+            "kind": "official",
+            "text": "Children up to 16 with an adult free of charge; adult ticket CHF 15.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+          },
+          {
+            "field": "Opening hours",
+            "kind": "official",
+            "text": "Tuesday to Sunday 11:00–16:00 from 1 Oct 2026 to 28 Feb 2027 and 11:00–17:00 from 1 Mar to 30 Sep 2027; closed on Mondays.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/"
+          },
+          {
+            "field": "Children's trail and kits",
+            "kind": "official",
+            "text": "The trail 'Sur la trace des animaux' is for children from age 4 and costs CHF 5. Creative kits cost CHF 10 per activity and can be done on any visit without prior booking.",
+            "url": "https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/"
+          },
+          {
+            "field": "Vitroateliers Kids",
+            "kind": "official",
+            "text": "The museum's 2027 programme lists Vitroatelier Kids workshops; workshops marked with an asterisk are by registration only.",
+            "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf"
+          },
+          {
+            "field": "Opening hours and holidays",
+            "kind": "official",
+            "text": "The museum's own practical information page gives 11:00–16:00 from October to February and 11:00–17:00 from March to September, Tuesday to Sunday, closed on Mondays. On 1 January it is open from 13:00 to 16:00, and it is closed on 25 December. Easter Monday and Whit Monday are open, with no hours published.",
+            "url": "https://vitromusee.ch/infos-pratiques/"
+          }
+        ],
+        "remaining": [
+          "Check pushchair access to the castle and the age requirements for upcoming workshops.",
+          "Is the CHF 5 trail price per child or per visit?",
+          "Does an adult need to accompany children on the trail?",
+          "Can a pushchair get around the castle and the museum rooms?",
+          "Which Vitroateliers Kids workshops are on, at what times and for which ages?",
+          "Are there a visitor toilet and a changing table?"
+        ]
+      },
+      "draft": {
+        "cardId": "vitromusee-romont",
+        "patch": {
+          "schedule": "Museum opening hours (the trail and kits follow them). 1 October 2026 to 28 February 2027: Tuesday to Sunday 11:00–16:00, closed on Mondays. 1 March 2027 to 30 September 2027: Tuesday to Sunday 11:00–17:00, closed on Mondays. 1 January 2027: 13:00–16:00.",
+          "notes": [
+            "The museum is closed on Mondays, but its practical information page says it opens on Easter Monday and Whit Monday; no hours are given for those days.",
+            "The museum's practical information page says it is closed on 25 December.",
+            "The Vitroateliers Kids workshops in the 2027 programme are marked 'Sur inscription uniquement' (registration required). They are scheduled workshops and are not covered by the self-guided booking value of this card.",
+            "The outdoor Vitroparcours trail in Romont town, with a play area, and the Extra Muros observation game at the Collégiale are listed on the children's page; they are not the museum's indoor children's space and are not included in the indoor, play-area or address values.",
+            "The tourism office's children's page lists different opening hours; this card follows the museum's own practical information page, the venue page and the 2027 programme, which agree."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Opening hours and holidays",
+            "kind": "official",
+            "text": "The museum's own practical information page gives 11:00–16:00 from October to February and 11:00–17:00 from March to September, Tuesday to Sunday, closed on Mondays. On 1 January it is open from 13:00 to 16:00, and it is closed on 25 December. Easter Monday and Whit Monday are open, with no hours published.",
+            "url": "https://vitromusee.ch/infos-pratiques/"
+          }
+        ],
+        "remaining": [
+          "Check pushchair access to the castle and the age requirements for upcoming workshops.",
+          "Is the CHF 5 trail price per child or per visit?",
+          "Does an adult need to accompany children on the trail?",
+          "Can a pushchair get around the castle and the museum rooms?",
+          "Which Vitroateliers Kids workshops are on, at what times and for which ages?",
+          "Are there a visitor toilet and a changing table?"
+        ],
+        "bindings": [
+          {
+            "field": "schedule",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Octobre – février : 11h00 – 16h00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-07e7dab94658",
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "notes",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Fermé le 25 décembre",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-d08306953620",
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Le musée est ouvert du mardi au dimanche :",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Octobre – février : 11h00 – 16h00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Mars – septembre : 11h00 – 17h00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Fermé les lundis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Ouvert le 1er janvier de 13h00 à 16h00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Fermé le 25 décembre",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://vitromusee.ch/infos-pratiques/",
+            "quote": "Ouvert le lundi de Pâques et le lundi de Pentecôte",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "19c265ca0d3f5e8c78f4dce77fcbcd2390e283183e89ea8bb56979e86b302a68",
+            "url": "https://vitromusee.ch/infos-pratiques/",
+            "finalUrl": "https://vitromusee.ch/infos-pratiques/",
+            "fetchedAt": "2026-12-28T16:12:57.187Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "c83448161a9beffe2f208b86b38e6b943adc0ab942e5d11a7b1eed4a38a63d86",
+            "rawHash": "339a14d823786522616140e56209fbbb47d481f36e40a13129fedd8c31b01bc4",
+            "text": "Actualités\nInfos pratiques\nDécouvrir\nExpositions\nActivités\nSoutenir\nSuivre\nSuivre\nSuivre\nVitroactivités\nVitroateliers\nVorführungen\nFührungen\nFamilien\nSchulen\nDigitale Angebote\nInklusive Angebote\nKünstlerresidenzen\nVitroactivités\nVitroateliers\nDimostrazioni\nVisite guidate\nFamiglie\nScuole\nOfferte digitali\nOfferte inclusive\nResidenze d'artisti\nVitroactivités\nWorkshop\nDemonstrations\nGuided tours\nFamilies\nSchools\nDigital offers\nInclusive offers\nArtists residencies\nÖffnungszeiten\nEintrittspreise\nAnreise\nFotos\nStandort\nZivilhochzeiten\nVitroboutique\nGutscheine\nVitrocafé\nOpening times\nEntrance fees\nGetting here\nPhotos\nVenue hire\nWeddings\nVitroboutique\nGift vouchers\nVitrocafé\nOrario\nTariffe\nAccesso\nFoto\nLocations\nMatrimonio civile\nVitroboutique\nBuoni regalo\nVitrocafé\nLaufende\nZukünftige\nVergangene\nCurrent\nUpcoming\nPast\nAttualmente\nProssimamente\nPassate\nSchloss\nVitromusée\nSammlungen\nEspace Eltschinger\nCastello\nVitromusée\nCollezioni\nEspace Eltschinger\nCastle\nVitromusée\nCollections\nEspace Eltschinger\nFreunde des Museums\nMäzenat\nSponsoren\nSpenden\nMuseum's friends\nSponsors\nDonations\nAmici del Museo\nSponsor\nDonazioni\nAmis du musée\nMécénat\nSponsors\nDons\nChâteau\nVitromusée\nCollections\nEspace Eltschinger\nEn cours\nA venir\nPassées\nHoraires\nTarifs\nAccès\nPhotos\nLocations\nMariages civils\nVitroboutique\nBons cadeaux\nVitrocafé\nVitroactivités\nVitroateliers\nDémonstrations\nVisites guidées\nFamilles\nEcoles\nOffres numériques\nOffres inclusives\nRésidences\nInfos pratiques\nHoraires\nLe musée est ouvert du mardi au dimanche :\nMars – septembre : 11h00 – 17h00\nOctobre – février : 11h00 – 16h00\nFermé les lundis\nHoraire spécial durant les fêtes :\nOuvert le 1er janvier de 13h00 à 16h00\nOuvert le lundi de Pâques et le lundi de Pentecôte\nFermé le 25 décembre\nLe Vitrocafé est ouvert du mardi au dimanche, de 13h00 à 17h00, du 14 mars au 4 octobre 2026.\nTarifs\nEntrée individuelle\nAdulte : CHF 15.–\nEtudiant – militaire – AVS – AI : CHF 12.–\nEnfant jusqu’à 16 ans, si accompagné d’un adulte : gratuit\nCarte Raiffeisen et AG Culturel : gratuit\nCarteCulture : 40% de réduction sur les entrées plein tarif sur présentation de la CarteCulture (CHF 9.- au lieu de CHF 15.-)\nGroupes\nDès 10 personnes : CHF 12.– / personne\nClasses, groupes d’enfants : CHF 3.– / personne\nLes prix peuvent être majorés durant les expositions temporaires spéciales et certains événements.\nAccès\nVitromusée Romont\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95 (accueil du musée)\n+41 (0)26 652 18 34 (administration)\n[email protected]\nEntrée du musée dans la cour du château\nMusée accessible aux personnes à mobilité réduite\nLes chiens ne sont pas autorisés à l’intérieur du musée\nParking à proximité. Deux emplacements réservés pour bus\nAccès avec les transports publics : Train CFF à 30 minutes de Lausanne ou de Berne :\nArrêt Romont FR, gare (15 minutes à pied du musée)\nArrêt Romont FR, puis bus arrêt Ecole primaire (arrêt de bus, à 3 minutes à pied du musée)\nPhotos\nPrise de photos et tournage de films au Vitromusée Romont\nDans le Vitromusée Romont, les photographies sans flash et le tournage de films à des fins purement privées sont généralement autorisées. Les objets marqués d’une interdiction de photographier, en revanche, ne peuvent pas être photographiés. L’utilisation d’aides encombrantes telles que des trépieds, des perches à selfie ou des téléobjectifs n’est pas autorisée. Veuillez également noter que les visiteur.euse.s du Vitromusée Romont sont eux-mêmes responsables du respect des droits d’auteur.\nToutefois, une autorisation préalable est requise à des fins commerciales, professionnelles et scientifiques. Veuillez envoyer votre demande, en précisant la finalité de l’utilisation et les coordonnées complètes, à : [email protected]. Nous avons besoin d’au moins 20 jours pour traiter votre demande.\nLocations\nLe musée accueille vos réunions, concerts, apéritifs ou pauses-café dans le cadre magnifique des salles historiques du château.\nDeux espaces sont à votre disposition :\nLa Salle St-Luc\nFormulaire de réservation (pdf) à retourner à [email protected]\nRèglement pour l’utilisation du piano à queue (pdf) à retourner signé à [email protected]\nL’Orangerie\nFormulaire de réservation (pdf) à retourner à [email protected]\nTarifs (pdf)\nL’utilisation de la cour du château est également soumise à réservation. Plus d’infos sur ce lien.\nMariages civils\nLa Salle St-Luc est la salle officielle de l’Etat civil de la Glâne pour la célébration des mariages. Elle peut accueillir 40 invités.\nTous les vendredis après-midi et le deuxième samedi de chaque mois, sous réserve d’autre impératif, le château abrite les fiancés, leurs familles et amis, pour vivre des moments exceptionnels.\nInformations et réservation au Service de l’état civil et des naturalisations de la Glâne.\nRèglement et réservation du piano à queue (pdf) à retourner à [email protected]\nLa Vitroboutique\nLa Vitroboutique vous propose un vaste choix d’objets en verre, bijoux, livres, etc. Elle est accessible gratuitement aux heures d’ouverture du musée.\nBijoux\nVous trouvez dans notre boutique un choix riche et varié de colliers, bagues et bracelets, à tous les prix ; ils sont l’œuvre d’artistes verriers de qualité qui travaillent avec nous depuis plusieurs années et qui vous présentent des créations en verre inédites et uniques. Nous vous proposons également un choix magnifique de colliers en verre de la maison Langani, connue depuis plus de 60 ans pour la beauté de ses pièces.\nLivres\nLa boutique offre un riche choix de livres sur le vitrail, la peinture sous verre et les arts du verre pour les spécialistes et les profanes. Parmi ces livres, elle propose également ses publications éditées conjointement avec le Vitrocentre Romont.\nCartes postales\nUn vaste choix de cartes postales de vitraux, peintures sous verres et œuvres en verre contemporaines est également proposé. Vous trouvez des cartes d’œuvres de notre collection permanente et de nos expositions temporaires mais aussi un riche choix de cartes de vitraux de Chagall, d’oeuvres importantes de la région (vitraux de Brian Clarke à la Fille-Dieu, Mehoffer à la cathédrale de Fribourg) et de la Suisse (Königsfelden, cathédrale de Lausanne…).\nCréations d’artistes\nUne des missions du Vitromusée Romont est de promouvoir l’art verrier contemporain. Notre boutique est le reflet de la richesse et de la diversité de cet art multiple et fascinant. Plusieurs artistes vous proposent de découvrir quelques-unes de leurs dernières créations.\nSouvenirs\nNous vous offrons de repartir avec un petit souvenir en verre de notre musée : animaux, bonbons, vases, verres, tasses, photophores… Notre choix vaste et multicolore ravira petits et grands !\nBons cadeaux\nOffrez des expériences inédites\nSurprenez vos proches en leur offrant un bon cadeau de la valeur de votre choix à faire valoir au Vitromusée Romont (boutique, entrée, activité, atelier et Vitrocafé) et permettez-leur de vivre des expériences uniques autour de l’art du verre.\nEn vente à l’accueil du musée ou sur demande à [email protected].\nLe Vitrocafé\nDégustez une boisson fraîche, un café aromatique, une glace rafraîchissante ou encore un en-cas sucré ou salé dans le nouveau Vitrocafé. Situé dans l’Orangerie du Vitromusée Romont, le Vitrocafé offre une atmosphère unique. Entourée de vitraux contemporains, la pause-café devient une expérience culturelle.\nPar beau temps, profitez aussi de l’agréable terrasse dans la cour du château !\nHoraire d’ouverture :\nOuvert du 14 mars au 4 octobre 2026\nMardi à dimanche\n13h à 17h\nEntrée libre\nRechercher:\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nProgramme annuel 2027 en pdf\nHoraires du musée\nMardi au dimanche\nOctobre à février : 11h00 – 16h00\nMars à septembre : 11h00 ‒ 17h00\nHoraires du Vitrocafé\nMardi au dimanche, 13h00 – 17h00\nDu 14 mars au 4 octobre 2026\nEntrée libre\nContact\nEquipe\nEmplois\nNewsletter\nPresse\nPartenariats\nProtection des données\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nAnnual programm 2027 in PDF\nMuseum opening hours\nTuesday to Sunday\nMarch to September: 11:00 am – 5:00 pm\nOctober to February: 11:00 am – 4:00 pm\nVitrocafé opening hours\nTuesday to Sunday\n14 March to 4 October, 1:00 pm – 5:00 pm\nFree admission\nContact\nTeam\nJobs\nNewsletter\nPress\nPartnerships\nPrivacy policy\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nJahresprogramm 2027 in PDF\nÖffnungszeiten des Museums\nDienstag bis Sonntag\nMärz bis September: 11.00 ‒ 17.00 Uhr\nOktober bis Februar: 11.00 ‒ 16.00 Uhr\nÖffnungszeiten des Vitrocafés\nDienstag bis Sonntag\n14. März bis 4. Oktober, 13.00 – 17.00 Uhr\nEintritt frei\nKontakt\nTeam\nJobs\nNewsletter\nPresse\nPartnerschaften\nDatenschutz\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nProgramma annuale 2027 in pdf\nOrari di apertura del museo\nMartedì a domenica\nMarzo a settembre: 11.00 ‒ 17.00\nOttobre a febbraio: 11.00 – 16.00\nOrari di apertura del Vitrocafé\nMartedì a domenica\n14 marzo a 4 ottobre, 13.00 – 17.00\nIngresso libero\nContatto\nSquadra\nLavori\nNewsletter\nStampa\nPartenariati\nPrivacy policy\nHoraires du musée\nMardi au dimanche\nMars à septembre : 11h00 ‒ 17h00\nOctobre à février : 11h00 – 16h00\nHoraires du Vitrocafé\nMardi au dimanche\nMars à octobre 13h00 ‒ 17h00\nEntrée libre\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nProgramme annuel 2026 en pdf\nMuseum opening hours\nTuesday to Sunday\nMarch to September: 11:00 am – 5:00 pm\nOctober to February: 11:00 am – 4:00 pm\nVitrocafé opening hours\nTuesday to Sunday\nMarch to October 1:00 pm – 5:00 pm\nFree admission\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nAnnual programm 2026 in PDF\nOrari di apertura del museo\nMartedì a domenica\nMarzo a settembre: 11.00 ‒ 17.00\nOttobre a febbraio: 11.00 – 16.00\nOrari di apertura del Vitrocafé\nMartedì a domenica\nMarzo a ottobre 13.00 – 17.00\nIngresso libero\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nProgramma annuale 2026 in pdf\nÖffnungszeiten des Museums\nDienstag bis Sonntag\nMärz bis September: 11.00 ‒ 17.00 Uhr\nOktober bis Februar: 11.00 ‒ 16.00 Uhr\nÖffnungszeiten des Vitrocafés\nDienstag bis Sonntag\nMärz bis Oktober 13.00 – 17.00 Uhr\nEintritt frei\nRue du Château 108b\nCase postale 150\n1680 Romont\n+41 (0)26 652 10 95\ninfo@vitromusee.ch\nJahresprogramm 2026 in PDF",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "8aa85d7e-f77c-4dfe-a38c-c0b9404c4224",
+      "editorJobId": "15702578-cf9d-408d-b8ef-188697e7ace3",
+      "approvalArtifact": "396a88ebdd50825efcb1261add9b3433c529a6fccd19391acd2f35b898c06a94",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "4485730b9a72aaba09d7078b2194c48f5fcc35b8cad2bba09f02a45fe7c185a1",
+        "checkedFields": [
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "address",
+          "contacts",
+          "intro",
+          "notes",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "address",
+          "contacts",
+          "intro",
+          "notes",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "e630e9a4fc5b10fb3ebe1ce9e6936893ff33210c51835838ea83f03f4da57dbd",
+      "baseRecord": {
+        "id": "aef-passerelles",
+        "name": "Café AEF · Passerelles",
+        "category": "play",
+        "town": "Fribourg",
+        "route": "fribourg",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age to be confirmed",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Published sessions: 18 November and 16 December 2026, each 15:00-17:00 (see events).",
+        "days": [],
+        "events": [
+          {
+            "date": "2026-11-18",
+            "start": "15:00",
+            "end": "17:00",
+            "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+            "address": "Rue de Locarno 3, 1700 Fribourg"
+          },
+          {
+            "date": "2026-12-16",
+            "start": "15:00",
+            "end": "17:00",
+            "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+            "address": "Rue de Locarno 3, 1700 Fribourg"
+          }
+        ],
+        "address": "Rue de Locarno 3, 1700 Fribourg",
+        "price": "Price not published",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Association pour l’Éducation Familiale",
+            "phone": "026 321 48 70",
+            "email": "contact@educationfamiliale.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tockify.com/educationfamiliale/detail/790/1790773200000",
+            "label": "AEF programme and published dates"
+          },
+          {
+            "url": "https://www.educationfamiliale.ch/fr/agenda",
+            "label": "AEF calendar"
+          },
+          {
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "label": "Additional check: Autumn series"
+          }
+        ],
+        "notes": [
+          "A meeting for adults and children together. The price, the age limit and the language of the individual leader are not stated. The French card does not guarantee German.",
+          "A place in the group has not been checked.",
+          "Only dates from the published AEF programme have been added to the calendar."
+        ],
+        "checked": "2026-09-28",
+        "scheduleValidThrough": "2026-12-16",
+        "reviewAfter": "2026-10-09",
+        "research": {
+          "date": "2026-10-31",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Autumn series",
+              "kind": "official",
+              "text": "The public AEF calendar lists two further upcoming sessions of the parent-child café at Association Passerelles, Rue de Locarno 3, Fribourg: 18 November and 16 December 2026, each 15:00–17:00. The 28 October session has passed.",
+              "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+            }
+          ],
+          "remaining": [
+            "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+            "What does it cost, if anything, and is registration needed?",
+            "Which ages of children is the café meant for, and in which language is it held?"
+          ]
+        },
+        "practical": {
+          "scenario": "event"
+        },
+        "region": "sarine",
+        "addressPrecision": "exact",
+        "intro": "A parent-child café: a coffee and a snack for conversation between adults on the theme of education.",
+        "parentDetails": "A parent-child café: adults attend together with the children present. Whether adults take an active part or only sit alongside is not published.",
+        "geo": {
+          "label": "Rue de Locarno 3 1700 Fribourg",
+          "lat": 46.800140380859375,
+          "lon": 7.15151309967041,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Locarno+3+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-10-26",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "28c6ab0eff5d4978aa45e03faa5bb8d0c1b0276716818775123c6608ca16c235",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The AEF calendar lists five upcoming meetings of the parent-child café at Association Passerelles, Rue de Locarno 3, Fribourg: 27 January, 24 February, 24 March, 26 May and 23 June 2027, each 15:00–17:00. No other dates are listed.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "remaining": [
+          "The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.",
+          "What does it cost, if anything, and is registration needed?",
+          "Which ages of children is the café meant for, and in which language is it held?"
+        ]
+      },
+      "draft": {
+        "cardId": "aef-passerelles",
+        "patch": {
+          "schedule": "Five listed meetings in 2027 (27 Jan, 24 Feb, 24 Mar, 26 May, 23 Jun), each 15:00 to 17:00. No other dates appear in the captured calendar feed; this is not a weekly recurrence rule.",
+          "scheduleValidThrough": "2027-06-23",
+          "events": [
+            {
+              "date": "2027-01-27",
+              "start": "15:00",
+              "end": "17:00",
+              "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+              "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-02-24",
+              "start": "15:00",
+              "end": "17:00",
+              "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+              "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-03-24",
+              "start": "15:00",
+              "end": "17:00",
+              "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+              "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-05-26",
+              "start": "15:00",
+              "end": "17:00",
+              "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+              "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland"
+            },
+            {
+              "date": "2027-06-23",
+              "start": "15:00",
+              "end": "17:00",
+              "title": "Café Parents-Enfants à Passerelles (Fribourg)",
+              "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland"
+            }
+          ],
+          "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland",
+          "contacts": [
+            {
+              "name": "AEF – Association pour l’Éducation Familiale",
+              "phone": "026 321 48 70",
+              "email": ""
+            }
+          ],
+          "intro": "A parent café run by AEF (Association pour l’Éducation Familiale) at Passerelles in Fribourg: a coffee-and-snack meeting for adults to exchange on parenting and education, practising it with the children present.",
+          "notes": [
+            "The calendar entry describes adults exchanging on education and practising it with the children 'here and now'."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "events",
+            "kind": "official",
+            "text": "The AEF calendar lists five upcoming meetings of the parent-child café at Association Passerelles, Rue de Locarno 3, Fribourg: 27 January, 24 February, 24 March, 26 May and 23 June 2027, each 15:00–17:00. No other dates are listed.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          }
+        ],
+        "supersededFindings": [
+          "b7be30305100527cd3bd97e497c34fd9c4374fe8b8c04f012dc84285b2b51181"
+        ],
+        "remaining": [
+          "What does it cost, if anything, and is registration needed?",
+          "Which ages of children is the café meant for, and in which language is it held?"
+        ],
+        "reviewLimitations": [
+          "The tockify detail page for series 790 could not be captured.",
+          "The linked AEF flyer on SharePoint was not available as captured evidence, so age, price, registration and accompaniment rules remain unconfirmed."
+        ],
+        "bindings": [
+          {
+            "field": "schedule",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-27\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-2b2b4690caea",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-06-23\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-64183735e4f7",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "events",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-27\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-32d99181679a",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "address",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "address-8fc00b577fb0",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "contacts",
+            "source": "https://www.educationfamiliale.ch/fr/agenda",
+            "quote": "Contactez-nous : 026 321 48 70",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "contacts-9f136e32f781",
+            "snapshotId": "93b420ed147b3a6228b8fc6dd0b48b209731cda1593510530604b7332690fbc8"
+          },
+          {
+            "field": "intro",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "intro-c43aeefa8b9e",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "notes",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "avec les enfants ici et maintenant",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-9f74b67f7183",
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-01-27\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-02-24\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-03-24\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-05-26\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"date\": \"2027-06-23\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"15:00\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"time\": \"17:00\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "quote": "\"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\"",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "0db1cf1c1ef28b7ef7a9c25ce6f5196bfb64822437c15ce5327657dd469c9848",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "finalUrl": "https://tockify.com/api/feeds/ics/educationfamiliale",
+            "fetchedAt": "2026-12-28T16:35:15.907Z",
+            "contentType": "application/json",
+            "parser": "calendar-selected-zurich-v1",
+            "textHash": "1ef433ff89c63c8b226a16ea6f9fec2a8f970a28b43420a6ef24b1f42924d723",
+            "rawHash": "6e6301ade638d49385bcfd68bd7069ba59962283375ba2ea82267ed0181da5f5",
+            "text": "{\n  \"provenance\": {\n    \"sourceSnapshotId\": \"3595227f07c92395fd2a062809b79ffe601170ba7e698057356379ac55d5fdb6\",\n    \"parser\": \"ical.js\",\n    \"timeZone\": \"Europe/Zurich\",\n    \"interpretation\": \"Selected source events; dates and times converted by code, not verbatim source quotations.\",\n    \"seriesLink\": {\n      \"provider\": \"https://tockify.com/educationfamiliale\",\n      \"previousSeries\": \"790\",\n      \"series\": \"806\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"checked\": \"2026-12-28\",\n      \"otherActivitiesLeftOut\": 1\n    }\n  },\n  \"events\": [\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/806/1801058400000\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqKmwzQZR7gRZ6kS0NL8zYBEgUDdjTDAe8zsZQoLCjGIrG35A\\n\\n\\n\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-27\",\n        \"time\": \"15:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-27\",\n        \"time\": \"17:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/806/1803477600000/1\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqKmwzQZR7gRZ6kS0NL8zYBEgUDdjTDAe8zsZQoLCjGIrG35A\\n\\n\\n\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-24\",\n        \"time\": \"15:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-24\",\n        \"time\": \"17:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/806/1805896800000/2\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqKmwzQZR7gRZ6kS0NL8zYBEgUDdjTDAe8zsZQoLCjGIrG35A\\n\\n\\n\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-24\",\n        \"time\": \"15:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-24\",\n        \"time\": \"17:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/806/1811336400000/4\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqKmwzQZR7gRZ6kS0NL8zYBEgUDdjTDAe8zsZQoLCjGIrG35A\\n\\n\\n\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-26\",\n        \"time\": \"15:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-26\",\n        \"time\": \"17:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/806/1813755600000/5\",\n      \"title\": \"Café Parents-Enfants à Passerelles (Fribourg)\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQqKmwzQZR7gRZ6kS0NL8zYBEgUDdjTDAe8zsZQoLCjGIrG35A\\n\\n\\n\",\n      \"location\": \"Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-23\",\n        \"time\": \"15:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-23\",\n        \"time\": \"17:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    }\n  ]\n}"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "93b420ed147b3a6228b8fc6dd0b48b209731cda1593510530604b7332690fbc8",
+            "url": "https://www.educationfamiliale.ch/fr/agenda",
+            "finalUrl": "https://www.educationfamiliale.ch/fr/agenda",
+            "fetchedAt": "2026-12-28T16:35:17.559Z",
+            "contentType": "text/html;charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "a2eb9191409e8f8ca45a414478b235f288873c0683512eb3258e02b22edd63b2",
+            "rawHash": "46186038b3579cbce6ae7c12a67d4c0d49962c5874b58f55320f85ab36a6ac36",
+            "text": "0\nPasser au contenu\nOuvrir le menu\nFermer le menu\nOuvrir le menu\nFermer le menu\nAgenda\nVous allez prochainement devenir parent∙s ? Vous êtes parent∙s d’un bébé ?\nParticipez à une rencontre (gratuite et sans inscription) de votre choix pour mieux connaître les professionnel∙le∙s de la petite enfance et du soutien à la parentalité du canton de Fribourg, échanger avec d’autres parents poser toutes questions utiles à cette étape de vie.\nRetrouvez toutes les dates des rencontres dans les différents districts sur www.devenir-famille.ch\nActivités de l’association\nRetrouvez ci-dessous le calendrier des évènements dans tout le canton. Un résumé de la semaine à venir est également publié chaque semaine sur notre compte Instagram.\nVous pouvez l’afficher sous forme de liste (bouton Agenda) ou de calendrier (bouton Mensuel).\nCliquez sur l’un des éléments pour obtenir les détails et sur retour pour revenir à la liste. Vous pouvez télécharger les flyers de nos activités, directement depuis le détail des évènements.\n1998-2026 © AEF\nAssociation pour l’Éducation Familiale\nc/o Maison des Associations, Boulevard de Pérolles 40, 1700 Fribourg\ncontact@educationfamiliale.ch\nNous soutenir/adhésion\nÀ propos de nous\nContactez-nous : 026 321 48 70\nUnterstützen Sie uns/Mitgliedschaft\nÜber uns\nKontaktieren Sie uns: 026 322 86 33\nChaque don est précieux !\nJeder Beitrag ist wertvoll!\nIBAN CH34 0900 0000 17 113537 3 | CCP 17 113537 3",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
       "jobId": "3b03532b-7784-4512-97a8-f7f2a92c170d",
       "editorJobId": "87915c95-2962-45e6-ae25-88066fdf76f0",
       "approvalArtifact": "fcfa3c9c0975f88948ee79e2fac947021744e9f340c3254b7ea19294d88ffd5e",

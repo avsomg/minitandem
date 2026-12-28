@@ -197,12 +197,25 @@ test('existing Fribourg AEF cafes expose the published series',()=>{
   // The editorial pipeline keeps these series current (16 October 2026: aef-schonberg dropped its past meetings), so the test pins
   // what must hold for any version: the series runs to its published end, every meeting has an exact date and start time, and
   // its last meeting is that end (the data does not keep the meetings in date order; the interface sorts them).
-  for(const [id,last] of [['aef-mpe','2027-06-29'],['aef-schonberg','2027-07-07'],['aef-centre','2027-07-08'],['aef-passerelles','2026-12-16']]){
+  for(const [id,last] of [['aef-mpe','2027-06-29'],['aef-schonberg','2027-07-07'],['aef-centre','2027-07-08'],['aef-passerelles','2027-06-23']]){
     const record=byId.get(id),dates=record.events.map(e=>e.date);
     assert.ok(record.events.length>0,id);
     assert.ok(record.events.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&/^\d{2}:\d{2}$/.test(e.start)),id);
     assert.equal([...dates].sort().at(-1),last,id);
     assert.equal(record.scheduleValidThrough,last,id);
+  }
+});
+
+test('the glass museum in Romont is shown at its New Year hours and through the change of season',()=>{
+  // The museum opens at 13:00 on 1 January and an hour longer from March. Abbreviated months in an earlier text gave the usual hours on
+  // 1 January and "closed" from 2 March, so the days are pinned in every language of the page.
+  for(const lang of ['en','de','fr']){
+    const {C}=loadStack({today:'2026-12-28',lang}),card=C.byId.get('vitromusee-romont');
+    for(const [day,slot] of [['2026-12-31','11:00–16:00'],['2027-01-01','13:00–16:00'],['2027-01-02','11:00–16:00'],['2027-02-28','11:00–16:00'],['2027-03-02','11:00–17:00'],['2027-09-30','11:00–17:00']]){
+      assert.equal(C.repeatsOn(card,day),true,lang+' '+day);assert.equal(C.hoursOn(card,day).slot,slot,lang+' '+day);
+    }
+    // Mondays; Easter Monday and Whit Monday are open, but without published hours the card promises none.
+    for(const day of ['2027-01-04','2027-03-01','2027-03-29','2027-05-17','2027-10-01'])assert.equal(C.repeatsOn(card,day),false,lang+' '+day);
   }
 });
 

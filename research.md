@@ -2286,22 +2286,23 @@ To confirm before visiting:
 - Place: Fribourg
 - District: Sarine / Saane
 - Checked: 2026-09-28
-- Address: Rue de Locarno 3, 1700 Fribourg
+- Address: Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
 - Age: Age to be confirmed
 - Adult: A parent-child café: adults attend together with the children present. Whether adults take an active part or only sit alongside is not published.
 - Language: To be confirmed
-- Schedule: Published sessions: 18 November and 16 December 2026, each 15:00-17:00 (see events).
+- Schedule: Five listed meetings in 2027 (27 Jan, 24 Feb, 24 Mar, 26 May, 23 Jun), each 15:00 to 17:00. No other dates appear in the captured calendar feed; this is not a weekly recurrence rule.
 - Price: Price not published
-- Contact: Association pour l’Éducation Familiale; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-11-18 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Rue de Locarno 3, 1700 Fribourg
-- Date: 2026-12-16 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Rue de Locarno 3, 1700 Fribourg
-- A meeting for adults and children together. The price, the age limit and the language of the individual leader are not stated. The French card does not guarantee German.
-- A place in the group has not been checked.
-- Only dates from the published AEF programme have been added to the calendar.
+- Contact: AEF – Association pour l’Éducation Familiale; 026 321 48 70
+- Date: 2027-01-27 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
+- Date: 2027-02-24 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
+- Date: 2027-03-24 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
+- Date: 2027-05-26 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
+- Date: 2027-06-23 15:00–17:00 · Café Parents-Enfants à Passerelles (Fribourg) · Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland
+- The calendar entry describes adults exchanging on education and practising it with the children 'here and now'.
 
-### Additional check: 2026-10-31
+### Additional check: 2026-12-28
 
-- **Autumn series** (Organiser source): The public AEF calendar lists two further upcoming sessions of the parent-child café at Association Passerelles, Rue de Locarno 3, Fribourg: 18 November and 16 December 2026, each 15:00–17:00. The 28 October session has passed. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- **Published dates** (Organiser source): The AEF calendar lists five upcoming meetings of the parent-child café at Association Passerelles, Rue de Locarno 3, Fribourg: 27 January, 24 February, 24 March, 26 May and 23 June 2027, each 15:00–17:00. No other dates are listed. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - The cost, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint meeting, not supervision without a parent.
@@ -6712,34 +6713,51 @@ To confirm before visiting:
 - Place: Romont
 - District: Glâne
 - Checked: 2026-09-28
-- Address: Château de Romont, 1680 Romont
-- Age: Children up to 16 with an adult free of charge; a quest for those who can read
-- Adult: Family visit; an adult accompanies the child.
-- Language: To be confirmed
-- Schedule: Tue–Sun 10:00–17:00 until 31.10; from November 11:00–17:00
-- Price: Adult CHF 15; child up to 16 with an adult free of charge
-- Contact: Vitromusée; 026 652 10 95; info@vitromusee.ch
-- The museum has a separate creative space. The route with questions through the rooms is designed for children who can read; it may not suit younger children.
-- Themed workshops and afternoon programmes have their own dates and conditions; a museum ticket is not the same as a workshop booking.
-- Before the trip, check whether the castle stairs can be managed with a pushchair.
+- Address: Rue du Château 108b, CH-1680 Romont
+- Age: From age 4 for the trail 'Sur la trace des animaux'; creative kits from age 5 or 6, each with an adult
+- Adult: The creative kits (Attrape-soleil from 6 years, Bougeoir and Disque-vitrail from 5 years) are listed as accompanied by an adult; for the trail, whether an adult accompanies or must leave is not stated.
+- Language: DE, FR
+- Schedule: Museum opening hours (the trail and kits follow them). 1 October 2026 to 28 February 2027: Tuesday to Sunday 11:00–16:00, closed on Mondays. 1 March 2027 to 30 September 2027: Tuesday to Sunday 11:00–17:00, closed on Mondays. 1 January 2027: 13:00–16:00.
+- Price: Trail 'Sur la trace des animaux' CHF 5 (whether per child or per visit is not stated); creative kits CHF 10 per activity; museum admission is separate: adults CHF 15, children up to 16 with an adult free.
+- Contact: Vitromusée Romont; +41 26 652 10 95; info@vitromusee.ch
+- The museum is closed on Mondays, but its practical information page says it opens on Easter Monday and Whit Monday; no hours are given for those days.
+- The museum's practical information page says it is closed on 25 December.
+- The Vitroateliers Kids workshops in the 2027 programme are marked 'Sur inscription uniquement' (registration required). They are scheduled workshops and are not covered by the self-guided booking value of this card.
+- The outdoor Vitroparcours trail in Romont town, with a play area, and the Extra Muros observation game at the Collégiale are listed on the children's page; they are not the museum's indoor children's space and are not included in the indoor, play-area or address values.
+- The tourism office's children's page lists different opening hours; this card follows the museum's own practical information page, the venue page and the 2027 programme, which agree.
 
-### Additional check: 2026-09-28
+### Additional check: 2026-12-28
 
-- **For children** (Organiser source): The museum has a children's creative space; the quest through the rooms is designed for children who can already read. [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
 - **Entry** (Organiser source): Children up to 16 with an adult free of charge; adult ticket CHF 15. [Source](https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/)
+- **Opening hours** (Organiser source): Tuesday to Sunday 11:00–16:00 from 1 Oct 2026 to 28 Feb 2027 and 11:00–17:00 from 1 Mar to 30 Sep 2027; closed on Mondays. [Source](https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/)
+- **Children's trail and kits** (Organiser source): The trail 'Sur la trace des animaux' is for children from age 4 and costs CHF 5. Creative kits cost CHF 10 per activity and can be done on any visit without prior booking. [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
+- **Vitroateliers Kids** (Organiser source): The museum's 2027 programme lists Vitroatelier Kids workshops; workshops marked with an asterisk are by registration only. [Source](https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf)
+- **Opening hours and holidays** (Organiser source): The museum's own practical information page gives 11:00–16:00 from October to February and 11:00–17:00 from March to September, Tuesday to Sunday, closed on Mondays. On 1 January it is open from 13:00 to 16:00, and it is closed on 25 December. Easter Monday and Whit Monday are open, with no hours published. [Source](https://vitromusee.ch/infos-pratiques/)
 
 To confirm before visiting:
 - Check pushchair access to the castle and the age requirements for upcoming workshops.
+- Is the CHF 5 trail price per child or per visit?
+- Does an adult need to accompany children on the trail?
+- Can a pushchair get around the castle and the museum rooms?
+- Which Vitroateliers Kids workshops are on, at what times and for which ages?
+- Are there a visitor toilet and a changing table?
 
 - [Children's space and quest](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
 - [Entry, address and opening hours](https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/)
+- [Additional check: Vitroateliers Kids](https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf)
+- [Additional check: Opening hours and holidays](https://vitromusee.ch/infos-pratiques/)
 
 ### Visit conditions
 
+- Booking: Creative kits can be done on any visit without prior booking; the dated Vitroateliers marked with an asterisk in the programme are by registration only and are separate. [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
+- Course payment: Kits are bought one activity at a time (CHF 10 each); no course or subscription is required. [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
 - Indoors: Exhibition in the castle [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
-- Play area: Separate creative space for children [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
-- Important: The printed quest through the rooms is designed for children who can read; workshops are paid for and booked separately
+- Parking: 80 parking places listed; whether parking is free is not stated. [Source](https://fribourg.ch/fr/romontregion/musees/vitromusee-romont/)
+- Play area: A children's workshop room is described, but no designated play area at the museum is stated. [Source](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
+- Important: Workshops marked with an asterisk in the 2027 programme are by registration only.
+- Important: The creative kits are listed as done with an adult.
 - [Organiser's photographs](https://fribourg.ch/fr/romontregion/musees/les-enfants-au-vitromusee/)
+- Coordinates of the address (not the entrance): 46.69501495361328, 6.918521404266357. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+du+Ch%C3%A2teau+108b+CH-1680+Romont&type=locations&origins=address&limit=5&sr=4326)
 
 ## La Gouille · walk and playground
 

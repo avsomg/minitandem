@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T18:48:56.107Z",
+  "generatedAt": "2026-12-28T18:50:35.422Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -4251,6 +4251,34 @@
       ],
       "labels": [
         "Entry, address and opening hours"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-dd1239aa5d91",
+      "url": "https://vitromusee.ch/wp-content/uploads/2026/12/VITROMUSEE_Programme-annuel_2027_LQ.pdf",
+      "recordIds": [
+        "vitromusee-romont"
+      ],
+      "regions": [
+        "glane"
+      ],
+      "labels": [
+        "Additional check: Vitroateliers Kids"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-21f4be6bbc60",
+      "url": "https://vitromusee.ch/infos-pratiques/",
+      "recordIds": [
+        "vitromusee-romont"
+      ],
+      "regions": [
+        "glane"
+      ],
+      "labels": [
+        "Additional check: Opening hours and holidays"
       ],
       "monitoring": "not-configured"
     },

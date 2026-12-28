@@ -2,26 +2,6 @@
    reviewed (editorial/summary-contract.mjs). Each is also put on its card as card.summary, so that it is part of the card's translation
    unit (catalogue-i18n.js) and is shown in German and French with the rest of the card. */
 window.MINITANDEM_SUMMARIES = Object.freeze({
- "aef-passerelles": {
-  "kind": "Parent-child café with coffee and a snack",
-  "when": "16 December 2026, 15:00–17:00",
-  "price": null,
-  "priceNote": null,
-  "age": "Age to be confirmed",
-  "verdict": "Next published session is 16 December, 15:00–17:00. Ask about cost, registration, age and language before going.",
-  "action": "ask",
-  "good": [
-   "Adults and children attend together; this is not supervision without a parent.",
-   "Conversation between adults on the theme of education.",
-   "Whether adults take an active part or only sit alongside is not published.",
-   "A place in the group has not been checked. The 18 November session has passed."
-  ],
-  "ask": [
-   "What does it cost, if anything, and is registration needed?",
-   "Which ages of children is the café meant for, and in which language is it held? Is there a German-speaking leader? The French card does not guarantee German."
-  ],
-  "until": "2026-12-16"
- },
  "biberpfad-gurmels": {
   "kind": "Self-guided family walk along a river",
   "when": "Any day, you choose the date",

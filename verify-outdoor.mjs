@@ -72,7 +72,8 @@ try {
   const seen = [];
   for (const geolocation of [{latitude: 46.7001, longitude: 7.0991}, {latitude: 46.9111, longitude: 7.2222}]) await visit({geolocation, width: 1200}, async (page, {asked}) => {
     await drawn(page); await page.evaluate(() => document.querySelector('#nearGeo').click()); await page.waitForFunction(() => /km/.test(document.querySelector('#todayBox .p-dist')?.textContent || '') || document.querySelector('#nearClear')?.hidden === false);
-    await page.locator('#todayBox [data-id="demo-lake"]').first().click(); await page.waitForSelector('#detail .wx-hours li'); seen.push(asked.map(u => new URL(u).pathname + new URL(u).search).join());
+    // The story has a time and leads the list from both places. The lakeside path comes last of the five for the second family, and a real card can take its place.
+    await page.locator('#todayBox [data-id="demo-story"]').first().click(); await page.waitForSelector('#detail .wx-hours li'); seen.push(asked.map(u => new URL(u).pathname + new URL(u).search).join());
     const kept = await page.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}, location.href])); assert.ok(!/46\.7001|7\.0991|46\.9111|7\.2222/.test(kept), 'the position was kept');
   });
   assert.equal(new Set(seen).size, 1); assert.ok(demo.upstream.calls.every(c => !/46\.7001|46\.9111/.test(c.url))); assert.equal(demo.upstream.calls.length, 3, 'all of these visits together cost one refresh');

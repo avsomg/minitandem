@@ -411,13 +411,13 @@
   },
   {
     "id": "aef-passerelles",
-    "address": "Rue de Locarno 3, 1700 Fribourg",
+    "address": "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland",
     "geo": {
       "label": "Rue de Locarno 3 1700 Fribourg",
       "lat": 46.800140380859375,
       "lon": 7.15151309967041,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Locarno+3+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-10-26",
+      "checked": "2026-12-28",
       "precision": "address"
     }
   },
@@ -994,6 +994,18 @@
       "lon": 7.072864055633545,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Place+de+la+Gare+3+1663+Pringy&type=locations&origins=address&limit=5&sr=4326",
       "checked": "2026-09-28",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "vitromusee-romont",
+    "address": "Rue du Château 108b, CH-1680 Romont",
+    "geo": {
+      "label": "Rue du Château 108b 1680 Romont FR",
+      "lat": 46.69501495361328,
+      "lon": 6.918521404266357,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+du+Ch%C3%A2teau+108b+CH-1680+Romont&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
       "precision": "address"
     }
   },

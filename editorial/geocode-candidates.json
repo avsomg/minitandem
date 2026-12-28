@@ -7555,5 +7555,49 @@
         "lon": 7.275694370269775
       }
     ]
+  },
+  "Association Passerelles, Rue de Locarno 3, 1700 Fribourg, Switzerland": {
+    "query": "Rue de Locarno 3 1700 Fribourg",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Locarno+3+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Rue de Locarno 3 1700 Fribourg",
+        "lat": 46.800140380859375,
+        "lon": 7.15151309967041
+      },
+      {
+        "label": "Rue de Locarno 3d 1700 Fribourg",
+        "lat": 46.800323486328125,
+        "lon": 7.150839328765869
+      },
+      {
+        "label": "Rue de Locarno 3b 1700 Fribourg",
+        "lat": 46.800357818603516,
+        "lon": 7.151099681854248
+      },
+      {
+        "label": "Rue de Locarno 3a 1700 Fribourg",
+        "lat": 46.800296783447266,
+        "lon": 7.151211261749268
+      },
+      {
+        "label": "Rue de Locarno 3c 1700 Fribourg",
+        "lat": 46.800357818603516,
+        "lon": 7.150999069213867
+      }
+    ]
+  },
+  "Rue du Château 108b, CH-1680 Romont": {
+    "query": "Rue du Château 108b CH-1680 Romont",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+du+Ch%C3%A2teau+108b+CH-1680+Romont&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Rue du Château 108b 1680 Romont FR",
+        "lat": 46.69501495361328,
+        "lon": 6.918521404266357
+      }
+    ]
   }
 }
