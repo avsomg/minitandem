@@ -62,7 +62,7 @@ test('every active card says the same in the list, the card, the calendar file a
       assert.equal(P.access(a), access, label + ': a translation does not change the rule');
       if (!access || stacks[lang].C.isOver(english)) continue;
       const row = plain(V.row(english)), detail = plain(V.detail(a)), page = placePage(english, regions, TODAY, lang, text);
-      const mark = {book: 'row.book', course: 'row.course', full: 'row.full', free: 'row.noBooking', ask: 'ask.booking'}[access];
+      const mark = {book: 'row.book', trial: 'row.trial', course: a.practical?.commitment?.value === true ? 'row.term' : 'row.course', full: 'row.full', free: 'row.noBooking', ask: 'ask.booking'}[access];
       assert.ok(row.includes(esc(t(mark))), `${label}: ${access} in the list`);
       assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
       // A short text that itself opens with the registration (action "book") is the card's own first line.
@@ -105,14 +105,46 @@ test('a fee for the year or the season stays in the card, the plan and the page 
 test('"No booking" finds only places whose page says so, never a course, a silent card or a full group', () => {
   const {state} = stacks.en; state.f.preset = 'walkin'; const found = list(); state.f.preset = '';
   assert.ok(found.length > 10);
-  for (const a of found) { assert.equal(a.practical.booking.value, false, a.id); assert.equal(P.access(a), 'free', a.id); }
+  for (const a of found) { assert.equal(a.practical.booking.value, false, a.id); assert.ok(['free', 'trial'].includes(P.access(a)), a.id); }
 });
 
 test('a card that says registration is needed carries the fact, not only the sentence', () => {
   // A sentence in a note reaches neither the list nor the filter. These wait for a check of their source (corrections of 28 December 2026).
-  const WAITING = new Set(['danse-turin', 'fsg-domdidier-parent', 'swim-marly', 'billens-kids-natation', 'fsg-chatel-parent-remaufens', 'jolimont', 'krabbel-kerzers', 'elki-schmitten-treff', 'maison-petits-villarlod']);
+  const WAITING = new Set(['danse-turin', 'fsg-domdidier-parent', 'swim-marly', 'jolimont', 'krabbel-kerzers', 'elki-schmitten-treff', 'maison-petits-villarlod']);
   const SAYS = /\b(?:registration|enrolment|booking) (?:is |are )?(?:required|needed|compulsory|binding|confirmed by|becomes effective)\b|\b(?:must|has to|have to) (?:register|be registered|be booked)\b|\bby registration only\b/i;
   const missing = active.filter(a => a.format !== 'self' && typeof a.practical?.booking?.value !== 'boolean')
     .filter(a => [a.schedule, a.price, a.intro, a.practical?.booking?.text, ...a.notes, ...(a.practical?.warnings || [])].some(text => String(text ?? '').split(/(?<=[.;]) /).some(part => SAYS.test(part) && !/\bwhether\b|\bnot (?:stated|published)\b/i.test(part)))).map(a => a.id).filter(id => !WAITING.has(id));
   assert.deepEqual([...missing], []);
+});
+
+test('trial lessons without booking are said as that: in the row, the card, the plan and the page, never as "No booking"', () => {
+  const SAYS = {en: [/Trial without booking, then sign up/, /Only the trial lessons need no booking/], de: [/Schnuppern ohne Anmeldung, dann anmelden/, /Nur die Schnupperstunden gehen ohne Anmeldung/], fr: [/Essai sans inscription, puis inscription/, /Seuls les cours d’essai sont sans inscription/]};
+  const booking = {value: false, text: 'No advance registration is described for the first three trial lessons; families just turn up with gym clothes. Registration through the online form follows after the three trial lessons.'};
+  const fsg = like('fsg-chatel-parent-remaufens', false); fsg.practical = {...fsg.practical, booking: {...fsg.practical.booking, ...booking}, trial: {value: true, text: 'Three trial sessions before final registration'}};
+  assert.equal(P.access(fsg), 'trial'); assert.deepEqual([...P.terms(fsg)], [booking.text]);
+  // A trial that is only free of charge is another matter: these groups need no registration at all.
+  for (const id of ['krabbel-wuennewil', 'krabbel-flamatt']) assert.equal(P.access(stacks.en.byId.get(id)), 'free', id);
+  for (const lang of LANGS) {
+    const S = stacks[lang], a = S.byId.get('fsg-chatel-parent-remaufens');
+    if (P.access(a) !== 'trial') assert.fail('the card no longer says that only the trial lessons need no booking');
+    const [row, verdict] = SAYS[lang], shown = S.text.shown(a), card = plain(S.V.detail(shown));
+    assert.match(plain(S.V.row(a)), row, lang); assert.match(card, verdict, lang); assert.match(S.F.accessText(a), verdict, lang);
+    assert.equal(card.split(esc(shown.practical.booking.text)).length, 2, lang + ': the condition stands once'); const html = S.V.detail(shown); assert.ok(html.indexOf(esc(shown.practical.booking.text)) < html.indexOf('class="tiles"'), lang + ': above the details');
+  }
+});
+
+test('what a family agrees to by signing up stands above the price: certificate, payment ahead, renewal', () => {
+  for (const lang of LANGS) {
+    const S = stacks[lang], a = S.byId.get('billens-kids-natation'), shown = S.text.shown(a), card = plain(S.V.detail(shown)), terms = P.terms(shown);
+    assert.equal(terms.length, 2, lang); assert.match(terms.join(' '), {en: /certificate.*renews.*in advance/, de: /Zeugnis|Attest/, fr: /certificat/}[lang]);
+    for (const text of terms) { assert.ok(card.includes(esc(text)) && card.indexOf(esc(text)) < card.indexOf(esc(S.F.first(shown.price))), `${lang}: ${text}`); assert.equal(card.split(esc(text)).length, 2, lang + ': said once'); }
+    assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.ok(card.includes(S.t('fact.courseHint')), lang + ': not the price of one visit');
+  }
+});
+
+test('one full age group does not make the course full, and the button leads to the page where a group is chosen', () => {
+  const baby = notes => like('baby-bade-murten', null, {min: null, max: 5, priceKind: 'course', notes: [notes]});
+  assert.equal(P.access(baby('When checked, the group was full.')), 'course'); assert.equal(P.access(baby('The group is full for 4–12 months; other ages had places when checked.')), 'course');
+  assert.equal(P.access(baby('The course is fully booked.')), 'full');
+  assert.equal(stacks.en.V.organiserURL(stacks.en.byId.get('baby-bade-murten')), 'https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern');
 });

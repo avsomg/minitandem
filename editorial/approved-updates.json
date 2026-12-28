@@ -450743,6 +450743,1419 @@
           }
         ]
       }
+    },
+    {
+      "jobId": "77472e6d-a62b-421d-8ad4-652fdb95bd2f",
+      "editorJobId": "328872fc-1948-46ce-8009-2cd9b1b46ec0",
+      "approvalArtifact": "86340794613eeba8de51affb1500b806add3b6f0d79e69ef72bb82afb63c4677",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "4a82e3de7d075b8c511659e1ab6844671741bf89e2cd8e668410a584fe66a6ef",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining",
+          "practical.booking"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "fe9d3949a7023d375391d8139b0f13c8e31062dc53a643ed2c097f8a929f49a1",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "check",
+        "min": 3,
+        "max": null,
+        "age": "From 3 years, accompanied by a parent; pre-registration possible from age 2 to secure a place (group currently full).",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Mondays, 17:00 to 18:00, for the 2026-2027 season listing (group currently full).",
+        "days": [
+          1
+        ],
+        "events": [],
+        "address": "Address to be confirmed",
+        "price": "CHF 120.– per year (annual membership fee, cotisation annuelle); included items and extra costs are not stated.",
+        "priceKind": "year",
+        "amount": 120,
+        "contacts": [],
+        "sources": [
+          {
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "label": "Age, full group, schedule, fee and leader"
+          }
+        ],
+        "notes": [
+          "The group is currently full for the 2026-2027 season and registrations are closed.",
+          "A waiting list is possible by contacting the group leader; the page also offers information for the following season.",
+          "Pre-registration from age 2 is possible to secure a place; it does not change the published programme age of 3.",
+          "The annual membership fee is CHF 120.–."
+        ],
+        "checked": "2026-12-10",
+        "reviewAfter": "2027-01-10",
+        "id": "fsg-domdidier-parent",
+        "region": "broye",
+        "name": "FSG Domdidier · gymnastics with a parent",
+        "category": "movement",
+        "town": "Domdidier",
+        "parentDetails": "A parent must accompany the child. The page does not say whether the parent joins the activity, watches, or stays nearby.",
+        "research": {
+          "date": "2026-12-10",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "2026/27 group",
+              "kind": "official",
+              "text": "Gymnastics with a parent from age three on Mondays 17:00–18:00, CHF 120 per year. The current group is full; a waiting list is possible.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            },
+            {
+              "field": "2026/27 group",
+              "kind": "official",
+              "text": "The offer page says the group is full for the 2026-2027 season. Families can contact the group leader to be put on a waiting list or to ask about the next season.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            },
+            {
+              "field": "2026/27 group",
+              "kind": "official",
+              "text": "The group page says the group is full for the 2026-2027 season. Children from 3 years attend with a parent, and the annual fee is CHF 120.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            },
+            {
+              "field": "2026/27 registration",
+              "kind": "official",
+              "text": "Pre-registration is offered from age 2 to secure a place in the group, and places are limited. Registrations for 2026-2027 are currently closed.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            },
+            {
+              "field": "2026/27 registration",
+              "kind": "official",
+              "text": "On 10 December 2026 the group page still says registrations for the 2026-2027 season are complete; families can contact the group leader for a waiting list or information about the next season. The page does not say whether advance registration is required for every participant.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            },
+            {
+              "field": "2026/27 registration",
+              "kind": "official",
+              "text": "On 10 December 2026 the group page still says registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season.",
+              "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+            }
+          ],
+          "remaining": [
+            "Check the exact entrance to the hall, holiday breaks and whether registration for the next season is possible.",
+            "Where exactly does the Monday session take place, and which entrance do visitors use?",
+            "Is the session held indoors?",
+            "Does a family have to register in advance, and can they watch or try a session first?",
+            "In which language is the session run?",
+            "Is there a maximum number of children in the group, and what does the annual fee cover?",
+            "Are holiday breaks and the season end date published, and can families register for the next season?",
+            "Is there a maximum number of children in the group?",
+            "Are holiday breaks and the season end date published?",
+            "Can a family watch or try a session before joining?",
+            "Is advance registration required, and can families watch or try a session first?",
+            "Can families attend single sessions, or is the annual fee a mandatory purchase?"
+          ]
+        },
+        "practical": {
+          "scenario": "course",
+          "indoor": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "checked": "2026-11-01"
+          },
+          "booking": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "checked": "2026-12-10"
+          },
+          "duration": {
+            "value": 60,
+            "text": "Mon 17:00–18:00",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "checked": "2026-09-28"
+          },
+          "commitment": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "checked": "2026-12-10"
+          },
+          "leader": {
+            "value": "Monitrice responsable",
+            "text": "Head coach",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "checked": "2026-12-10"
+          },
+          "warnings": [
+            "No places available for the current season",
+            "Children must be at least 3 years old to take part"
+          ],
+          "gallery": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+        },
+        "intro": "Playful, friendly parent-and-child gymnastics for children from age 3, accompanied by a parent.",
+        "addressPrecision": "area"
+      },
+      "appliedRecordRevision": "245ac363271494534af70b5b3147dc04326516cff543a7bdb56a47152a4866b9",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "2026/27 group",
+            "kind": "official",
+            "text": "Gymnastics with a parent from age three on Mondays 17:00–18:00, CHF 120 per year. The current group is full; a waiting list is possible.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 group",
+            "kind": "official",
+            "text": "The offer page says the group is full for the 2026-2027 season. Families can contact the group leader to be put on a waiting list or to ask about the next season.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 group",
+            "kind": "official",
+            "text": "The group page says the group is full for the 2026-2027 season. Children from 3 years attend with a parent, and the annual fee is CHF 120.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 registration",
+            "kind": "official",
+            "text": "Pre-registration is offered from age 2 to secure a place in the group, and places are limited. Registrations for 2026-2027 are currently closed.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 registration",
+            "kind": "official",
+            "text": "On 10 December 2026 the group page still says registrations for the 2026-2027 season are complete; families can contact the group leader for a waiting list or information about the next season. The page does not say whether advance registration is required for every participant.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 registration",
+            "kind": "official",
+            "text": "On 10 December 2026 the group page still says registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          },
+          {
+            "field": "2026/27 registration",
+            "kind": "official",
+            "text": "Checked on 28 December 2026: the group page says the group is currently full for the 2026-2027 season and registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season. Pre-registration is mentioned from age 2 to secure a place.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          }
+        ],
+        "remaining": [
+          "Check the exact entrance to the hall, holiday breaks and whether registration for the next season is possible.",
+          "Where exactly does the Monday session take place, and which entrance do visitors use?",
+          "Is the session held indoors?",
+          "Does a family have to register in advance, and can they watch or try a session first?",
+          "In which language is the session run?",
+          "Is there a maximum number of children in the group, and what does the annual fee cover?",
+          "Are holiday breaks and the season end date published, and can families register for the next season?",
+          "Is there a maximum number of children in the group?",
+          "Are holiday breaks and the season end date published?",
+          "Can a family watch or try a session before joining?",
+          "Is advance registration required, and can families watch or try a session first?",
+          "Can families attend single sessions, or is the annual fee a mandatory purchase?",
+          "Do new families have to register in advance to attend, and is a place available this season beyond the waiting list?"
+        ]
+      },
+      "draft": {
+        "cardId": "fsg-domdidier-parent",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "2026/27 registration",
+            "kind": "official",
+            "text": "Checked on 28 December 2026: the group page says the group is currently full for the 2026-2027 season and registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season. Pre-registration is mentioned from age 2 to secure a place.",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/"
+          }
+        ],
+        "remaining": [
+          "Do new families have to register in advance to attend, and is a place available this season beyond the waiting list?"
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "quote": "Les inscriptions sont actuellement complètes.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "45ec0f2c290f60aa7ae698e6d7df8c5e0a27f6a3ba49064d65266ba69c22d408"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "quote": "Vous pouvez toutefois contacter la monitrice afin d’être placé sur liste d’attente ou d’obtenir des informations pour la saison suivante.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "45ec0f2c290f60aa7ae698e6d7df8c5e0a27f6a3ba49064d65266ba69c22d408"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "quote": "Groupe actuellement complet pour la saison 2026-2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "status-fc7feba158e3",
+            "snapshotId": "45ec0f2c290f60aa7ae698e6d7df8c5e0a27f6a3ba49064d65266ba69c22d408"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "quote": "Pré-inscription possible dès l’âge de 2 ans afin de garantir une place dans le groupe.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "45ec0f2c290f60aa7ae698e6d7df8c5e0a27f6a3ba49064d65266ba69c22d408"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "45ec0f2c290f60aa7ae698e6d7df8c5e0a27f6a3ba49064d65266ba69c22d408",
+            "url": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "finalUrl": "https://www.fsg-domdidier.ch/groupes/parents-enfants/",
+            "fetchedAt": "2026-12-28T22:52:18.136Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "d1c3a1d1663e0a5c046cda920dd849582f217c3aae93c5cf5db57da2f9c56f57",
+            "rawHash": "9f3294c3bd900ff3ce5f90c701e9dca7780209925a4c2c72d7c96e7c515cc827",
+            "text": "Parents-Enfants\n👶 Parents-Enfants\n⛔ Groupe actuellement complet pour la saison 2026-2027\nDès 3 ans accompagné de maman ou papa, viens découvrir le monde de la gymnastique dans une ambiance ludique et conviviale.\nPré-inscription possible dès l’âge de 2 ans afin de garantir une place dans le groupe.\nLes places étant limitées, n’hésitez pas à nous contacter pour tout renseignement complémentaire.\n👩 Monitrice responsable\nStéphanie Robert\n📞 079 657 41 56\n📅 Horaire\nLundi\n17h00 à 18h00\n💰 Cotisation annuelle\nCHF 120.–\n📍 Public concerné\nEnfants dès 3 ans accompagnés d’un parent\n📝 Les inscriptions sont actuellement complètes.\nVous pouvez toutefois contacter la monitrice afin d’être placé sur liste d’attente ou d’obtenir des informations pour la saison suivante.\n📞 Contacter la monitrice\nAccueil\nComité\nMoniteurs\nGroupes\nGaleries\nStatuts et règlements\nNos partenaires\nNos sponsors principaux\nHestia | Développé par ThemeIsle",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "daa5b54a-86bd-4fa5-938d-cc3a675cf6a7",
+      "editorJobId": "4a950ebd-7066-4edc-a785-03cd9383913d",
+      "approvalArtifact": "0d34add1a22f30ecc6bf2fea393cfc5bfe87a186a7440a796f54bce790fe610c",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "af9e0ec590871bed438c59b5462ee34bd775e325b588de7d704e363e67938f98",
+        "checkedFields": [
+          "practical.booking",
+          "practical.duration",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "practical.booking",
+          "practical.duration",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "d25c2efc10cdf25204761fd5a55f0db61d00d0adb06dfebc6ce1aca1cb63c7b4",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "active",
+        "min": 1,
+        "max": null,
+        "age": "Motricité group, 12 months to 3 or 4 years",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Weekly, outside school holidays; the specific day and time to be confirmed.",
+        "days": [],
+        "events": [],
+        "address": "Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens",
+        "price": "CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.",
+        "priceKind": "course",
+        "amount": 23,
+        "contacts": [
+          {
+            "name": "Kids Natation",
+            "phone": "",
+            "email": "info@kidsnatation.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "label": "Operator: age, parent, price and trial block"
+          },
+          {
+            "url": "https://www.kidsnatation.ch/contact/",
+            "label": "Operator: pool address and contact"
+          }
+        ],
+        "notes": [
+          "The website mentions a paediatrician's certificate at registration and automatic renewal for each period: arrange any cancellation with the operator in advance.",
+          "This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable."
+        ],
+        "checked": "2026-11-07",
+        "reviewAfter": "2026-12-07",
+        "id": "billens-kids-natation",
+        "region": "glane",
+        "name": "Kids Natation · in the water with a parent",
+        "category": "water",
+        "town": "Billens-Hennens",
+        "parentDetails": "An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.",
+        "intro": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+        "research": {
+          "date": "2026-11-07",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Availability and format",
+              "kind": "official",
+              "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Enrolment and fee",
+              "kind": "official",
+              "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            }
+          ],
+          "remaining": [
+            "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+            "Which weekday and time does the Motricité group meet?",
+            "In which language are the sessions given?",
+            "Is the pool area for this course indoors?",
+            "How many children are in a group?"
+          ]
+        },
+        "practical": {
+          "scenario": "course",
+          "indoor": {
+            "value": null,
+            "text": "To be confirmed",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "warnings": [
+            "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed."
+          ],
+          "trial": {
+            "value": true,
+            "text": "Three trial courses are offered for CHF 50, payable in advance.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "commitment": {
+            "value": true,
+            "text": "Courses are billed per period, payable in advance and non-refundable.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          }
+        },
+        "ageUpperUncertainFrom": 3,
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Route de l'Hôpital 1 1681 Billens",
+          "lat": 46.69464111328125,
+          "lon": 6.90288782119751,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "4ecca47aad38c26908a2d6957060c760c37e9a4b37c72a439b883c3b1de89a96",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Enrolment and fee",
+            "kind": "official",
+            "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+          "Which weekday and time does the Motricité group meet?",
+          "In which language are the sessions given?",
+          "Is the pool area for this course indoors?",
+          "How many children are in a group?",
+          "Is a place free in the Motricité group when registering?"
+        ]
+      },
+      "draft": {
+        "cardId": "billens-kids-natation",
+        "patch": {},
+        "practicalPatch": {
+          "booking": {
+            "value": true,
+            "text": "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          },
+          "duration": {
+            "value": 15,
+            "text": "Motricité session: 15 minutes.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          }
+        },
+        "findings": [
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Is a place free in the Motricité group when registering?"
+        ],
+        "bindings": [
+          {
+            "field": "practical.booking",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Un certificat médical de votre pédiatre doit être présenté au moment de l’inscription.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.booking-7e35b7640f3c",
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          },
+          {
+            "field": "practical.booking",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          },
+          {
+            "field": "practical.duration",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Motricité (15 min.)",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Un certificat médical de votre pédiatre doit être présenté au moment de l’inscription.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "La résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1"
+          }
+        ],
+        "reviewLimitations": [
+          "Both official pages (accueil-2 and contact) were inspected. Weekday, time, language, group size, indoor status and facilities are not published. This is a partial review; the card is not marked fully checked."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "ae95cb807f2eddd0623e70015d68c03f6a96224b4b7f858e21fbac31913acde1",
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "finalUrl": "https://www.kidsnatation.ch/accueil-2/",
+            "fetchedAt": "2026-12-28T23:01:38.566Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "506f88410fc501457c82b9f75d3ad6e7d20d60fd0a24b68a896e52c2c8dd82df",
+            "rawHash": "9dab319077535e7cd37f2f5f008d658daeb3b0a3ab1abae1ac214001dd86526b",
+            "text": "Aller au contenu\nTarifs et conditions\nFlottabilité\n(10-15 min. selon les enfants)\n​\nde 3 à 12 mois\n​21.- le cours*\nMotricité\nMotricité (15 min.)\nde 12 mois à 3-4 ans\n​23.- le cours*\nCoordination\n(15 min.)\n​\n​​dès 3 ans\n23.- le cours *\n* prix sous réserve de modification\nJe vous propose 3 cours d’essai au prix de 50.- (payables d’avance).\nLes cours ont lieu chaque semaine, hors vacances scolaires.\nPrenez contact avec votre assurance. Certaines remboursent une partie\ndes cours de natation comme prévention des accidents…\nFacturation par mi-semestre :\nseptembre-octobre\nnovembre-décembre\njanvier-février-mars\navril-mai-juin\nVous désirez en savoir plus ?\nContact\nConditions générales\nIl est possible de commencer les cours à tout moment de l’année.\nUn certificat médical de votre pédiatre doit être présenté au moment de l’inscription.\nLe tarif comprend le cours et l’entrée à la piscine d’un enfant et d’un adulte.\nLes cours (facturés par période) sont payables d’avance et ne sont pas remboursables. Sauf information contraire, l’inscription est reconduite automatiquement de période en période.\n​\nLa résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.\nUn adulte participe au cours dans l’eau avec l’enfant et assume la responsabilité de l’enfant dans l’eau et hors de l’eau.\nKids natation\nCéline Marro\nTéléphone : 079/617.44.14​\nMail : info@kidsnatation.ch\nLieu du cours\nPiscine de l’HFR Billens\nRte de l’Hôpital 1\n​1681 Billens-Hennens\nAgence Web Lausanne\nGérer le consentement\nPour offrir les meilleures expériences, nous utilisons des technologies telles que les cookies pour stocker et/ou accéder aux informations des appareils. Le fait de consentir à ces technologies nous permettra de traiter des données telles que le comportement de navigation ou les ID uniques sur ce site. Le fait de ne pas consentir ou de retirer son consentement peut avoir un effet négatif sur certaines caractéristiques et fonctions.\nFonctionnel Fonctionnel Toujours activé\nLe stockage ou l’accès technique est strictement nécessaire dans la finalité d’intérêt légitime de permettre l’utilisation d’un service spécifique explicitement demandé par l’abonné ou l’utilisateur, ou dans le seul but d’effectuer la transmission d’une communication sur un réseau de communications électroniques.\nPréférences Préférences\nLe stockage ou l’accès technique est nécessaire dans la finalité d’intérêt légitime de stocker des préférences qui ne sont pas demandées par l’abonné ou l’utilisateur.\nStatistiques Statistiques\nLe stockage ou l’accès technique qui est utilisé exclusivement à des fins statistiques. Le stockage ou l’accès technique qui est utilisé exclusivement dans des finalités statistiques anonymes. En l’absence d’une assignation à comparaître, d’une conformité volontaire de la part de votre fournisseur d’accès à internet ou d’enregistrements supplémentaires provenant d’une tierce partie, les informations stockées ou extraites à cette seule fin ne peuvent généralement pas être utilisées pour vous identifier.\nMarketing Marketing\nLe stockage ou l’accès technique est nécessaire pour créer des profils d’utilisateurs afin d’envoyer des publicités, ou pour suivre l’utilisateur sur un site web ou sur plusieurs sites web ayant des finalités marketing similaires.\nGérer les options\nGérer les services\nGérer {vendor_count} fournisseurs\nEn savoir plus sur ces finalités\nAccepter Refuser Voir les préférences Enregistrer les préférences Voir les préférences\n{title}\n{title}\n{title}\nGérer le consentement",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "3a2a343a-1ceb-4f56-91b7-6849d6fe9d66",
+      "editorJobId": "4041ed70-6d52-4862-bf42-b871b3266a47",
+      "approvalArtifact": "17c204b1cd83d9ca79b35f09354adeef2851c9935b3aa34e4953ccfa07a5a813",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "74f45bd9eab6a79c4043a02f7336ec635c1a6e6f1eaed96a3304ae0674536d07",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining",
+          "practical.booking"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "ff2f1626046dbdfa4f8542ac8e439278fc4b5e654a506fe19b8aed6b07bb54fc",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Toddler pool for young children (tout-petits); the website gives no numeric age range",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "School term: Mon–Thu 8:00–21:00 (last entry 20:30); Fri 8:00–20:30 (last entry 20:00); Sat 10:00–20:00 (last entry 19:30); Sun 9:00–18:00 (last entry 17:30). Holiday hours differ and are listed separately on the page. The children's pool has no separate hours; these are the aquatic area hours.",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Route d'Arruffens 31, 1680 Romont",
+        "price": "Adult CHF 12; child under 6 free; refundable deposit for the pass CHF 5",
+        "priceKind": "visit",
+        "amount": 12,
+        "contacts": [
+          {
+            "name": "Epicentre",
+            "phone": "026 564 21 40",
+            "email": "info@epicentre-glane.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://epicentre-glane.ch/fr/piscine.php",
+            "label": "Shallow pool, hours, prices and address"
+          },
+          {
+            "url": "https://epicentre-glane.ch/fr/faq.php",
+            "label": "Free entry under 6"
+          },
+          {
+            "url": "https://epicentre-glane.ch/content/documents/epicentre_piscine_reglement_signe_20200401.pdf",
+            "label": "Constant supervision in the children's pool"
+          }
+        ],
+        "notes": [
+          "The toddler pool floor is 35 cm deep, with water games, at about 30 °C.",
+          "No separate hours are published for the toddler pool; the page lists it as available all day, so check the aquatic area's opening hours.",
+          "The aquatic area is closed on 25 December 2026, 31 December 2026, 1 January 2027, 28 March 2027 and 6 May 2027, and the pool is closed on 5 June 2027 for an inter-club meeting. On other listed public holidays, such as 8, 24 and 26 December 2026, the hours are 9:00–18:00.",
+          "A single adult entry costs CHF 12 plus a refundable CHF 5 badge deposit. With an Epicentre account, use of the aquatic area is billed by time spent."
+        ],
+        "checked": "2026-09-28",
+        "reviewAfter": "2026-10-28",
+        "id": "epicentre-pataugeoire-romont",
+        "region": "glane",
+        "name": "Epicentre · pool for toddlers",
+        "category": "water",
+        "town": "Romont",
+        "parentDetails": "The page describes toddlers using the pool under their parents' watch. Whether an adult must enter the water or stay within reach is not published.",
+        "research": {
+          "date": "2026-12-08",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Child entry",
+              "kind": "official",
+              "text": "Entry to the water area is free for a child under six.",
+              "url": "https://epicentre-glane.ch/fr/faq.php"
+            },
+            {
+              "field": "Supervision",
+              "kind": "official",
+              "text": "The rules require constant adult supervision in the children's pool.",
+              "url": "https://epicentre-glane.ch/content/documents/epicentre_piscine_reglement_signe_20200401.pdf"
+            },
+            {
+              "field": "Shallow pool",
+              "kind": "official",
+              "text": "The toddler pool, 35 cm deep with water at 30°C and water-play features, welcomes toddlers all day under their parents' watch. The pool's opening hours are listed per day of the week and differ in school holidays.",
+              "url": "https://epicentre-glane.ch/fr/piscine.php"
+            },
+            {
+              "field": "Single entry",
+              "kind": "official",
+              "text": "Without an Epicentre account, a single entry to the aquatic area can be bought at reception or at the restaurant. A CHF 5 badge deposit is asked and returned on exit.",
+              "url": "https://epicentre-glane.ch/fr/piscine.php"
+            },
+            {
+              "field": "Entry for under-6s",
+              "kind": "official",
+              "text": "For now, children under 6 can pass the turnstiles in one of two ways: a parent carries the child through, or the child asks the reception attendant just before the turnstiles to open the way. The FAQ describes this as the current arrangement, so it may change.",
+              "url": "https://epicentre-glane.ch/fr/faq.php"
+            },
+            {
+              "field": "Opening hours",
+              "kind": "official",
+              "text": "During school weeks the aquatic area is open Mon–Thu 8:00–21:00 (last entry 20:30), Fri 8:00–20:30 (last entry 20:00), Sat 10:00–20:00 (last entry 19:30) and Sun 9:00–18:00 (last entry 17:30). School holiday and public holiday hours are listed separately on the page.",
+              "url": "https://epicentre-glane.ch/fr/piscine.php"
+            },
+            {
+              "field": "Closures",
+              "kind": "official",
+              "text": "The aquatic area is closed on 25 December 2026, 31 December 2026, 1 January 2027, 28 March 2027 and 6 May 2027. The pool is also closed on 5 June 2027 for an inter-club meeting. Other listed public holidays, such as 8 December 2026, have hours of 9:00–18:00.",
+              "url": "https://epicentre-glane.ch/fr/piscine.php"
+            }
+          ],
+          "remaining": [
+            "Check the hours for the date of the visit and the rules for refunding the deposit for the pass.",
+            "Does the toddler pool follow the full pool opening hours on every day, including school holidays? Check on the day of the visit.",
+            "Is an adult required to stay with the toddler in the pool? The website only says toddlers are under their parents' watch.",
+            "Is the toddler pool indoors, and is there a separate play area? The website does not say.",
+            "Is advance registration needed, or can families simply turn up? The website only says a single entry can be bought at reception or the restaurant.",
+            "Is there visitor parking at the centre? The website's parking page could not be checked.",
+            "Are a changing table, a visitor toilet or a feeding space available for families with toddlers? The website does not say.",
+            "Is the toddler pool outdoors or indoors, and is there a separate play area? The website does not say.",
+            "Is advance registration needed, or can families simply turn up? The website only says a single entry can be bought.",
+            "Is there visitor parking, a changing table, a visitor toilet or a feeding space for families with toddlers? The website pages checked do not say."
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": null,
+            "text": "The website does not say whether the toddler pool is indoors or outdoors.",
+            "source": "https://epicentre-glane.ch/fr/piscine.php",
+            "checked": "2026-10-31"
+          },
+          "playArea": {
+            "value": null,
+            "text": "The website mentions water games in the toddler pool but does not describe a separate play area.",
+            "source": "https://epicentre-glane.ch/fr/piscine.php",
+            "checked": "2026-10-31"
+          },
+          "costNote": {
+            "value": "Children under 6 have free access to the aquatic area; adult single-entry pricing is in the price field.",
+            "text": "Children under 6 have free access to the aquatic area; adult single-entry pricing is in the price field.",
+            "source": "https://epicentre-glane.ch/fr/faq.php",
+            "checked": "2026-11-08"
+          },
+          "warnings": [
+            "Hours change during school holidays and public holidays",
+            "This is recreational swimming, not a lesson with an instructor"
+          ],
+          "gallery": "https://epicentre-glane.ch/fr/piscine.php",
+          "commitment": {
+            "value": false,
+            "text": "A single entry to the aquatic area can be bought; no course, block or subscription is required.",
+            "source": "https://epicentre-glane.ch/fr/piscine.php",
+            "checked": "2026-10-31"
+          },
+          "leave": {
+            "value": true,
+            "text": "With an account badge, leaving before 1h30 is allowed and is billed for the periods used. This does not mean a child may be left unattended.",
+            "source": "https://epicentre-glane.ch/fr/piscine.php",
+            "checked": "2026-12-08"
+          }
+        },
+        "intro": "A warm shallow pool where toddlers play in the water under their parents' watch.",
+        "scheduleValidThrough": "2027-05-28",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Route d'Arruffens 31 1680 Romont FR",
+          "lat": 46.687171936035156,
+          "lon": 6.912230968475342,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+d%27Arruffens+31+1680+Romont&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "e9b00ccb21977273eded724ab816244519499be3e451700b35a83ec0fabcb061",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Child entry",
+            "kind": "official",
+            "text": "Entry to the water area is free for a child under six.",
+            "url": "https://epicentre-glane.ch/fr/faq.php"
+          },
+          {
+            "field": "Supervision",
+            "kind": "official",
+            "text": "The rules require constant adult supervision in the children's pool.",
+            "url": "https://epicentre-glane.ch/content/documents/epicentre_piscine_reglement_signe_20200401.pdf"
+          },
+          {
+            "field": "Shallow pool",
+            "kind": "official",
+            "text": "The toddler pool, 35 cm deep with water at 30°C and water-play features, welcomes toddlers all day under their parents' watch. The pool's opening hours are listed per day of the week and differ in school holidays.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          },
+          {
+            "field": "Single entry",
+            "kind": "official",
+            "text": "Without an Epicentre account, a single entry to the aquatic area can be bought at reception or at the restaurant. A CHF 5 badge deposit is asked and returned on exit.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          },
+          {
+            "field": "Entry for under-6s",
+            "kind": "official",
+            "text": "For now, children under 6 can pass the turnstiles in one of two ways: a parent carries the child through, or the child asks the reception attendant just before the turnstiles to open the way. The FAQ describes this as the current arrangement, so it may change.",
+            "url": "https://epicentre-glane.ch/fr/faq.php"
+          },
+          {
+            "field": "Opening hours",
+            "kind": "official",
+            "text": "During school weeks the aquatic area is open Mon–Thu 8:00–21:00 (last entry 20:30), Fri 8:00–20:30 (last entry 20:00), Sat 10:00–20:00 (last entry 19:30) and Sun 9:00–18:00 (last entry 17:30). School holiday and public holiday hours are listed separately on the page.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          },
+          {
+            "field": "Closures",
+            "kind": "official",
+            "text": "The aquatic area is closed on 25 December 2026, 31 December 2026, 1 January 2027, 28 March 2027 and 6 May 2027. The pool is also closed on 5 June 2027 for an inter-club meeting. Other listed public holidays, such as 8 December 2026, have hours of 9:00–18:00.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          },
+          {
+            "field": "Entry without an account",
+            "kind": "official",
+            "text": "Without an Epicentre account, a single entry to the aquatic area can be bought at reception or at the restaurant, with a CHF 5 badge deposit returned on exit. The tariff page says nothing about advance registration or booking for pool entry, so whether families must register or can simply turn up is not stated.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          }
+        ],
+        "remaining": [
+          "Check the hours for the date of the visit and the rules for refunding the deposit for the pass.",
+          "Does the toddler pool follow the full pool opening hours on every day, including school holidays? Check on the day of the visit.",
+          "Is an adult required to stay with the toddler in the pool? The website only says toddlers are under their parents' watch.",
+          "Is the toddler pool indoors, and is there a separate play area? The website does not say.",
+          "Is advance registration needed, or can families simply turn up? The website only says a single entry can be bought at reception or the restaurant.",
+          "Is there visitor parking at the centre? The website's parking page could not be checked.",
+          "Are a changing table, a visitor toilet or a feeding space available for families with toddlers? The website does not say.",
+          "Is the toddler pool outdoors or indoors, and is there a separate play area? The website does not say.",
+          "Is advance registration needed, or can families simply turn up? The website only says a single entry can be bought.",
+          "Is there visitor parking, a changing table, a visitor toilet or a feeding space for families with toddlers? The website pages checked do not say.",
+          "Is advance registration or a reservation needed for the aquatic area, or can families without an account simply buy an entry on the day? The pool page only says an entry can be bought at reception or at the restaurant."
+        ]
+      },
+      "draft": {
+        "cardId": "epicentre-pataugeoire-romont",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Entry without an account",
+            "kind": "official",
+            "text": "Without an Epicentre account, a single entry to the aquatic area can be bought at reception or at the restaurant, with a CHF 5 badge deposit returned on exit. The tariff page says nothing about advance registration or booking for pool entry, so whether families must register or can simply turn up is not stated.",
+            "url": "https://epicentre-glane.ch/fr/piscine.php"
+          }
+        ],
+        "remaining": [
+          "Is advance registration or a reservation needed for the aquatic area, or can families without an account simply buy an entry on the day? The pool page only says an entry can be bought at reception or at the restaurant."
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://epicentre-glane.ch/fr/piscine.php",
+            "quote": "Sans compte « EPICENTRE » (voir ci-dessous), il est bien entendu possible d’acheter une entrée pour le secteur aquatique. Cette entrée est à retirer soit à l’accueil soit au restaurant d’Epicentre. Une caution de CHF 5.- vous sera demandée pour le badge. Cette dernière vous sera restituée à la sortie.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1c169ff84d51943d43318f9887ae952db5df73ebd617e5f44c183597e982db20"
+          }
+        ],
+        "reviewLimitations": [
+          "The children's-pool supervision rules PDF could not be inspected, and the parking page linked from the FAQ was not available. This is a partial review, not a full one."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "1c169ff84d51943d43318f9887ae952db5df73ebd617e5f44c183597e982db20",
+            "url": "https://epicentre-glane.ch/fr/piscine.php",
+            "finalUrl": "https://epicentre-glane.ch/fr/piscine.php",
+            "fetchedAt": "2026-12-28T23:10:11.768Z",
+            "contentType": "text/html; charset=iso-8859-1",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "eb00163af3ecc48a0c870388b4e9b95193ac6e2fd67b114e9ca75338d1ff9ce2",
+            "rawHash": "f509ea40705244146103662117b77f9740e384072eca5ba5861a825c39aec121",
+            "text": "Événements\nAujourd'hui\nNos cours\nSwimcross\nInfrastructures\nHoraires\nTarifs\nContact\nÉquipe\nDocuments utiles\nFAQ\nMon compte\nÉvénements\nAujourd'hui\nNos cours\nSwimcross\nInfrastructures\nHoraires\nTarifs\nContact\nÉquipe\nDocuments utiles\nFAQ\nMon compte\nPiscineFitness et bien-être\nConservatoireRestaurant\nTempérature de l'eau\nBassin 25m et fosse de plongeon\n26°\nBassin d'apprentissage\n28°\nPataugeoire\n30°\nTaux de fréquentation\nGénéral\nBas\nÉvénements\nSwimathon\nEn faveur de la recherche médicale contre\nla sclérose en plaques\nVenez faire des vagues de solidarité\nle samedi 20.02.2027\nde 4h00 à minuit\nPour découvrir le projet, nos ambassadrices/ambassadeur, nos sponsors,\non clique ICI\nPour les inscriptions, on descend un peu plus bas sur la page d'accueil ↓\nHoraires de fin d'année\nVisite virtuelle d'Epicentre\nVous ne connaissez pas encore notre centre ?!\nAlors En avant pour la visite !\nCréez votre compte directement sur notre site ou téléchargez l'application gratuitement !\nSwimathon\nEn faveur de la recherche médicale contre\nla sclérose en plaques\nVenez faire des vagues de solidarité\nle samedi 20.02.2027\nde 4h00 à minuit\nPour découvrir le projet, nos ambassadrices/ambassadeur, nos sponsors,\non clique ICI\nPour les inscriptions, on descend un peu plus bas sur la page d'accueil ↓\nHoraires de fin d'année\nVisite virtuelle d'Epicentre\nVous ne connaissez pas encore notre centre ?!\nAlors En avant pour la visite !\nCréez votre compte directement sur notre site ou téléchargez l'application gratuitement !\nAujourd'hui à Epicentre\nAu minimum 2 lignes d’eau 25 m + pataugeoire disponibles toute la journée. Pour plus de disponibilité voir ci-dessous:\nProgramme des cours\nSwimcross\nEn savoir plus\nLe SwimCross, c’est du sport, du fun, des délires, tout en se faisant du bien.\nEpicentre met à la disposition des utilisateurs des installations différentes pour le public dès 7 ans (SwimCross) et dès 3 ans (Swimcross Kids).\nLe SwimCross est disponible durant les semaines scolaires :\nle mercredi de 13h30 à 16h30\nle samedi de 13h30 à 16h30\nLa Zone-jeux est disponible durant les semaines scolaires (bassin apprentissage) :\nLe dimanche de 13h30 à 16h00\nLa Zone-jeux est disponible durant les semaines scolaires (25m) :\n- Le dimanche de 13h30 à 16h00\nLes horaires changent durant les vacances scolaires !\nVous trouverez toutes les informations, en temps voulu, sous la rubrique Événements !\nHoraires\nMercredi\nSamedi\ndimanche\nEn période scolaire\n13:30-16:30\n13:30-16:30\n13:30-16:00 (Kids)\nHoraires spéciaux\n16 - 22 février 2026\nVacances Carnaval\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zones Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n6 - 19 avril 2026\nVacances de Pâques\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zone Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n13 juillet - 30 août 2026\nVacances Eté\nLu-Ma-Je-Ve-Sa\n13h30-16h30\nMercredi Zone Jeux\n13h30-16h30\nDimanche Zones jeux\n13h30-16h00\n12 - 26 octobre 2026\nVacances d'automne\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zone Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n21 décembre 2026 - 3 janvier 2027\nVacances de Noël\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi - Zone jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\nEn période scolaire\nMercredi\nSamedi\ndimanche\n13:30-16:30\n13:30-16:30\n13:30-16:00 (Kids)\nHoraires spéciaux\n16 - 22 février 2026\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zones Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n6 - 19 avril 2026\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zone Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n13 juillet - 30 août 2026\nLu-Ma-Je-Ve-Sa\n13h30-16h30\nMercredi Zone Jeux\n13h30-16h30\nDimanche Zones jeux\n13h30-16h00\n12 - 26 octobre 2026\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi Zone Jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\n21 décembre 2026 - 3 janvier 2027\nLu-Ma-Je-Ve-Sa\n13h30-17h30\nMercredi - Zone jeux\n13h30-17h30\nDimanche Zones jeux\n13h30-16h00\nBassin 25 mètres\nBassin d'apprentissage\nFosse plongeon\nPataugeoire\nL’espace aquatique d’Epicentre offre un bassin de nage de 25 mètres avec 5 lignes d’eau à une température de 26 degrés.\nLe public y a toujours accès, puisque 2 lignes d’eau lui sont réservées, même en période scolaire.\nUn fond mobile (0,4 à 2 m) sur les 8.5 premiers mètres permet d’y pratiquer notamment le waterpolo.\nUne tribune accueille le public.\nTous les bassins bénéficient de lumière naturelle. Et à la nuit tombée, on peut faire la planche en contemplant les étoiles !\nLe bassin d’apprentissage (9 sur 13,5m) offre un bel environnement aux nageurs débutants.\nLe fond mobile (de 0,4 à 1,4m) permet des cours et de multiples activités. La température de l’eau est de 28 degrés.\nLa vue y est à couper le souffle !\nUne fosse à plongeon (de 13.5 sur 9.1 m) attend les sportifs : un tremplin à 1m et une plateforme à 3m permettent l’exécution de sauts et de figures.\nLa profondeur varie entre 2,4 m et 3,8m.\nLa pataugeoire ludique (à 30 degrés) accueille les tout-petits durant toute la journée.\nSous l’œil de leurs parents, ils y découvrent les plaisirs de la baignade.\nLe fond à 35 cm, des jeux d’eau, de la lumière naturelle à profusion : la pataugeoire donne envie, même aux plus grands.\nHoraires\nlundi-jeudi\nvendredi\nsamedi\ndimanche\nEn période scolaire\n8:00 - 21:00 (dernière entrée 20h30)\n8:00 - 20:30 (dernière entrée 20:00)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\nVacances scolaires\n12 - 25 octobre 2026\nVacances d'automne\n9:00 - 20:00 (dernière entrée 19h30)\n9:00 - 20:00 (dernière entrée 19h30)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\n21 décembre 2026 - 3 janvier 2027\nVacances de Noël\n9:00 - 20:00 (dernière entrée 19h30)\n9:00 - 20:00 (dernière entrée 19h30)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\n8 - 14 février 2027\nVacances de Carnaval\n9:00 - 20:00 (dernière entrée 19h30)\n9:00 - 20:00 (dernière entrée 19h30)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\n29 mars - 11 avril 2027\nVacances de Pâques\n9:00 - 20:00 (dernière entrée 19h30)\n9:00 - 20:00 (dernière entrée 19h30)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\nJours fériés\n25 décembre 2026\nNoël\nfermé\nfermé\nfermé\nfermé\n31 décembre 2026\nVeille de Nouvel-An\nfermé\nfermé\nfermé\nfermé\n1 janvier 2027\nNouvel An\nfermé\nfermé\nfermé\nfermé\n28 mars 2027\nPâques\nfermé\nfermé\nfermé\nfermé\n6 mai 2027\nAscension\nfermé\nfermé\nfermé\nfermé\nHoraires spéciaux\n15 août 2026\nAssomption\n9:00-18:00\n9:00-18:00\n1 novembre 2026\nToussaint\n9:00-18:00\n9:00-18:00\n8 décembre 2026\nImmaculée Conception\n9:00-18:00\n9:00-18:00\n24 décembre 2026\nVeille de Noël\n9:00-17:00\n9:00-17:00\n26 décembre 2026\nLendemain de Noël\n9:00-18:00\n9:00-18:00\n2 janvier 2027\nLendemain de Nouvel An\n9:00-18:00\n9:00-18:00\n26 mars 2027\nVendredi Saint\n9:00-18:00\n9:00-18:00\n27 mars 2027\nVeille du dimanche de Pâques\n9:00-18:00\n9:00-18:00\n29 mars 2027\nLundi de Pâques\n9:00-18:00\n9:00-18:00\n5 juin 2027\nMeeting Inter-clubs\nPiscine\nFermée\nPiscine\nFermée\nPiscine\nFermée\nPiscine\nFermée\n7 mai 2027\nPont de l'Ascension\n9:00-18:00\n9:00-18:00\n17 mai 2027\nLundi de Pentecôte\n9:00-18:00\n9:00-18:00\n27 mai 2027\nFête Dieu\n9:00-18:00\n9:00-18:00\n28 mai 2027\nPont de la Fête Dieu\n9:00-18:00\n9:00-18:00\n1 août 2027\nFête nationale\nEn période scolaire\nlundi-jeudi\nvendredi\nsamedi\ndimanche\n8:00 - 21:00 (dernière entrée 20h30)\n8:00 - 20:30 (dernière entrée 20:00)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\nVacances scolaires\n12 - 25 octobre\n21 décembre - 3 janvier\n8 - 14 février\n29 mars - 11 avril\nlundi-vendredi\nsamedi\ndimanche\n9:00 - 20:00 (dernière entrée 19h30)\n10:00 - 20:00 (dernière entrée 19h30)\n9:00 - 18:00 (dernière entrée 17h30)\nJours fériés\n25 décembre\n31 décembre\n1 janvier\n28 mars\n6 mai\nlundi-vendredi\nsamedi\ndimanche\nfermé\nfermé\nfermé\nHoraires spéciaux\n15 août 2026\n9:00-18:00\n1 novembre 2026\n9:00-18:00\n8 décembre 2026\n9:00-18:00\n24 décembre 2026\n9:00-17:00\n26 décembre 2026\n9:00-18:00\n2 janvier 2027\n9:00-18:00\n26 mars 2027\n9:00-18:00\n27 mars 2027\n9:00-18:00\n29 mars 2027\n9:00-18:00\n5 juin 2027\nPiscine\nFermée\nPiscine\nFermée\nPiscine\nFermée\n7 mai 2027\n9:00-18:00\n17 mai 2027\n9:00-18:00\n27 mai 2027\n9:00-18:00\n28 mai 2027\n9:00-18:00\n1 août 2027\nTarifs\nEnfant (dès 6 ans) - piscine\nCHF 6.- + caution CHF 5.- pour le badge (rendue à la sortie)\nJeune (16-25 ans) - piscine\nCHF 9.- + caution CHF 5.- pour le badge (rendue à la sortie)\nAdulte (dès 25 ans) - piscine\nCHF 12.- + caution CHF 5.- pour le badge (rendue à la sortie)\nSenior (dès 64 ans) - pisicne\nCHF 9.- + caution CHF 5.- pour le badge (rendue à la sortie)\nJeune (16-25 ans) - piscine + fitness & bien-être\nCHF 22.- + caution CHF 5.- pour le badge (rendue à la sortie)\nAdulte (dès 25 ans) - piscine + fitness & bien-être\nCHF 25.- + caution CHF 5.- pour le badge (rendue à la sortie)\nSenior (dès 64 ans) - pisicne + fitness & bien-être\nCHF 22.- + caution CHF 5.- pour le badge (rendue à la sortie)\nEnfant (dès 6 ans) avec compte Epicentre - piscine\nCHF 1.- / tranche de 15 minutes, maximum CHF 6.- / jour\nmax. CHF 30.-/mois\nmax. CHF 250.-/année\nJeune (16-25 ans) avec compte Epicentre - piscine\nCHF 1.50 / tranche de 15 minutes, maximum CHF 9.- / jour\nmax. CHF 43.-/mois\nmax. CHF 360.-/année\nAdulte (dès 25 ans) avec compte Epicentre - piscine\nCHF 2.- / tranche de 15 minutes, maximum CHF 12.- / jour\nmax. CHF 54.-/mois\nmax. CHF 450.-/année\nSenior (dès 64 ans)/AI avec compte Epicentre - pisicne\nCHF 1.50 / tranche de 15 minutes, maximum CHF 9.- / jour\nmax. CHF 43.-/mois\nmax. CHF 360.-/année\nEnfant (dès 6 ans) - piscine\nCHF 6.- + caution CHF 5.- pour le badge (rendue à la sortie)\nJeune (16-25 ans) - piscine\nCHF 9.- + caution CHF 5.- pour le badge (rendue à la sortie)\nAdulte (dès 25 ans) - piscine\nCHF 12.- + caution CHF 5.- pour le badge (rendue à la sortie)\nSenior (dès 64 ans) - pisicne\nCHF 9.- + caution CHF 5.- pour le badge (rendue à la sortie)\nJeune (16-25 ans) - piscine + fitness & bien-être\nCHF 22.- + caution CHF 5.- pour le badge (rendue à la sortie)\nAdulte (dès 25 ans) - piscine + fitness & bien-être\nCHF 25.- + caution CHF 5.- pour le badge (rendue à la sortie)\nSenior (dès 64 ans) - pisicne + fitness & bien-être\nCHF 22.- + caution CHF 5.- pour le badge (rendue à la sortie)\nEnfant (dès 6 ans) avec compte Epicentre - piscine\nCHF 1.- / tranche de 15 minutes, maximum CHF 6.- / jour\nmax. CHF 30.-/mois\nmax. CHF 250.-/année\nJeune (16-25 ans) avec compte Epicentre - piscine\nCHF 1.50 / tranche de 15 minutes, maximum CHF 9.- / jour\nmax. CHF 43.-/mois\nmax. CHF 360.-/année\nAdulte (dès 25 ans) avec compte Epicentre - piscine\nCHF 2.- / tranche de 15 minutes, maximum CHF 12.- / jour\nmax. CHF 54.-/mois\nmax. CHF 450.-/année\nSenior (dès 64 ans)/AI avec compte Epicentre - pisicne\nCHF 1.50 / tranche de 15 minutes, maximum CHF 9.- / jour\nmax. CHF 43.-/mois\nmax. CHF 360.-/année\nTARIFS\nSans compte « EPICENTRE » (voir ci-dessous), il est bien entendu possible d’acheter une entrée pour le secteur aquatique. Cette entrée est à retirer soit à l’accueil soit au restaurant d’Epicentre. Une caution de CHF 5.- vous sera demandée pour le badge. Cette dernière vous sera restituée à la sortie.\nTARIFS AVEC compte « EPICENTRE »\nL’utilisation du secteur aquatique est facturé proportionnellement au temps passé (*).\nPour entrer, vous devez faire l’acquisition d’un badge d’accès pour un montant de CHF 10.-(Mon compte) et un montant minimum de 12.- pour les adultes (senior/AI 9.-/jeune 9.-/enfant dès 6 ans 6.- ) doit être chargé sur celui-ci.(toutes les infos ICI).\nVotre badge décompte le temps passé dans l’enceinte de la piscine lors de votre passage au portillon et vous payerez le montant de l’activité lors de votre sortie. Si vous quittez la piscine avant d’y avoir passé 1h30, vous paierez le montant correspondant au nombre de périodes utilisées. Le coût de l’activité ainsi que le solde du badge seront indiqués sur l’écran du portillon lors de la sortie.\nSi vous passez plus de 1h30, vous aurez payé le maximum journalier, soit CHF 12.- (senior/AI 9.- / jeune 9.-/ enfant 6.-), et ne paierez rien de plus, même si vous revenez à un autre moment de la journée.\nDe même, si vous cumulez CHF 54.- (senior/AI 43.-/jeune 43.-/enfant 30.-) par mois (entre le 1er et le 30/31), vous aurez payé le maximum mensuel. Vous ne paierez rien pour les autres jours du mois.\nSi vous cumulez CHF 450.- (senior/AI 360.-/jeune 360.-/enfant 250.-) par année (entre le 1er janvier et le 31 décembre), vous aurez payé le maximum annuel. Vous ne paierez alors plus rien pour le reste de l’année.\n(*) système développé par la société Softcom à Granges-Paccot\nTARIFS pour les entreprises\nLes entreprises peuvent acquérir des badges transmissibles. Toutes les entrées des employés seront facturées trimestriellement. Les badges peuvent donner accès au secteur aquatique ou/et au secteur fitness et bien-être. Pour obtenir plus d’infos sur les tarifs et pour définir le nombre de badges nécessaires, merci de prendre contact avec EPICENTRE grâce aux coordonnées au fond de cette page.\nAcheter un bon cadeau\nRecharger un badge\nContact\nEpicentre\nAccueil et Piscine\nRte d'Arruffens 31\n1680 Romont\nT 026/ 564 21 40\ninfo@epicentre-glane.ch\nNous trouver\nE-mail\nMessage\nEn cochant cette case, je confirme avoir pris connaissance de votre politique de confidentialité et je l’approuve.\nNe ratez aucune actualité en vous inscrivant à notre Newsletter\nE-mail\nEn cochant cette case, je confirme avoir pris connaissance de votre politique de confidentialité et je l’approuve.\nNotre équipe\nVotre demande a bien été envoyée.\nMerci pour votre inscription à notre newsletter.\nPolitique de confidentialité\nIntroduction\nConformément à la Loi fédérale sur la Protection des Données (LPD) et la loi européenne de Règlement Général sur la Protection des Données (RGPD), nous tenons à informer nos visiteurs de manière transparente sur notre politique de récolte et d’utilisation des données personnelles des visiteurs de notre site internet.\nMise à jour de notre politique de confidentialité\nCette politique de confidentialité a été mise à jour le 2 juillet 2020.\nNous sommes susceptibles d’y apporter des modifications selon l’évolution de notre site internet.\nDélégué à la Protection des Données personnelles (DPO)\nNotre rôle de délégué à la protection des données personnelles est assumé en la personne de :\nBenoit Chobaz, Administrateur, Association du Cycle d’Orientation de la Glâne, Romont\nHébergement de notre site internet\nNotre site internet et ses données sont hébergés chez :\nInfomaniak Network SA\nRue Eugène-Marziano, 25\nCH - 1227 Genève - Suisse\nCookies\nGoogle Analytics\nNotre site utilise Google Analytics et son système de cookie pour mesurer l'audience et analyser le comportement de nos utilisateurs. Cela nous sert également à mieux cerner les profils de nos visiteurs et à comprendre comment ils interagissent avec notre site.\nLes informations récoltées sont constituées notamment de votre adresse IP, votre configuration (appareil, navigateur, résolution, etc.), votre fournisseur d’accès, la page consultée, la page précédente ainsi que les diverses interactions avec notre site (temps de consultation, clics, formulaires remplis, etc.).\nSi vous ne souhaitez pas que nous utilisions des cookies pour suivre votre visite, nous vous conseillons de paramétrer votre navigateur en navigation privée (Google Chrome navigation privée, Firefox navigation privée, etc.) ou cliquez-ici pour modifier vos préférences en matière de cookies.\nPixel Facebook\nNotre site utilise les « pixels de Facebook » du réseau social Facebook exploité par la société Facebook Inc., 1 Hacker Way, Menlo Park, CA 94025, Etats-Unis, ou – si vous êtes domicilié sur le territoire de l’Union européenne – par la société Facebook Ireland Ltd., 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irlande (« Facebook »).\nNous utilisons les pixels de Facebook pour optimiser nos annonces sur Facebook en analysant leurs performances à des fins de statistiques et d'étude de marché. Notre volonté, grâce aux pixels de Facebook, est de cibler plus efficacement les utilisateurs intéressés par notre contenu.\nLes pixels Facebook établissent une connexion directe entre le navigateur de l’utilisateur et le serveur Facebook, ce qui permet à Facebook d'identifier les utilisateurs Facebook qui accède à notre site internet avec leur adresse IP.\nVous trouverez plus d’informations sur le fonctionnement des pixels Facebook et sur l’affichage d’annonces sur Facebook en consultant la politique de confidentialité de Facebook sur https://www.facebook.com/policy.\nSi vous ne souhaitez pas que nous utilisions des cookies pour suivre votre visite, nous vous conseillons de paramétrer votre navigateur en navigation privée (Google Chrome navigation privée, Firefox navigation privée, etc.) ou cliquez-ici pour modifier vos préférences en matière de cookies.\nCollecte des renseignements personnels\nFormulaire de contact\nNotre site internet possède un formulaire de contact, celui-ci donne la possibilité aux utilisateurs de nous contacter pour obtenir des informations générales. Ce formulaire de contact recueille les informations personnelles suivantes :\n• Email\n• Message personnel\nLes données transmises par l’utilisateur ne sont pas stockées sur le site internet, elles sont automatiquement transmises par mail à notre équipe afin que nous traitions les demandes. Elles ne sont en aucun cas transmises ou revendues à des tiers.\nLes mails sont stockés le temps que nous vous répondions et traitions votre demande (maximum 12 mois).\nBon cadeau\nNotre site internet possède un formulaire de commande de bons cadeaux, celui-ci donne la possibilité aux utilisateurs de nous contacter pour obtenir un bon cadeau. Ce formulaire de commande recueille les informations personnelles suivantes :\n• Email de la personne commandant le bon\n• Prénom de la personne commandant le bon\n• Nom de la personne commandant le bon\n• Adresse de la personne commandant le bon\n• NPA et localité de la personne commandant le bon\n• Prénom du bénéficiaire du bon\n• Nom du bénéficiaire du bon\n• Adresse du bénéficiaire du bon\n• NPA et localité du bénéficiaire du bon\nLes données transmises par l’utilisateur ne sont pas stockées sur le site internet, elles sont automatiquement transmises par mail à notre équipe afin que nous traitions les demandes. Elles ne sont en aucun cas transmises ou revendues à des tiers.\nLes mails sont stockés le temps que nous vous répondions et traitions votre demande (maximum 12 mois).\nLes données concernant le bon (valeur, date d’achat, nom et prénom du bénéficiaire) sont quant à elles conservées par le secrétariat jusqu’à l’utilisation complète du bon.\nCompte client\nNotre site dispose d’un espace et de fonctionnalités réservés à nos clients enregistrés. Pour y accéder, les utilisateurs du site doivent se créer un compte personnel. Lors de la création du compte via le formulaire d’inscription, nous collectons les renseignements suivants :\n• Nom\n• Prénom\n• Adresse mail\n• Mot de passe (crypté)\n• Rue et numéro\n• NPA et localité\n• Date de naissance\n• Genre\n• Numéro de téléphone fixe\n• Numéro de téléphone portable\n• Photo de profil (facultatif)\n• Photo passeport/carte d’identité (facultatif)\n• Nom, prénom et adresse mail des représentants (facultatif)\n• Numéro de classe et identifiant personnel ICE (facultatif)\n• Numéro AVS\nLes données personnelles que nous collectons sont stockées en partie dans la base de données de notre site internet et sur nos serveurs Polyright. Ces données ne sont en aucun cas transmises ou revendues à des tiers, nous les conservons jusqu’à la fermeture du compte client.\nPour fermer votre compte client et supprimer vos données personnelles, adressez-nous votre demande via nos coordonnées de contact disponibles en pied de page. Toute demande d’exercice d’un droit doit être accompagnée d’une copie d'un justificatif d’identité en cours de validité pour nous permettre de nous assurer que la demande formulée émane bien de la légitime titulaire des données concernées.\nSupport RFID\nL’activité du support RFID (carte, bracelet) est stockée sur les serveurs du Cycle d’Orientation de la Glâne, telle que :\n• Le numéro d’identification\n• Les transactions financières\n• Les passages aux lecteurs d’accès (portiques Skidata, portes Salto).\nLe support RFID lui-même ne comporte aucune donnée personnelle.\nNewsletter\nNous utilisons un service de newsletter pour rester en contact avec nos utilisateurs. Ce service recueille les informations personnelles suivantes :\n• Email\nLes données personnelles recueillies sont stockées sur la plateforme d’emailing de l’entreprise Mailchimp qui garantira la sécurité des données conservées en ayant adhéré au Data Privacy Shield.\nVous pouvez à tout moment révoquer votre inscription, soit en cliquant sur le lien prévu à cet effet en bas de nos newsletters, soit en nous contactant directement.\nAutres services et contenus tiers\nNotre site peut intégrer des contenus tiers comme par exemple des vidéos YouTube, des cartes Google Maps, des présentations Slideshare, des boutons de partage sur les réseaux sociaux ou d’autres éléments.\nCela implique que les fournisseurs de ces contenus enregistrent votre adresse IP ou d’autres éléments. Par exemple, si vous êtes connecté à votre compte Google, l’accès à une page contenant une vidéo Youtube pourra être attribuée à votre compte.\nDroits du visiteur\nConformément à la LPD et à la RGPD, chaque visiteur possède un droit d’accès, de correction, de suppression et transmissibilité de ses données personnelles. Il possède également le droit d’en limiter le traitement.\nVous pouvez exercer ces droits en nous adressant votre demande via nos coordonnées de contact disponibles en pied de page. Toute demande d’exercice d’un droit doit être accompagnée d’une copie d'un justificatif d’identité en cours de validité pour nous permettre de nous assurer que la demande formulée émane bien du légitime titulaire des données concernées.\nSécurité\nLes renseignements personnels que nous collectons sont conservés dans un environnement sécurisé. Les personnes travaillant pour nous sont tenues de respecter la confidentialité de vos informations.\nPour assurer la sécurité de vos renseignements personnels, nous avons recours aux mesures suivantes :\n• Protocole SSL (Secure Sockets Layer)\nNous nous engageons à maintenir un haut degré de confidentialité en intégrant les dernières innovations technologiques permettant d'assurer la confidentialité de vos transactions. Toutefois, comme aucun mécanisme n'offre une sécurité maximale, une part de risque est toujours présente lorsque l'on utilise Internet pour transmettre des renseignements personnels.\nLégislation\nNous nous engageons à respecter les dispositions législatives destinées à la Suisse.\nRomont, le 27 juillet 2020/vsc\nRetour au bon cadeau\nPolitique de confidentialité\nIntroduction\nConformément à la Loi fédérale sur la Protection des Données (LPD) et la loi européenne de Règlement Général sur la Protection des Données (RGPD), nous tenons à informer nos visiteurs de manière transparente sur notre politique de récolte et d’utilisation des données personnelles des visiteurs de notre site internet.\nMise à jour de notre politique de confidentialité\nCette politique de confidentialité a été mise à jour le 2 juillet 2020.\nNous sommes susceptibles d’y apporter des modifications selon l’évolution de notre site internet.\nDélégué à la Protection des Données personnelles (DPO)\nNotre rôle de délégué à la protection des données personnelles est assumé en la personne de :\nBenoit Chobaz, Administrateur, Association du Cycle d’Orientation de la Glâne, Romont\nHébergement de notre site internet\nNotre site internet et ses données sont hébergés chez :\nInfomaniak Network SA\nRue Eugène-Marziano, 25\nCH - 1227 Genève - Suisse\nCookies\nGoogle Analytics\nNotre site utilise Google Analytics et son système de cookie pour mesurer l'audience et analyser le comportement de nos utilisateurs. Cela nous sert également à mieux cerner les profils de nos visiteurs et à comprendre comment ils interagissent avec notre site.\nLes informations récoltées sont constituées notamment de votre adresse IP, votre configuration (appareil, navigateur, résolution, etc.), votre fournisseur d’accès, la page consultée, la page précédente ainsi que les diverses interactions avec notre site (temps de consultation, clics, formulaires remplis, etc.).\nSi vous ne souhaitez pas que nous utilisions des cookies pour suivre votre visite, nous vous conseillons de paramétrer votre navigateur en navigation privée (Google Chrome navigation privée, Firefox navigation privée, etc.) ou cliquez-ici pour modifier vos préférences en matière de cookies.\nPixel Facebook\nNotre site utilise les « pixels de Facebook » du réseau social Facebook exploité par la société Facebook Inc., 1 Hacker Way, Menlo Park, CA 94025, Etats-Unis, ou – si vous êtes domicilié sur le territoire de l’Union européenne – par la société Facebook Ireland Ltd., 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irlande (« Facebook »).\nNous utilisons les pixels de Facebook pour optimiser nos annonces sur Facebook en analysant leurs performances à des fins de statistiques et d'étude de marché. Notre volonté, grâce aux pixels de Facebook, est de cibler plus efficacement les utilisateurs intéressés par notre contenu.\nLes pixels Facebook établissent une connexion directe entre le navigateur de l’utilisateur et le serveur Facebook, ce qui permet à Facebook d'identifier les utilisateurs Facebook qui accède à notre site internet avec leur adresse IP.\nVous trouverez plus d’informations sur le fonctionnement des pixels Facebook et sur l’affichage d’annonces sur Facebook en consultant la politique de confidentialité de Facebook sur https://www.facebook.com/policy.\nSi vous ne souhaitez pas que nous utilisions des cookies pour suivre votre visite, nous vous conseillons de paramétrer votre navigateur en navigation privée (Google Chrome navigation privée, Firefox navigation privée, etc.) ou cliquez-ici pour modifier vos préférences en matière de cookies.\nCollecte des renseignements personnels\nFormulaire de contact\nNotre site internet possède un formulaire de contact, celui-ci donne la possibilité aux utilisateurs de nous contacter pour obtenir des informations générales. Ce formulaire de contact recueille les informations personnelles suivantes :\n• Email\n• Message personnel\nLes données transmises par l’utilisateur ne sont pas stockées sur le site internet, elles sont automatiquement transmises par mail à notre équipe afin que nous traitions les demandes. Elles ne sont en aucun cas transmises ou revendues à des tiers.\nLes mails sont stockés le temps que nous vous répondions et traitions votre demande (maximum 12 mois).\nBon cadeau\nNotre site internet possède un formulaire de commande de bons cadeaux, celui-ci donne la possibilité aux utilisateurs de nous contacter pour obtenir un bon cadeau. Ce formulaire de commande recueille les informations personnelles suivantes :\n• Email de la personne commandant le bon\n• Prénom de la personne commandant le bon\n• Nom de la personne commandant le bon\n• Adresse de la personne commandant le bon\n• NPA et localité de la personne commandant le bon\n• Prénom du bénéficiaire du bon\n• Nom du bénéficiaire du bon\n• Adresse du bénéficiaire du bon\n• NPA et localité du bénéficiaire du bon\nLes données transmises par l’utilisateur ne sont pas stockées sur le site internet, elles sont automatiquement transmises par mail à notre équipe afin que nous traitions les demandes. Elles ne sont en aucun cas transmises ou revendues à des tiers.\nLes mails sont stockés le temps que nous vous répondions et traitions votre demande (maximum 12 mois).\nLes données concernant le bon (valeur, date d’achat, nom et prénom du bénéficiaire) sont quant à elles conservées par le secrétariat jusqu’à l’utilisation complète du bon.\nCompte client\nNotre site dispose d’un espace et de fonctionnalités réservés à nos clients enregistrés. Pour y accéder, les utilisateurs du site doivent se créer un compte personnel. Lors de la création du compte via le formulaire d’inscription, nous collectons les renseignements suivants :\n• Nom\n• Prénom\n• Adresse mail\n• Mot de passe (crypté)\n• Rue et numéro\n• NPA et localité\n• Date de naissance\n• Genre\n• Numéro de téléphone fixe\n• Numéro de téléphone portable\n• Photo de profil (facultatif)\n• Photo passeport/carte d’identité (facultatif)\n• Nom, prénom et adresse mail des représentants (facultatif)\n• Numéro de classe et identifiant personnel ICE (facultatif)\n• Numéro AVS\nLes données personnelles que nous collectons sont stockées en partie dans la base de données de notre site internet et sur nos serveurs Polyright. Ces données ne sont en aucun cas transmises ou revendues à des tiers, nous les conservons jusqu’à la fermeture du compte client.\nPour fermer votre compte client et supprimer vos données personnelles, adressez-nous votre demande via nos coordonnées de contact disponibles en pied de page. Toute demande d’exercice d’un droit doit être accompagnée d’une copie d'un justificatif d’identité en cours de validité pour nous permettre de nous assurer que la demande formulée émane bien de la légitime titulaire des données concernées.\nSupport RFID\nL’activité du support RFID (carte, bracelet) est stockée sur les serveurs du Cycle d’Orientation de la Glâne, telle que :\n• Le numéro d’identification\n• Les transactions financières\n• Les passages aux lecteurs d’accès (portiques Skidata, portes Salto).\nLe support RFID lui-même ne comporte aucune donnée personnelle.\nNewsletter\nNous utilisons un service de newsletter pour rester en contact avec nos utilisateurs. Ce service recueille les informations personnelles suivantes :\n• Email\nLes données personnelles recueillies sont stockées sur la plateforme d’emailing de l’entreprise Mailchimp qui garantira la sécurité des données conservées en ayant adhéré au Data Privacy Shield.\nVous pouvez à tout moment révoquer votre inscription, soit en cliquant sur le lien prévu à cet effet en bas de nos newsletters, soit en nous contactant directement.\nAutres services et contenus tiers\nNotre site peut intégrer des contenus tiers comme par exemple des vidéos YouTube, des cartes Google Maps, des présentations Slideshare, des boutons de partage sur les réseaux sociaux ou d’autres éléments.\nCela implique que les fournisseurs de ces contenus enregistrent votre adresse IP ou d’autres éléments. Par exemple, si vous êtes connecté à votre compte Google, l’accès à une page contenant une vidéo Youtube pourra être attribuée à votre compte.\nDroits du visiteur\nConformément à la LPD et à la RGPD, chaque visiteur possède un droit d’accès, de correction, de suppression et transmissibilité de ses données personnelles. Il possède également le droit d’en limiter le traitement.\nVous pouvez exercer ces droits en nous adressant votre demande via nos coordonnées de contact disponibles en pied de page. Toute demande d’exercice d’un droit doit être accompagnée d’une copie d'un justificatif d’identité en cours de validité pour nous permettre de nous assurer que la demande formulée émane bien du légitime titulaire des données concernées.\nSécurité\nLes renseignements personnels que nous collectons sont conservés dans un environnement sécurisé. Les personnes travaillant pour nous sont tenues de respecter la confidentialité de vos informations.\nPour assurer la sécurité de vos renseignements personnels, nous avons recours aux mesures suivantes :\n• Protocole SSL (Secure Sockets Layer)\nNous nous engageons à maintenir un haut degré de confidentialité en intégrant les dernières innovations technologiques permettant d'assurer la confidentialité de vos transactions. Toutefois, comme aucun mécanisme n'offre une sécurité maximale, une part de risque est toujours présente lorsque l'on utilise Internet pour transmettre des renseignements personnels.\nLégislation\nNous nous engageons à respecter les dispositions législatives destinées à la Suisse.\nRomont, le 27 juillet 2020/vsc\nRetour au bon cadeau\nBon cadeau\nVotre adresse mail\nVotre numéro de téléphone\nVotre prénom\nVotre nom\nVotre adresse\nVotre NPA et votre localité\nPrénom du bénéficiaire\nNom du bénéficiaire\nAdresse du bénéficiare\nNPA et localité du bénéficiaire\nMontant que vous souhaitez offrir (en CHF)\nEn cochant cette case, je confirme avoir pris connaissance de votre politique de confidentialité et je l’approuve.\nMerci pour votre demande\nNous accusons réception de votre commande pour un bon-cadeau et vous en remercions.\nCelui-ci peut être retiré à la réception d'Epicentre, selon les horaires de présence mentionnés sous rubrique \"Accueil-Réception\".\nPar contre, si vous souhaitez que nous vous le fassions parvenir par courrier postal accompagné d'une facture, nous vous prions de nous le faire savoir par mail à info@epicentre-glane.ch ou par tél au 026/ 564 21 40. Une participation aux frais de CHF 2.- vous sera demandée.\nPolitique de confidentialité\nDocuments utiles\nFAQ",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "fdd74fdf-6720-4e64-b15a-bfc258172f26",
+      "editorJobId": "d2d94248-db09-422a-8df7-064a2724c11b",
+      "approvalArtifact": "3af3b708031bef0b10a0a321395001d33c1eff2d50d3ec01ac42325aa242ebc2",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "f89006bc3c0f6be94418ecc8c01bbc0a97bfc810d362cf94f29be51b0ead64ca",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining",
+          "practical.booking"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "e04c6f00bbf9576eff521fdab9196b5c76f00940918c5737519ed5dba970fdf4",
+      "baseRecord": {
+        "id": "jolimont",
+        "name": "Bébés Nageurs · Jolimont",
+        "category": "water",
+        "town": "Fribourg",
+        "route": "fribourg",
+        "format": "group",
+        "status": "check",
+        "min": null,
+        "max": null,
+        "age": "Three programmes with separate ages: Flottabilité 4 to 12 months (15-minute lessons); Motricité 1 to 3-4 years; Natation from 3-4 years (15-minute lessons).",
+        "parent": "unknown",
+        "languages": [],
+        "schedule": "Saturdays 10:45 to 13:00, 15-minute lessons, offered by school term (1st term early September to early December; 2nd term early December to mid-March; 3rd term mid-March to early July). No individual calendar dates are published.",
+        "days": [
+          6
+        ],
+        "events": [],
+        "address": "Piscine du CO de Jolimont, Rue des Ecoles 15, 1700 Fribourg",
+        "price": "CHF 324.00 for a 12-lesson course (Flottabilité & motricité); free trial lesson; adult pool entry included in the listed tariff.",
+        "priceKind": "course",
+        "amount": 324,
+        "contacts": [],
+        "sources": [
+          {
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "label": "Official source"
+          },
+          {
+            "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription",
+            "label": "Additional check: Registration"
+          }
+        ],
+        "notes": [
+          "Ages are published per class: floating 4 to 12 months, motor skills 1 to 3–4 years, swimming from 3–4 years. Each lesson is 15 minutes.",
+          "Adult pool entry is included in the listed prices.",
+          "The published tariff of CHF 324.00 for 12 lessons covers the floating and motor-skills classes."
+        ],
+        "checked": "2026-12-15",
+        "ageUpperUncertainFrom": 3,
+        "research": {
+          "date": "2026-12-15",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Leader",
+              "kind": "official",
+              "text": "The centre manager states Jeunesse & Sport training, work at the Centre Sportif de la Vallée de Joux in 2008–2019 and regular renewal of lifesaving certificates and BLS-AED. This is a published biography, not a check of documents.",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            },
+            {
+              "field": "Classes and ages",
+              "kind": "official",
+              "text": "The centre lists three classes of 15 minutes each: floating (4 to 12 months), motor skills (1 to 3–4 years) and swimming (from 3–4 years).",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            },
+            {
+              "field": "Pool and tariff",
+              "kind": "official",
+              "text": "The pool has a sloping bottom, 1.00 m to 3.05 m deep, with water at 28 °C. Parking in front of the school is paid. Adult pool entry is included in the tariff, the trial lesson is free, and missed lessons are not refunded.",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            },
+            {
+              "field": "Registration",
+              "kind": "official",
+              "text": "The general registration page says that after the free trial session, in most centres, enrolment becomes effective once the completed form is handed to the centre head. It does not say whether advance registration is required at Jolimont.",
+              "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription"
+            },
+            {
+              "field": "Schedule",
+              "kind": "official",
+              "text": "The Jolimont page publishes Saturday lessons between 10:45 and 13:00, with course dates given by school year in three terms; no individual dates are listed.",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            },
+            {
+              "field": "Current term",
+              "kind": "official",
+              "text": "The centre page lists the second term of the school year as early December to mid-March, with Saturday lessons between 10:45 and 13:00. No individual lesson dates are published.",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            },
+            {
+              "field": "Current term and motor-skills age",
+              "kind": "official",
+              "text": "The centre page gives the second term as early December to mid-March and publishes no exact course dates, so whether places are open now needs confirming. The motor-skills class age (1 to 3–4 years) is approximate, so suitability is uncertain from about 3 years.",
+              "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+            }
+          ],
+          "remaining": [
+            "Where the parent is during this particular lesson, whether submersions may be declined, the group size and the free slot.",
+            "Is the pool indoors?",
+            "Must a 12-lesson course be bought, or can single lessons be booked?",
+            "Is advance registration required for this centre?",
+            "Is the adult in the water with the child, and in which language are lessons given?",
+            "Which dates apply this season, and are places free?",
+            "Is advance registration required at Jolimont before the free trial lesson?",
+            "Is the pool indoors, and is a parent allowed or expected to be in the water?",
+            "Where is the parent during this lesson, and may a parent stay?",
+            "Is advance registration required at Jolimont, including for the free trial lesson?",
+            "In which language are lessons given?",
+            "What does the swimming course cost?"
+          ]
+        },
+        "practical": {
+          "trial": {
+            "value": true,
+            "text": "Free trial lesson",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-12-15"
+          },
+          "duration": {
+            "value": 15,
+            "text": "15 minutes per lesson",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-12-15"
+          },
+          "commitment": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-11-01"
+          },
+          "indoor": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-11-01"
+          },
+          "parking": {
+            "value": true,
+            "text": "Paid parking in front of the CO and on nearby streets",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-12-15"
+          },
+          "leader": {
+            "value": null,
+            "text": "Not published",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-12-08"
+          },
+          "costNote": {
+            "value": "Adult pool entry is included in the listed tariff. Missed lessons are not refunded. No price is published for the swimming course.",
+            "text": "Adult pool entry is included in the listed tariff. Missed lessons are not refunded. No price is published for the swimming course.",
+            "source": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont",
+            "checked": "2026-12-15"
+          }
+        },
+        "region": "sarine",
+        "reviewAfter": "2026-12-01",
+        "parentDetails": "To be confirmed",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Rue des Ecoles 15 1700 Fribourg",
+          "lat": 46.80409622192383,
+          "lon": 7.148730278015137,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+des+Ecoles+15+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-11-03",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "2604424383f2a9dabbedc2c9d60b24c2c825a5cc19e5d7f31625596db4a755fb",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Leader",
+            "kind": "official",
+            "text": "The centre manager states Jeunesse & Sport training, work at the Centre Sportif de la Vallée de Joux in 2008–2019 and regular renewal of lifesaving certificates and BLS-AED. This is a published biography, not a check of documents.",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Classes and ages",
+            "kind": "official",
+            "text": "The centre lists three classes of 15 minutes each: floating (4 to 12 months), motor skills (1 to 3–4 years) and swimming (from 3–4 years).",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Pool and tariff",
+            "kind": "official",
+            "text": "The pool has a sloping bottom, 1.00 m to 3.05 m deep, with water at 28 °C. Parking in front of the school is paid. Adult pool entry is included in the tariff, the trial lesson is free, and missed lessons are not refunded.",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The general registration page says that after the free trial session, in most centres, enrolment becomes effective once the completed form is handed to the centre head. It does not say whether advance registration is required at Jolimont.",
+            "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The Jolimont page publishes Saturday lessons between 10:45 and 13:00, with course dates given by school year in three terms; no individual dates are listed.",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Current term",
+            "kind": "official",
+            "text": "The centre page lists the second term of the school year as early December to mid-March, with Saturday lessons between 10:45 and 13:00. No individual lesson dates are published.",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Current term and motor-skills age",
+            "kind": "official",
+            "text": "The centre page gives the second term as early December to mid-March and publishes no exact course dates, so whether places are open now needs confirming. The motor-skills class age (1 to 3–4 years) is approximate, so suitability is uncertain from about 3 years.",
+            "url": "https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The operator's registration page says that after the free trial session, in most centres, enrolment takes effect once the completed form is handed to the centre head. It does not say whether advance booking is required at Jolimont, so this stays an open question.",
+            "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription"
+          }
+        ],
+        "remaining": [
+          "Where the parent is during this particular lesson, whether submersions may be declined, the group size and the free slot.",
+          "Is the pool indoors?",
+          "Must a 12-lesson course be bought, or can single lessons be booked?",
+          "Is advance registration required for this centre?",
+          "Is the adult in the water with the child, and in which language are lessons given?",
+          "Which dates apply this season, and are places free?",
+          "Is advance registration required at Jolimont before the free trial lesson?",
+          "Is the pool indoors, and is a parent allowed or expected to be in the water?",
+          "Where is the parent during this lesson, and may a parent stay?",
+          "Is advance registration required at Jolimont, including for the free trial lesson?",
+          "In which language are lessons given?",
+          "What does the swimming course cost?",
+          "Is advance registration required at Jolimont, including before the free trial lesson?"
+        ]
+      },
+      "draft": {
+        "cardId": "jolimont",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The operator's registration page says that after the free trial session, in most centres, enrolment takes effect once the completed form is handed to the centre head. It does not say whether advance booking is required at Jolimont, so this stays an open question.",
+            "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription"
+          }
+        ],
+        "remaining": [
+          "Is advance registration required at Jolimont, including before the free trial lesson?"
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription",
+            "quote": "Après la séance d’essai qui vous est offerte, dans la plupart des centres, l’inscription est effective dès que vous remettez le bulletin rempli au chef de centre concerné.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0671759036df3aaaf02a17c408de162d23a95a9af10a2170eea0d011239441b"
+          }
+        ],
+        "reviewLimitations": [
+          "Partial review only: the registration page is a general page for most centres and does not state the Jolimont booking rule, so practical.booking stays unknown. The full review was not completed."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "a0671759036df3aaaf02a17c408de162d23a95a9af10a2170eea0d011239441b",
+            "url": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription",
+            "finalUrl": "https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription",
+            "fetchedAt": "2026-12-28T23:17:56.843Z",
+            "contentType": "text/html; charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "230df0e454379e2502a59e26f447a427a60707a17b96b8331c16fb9aeecbc3b4",
+            "rawHash": "65b4963bbb7e75e4b577c8288690d9c516e53ff9fa1cedec9167a7f37ab0fb27",
+            "text": "Accueil\nBébés nageurs\nPrésentation\nPourquoi\nBibliographie\nConseils pratiques\nInscription\nConseils aux parents\nFormation des moniteurs\nCentres\nFribourg\nBillens-Hennens (mercredis)\nBillens-Hennens (jeudis)\nBillens-Hennens (samedis)\nCharmey\nEstavayer-le-Lac (Stavia)\nRomont\nVillars-sur-Glâne\nCourtepin\nJolimont\nGenève\nChambésy\nContamines\nPetit-Lancy\nNeuchâtel\nLa Chaux-de-Fonds\nMont-de-Travers\nNeuchâtel - Dombresson\nValais\nAnzère\nSierre\nVaud\nBassins\nCheseaux-sur-Lausanne\nEpalinges\nLe Mont-sur-Lausanne\nMontreux - Glion\nPuidoux-Chexbres\nRomanel-sur-Lausanne\nCoppet\nLiens\nDocuments\nGalerie\nLogin\nAccueil\nBébés nageurs\nPrésentation\nPourquoi\nBibliographie\nConseils pratiques\nInscription\nConseils aux parents\nFormation des moniteurs\nCentres\nFribourg\nBillens-Hennens (mercredis)\nBillens-Hennens (jeudis)\nBillens-Hennens (samedis)\nCharmey\nEstavayer-le-Lac (Stavia)\nRomont\nVillars-sur-Glâne\nCourtepin\nJolimont\nGenève\nChambésy\nContamines\nPetit-Lancy\nNeuchâtel\nLa Chaux-de-Fonds\nMont-de-Travers\nNeuchâtel - Dombresson\nValais\nAnzère\nSierre\nVaud\nBassins\nCheseaux-sur-Lausanne\nEpalinges\nLe Mont-sur-Lausanne\nMontreux - Glion\nPuidoux-Chexbres\nRomanel-sur-Lausanne\nCoppet\nLiens\nDocuments\nGalerie\nLogin\nInstagram\nInscription\nAprès la séance d’essai qui vous est offerte, dans la plupart des centres, l’inscription est effective dès que vous remettez le bulletin rempli au chef de centre concerné.\nCopyright © 2026 bebes-nageurs.ch - tous droits réservés | site : solutions informatiques",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "8f9bb0fb-ce7b-48b6-9157-549758408400",
+      "editorJobId": "f35ccccf-f2e2-4a38-b264-64254cab1e36",
+      "approvalArtifact": "c246e4585dd4effc3d0a919ea9a8d85a78630f4f860075d5be90060439a23794",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "22edcacf1947ab5c452a419386a4c7a89e222991429576fd43cf07b58295ae97",
+        "checkedFields": [
+          "practical.booking",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "practical.booking",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "863d4caf6a54027c16bfca4823b3067043d1be3606b0cec0d521829f7d0eec7e",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age not published",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Thursdays 16:00–17:00 in Remaufens, season 2026/2027 (Coin des petits). Sessions start with the season restart on Thursday 3 September.",
+        "days": [
+          4
+        ],
+        "events": [],
+        "address": "Visit address not published",
+        "price": "Price not published",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "FSG La Persévérance Châtel-St-Denis",
+            "phone": "",
+            "email": "secretariat@fsgchatel.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fsgchatel.ch/enfants/",
+            "label": "Season, day, time, format, leader and three trial sessions"
+          }
+        ],
+        "notes": [
+          "Three trial lessons come before registration; registration is made through an online form after the trials.",
+          "The page does not state the price of the trial lessons or of the registration.",
+          "The source does not state an age range for this group.",
+          "The page does not list individual dates for the season.",
+          "The page lists the parent-and-child group as held in Remaufens; the other courses are held at the Lussy triple hall."
+        ],
+        "checked": "2026-12-15",
+        "reviewAfter": "2026-10-28",
+        "id": "fsg-chatel-parent-remaufens",
+        "region": "veveyse",
+        "name": "FSG Châtel · parent–child gymnastics",
+        "category": "movement",
+        "town": "Remaufens",
+        "parentDetails": "Parent-child format: the adult attends with the child and the lesson is shared between them (the group is named 'Parents & Enfants'). The page does not say whether the adult only watches or takes part in every exercise, and it does not say the adult must stay.",
+        "research": {
+          "date": "2026-12-15",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Group 2026/27",
+              "kind": "official",
+              "text": "Season 2026/27: the parent–child gymnastics takes place in Remaufens on Thursdays 16:00–17:00, starting 3 September 2026; final registration after three trial sessions.",
+              "url": "https://fsgchatel.ch/enfants/"
+            },
+            {
+              "field": "parentDetails",
+              "kind": "official",
+              "text": "The Parents & Enfants group is described as an opportunity for the parent to spend a moment with the child, in a gym hall. The page does not say whether the adult joins in the exercises or only watches. The group is held in Remaufens, not in the Lussy hall used by the other courses.",
+              "url": "https://fsgchatel.ch/enfants/"
+            },
+            {
+              "field": "Group 2026/27",
+              "kind": "official",
+              "text": "The 2026/2027 parent–child group meets on Thursdays 16:00–17:00 in Remaufens; three trial lessons come before final registration.",
+              "url": "https://fsgchatel.ch/enfants/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "In the 2026/2027 season the parent–child group meets on Thursdays from 16:00 to 17:00 in Remaufens.",
+              "url": "https://fsgchatel.ch/enfants/"
+            }
+          ],
+          "remaining": [
+            "The minimum age, fee, places and exact entrance to the hall are not published.",
+            "Does the parent take part in the exercises or only accompany the child?",
+            "What is the exact address and entrance of the gym hall in Remaufens?",
+            "What is the age range for this group, and what is the fee after the three trial lessons?",
+            "Is advance registration needed for the trial lessons, and are they free?",
+            "Until when does the 2026/27 season run, and which school holiday weeks are skipped?",
+            "Are the trial lessons free?"
+          ]
+        },
+        "practical": {
+          "scenario": "course",
+          "indoor": {
+            "value": true,
+            "text": "Session in the Remaufens gym",
+            "source": "https://fsgchatel.ch/enfants/",
+            "checked": "2026-09-28"
+          },
+          "trial": {
+            "value": true,
+            "text": "Three trial sessions before final registration",
+            "source": "https://fsgchatel.ch/enfants/",
+            "checked": "2026-10-02"
+          },
+          "duration": {
+            "value": 60,
+            "text": "Thu 16:00–17:00, season 2026/27",
+            "source": "https://fsgchatel.ch/enfants/",
+            "checked": "2026-10-02"
+          },
+          "leader": {
+            "value": "Group leader (monitrice) named on the source page",
+            "text": "Group leader",
+            "source": "https://fsgchatel.ch/enfants/",
+            "checked": "2026-12-15"
+          },
+          "warnings": [
+            "The minimum age, fee and availability of places are not published",
+            "Check the exact entrance to the gym"
+          ],
+          "gallery": "https://fsgchatel.ch/enfants/"
+        },
+        "intro": "Parent-and-child gymnastics in Remaufens: parents and children explore a gym together through basic movements such as walking, running, jumping, crawling, balance and coordination, with simple apparatus and a short game or rhyme to finish.",
+        "addressPrecision": "area"
+      },
+      "appliedRecordRevision": "1a23b411d3d74116b1e00f61c0d6d182f30af71ed8b8b6304bf6671dea423a4e",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Group 2026/27",
+            "kind": "official",
+            "text": "Season 2026/27: the parent–child gymnastics takes place in Remaufens on Thursdays 16:00–17:00, starting 3 September 2026; final registration after three trial sessions.",
+            "url": "https://fsgchatel.ch/enfants/"
+          },
+          {
+            "field": "parentDetails",
+            "kind": "official",
+            "text": "The Parents & Enfants group is described as an opportunity for the parent to spend a moment with the child, in a gym hall. The page does not say whether the adult joins in the exercises or only watches. The group is held in Remaufens, not in the Lussy hall used by the other courses.",
+            "url": "https://fsgchatel.ch/enfants/"
+          },
+          {
+            "field": "Group 2026/27",
+            "kind": "official",
+            "text": "The 2026/2027 parent–child group meets on Thursdays 16:00–17:00 in Remaufens; three trial lessons come before final registration.",
+            "url": "https://fsgchatel.ch/enfants/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "In the 2026/2027 season the parent–child group meets on Thursdays from 16:00 to 17:00 in Remaufens.",
+            "url": "https://fsgchatel.ch/enfants/"
+          },
+          {
+            "field": "practical.booking",
+            "kind": "official",
+            "text": "The club page says a child is welcome to simply come to the lesson with gym clothes. After three trial lessons, families can register the child definitively through the online form. The page does not say whether places are limited or whether the trial lessons are free.",
+            "url": "https://fsgchatel.ch/enfants/"
+          }
+        ],
+        "remaining": [
+          "The minimum age, fee, places and exact entrance to the hall are not published.",
+          "Does the parent take part in the exercises or only accompany the child?",
+          "What is the exact address and entrance of the gym hall in Remaufens?",
+          "What is the age range for this group, and what is the fee after the three trial lessons?",
+          "Until when does the 2026/27 season run, and which school holiday weeks are skipped?",
+          "Are the trial lessons free?",
+          "Are places in the group limited?"
+        ]
+      },
+      "draft": {
+        "cardId": "fsg-chatel-parent-remaufens",
+        "patch": {},
+        "practicalPatch": {
+          "booking": {
+            "value": false,
+            "text": "No advance registration is described for the first three trial lessons; families just turn up with gym clothes. Registration through the online form follows after the three trial lessons.",
+            "source": "https://fsgchatel.ch/enfants/",
+            "checked": "2026-12-29"
+          }
+        },
+        "findings": [
+          {
+            "field": "practical.booking",
+            "kind": "official",
+            "text": "The club page says a child is welcome to simply come to the lesson with gym clothes. After three trial lessons, families can register the child definitively through the online form. The page does not say whether places are limited or whether the trial lessons are free.",
+            "url": "https://fsgchatel.ch/enfants/"
+          }
+        ],
+        "remaining": [
+          "Are places in the group limited?",
+          "Are the trial lessons free?"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "Is advance registration needed for the trial lessons, and are they free?",
+            "source": "https://fsgchatel.ch/enfants/",
+            "reason": "The page says the child can simply come to the lesson, with registration after three trial lessons; whether they are free is still asked separately."
+          }
+        ],
+        "bindings": [
+          {
+            "field": "practical.booking",
+            "source": "https://fsgchatel.ch/enfants/",
+            "quote": "Votre enfant est le bienvenu , il suffit de le présenter au cours avec ses affaires de gym. Après 3 cours d’essai, vous aurez la possibilité de l’inscrire définitivement via le formulaire.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b4ce8d4d7171391456e333eb39dbe162ce7559b036019df5e4c2adb891acbbe7"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://fsgchatel.ch/enfants/",
+            "quote": "Votre enfant est le bienvenu , il suffit de le présenter au cours avec ses affaires de gym. Après 3 cours d’essai, vous aurez la possibilité de l’inscrire définitivement via le formulaire.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b4ce8d4d7171391456e333eb39dbe162ce7559b036019df5e4c2adb891acbbe7"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "b4ce8d4d7171391456e333eb39dbe162ce7559b036019df5e4c2adb891acbbe7",
+            "url": "https://fsgchatel.ch/enfants/",
+            "finalUrl": "https://fsgchatel.ch/enfants/",
+            "fetchedAt": "2026-12-28T23:26:27.667Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "10aa10692eb111a4653ce4e7f0b78c522ca0d3814532120421bd9970c8ae7b25",
+            "rawHash": "366d717ebb931d678f110b192f714bbdf12dc25d37259d69bb6da3157c10c8a2",
+            "text": "Sélectionner une page\nCoin des petits – 2026/2027\nParents & Enfants\nLe jeudi de 16h00 à 17h00 à Remaufens\nLe groupe Parents & Enfants, donne l’occasion pour le parent de consacrer un moment à son enfant. Plus de téléphone, d’appel d’un frère ou d’une sœur, de casserole sur le feu, etc., …\nNous découvrons l’univers nouveau d’une salle de gym, du partage, et des bases gymniques telle que : marcher, courir, sauter, ramper, rouler, viser, l’équilibre, la coordination, la force, la différenciation, l’orientation sont aussi au programme, ainsi que l’approche des agrès, au niveau de chacun. Le tout bien mélangé, pour que chacun puisse y trouver du plaisir et pouvoir progresser.\nNos leçons peuvent être faites de postes, de circuits après un petit échauffement et se finissent par un petit jeu et une comptine.\nSi cela vous intéresse, pas de problème, nous vous attendons ….\nMonitrice\nLaetitia Morel 077/494.74.32\nInscription seulement après trois cours d’essais\nFormulaire d’inscription\nC’est la rentrée pour la gym dès le jeudi 3 septembre. Votre enfant est le bienvenu , il suffit de le présenter au cours avec ses affaires de gym. Après 3 cours d’essai, vous aurez la possibilité de l’inscrire définitivement via le formulaire.\nGym enfantine 2026/2027\nLe jeudi à la halle triple du Lussy de 17h30 à 19h00\npour les enfants en 1H et 2H\nNotre but: s’amuser en mobilité!\nMoniteurs\nSandrine Cioffo 076/745.67.65\nFlorian Console 076/547.19.62\nLéticia Cioffo\nInscription seulement après trois cours d’essais\nFormulaire d’inscription\nC’est la rentrée pour la gym dès le jeudi 3 septembre. Votre enfant est le bienvenu , il suffit de le présenter au cours avec ses affaires de gym. Après 3 cours d’essai, vous aurez la possibilité de l’inscrire définitivement via le formulaire.\nNous contacter\nEmail: secretariat@fsgchatel.ch\nAdresse postale:\nFSG La Persévérance Châtel-St-Denis\nCase postale 57\n1618 Châtel-St-Denis\nLes cours ont lieu à la Halle triple du Lussy (sauf le cours Parents & Enfants qui a lieu à Remaufens).\nFacebook\nX\nRSS\nPropulsé par WordPress et hébergé par Infomaniak",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
     }
   ]
 }

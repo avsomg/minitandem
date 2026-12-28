@@ -46,7 +46,7 @@
     // Before you go, in one sentence: what to settle about a place (planning.js access).
     // What a year's or a season's fee means for the first visit is part of it, so it is not lost when only the booking rule changes.
     const yearText = a => P().byYear(a) ? ' ' + t('admission.year') : '';
-    const accessText = a => (text => yearText(a) ? text.replace(/[.]?$/, '.') + yearText(a) : text)(({free: () => t('admission.dropin'), book: () => t(P().scenario(a) === 'event' ? 'admission.reservation' : 'admission.book'), course: () => t('admission.course') + '. ' + t('admission.courseJoin'),
+    const accessText = a => (text => yearText(a) ? text.replace(/[.]?$/, '.') + yearText(a) : text)(({free: () => t('admission.dropin'), trial: () => t('admission.trial'), book: () => t(P().scenario(a) === 'event' ? 'admission.reservation' : 'admission.book'), course: () => t('admission.course') + '. ' + t('admission.courseJoin'),
       full: () => t('admission.full'), ask: () => t(a.format === 'self' ? 'admission.entry' : 'admission.unknown')}[P().access(a)] || (() => t('admission.self')))());
     // A rule for some hours (planning.js entryRules) as a sentence of its own, with the language's colon.
     const ruleText = rule => t('card.entryRule', {rule: (rule.charAt(0).toUpperCase() + rule.slice(1)).replace(/^([^:\d]+): /, (_, day) => day + colon() + ' ')});

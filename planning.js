@@ -95,7 +95,7 @@
   function matches(a,preset) {
     if(!preset)return true;
     if(preset==='indoor')return a.practical?.indoor?.value===true;
-    if(preset==='walkin')return access(a)==='free';
+    if(preset==='walkin')return ['free','trial'].includes(access(a));
     if(preset==='booked')return a.practical?.booking?.value===true;
     // Neither said: not known, so it is no invitation to come unannounced.
     if(preset==='bookask')return typeof a.practical?.booking?.value!=='boolean';
@@ -148,12 +148,24 @@
   // full"). The English card decides, as everywhere.
   const FULL=/(?:\b(?:the|this) (?:current )?|\()(?:group|course|class) (?:is )?(?:currently |now )?(?:full|fully booked)\b|^no places available\b|\bregistrations? (?:for [\d–-]+ )?(?:is|are) (?:currently |now )?closed\b/i;
   const PARTLY=/\b(?:if|when|once|unless)\b|\bother (?:\w+ )?(?:groups?|courses?|classes)\b/i;
-  const full=a=>a.format!=='self'&&(e=>[e.schedule,e.practical?.booking?.text,...e.notes||[],...e.practical?.warnings||[]].some(text=>FULL.test(text??'')&&!PARTLY.test(text)))(a.english||a);
+  // "The group is full for 4–12 months" on a course for 4 months to 5 years: one of its groups is full, not the course.
+  const oneAgeGroup=(a,text)=>{const m=text.match(/(\d+)\s*(?:[–-]|to)\s*(\d+)[\s-]*(month|year)/i);if(!m)return false;
+    const years=n=>m[3].toLowerCase()==='month'?n/12:+n;return Number.isFinite(a.max)&&a.max!==null&&years(m[2])<a.max||Number.isFinite(a.min)&&a.min!==null&&years(m[1])>a.min+1;};
+  const full=a=>a.format!=='self'&&(e=>[e.schedule,e.practical?.booking?.text,...e.notes||[],...e.practical?.warnings||[]].some(text=>FULL.test(text??'')&&!PARTLY.test(text)&&!oneAgeGroup(a,text)))(a.english||a);
+  // Only the trial lessons are open to anyone who turns up; after them the family signs up. "No booking" alone would promise every visit.
+  const TRIAL_FIRST=/\bregist\w*\b[^.]*\bafter\b[^.]*\btrial\b|\btrial\b[^.]*\b(?:before|then)\b[^.]*\bregist/i;
+  const trialOnly=a=>a.practical?.booking?.value===false&&a.practical?.trial?.value===true&&(e=>TRIAL_FIRST.test(e.practical?.booking?.text??'')||TRIAL_FIRST.test(e.practical?.trial?.text??''))(a.english||a);
+  // What a family agrees to when it signs up (a certificate, payment ahead, renewal by default, a course sold only as a whole), as the card says it.
+  const TERMS=/\bcertificate\b|\brenew|\bpayable in advance\b|\bnon-refundable\b/i;
+  function terms(a) {
+    const p=a.practical||{},english=(a.english||a).practical||{};
+    return [trialOnly(a)||p.booking?.value===true&&TERMS.test(english.booking?.text??'')?p.booking.text:'',p.commitment?.value===true?p.commitment.text:''].filter(Boolean);
+  }
   function access(a) {
     if(full(a))return 'full';
     if(admission(a)==='course')return 'course';
     const booking=a.practical?.booking?.value;
-    return booking===true?'book':booking===false?'free':(a.format==='event'&&a.category==='events'?/\d/.test(String((a.english||a).price??'')):a.format!=='self'||admits(a))?'ask':'';
+    return booking===true?'book':booking===false?(trialOnly(a)?'trial':'free'):(a.format==='event'&&a.category==='events'?/\d/.test(String((a.english||a).price??'')):a.format!=='self'||admits(a))?'ask':'';
   }
   // A group paid for the year or the season: one visit cannot be bought, whatever the booking rule is.
   const byYear=a=>a.format!=='self'&&a.priceKind==='year';
@@ -421,5 +433,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={access,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={access,terms,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

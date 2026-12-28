@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-28. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-29. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -2852,7 +2852,7 @@ To confirm before visiting:
 - Adult pool entry is included in the listed prices.
 - The published tariff of CHF 324.00 for 12 lessons covers the floating and motor-skills classes.
 
-### Additional check: 2026-12-15
+### Additional check: 2026-12-29
 
 - **Leader** (Organiser source): The centre manager states Jeunesse & Sport training, work at the Centre Sportif de la Vallée de Joux in 2008–2019 and regular renewal of lifesaving certificates and BLS-AED. This is a published biography, not a check of documents. [Source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
 - **Classes and ages** (Organiser source): The centre lists three classes of 15 minutes each: floating (4 to 12 months), motor skills (1 to 3–4 years) and swimming (from 3–4 years). [Source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
@@ -2861,6 +2861,7 @@ To confirm before visiting:
 - **Schedule** (Organiser source): The Jolimont page publishes Saturday lessons between 10:45 and 13:00, with course dates given by school year in three terms; no individual dates are listed. [Source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
 - **Current term** (Organiser source): The centre page lists the second term of the school year as early December to mid-March, with Saturday lessons between 10:45 and 13:00. No individual lesson dates are published. [Source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
 - **Current term and motor-skills age** (Organiser source): The centre page gives the second term as early December to mid-March and publishes no exact course dates, so whether places are open now needs confirming. The motor-skills class age (1 to 3–4 years) is approximate, so suitability is uncertain from about 3 years. [Source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
+- **Registration** (Organiser source): The operator's registration page says that after the free trial session, in most centres, enrolment takes effect once the completed form is handed to the centre head. It does not say whether advance booking is required at Jolimont, so this stays an open question. [Source](https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription)
 
 To confirm before visiting:
 - Where the parent is during this particular lesson, whether submersions may be declined, the group size and the free slot.
@@ -2875,6 +2876,7 @@ To confirm before visiting:
 - Is advance registration required at Jolimont, including for the free trial lesson?
 - In which language are lessons given?
 - What does the swimming course cost?
+- Is advance registration required at Jolimont, including before the free trial lesson?
 
 - [Official source](https://bebes-nageurs.ch/index.php/centres/fribourg/jolimont)
 - [Additional check: Registration](https://bebes-nageurs.ch/index.php/conseils-pratiques/inscription)
@@ -7776,7 +7778,7 @@ To confirm before visiting:
 - The aquatic area is closed on 25 December 2026, 31 December 2026, 1 January 2027, 28 March 2027 and 6 May 2027, and the pool is closed on 5 June 2027 for an inter-club meeting. On other listed public holidays, such as 8, 24 and 26 December 2026, the hours are 9:00–18:00.
 - A single adult entry costs CHF 12 plus a refundable CHF 5 badge deposit. With an Epicentre account, use of the aquatic area is billed by time spent.
 
-### Additional check: 2026-12-08
+### Additional check: 2026-12-29
 
 - **Child entry** (Organiser source): Entry to the water area is free for a child under six. [Source](https://epicentre-glane.ch/fr/faq.php)
 - **Supervision** (Organiser source): The rules require constant adult supervision in the children's pool. [Source](https://epicentre-glane.ch/content/documents/epicentre_piscine_reglement_signe_20200401.pdf)
@@ -7785,6 +7787,7 @@ To confirm before visiting:
 - **Entry for under-6s** (Organiser source): For now, children under 6 can pass the turnstiles in one of two ways: a parent carries the child through, or the child asks the reception attendant just before the turnstiles to open the way. The FAQ describes this as the current arrangement, so it may change. [Source](https://epicentre-glane.ch/fr/faq.php)
 - **Opening hours** (Organiser source): During school weeks the aquatic area is open Mon–Thu 8:00–21:00 (last entry 20:30), Fri 8:00–20:30 (last entry 20:00), Sat 10:00–20:00 (last entry 19:30) and Sun 9:00–18:00 (last entry 17:30). School holiday and public holiday hours are listed separately on the page. [Source](https://epicentre-glane.ch/fr/piscine.php)
 - **Closures** (Organiser source): The aquatic area is closed on 25 December 2026, 31 December 2026, 1 January 2027, 28 March 2027 and 6 May 2027. The pool is also closed on 5 June 2027 for an inter-club meeting. Other listed public holidays, such as 8 December 2026, have hours of 9:00–18:00. [Source](https://epicentre-glane.ch/fr/piscine.php)
+- **Entry without an account** (Organiser source): Without an Epicentre account, a single entry to the aquatic area can be bought at reception or at the restaurant, with a CHF 5 badge deposit returned on exit. The tariff page says nothing about advance registration or booking for pool entry, so whether families must register or can simply turn up is not stated. [Source](https://epicentre-glane.ch/fr/piscine.php)
 
 To confirm before visiting:
 - Check the hours for the date of the visit and the rules for refunding the deposit for the pass.
@@ -7797,6 +7800,7 @@ To confirm before visiting:
 - Is the toddler pool outdoors or indoors, and is there a separate play area? The website does not say.
 - Is advance registration needed, or can families simply turn up? The website only says a single entry can be bought.
 - Is there visitor parking, a changing table, a visitor toilet or a feeding space for families with toddlers? The website pages checked do not say.
+- Is advance registration or a reservation needed for the aquatic area, or can families without an account simply buy an entry on the day? The pool page only says an entry can be bought at reception or at the restaurant.
 
 - [Shallow pool, hours, prices and address](https://epicentre-glane.ch/fr/piscine.php)
 - [Free entry under 6](https://epicentre-glane.ch/fr/faq.php)
@@ -7831,7 +7835,7 @@ To confirm before visiting:
 - Pre-registration from age 2 is possible to secure a place; it does not change the published programme age of 3.
 - The annual membership fee is CHF 120.–.
 
-### Additional check: 2026-12-10
+### Additional check: 2026-12-28
 
 - **2026/27 group** (Organiser source): Gymnastics with a parent from age three on Mondays 17:00–18:00, CHF 120 per year. The current group is full; a waiting list is possible. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
 - **2026/27 group** (Organiser source): The offer page says the group is full for the 2026-2027 season. Families can contact the group leader to be put on a waiting list or to ask about the next season. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
@@ -7839,6 +7843,7 @@ To confirm before visiting:
 - **2026/27 registration** (Organiser source): Pre-registration is offered from age 2 to secure a place in the group, and places are limited. Registrations for 2026-2027 are currently closed. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
 - **2026/27 registration** (Organiser source): On 10 December 2026 the group page still says registrations for the 2026-2027 season are complete; families can contact the group leader for a waiting list or information about the next season. The page does not say whether advance registration is required for every participant. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
 - **2026/27 registration** (Organiser source): On 10 December 2026 the group page still says registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
+- **2026/27 registration** (Organiser source): Checked on 28 December 2026: the group page says the group is currently full for the 2026-2027 season and registrations are complete. Families can contact the group leader to be put on a waiting list or to ask about the next season. Pre-registration is mentioned from age 2 to secure a place. [Source](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
 
 To confirm before visiting:
 - Check the exact entrance to the hall, holiday breaks and whether registration for the next season is possible.
@@ -7853,6 +7858,7 @@ To confirm before visiting:
 - Can a family watch or try a session before joining?
 - Is advance registration required, and can families watch or try a session first?
 - Can families attend single sessions, or is the annual fee a mandatory purchase?
+- Do new families have to register in advance to attend, and is a place available this season beyond the waiting list?
 
 - [Age, full group, schedule, fee and leader](https://www.fsg-domdidier.ch/groupes/parents-enfants/)
 
@@ -7886,26 +7892,28 @@ To confirm before visiting:
 - The page does not list individual dates for the season.
 - The page lists the parent-and-child group as held in Remaufens; the other courses are held at the Lussy triple hall.
 
-### Additional check: 2026-12-15
+### Additional check: 2026-12-29
 
 - **Group 2026/27** (Organiser source): Season 2026/27: the parent–child gymnastics takes place in Remaufens on Thursdays 16:00–17:00, starting 3 September 2026; final registration after three trial sessions. [Source](https://fsgchatel.ch/enfants/)
 - **Adult** (Organiser source): The Parents & Enfants group is described as an opportunity for the parent to spend a moment with the child, in a gym hall. The page does not say whether the adult joins in the exercises or only watches. The group is held in Remaufens, not in the Lussy hall used by the other courses. [Source](https://fsgchatel.ch/enfants/)
 - **Group 2026/27** (Organiser source): The 2026/2027 parent–child group meets on Thursdays 16:00–17:00 in Remaufens; three trial lessons come before final registration. [Source](https://fsgchatel.ch/enfants/)
 - **Schedule** (Organiser source): In the 2026/2027 season the parent–child group meets on Thursdays from 16:00 to 17:00 in Remaufens. [Source](https://fsgchatel.ch/enfants/)
+- **Booking** (Organiser source): The club page says a child is welcome to simply come to the lesson with gym clothes. After three trial lessons, families can register the child definitively through the online form. The page does not say whether places are limited or whether the trial lessons are free. [Source](https://fsgchatel.ch/enfants/)
 
 To confirm before visiting:
 - The minimum age, fee, places and exact entrance to the hall are not published.
 - Does the parent take part in the exercises or only accompany the child?
 - What is the exact address and entrance of the gym hall in Remaufens?
 - What is the age range for this group, and what is the fee after the three trial lessons?
-- Is advance registration needed for the trial lessons, and are they free?
 - Until when does the 2026/27 season run, and which school holiday weeks are skipped?
 - Are the trial lessons free?
+- Are places in the group limited?
 
 - [Season, day, time, format, leader and three trial sessions](https://fsgchatel.ch/enfants/)
 
 ### Visit conditions
 
+- Booking: No advance registration is described for the first three trial lessons; families just turn up with gym clothes. Registration through the online form follows after the three trial lessons. [Source](https://fsgchatel.ch/enfants/)
 - Trial: Three trial sessions before final registration [Source](https://fsgchatel.ch/enfants/)
 - Leader: Group leader [Source](https://fsgchatel.ch/enfants/)
 - Duration: Thu 16:00–17:00, season 2026/27 [Source](https://fsgchatel.ch/enfants/)
@@ -11300,10 +11308,11 @@ To confirm before visiting:
 - The website mentions a paediatrician's certificate at registration and automatic renewal for each period: arrange any cancellation with the operator in advance.
 - This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable.
 
-### Additional check: 2026-11-07
+### Additional check: 2026-12-29
 
 - **Availability and format** (Organiser source): The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50. [Source](https://www.kidsnatation.ch/accueil-2/)
 - **Enrolment and fee** (Organiser source): Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Registration** (Organiser source): Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated. [Source](https://www.kidsnatation.ch/accueil-2/)
 
 To confirm before visiting:
 - Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.
@@ -11311,14 +11320,17 @@ To confirm before visiting:
 - In which language are the sessions given?
 - Is the pool area for this course indoors?
 - How many children are in a group?
+- Is a place free in the Motricité group when registering?
 
 - [Operator: age, parent, price and trial block](https://www.kidsnatation.ch/accueil-2/)
 - [Operator: pool address and contact](https://www.kidsnatation.ch/contact/)
 
 ### Visit conditions
 
+- Booking: Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise. [Source](https://www.kidsnatation.ch/accueil-2/)
 - Trial: Three trial courses are offered for CHF 50, payable in advance. [Source](https://www.kidsnatation.ch/accueil-2/)
 - Course payment: Courses are billed per period, payable in advance and non-refundable. [Source](https://www.kidsnatation.ch/accueil-2/)
+- Duration: Motricité session: 15 minutes. [Source](https://www.kidsnatation.ch/accueil-2/)
 - Indoors: To be confirmed [Source](https://www.kidsnatation.ch/accueil-2/)
 - Important: Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.
 - Coordinates of the address (not the entrance): 46.69464111328125, 6.90288782119751. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326)
