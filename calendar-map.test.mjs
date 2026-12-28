@@ -28,4 +28,3 @@ test('one unresolved or moved session prevents a single exact map point and dist
   for(const over of [{geo:null},{geo:{...a.geo,label:'Route des Ecoles 32a 1723 Marly'}},{addressPrecision:'area'},{address:'Address to be confirmed'}])
     assert.equal(K.onMap({...a,...over}),false);
 });
-
