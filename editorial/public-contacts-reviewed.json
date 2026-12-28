@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-25",
+  "reviewedOn": "2026-12-28",
   "rule": "Public catalogue contacts are organisation contacts only: the organisation's name, landline and role address (info@, secretariat@ ...). Never a mobile number, a private person's name or an e-mail address that carries a person's name; such a contact is left out and the source link leads families to it.",
   "digests": [
     "025d67400ac7b461766f549db890d0c40fd65562991bbbc0e7a0e59b3befe51b",
@@ -158,6 +158,7 @@
     "76b89d263feb5d578395885dfa542f0605c30f54596227666fc559f6c35c919d",
     "76d9d347d47dc36d54147535c228503515691351bb6788547f8fa46f527aa6a4",
     "76e7b36b106134afb05ebab5a7cc39addfa131854d6c98506fdbe6e110523c6b",
+    "78cf64455d67a5c85f1deb4083dc1ef97fba65999dec68be5c31d409885dd4f5",
     "79123bd162e0489ed03d1ac6c85a38de716e7b9cb2e48e58cdc140ffaebc2e9e",
     "7b5d28c33da80450b571df42842493ff57a12b002eb3fcffc69c82bd9c7d4f83",
     "7b6c049ef24b1e73589018499d527df5c3e72fd4ea45f71a116fde6e1f47729b",

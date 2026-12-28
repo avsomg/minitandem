@@ -48,32 +48,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-17"
  },
- "aef-mpe": {
-  "kind": "Parent-child café with coffee and snack",
-  "when": "09:00–11:00 on listed dates; next listed 15 December 2026",
-  "price": null,
-  "priceNote": "Price not published",
-  "age": null,
-  "verdict": "Only 15 December 2026 is still listed. Ask the organiser to confirm the date, age, price and registration before you go.",
-  "action": "ask",
-  "good": [
-   "An adult comes with the child. It is a joint meeting, not childcare without a parent.",
-   "Adults talk about parenting over coffee and try interacting with the children there and then.",
-   "The host venue's own offer is for children aged 0 to 4 completed with an adult. The café's own age range is not stated.",
-   "Sessions are on individual dates from the organiser's calendar, with no weekly pattern stated. No session is listed for 8 December."
-  ],
-  "ask": [
-   "What age is the café intended for?",
-   "How much does it cost to take part?",
-   "Is advance registration needed?",
-   "In which languages is the café held, and is there a German-speaking facilitator?",
-   "Must an adult be present and stay with the child throughout the session?",
-   "Are places available on the chosen date?",
-   "Is there a session on 8 December 2026?",
-   "Is the café still held on the dates currently listed (1 and 15 December 2026), and is there a session after 15 December 2026?"
-  ],
-  "until": "2026-12-15"
- },
  "aef-passerelles": {
   "kind": "Parent-child café with coffee and a snack",
   "when": "16 December 2026, 15:00–17:00",
