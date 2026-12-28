@@ -26,9 +26,9 @@ const fixtures={
 // sha256 of each prompt as worker-prompt.mjs produced it before inline evidence existed (commit f831f7d), with the date line fixed.
 // A later change that edits these roles' prompts on purpose updates the hash; inline evidence must never be the reason.
 // integrate and review-patch now specify to use an empty array when clearing weekdays.
-// integrate (28 December 2026): every number in a price needs a quote bound to price, a further one when the claim's own quote lacks it.
+// integrate and review-patch (28 December 2026): every number in a price needs a quote bound to price, a further one when the claim's own quote lacks it.
 const PINNED={facts:'fd2a915dbd9468eb4608bec7d14909bc71f593df238bcb3bd39adc991c5f59e9',integrate:'ea7583747286307ac5dba7a9a87ccf4d01da44aef4b6d6bee47d54a53a167772',
-  'review-patch':'879607e01d59d30733aa559f2e967c91f6f4a38e08eb45abec7f36733eef97d4'};
+  'review-patch':'a611316b9a212a70cffc2e1c0071abc73d686d29fc2eb188aaeb3d6065f58479'};
 const PINNED_FILES={facts:['evidence-0.json','evidence-1.json'],integrate:['evidence-0.json','evidence-1.json'],'review-patch':['evidence-0.json','bundle-evidence-0.json']};
 const stable=prompt=>createHash('sha256').update(prompt.replace(/Current Swiss date: \d{4}-\d{2}-\d{2}\./,'Current Swiss date: DATE.')).digest('hex');
 const verifyJob=(snapshots,extra={})=>({id:'j-verify',kind:'verify-facts',input_revision:'rv',payload:{card,bundle:{claims,snapshots:[]},preparedEvidence:snapshots,...extra}});

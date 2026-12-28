@@ -309,9 +309,9 @@ test('draft values and new price numbers cannot contradict approved evidence',t=
   const price={...draft,patch:{price:'CHF 100'},bindings:[...draft.bindings,{field:'price',source:evidence.url,quote:'Admission is free.',kind:'official',scope:'exact-card',snapshotId:evidence.id}]};
   assert.throws(()=>validateBindings(f.queue,price),/New price numbers.*writes 100$/);
   // A further quote without a claim key proves the number: the way the editor is told to use for the count of lessons in a course price.
-  const quoted={...price,patch:{price:'For children from 2 years'},bindings:[...price.bindings,{field:'price',source:evidence.url,quote:'for children from 2 years',kind:'official',scope:'exact-card',claimKey:null,snapshotId:evidence.id}]};
+  const quoted={...price,patch:{price:'Free for children aged 2 to 5'},bindings:[...price.bindings,{field:'price',source:evidence.url,quote:'children aged 2 to 5',kind:'official',scope:'exact-card',claimKey:null,snapshotId:evidence.id}]};
   assert.doesNotThrow(()=>validateBindings(f.queue,quoted));
-  assert.throws(()=>validateBindings(f.queue,{...quoted,bindings:price.bindings}),/writes 2$/);
+  assert.throws(()=>validateBindings(f.queue,{...quoted,bindings:price.bindings}),/writes 2, 5$/);
 });
 test('partial enrichment retains prior findings and unresolved questions',()=>{
   const old={...card,research:{findings:[{field:'Visit',kind:'official',text:'Old independently supported fact',url:evidence.url}],remaining:['Lift unknown.']}};
