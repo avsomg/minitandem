@@ -797,6 +797,9 @@
     // The quick conditions the list offers beside its chips, as 'kind:value'. One is offered only while its part of the filter is free, so that it
     // never replaces or widens a choice: no "meet-up" beside another format, no "no booking" in place of another preset.
     const quickFilters = f => [!f.indoor && 'indoor', !f.formats.size && 'fmt:meet', !f.preset && 'preset:walkin'].filter(Boolean);
+    // Nothing for today, this weekend or the next 7 days: how many the same filters list without the day alone (0 when the day is not what
+    // empties the list, or when the list is empty without it too). The filter sheet offers to take off the day with this number.
+    const withoutDay = (f, context = {}) => DAY_WHEN.includes(f.when) && !filter(f, context).length ? filter({...f, when: ''}, context).length : 0;
     // How many cards each category, format, kind of place and use of animals would leave under all the other conditions: everything but these
     // four groups in one pass, then each group is counted within the choices of the other three. Between groups all hold, within one any does.
     // list: the filtered cards, when at hand.
@@ -948,7 +951,7 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, facetCounts, meets, is,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,panelChip,panelControl,showScreen} from './scripts/browser-support.mjs';
 import {scanPage,assertAccessible,blockingViolations} from './scripts/axe-checks.mjs';
 import {regressionFixtures} from './scripts/browser-fixtures.mjs';
 
@@ -32,8 +32,10 @@ try{
       await page.keyboard.press('Enter');
       await expectFocus(page,'#results','The skip link moves focus to the results');
       await filters(true);
-      await page.locator('#place').selectOption('d:gruyere');
+      await audit('filters-first-screen');
+      await (await panelControl(page,'#place','place')).selectOption('d:gruyere');
       await audit('filters');
+      await showScreen(page,'things');await audit('filters-things');
       await filters(false);
       await page.locator('#q').fill('Fritime Piccolo');
       const row=page.locator('#list .row[data-id="fritime-piccolo-bulle"]');
@@ -115,7 +117,7 @@ try{
       const ids=()=>page.locator('#list .row').evaluateAll(rows=>rows.map(row=>row.dataset.id).sort());
       await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
       await page.locator('#q').fill('Browser age');
-      await filters(true);await page.locator('#age').fill('3');await page.locator('#unk').click();await filters(false);
+      await filters(true);await (await panelControl(page,'#age','age')).fill('3');await page.locator('#unk').click();await filters(false);
       assert.deepEqual(await ids(),['browser-age-absent','browser-age-null','browser-age-positive','browser-age-undefined']);
       assert.equal(await page.locator('#list .row .tick').count(),4);
       await audit('F04-confirmed-age');
@@ -124,18 +126,24 @@ try{
       assert.equal(await page.locator('#detail-age-fit').count(),1);
       await audit('F04-null-bound-detail');
       await page.locator('#detail [data-close]').click();await page.waitForFunction(()=>!document.querySelector('#detail').open);
-      await filters(true);await page.locator('#age').fill('4');await filters(false);
+      await filters(true);await (await panelControl(page,'#age','age')).fill('4');await filters(false);
       assert.deepEqual(await ids(),['browser-age-absent','browser-age-null','browser-age-undefined']);
-      await filters(true);await page.locator('#unk').click();await filters(false);
+      await filters(true);await (await panelControl(page,'#unk','age')).click();await filters(false);
       assert.equal((await ids()).length,5);
       await audit('F04-unknown-included');
       await page.locator('#resetTop').click();
       const name=await page.evaluate(()=>ACTIVITIES.find(a=>a.id==='ludo-plaffeien').name);
       await page.locator('#q').fill(name);
-      await filters(true);await page.locator('[data-kind="day"][data-val="2"]').click();await filters(false);
+      await filters(true);await (await panelChip(page,'day','2')).click();await filters(false);
       assert.deepEqual(await ids(),['ludo-plaffeien'],'The ordinary Tuesday facet keeps the card');
       await audit('F05-weekday-facet');
-      await filters(true);await page.locator('[data-kind="when"][data-val="today"]').click();await filters(false);
+      await filters(true);await (await panelChip(page,'when','today')).click();
+      if(target.isMobile){
+        // Nothing today, one card without the day: the sheet's button offers to take off the day only; the close button keeps the empty list.
+        assert.equal(await page.locator('#sheetDone').getAttribute('data-undo'),'when');assert.match(await page.locator('#sheetDone').textContent(),/\b1\b/);
+        assert.equal(await page.locator('#sheetNote').isVisible(),true);
+        await page.locator('#sheetClose').click();await page.waitForFunction(()=>!document.querySelector('#sheet').open);
+      }
       assert.deepEqual(await ids(),[],'First Tuesday must not become a weekly opening on 20 October');
       await audit('F05-third-Tuesday-empty');
       await page.locator('#q').fill('Browser date');

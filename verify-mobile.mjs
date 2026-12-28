@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,showScreen,panelControl} from './scripts/browser-support.mjs';
 const engine=engineName(),playwright=loadPlaywright();
 const screenshots=artifactDirectory('mobile');
 const fixture=await serveSite(),url=fixture.url;
@@ -64,19 +64,29 @@ try{
   // Filter sheet: district, then the count and the reset.
   await page.locator('#fpMore').click();
   assert.equal(await page.locator('#sheet').evaluate(el=>el.open),true);
-  for(const el of await page.locator('#sheet .chip,#sheet #sheetDone,#sheet #sheetClose,#sheet .switch').all()){
-    if(!await el.isVisible())continue;
-    const box=await el.boundingBox();assert(box.height>=44,'Sheet control below 44px');
-  }
-  // The exact age is offered only with 0, 1 or 2 years: it is the one select that may be out of sight, and it is measured once it is shown.
-  const selects=async()=>page.locator('#sheet select.field').evaluateAll(list=>list.map(el=>({id:el.id,shown:el.checkVisibility(),height:el.getBoundingClientRect().height})));
+  // The List's sheet opens on its first screen; its controls and those of every screen behind it are large enough to tap.
+  const tappable=async where=>{
+    for(const el of await page.locator('#sheet .chip,#sheet #sheetDone,#sheet #sheetClose,#sheet .switch,#sheet .fday,#sheet .fpref,#sheet .fgo,#sheet #fBack').all()){
+      if(!await el.isVisible())continue;
+      const box=await el.boundingBox();assert(box.height>=44,'Sheet control below 44px '+where);
+    }
+  };
+  assert.equal(await page.locator('#fhome').isVisible(),true,'The filters open on their first screen');
+  await tappable('on the first screen');
+  for(const screen of ['things','language','extra']){await showScreen(page,screen);await tappable('on '+screen);}
+  // The exact age is offered only with 0, 1 or 2 years: it is the one select of its screen that may be out of sight, measured once shown.
+  // A select counts on the screen that shows its group.
+  const selects=async()=>page.locator('#sheet select.field').evaluateAll(list=>list.filter(el=>!el.closest('.group')?.hidden).map(el=>({id:el.id,shown:el.checkVisibility(),height:el.getBoundingClientRect().height})));
   const measured=async(hidden,when)=>{const list=await selects();assert.deepEqual(list.filter(el=>!el.shown).map(el=>el.id),hidden,'Out of sight '+when);assert(list.filter(el=>el.shown).every(el=>el.height>=44),'Select below 44px '+when);};
   const year=n=>page.locator(`#sheet .chip[data-age="${n}"]`);
+  await measured([],'on the screen of more filters');
+  await showScreen(page,'age');await tappable('on the age');
   await measured(['ageMonths'],'without an age');
   for(const n of [0,1,2]){await year(n).click();await measured([],`at ${n}`);}
   await year(3).click();await measured(['ageMonths'],'at 3');
   await year(2).click();await measured([],'at 2 again');await page.locator('#sheet [data-reset]').first().click();await measured(['ageMonths'],'after the reset');
   await page.screenshot({path:path.join(screenshots,'iphone15-sheet.png')});
+  await showScreen(page,'place');await tappable('on the place');await measured([],'on the place screen');
   await page.locator('#place').selectOption('d:gruyere');
   await page.locator('#sheetDone').click();
   assert.equal(await rows(),24,'The district filter uses the same bounded batches');
@@ -98,7 +108,7 @@ try{
   assert.equal(await page.locator('#place').inputValue(),'d:gruyere','District filter must survive reload');
   await page.locator('#q').fill('Hostellerie');
   assert.equal(await page.locator('#list .row[data-id="hostellerie"]').count(),0,'The Sense card is outside the Gruyère filter');
-  await page.locator('#fpMore').click();await page.locator('#place').selectOption('d:sense');await page.locator('#sheetDone').click();
+  await page.locator('#fpMore').click();await (await panelControl(page,'#place','place')).selectOption('d:sense');await page.locator('#sheetDone').click();
   await page.locator('#list .row[data-id="hostellerie"]').click();
   assert.equal(await page.locator('#detail').evaluate(el=>el.open),true);
   await page.goBack();
@@ -172,7 +182,7 @@ try{
 
   // Age: set from the filter sheet; cards for older ages and unknown ages.
   await page.locator('#fpMore').click();
-  await page.locator('#age').fill('8');
+  await (await panelControl(page,'#age','age')).fill('8');
   assert.match(await page.locator('#ageHint').textContent(),/whole number/);
   await page.locator('#age').fill('6');
   await page.locator('#sheetDone').click();
@@ -183,7 +193,7 @@ try{
   assert.equal(await page.locator('#list .row[data-id="snowli"]').count(),0,'An over-age child does not grow into Snowli');
   await page.locator('#q').fill('ElKi Plaffeien');
   assert.equal(await page.locator('#list .row[data-id="elki-plaffeien"]').count(),1,'An uncertain upper bound stays visible while unknown ages are included');
-  await page.locator('#fpMore').click();await page.locator('#unk').click();await page.locator('#sheetDone').click();
+  await page.locator('#fpMore').click();await (await panelControl(page,'#unk','age')).click();await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="elki-plaffeien"]').count(),0,'...and leaves when only confirmed ages are wanted');
   assert.equal(await page.locator('#empty').isVisible(),true);
   await page.locator('#empty [data-action="include-unknown"]').click();

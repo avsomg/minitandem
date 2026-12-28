@@ -35,7 +35,11 @@
     check: size => svg(size, '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
     refresh: size => svg(size, '<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>'),
     info: size => svg(size, '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.1"/>'),
-    umbrella: size => svg(size, '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>')
+    umbrella: size => svg(size, '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>'),
+    face: size => svg(size, '<circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01M9 14.5q3 3 6 0"/>'),
+    grid: size => svg(size, '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'),
+    speech: size => svg(size, '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
+    lines: size => svg(size, '<path d="M5 7h14M5 12h10M5 17h6"/>')
   };
   // The category icon of a row (category-icons.js, in the chosen variant). aria-hidden: the word is written next to it.
   const categoryIcon = (category, size) => `<span class="cat-icon" aria-hidden="true">${window.MinitandemCategoryIcons ? window.MinitandemCategoryIcons.svg(category, undefined, size) : ''}</span>`;
@@ -181,7 +185,8 @@
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         // Only the date is left to say; the card's page has the whole sentence, whose end, the date, a phone row would cut off.
-        : next ? esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)})) : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
+        // In its own colour (r-old), so that a row whose dates are over is not read as one that is on today.
+        : next ? `<span class="r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : season ? esc(season) : `<span${en}>${esc(F.first(a.schedule))}</span>` + (more ? ' ' + esc(t('time.more')) : '');
       // With short fields, the row says what the activity is, then the place, then the known facts; the week view keeps its time line.
       const S = when === null && summaryFor(a);
       if (S) {
@@ -190,10 +195,12 @@
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         const act = S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
         const unknown = [S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
+        // Every published date is over: said before the short fields, whose times would otherwise read as current.
+        const over = !upcoming.length && C.isOver(a) && C.past(a).length ? `<span class="r-mark r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : '';
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
           `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
           `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
-          `<span class="r-l3"><span class="r-marks">${ended && !C.isOver(a) ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
+          `<span class="r-l3"><span class="r-marks">${over}${ended && !C.isOver(a) ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
       }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
@@ -552,7 +559,9 @@
       const ask = key => `<h3 class="ask">${esc(t('ask4.' + key))}</h3>`;
       const traitGroup = (id, kind, keys) => { const offered = keys.map(k => [k, count({field: 'trait', value: k})]).filter(([, n]) => n);
         return offered.length ? group(id, t('filter.' + kind), `<div class="chips">${offered.map(([k, n]) => chip(kind, k, t(kind + '.' + k), n)).join('')}</div><p class="hint">${esc(t('filter.' + kind + 'Hint'))}</p>`) : ''; };
-      return nearGroup() + ageGroup(t('filter.ageHint'), `<div id="unkRow" hidden>${switchRow('unk', t('filter.unknownAge'), t('filter.unknownAgeHint'))}</div>`) +
+      // The distance controls stay the first group; the first screen of the List's filters (filterHome) follows, and app.js syncScreens puts
+      // it and its way back at the top of the panel.
+      return nearGroup() + filterHome() + ageGroup(t('filter.ageHint'), `<div id="unkRow" hidden>${switchRow('unk', t('filter.unknownAge'), t('filter.unknownAgeHint'))}</div>`) +
         `<div class="group" id="g-place"><label class="glabel" for="place">${esc(t('filter.place'))}</label><span class="select"><select class="field" id="place">${placeOptionsHtml()}</select></span></div>` +
         ask('where') +
         traitGroup('g-kind', 'kind', C_KEYS.kind) + traitGroup('g-animal', 'animal', C_KEYS.animal) +
@@ -569,7 +578,25 @@
         group('g-lang', t('filter.language'), `<div class="chips">${C_KEYS.language.map(k => chip('lang', k, t('langFilter.' + k))).join('')}</div><p class="hint">${esc(t('filter.languageHint'))}</p>`) +
         group('g-price', t('filter.price'), `<div class="chips">${C_KEYS.price.map(k => chip('price', k, t('priceFilter.' + k))).join('')}</div>`) +
         group('g-status', t('filter.status'), `<div class="chips">${C_KEYS.status.map(k => chip('status', k, t('statusFilter.' + k))).join('')}</div>`) +
-        `<div class="group" id="g-sort"><label class="glabel" for="sort">${esc(t('filter.sort'))}</label><span class="select"><select class="field" id="sort">${C_KEYS.sort.map(k => `<option value="${k}"${k === 'near' && !state().near ? ' disabled' : ''}>${esc(t('sort.' + k))}</option>`).join('')}</select></span></div>`;
+        `<div class="group" id="g-sort"><label class="glabel" for="sort">${esc(t('filter.sort'))}</label><span class="select"><select class="field" id="sort">${C_KEYS.sort.map(k => `<option value="${k}"${k === 'near' && !state().near ? ' disabled' : ''}>${esc(t('sort.' + k))}</option>`).join('')}</select></span></div>` +
+        // On the screen of activities and places: the choices that list nothing with the other filters, folded behind one button (app.js).
+        `<div class="fempty" id="fEmptyRow" hidden><button type="button" class="linkbtn" id="fEmpty" aria-expanded="false"></button><p class="hint">${esc(t('fscreen.emptyHint'))}</p></div>`;
+    }
+    /* The first screen of the List's filters (app.js filterScreen): the age and the place, three days, four conditions chosen often, then the
+       way to the other groups, each with what is chosen in it. Every button sets the same filters as the groups below; nothing here is kept
+       apart. Shown in the List only; the other views show the groups as before. */
+    const HOME_PREFS = [['fmt', 'meet', 'format.meet'], ['preset', 'walkin', 'preset.walkin'], ['price', 'free', 'priceFilter.free'], ['indoor', '1', 'fhome.indoor']];
+    function filterHome() {
+      const go = (screen, icon, label, extra = '') => `<button type="button" class="fgo" data-fscreen="${screen}">${icon}<span class="fgo-t"><span class="fgo-l">${esc(label)}</span><small class="fgo-v" data-sum="${screen}"></small>${extra}</span>${ICON.chev(16)}</button>`;
+      const day = (val, label) => `<button type="button" class="fday" data-fkind="when" data-fval="${val}" aria-pressed="false">${esc(label)}</button>`;
+      return `<button type="button" class="fback" id="fBack" aria-label="${esc(t('fscreen.back'))}" hidden>${ICON.back(18)}<span>${esc(t('filters.title'))}</span></button>` +
+        `<div class="fhome" id="fhome" hidden>` +
+        `<div class="ffields">${go('age', ICON.face(20), t('fhome.age'))}${go('place', ICON.pin(20), t('fhome.place'))}</div>` +
+        `<h3 class="fh" id="fhWhen">${esc(t('fhome.when'))}</h3><div class="fdays" role="group" aria-labelledby="fhWhen">${day('today', t('when.today'))}${day('weekend', t('when.weekend'))}${day('week', t('fhome.week'))}</div>` +
+        `<p class="hint fdaynote" id="fDayNote" hidden>${esc(t('fhome.dayNote'))}</p>` +
+        `<h3 class="fh" id="fhPrefs">${esc(t('fhome.prefs'))}</h3><div class="fprefs" role="group" aria-labelledby="fhPrefs">${HOME_PREFS.map(([kind, val, key]) => `<button type="button" class="fpref" data-fkind="${kind}" data-fval="${val}" aria-pressed="false">${esc(t(key))}</button>`).join('')}</div>` +
+        `<div class="flinks">${go('things', ICON.grid(20), t('fscreen.things'))}${go('language', ICON.speech(20), t('filter.language'))}${go('extra', ICON.lines(20), t('fscreen.extra'), `<small class="fgo-h">${esc(t('fscreen.extraHint'))}</small>`)}</div>` +
+        `</div>`;
     }
     // Where distances are measured from: the browser's location (one request, kept in memory) or the centre of a town. The state line
     // and the clear button are filled in by app.js.

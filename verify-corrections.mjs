@@ -6,6 +6,7 @@ import {readPipelineInputs} from './editorial/external-pipeline.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 import {loadPlaywright} from './playwright-loader.mjs';
+import {panelChip} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const url=process.env.APP_URL||pathToFileURL(path.join(root,'.publish/index.html')).href;
 const corrections=[...readPipelineInputs().corrections.values()].filter(c=>c.appliedOn==='2026-10-02');
@@ -44,12 +45,12 @@ try{
   await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
   await page.locator('#q').fill('Fritime Piccolo');
   await page.locator('#fpMore').click();
-  await page.locator('.chip[data-kind="day"][data-val="6"]').click();
+  await (await panelChip(page,'day','6')).click();
   await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="fritime-piccolo-bulle"]').count(),0,'Piccolo runs on Thursdays only');
   await page.locator('#fpMore').click();
-  await page.locator('.chip[data-kind="day"][data-val="6"]').click();
-  await page.locator('.chip[data-kind="day"][data-val="4"]').click();
+  await (await panelChip(page,'day','6')).click();
+  await (await panelChip(page,'day','4')).click();
   await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="fritime-piccolo-bulle"]').count(),1);
   await page.locator('#fpMore').click();await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();

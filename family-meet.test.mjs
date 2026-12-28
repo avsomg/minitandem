@@ -80,5 +80,21 @@ test('a row says shortly that the dates are over, or that the hours are to be ch
     assert.ok(!row('a-over').includes(check)&&!row('a-over').includes(V.esc(s.t('row.noBooking'))),'no invitation to a meet-up that is over');
     assert.ok(row('d-due').includes(check));
     for(const id of ['b-next','c-weekly'])assert.ok(!row(id).includes(check),id);
+    // Dates that are over have their own colour, so that the row is not read as one that is on today.
+    assert.match(row('a-over'),/class="[^"]*r-old[^"]*"/,lang);
+    for(const id of ['b-next','c-weekly','d-due'])assert.ok(!row(id).includes('r-old'),id);
   }
+});
+test('nothing today: the list counts the same filters without the day, and only then',()=>{
+  // Only a-over (all dates past) and b-next (next date in 5 days): nothing is on today, both are listed without the day.
+  const s=loadStack({today:now,nowHm:'06:00'}),two=four.slice(0,2);
+  const X=s.K.create({activities:structuredClone(two),regions:s.regions,planning:s.P,clock:{today:()=>now,nowHm:()=>'06:00'},traits:{meet:Object.fromEntries(two.map(a=>[a.id,says]))}});
+  const f=change=>({...s.K.defaultFilters(),formats:meet,...change});
+  assert.equal(X.filter(f({when:'today'}),{}).length,0);
+  assert.equal(X.withoutDay(f({when:'today'}),{}),2);
+  assert.equal(X.withoutDay(f({}),{}),0,'no day chosen, nothing to take off');
+  assert.equal(X.withoutDay(f({when:'week'}),{}),0,'b-next is in the next 7 days: the list is not empty');
+  assert.ok(!Array.from(X.filter(f({when:'week'}),{}),a=>a.id).includes('a-over'),'dates that are over are never in the coming days');
+  // The day alone does not empty it: without the day it is still empty, so nothing is offered.
+  assert.equal(X.withoutDay(f({when:'today',query:'zzzznothing'}),{}),0);
 });

@@ -47,6 +47,7 @@ for(const id of ['sellenhof-private','sellenhof-group','sellenhof-wednesday','sk
 for(const a of records.filter(a=>a.id==='snowli'||a.id.startsWith('snowli-')||a.id==='ski-private'))assert.equal(a.events.length,0);
 
 import {loadPlaywright} from './playwright-loader.mjs';
+import {panelChip,panelControl} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const browser=await webkit.launch({headless:true});
 const url=process.env.APP_URL||pathToFileURL(path.join(root,'index.html')).href;
@@ -66,13 +67,17 @@ try{
   assert.deepEqual(await page.locator('#g-fmt .chip').evaluateAll(els=>els.map(el=>el.dataset.val)),['group','individual','event','self']);
   const reset=async()=>{await page.locator('#resetTop').click().catch(async()=>{await page.locator('#fpMore').click();await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();});};
   const sheet=async fn=>{await page.locator('#fpMore').click();await fn();await page.locator('#sheetDone').click();};
+  // The List's filters open on their first screen; each control is reached on the screen of its group.
+  const chip=async(kind,val)=>(await panelChip(page,kind,val)).click();
+  const age=async n=>(await panelControl(page,`.chip.age[data-age="${n}"]`,'age')).click();
+  const control=async(selector,screen)=>(await panelControl(page,selector,screen)).click();
 
   // Swimming for a two-year-old with an adult, German-speaking.
   await page.locator('#q').fill('swimming');
   await sheet(async()=>{
-    await page.locator('.chip.age[data-age="2"]').click();
-    await page.locator('#adult').click();
-    await page.locator('.chip[data-kind="lang"][data-val="DE"]').click();
+    await age(2);
+    await control('#adult','extra');
+    await chip('lang','DE');
   });
   for(const id of ['swim-tentlingen','swim-buissonnets'])assert.equal(await row(id),1);
   assert.equal(await row('swim-duedingen'),0,'A card from age 3 is outside age 2');
@@ -104,17 +109,17 @@ try{
   await reset();
 
   // Horses: six cards, none with a confirmed age for a two-year-old when unknown ages are switched off.
-  await sheet(()=>page.locator('.chip[data-kind="cat"][data-val="horses"]').click());
+  await sheet(()=>chip('cat','horses'));
   assert.equal(await rows(),6);
   assert.equal(await page.locator('#list .row .r-cat').evaluateAll(els=>els.every(el=>el.textContent==='Horses and ponies')),true);
   await noOverflow();
   await page.screenshot({path:path.join(screenshots,'iphone15-horses.png')});
-  await sheet(async()=>{await page.locator('.chip.age[data-age="2"]').click();await page.locator('#unk').click();});
+  await sheet(async()=>{await age(2);await page.locator('#unk').click();});
   assert.equal(await rows(),0,'No horse card publishes an age for a two-year-old; unknowns are excluded explicitly');
-  await sheet(()=>page.locator('#unk').click());
+  await sheet(()=>control('#unk','age'));
   assert.equal(await rows(),3,'With unknown ages included only the three Sellenhof cards remain for age 2: the pony groups state higher minimums');
   assert.equal(await row('sellenhof-group'),1);
-  await sheet(()=>page.locator('.chip.age[data-age="2"]').click());
+  await sheet(()=>age(2));
   assert.equal(await rows(),6);
   await page.locator('#list .row[data-id="pony-entdecken"]').click();
   assert.match(await page.locator('#detail').textContent(),/Getting to know ponies, grooming, feeding/);
@@ -122,12 +127,12 @@ try{
   await reset();
 
   // Format: individual sessions, kept through a reload.
-  await sheet(()=>page.locator('.chip[data-kind="fmt"][data-val="individual"]').click());
+  await sheet(()=>chip('fmt','individual'));
   assert.equal(await rows(),3);
   assert.equal(await row('ferme-verte-vallee-vuisternens'),1);
   await page.reload();await page.waitForSelector('#list .row');
   assert.equal(await rows(),3,'The format filter must survive a reload');
-  await sheet(async()=>{await page.locator('.chip[data-kind="fmt"][data-val="individual"]').click();await page.locator('.chip[data-kind="fmt"][data-val="group"]').click();});
+  await sheet(async()=>{await chip('fmt','individual');await chip('fmt','group');});
   await page.locator('#q').fill('private');
   assert.equal(await row('ski-private'),0,'An individual session is not a group');
   await page.locator('#q').fill('Heim Linde');
@@ -149,7 +154,7 @@ try{
   await page.locator('#detail [data-close]').click();
   await page.locator('.tab[data-view="catalog"]').click();
   await page.locator('#q').fill('Heim Linde');
-  await sheet(()=>page.locator('.chip[data-kind="when"][data-val="upcoming"]').click());
+  await sheet(()=>chip('when','upcoming'));
   assert.equal(await row('swim-tentlingen'),1,'A card with published upcoming dates passes the date filter');
   assert.match(await page.locator('#list .row[data-id="swim-tentlingen"] .r-when').textContent(),/^Next: /);
   await noOverflow();

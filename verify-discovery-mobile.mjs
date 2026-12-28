@@ -8,6 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 import {loadPlaywright} from './playwright-loader.mjs';
+import {panelChip} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const screenshots=path.join(root,'editorial/typesafe-runtime/discovery');
 fs.mkdirSync(screenshots,{recursive:true});
@@ -44,7 +45,7 @@ try{
   }
   // Dated cards appear under the date filter, with their next date on the row.
   await page.locator('#q').fill('parents-enfants');
-  await page.locator('#fpMore').click();await page.locator('.chip[data-kind="when"][data-val="upcoming"]').click();await page.locator('#sheetDone').click();
+  await page.locator('#fpMore').click();await (await panelChip(page,'when','upcoming')).click();await page.locator('#sheetDone').click();
   // A row with short fields says when in its own words (views.js row); every other row shows the next date.
   const dated=await page.evaluate(()=>[...document.querySelectorAll('#list .row')].map(r=>({id:r.dataset.id,short:r.classList.contains('has-summary'),when:r.querySelector('.r-when')?.textContent??'',marks:r.querySelector('.r-marks')?.textContent??''})));
   assert.ok(dated.length>0&&dated.every(row=>row.short?row.marks.trim():row.when.startsWith('Next: ')),'Only cards with published upcoming dates, each showing the next one or its short fields');

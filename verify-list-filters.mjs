@@ -2,7 +2,7 @@
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels,panelChip} from './scripts/browser-support.mjs';
 const engine=engineName(),screenshots=artifactDirectory('list-filters'),fixture=await serveSite(),url=fixture.url;
 const quick=key=>`#fchips [data-quick="${key}"]`,remove=key=>`#fchips [data-remove="${key}"]`;
 let browser;
@@ -36,15 +36,44 @@ try{
     await page.locator(remove('fmt:meet')).focus();await page.keyboard.press('Enter');
     await expectFocus(page,quick('fmt:meet'),label+': back on the button');
     // The panel in turn: another format takes the quick group away, another preset takes "no booking".
-    await open();await page.locator('.chip[data-kind="fmt"][data-val="self"]').click();await page.locator('.chip[data-kind="preset"][data-val="short"]').click();await close();
+    await open();await (await panelChip(page,'fmt','self')).click();await (await panelChip(page,'preset','short')).click();await close();
     assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);
     // Zeros, then reset.
     await page.locator('#q').fill('zebra platypus');await page.waitForFunction(()=>document.querySelector('#count b')?.textContent==='0');
     assert.equal(await page.locator('.chip[data-kind="cat"] .num').evaluateAll(list=>list.every(el=>el.textContent==='0')),true);
     await page.locator('#resetTop').click();await page.waitForFunction(n=>document.querySelector('#count b')?.textContent===String(n),all);
     assert.equal(await number('fmt','meet'),groups);assert.equal(await page.locator('#fchips [data-remove]').count(),0);assert.equal(await page.locator('#fchips [data-quick]').count(),3);
+    // A desktop column keeps every group in view; a phone's sheet opens on a first screen whose buttons set the same filters as the groups,
+    // whose links lead to a group and back, Escape too.
+    if(!phone){
+      assert.equal(await page.locator('#fhome').isVisible(),false);assert.equal(await page.locator('#fBack').isVisible(),false);
+      for(const id of ['#g-age','#g-place','#g-fmt','#g-lang','#g-sort'])assert.equal(await page.locator(id).isVisible(),true,label+' '+id);
+    }else{
+    await open();
+    assert.equal(await page.locator('#fhome').isVisible(),true,label+': the filters open on their first screen');
+    assert.equal(await page.locator('#panel .group:visible').count(),0,label+': no group before a link is followed');
+    await page.locator('#fhome [data-fkind="fmt"][data-fval="meet"]').click();
+    assert.equal(await page.locator('#fhome [data-fkind="fmt"][data-fval="meet"]').getAttribute('aria-pressed'),'true');assert.equal(await pressed('fmt','meet'),'true');
+    await page.locator('#fhome [data-fkind="preset"][data-fval="walkin"]').focus();await page.keyboard.press('Enter');assert.equal(await pressed('preset','walkin'),'true');
+    assert.equal(await count(),both,label+': the same list as the quick buttons');
+    assert.match(await page.locator('#sheetDone').textContent(),new RegExp(`\\b${both}\\b`),'the button says how many');
+    assert.equal(await page.locator('#sheetDone').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(53, 101, 84)');
+    assert.equal(await page.locator('#fpMore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(237, 245, 240)','the Filters button of the joined row');
+    await page.locator('#fhome [data-fscreen="things"]').focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#fhome').isVisible(),false);assert.equal(await page.locator('#g-fmt').isVisible(),true);assert.equal(await page.locator('#g-age').isVisible(),false);
+    await expectFocus(page,'#fBack',label+': the screen starts at its way back');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#fhome').isVisible(),true,label+': Escape goes back to the first screen');
+    assert.equal(await page.locator('#sheet').evaluate(el=>el.open),true,'and does not close the sheet');
+    await expectFocus(page,'#fhome [data-fscreen="things"]',label+': back on the link that was followed');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!document.querySelector('#sheet').open);
+    await open();
+    await page.locator('#fhome [data-fkind="fmt"][data-fval="meet"]').click();await page.locator('#fhome [data-fkind="preset"][data-fval="walkin"]').click();
+    assert.equal(await count(),all);await close();
+    }
     // Kinds of places and animals: the panel's number is the list, on the map too; a word that names one offers it beside the mentions.
-    const numberOf=async(kind,val)=>{const n=await number(kind,val);await open();await page.locator(`.chip[data-kind="${kind}"][data-val="${val}"]`).click();if(kind==='kind')await page.screenshot({path:path.join(screenshots,label+'-panel.png')});await close();return n;};
+    const numberOf=async(kind,val)=>{const n=await number(kind,val);await open();await (await panelChip(page,kind,val)).click();if(kind==='kind')await page.screenshot({path:path.join(screenshots,label+'-panel.png')});await close();return n;};
     const rides=await number('animal','ride'),playgrounds=await numberOf('kind','playground');assert.equal(await count(),playgrounds);
     await page.goto(url+'#view=map');await page.waitForFunction(()=>document.body.dataset.view==='map');assert.equal(await count(),playgrounds,'the map has the same activities');
     assert.match(await page.locator('#mapBox .hint').first().textContent(),new RegExp(`\\b${playgrounds}\\b`),'the map says how many of them have a point');
@@ -77,6 +106,7 @@ try{
     await page.locator('#q').fill('piscine');await page.waitForFunction(n=>document.querySelector('#count b')?.textContent!==String(n),all);
     await page.goto(url+'#view=week');await page.waitForFunction(()=>document.body.dataset.view==='week');
     assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);assert.equal(await number('fmt','meet'),groups);
+    await open();assert.equal(await page.locator('#fhome').isVisible(),false,'other views show the groups at once');assert.equal(await page.locator('#g-fmt').isVisible(),true);await close();
     await page.goto(url+'#view=catalog');await page.waitForFunction(()=>document.body.dataset.view==='catalog');await page.locator('#resetTop').click();
     for(const lang of ['de','fr','en'])for(const width of phone?[320,393]:[target.viewport.width]){
       await page.setViewportSize({...target.viewport,width});await page.locator(`#langSeg button[data-lang="${lang}"]`).click();await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
@@ -92,11 +122,13 @@ try{
       },lang);
       // The buttons are looked up and measured in one synchronous step: a list found earlier may hold buttons a redraw has replaced, and those measure 0.
       const boxes=await page.evaluate(()=>[...document.querySelectorAll('#fchips [data-quick]')].map(el=>{
-        const {width,height,left,right}=el.getBoundingClientRect();
-        return {width,height,left,right,visible:el.checkVisibility({opacityProperty:true,visibilityProperty:true})};
-      }));
-      assert.equal(boxes.length,3);assert.ok(boxes.every(box=>box.visible&&box.width>0&&box.height>=44&&box.left>=0&&box.right<=width),`${lang} ${width} ${JSON.stringify(boxes)}`);
-      assert.ok(new Set(await page.evaluate(()=>[...document.querySelectorAll('#fchips [data-quick]')].map(el=>Math.round(el.getBoundingClientRect().top)))).size<=2,`${lang} ${width}: at most two rows`);
+        const {width,height,left,right,top}=el.getBoundingClientRect();
+        return {key:el.dataset.quick,width,height,left,right,top:Math.round(top),visible:el.checkVisibility({opacityProperty:true,visibilityProperty:true})};
+      })),shown=boxes.filter(box=>box.visible);
+      // A phone shows the two quick buttons of the List (meet-ups, no booking); "indoors" is one tap away in the filters' first screen.
+      assert.equal(boxes.length,3);assert.deepEqual(shown.map(box=>box.key),phone?['fmt:meet','preset:walkin']:['indoor','fmt:meet','preset:walkin'],`${lang} ${width}`);
+      assert.ok(shown.every(box=>box.width>0&&box.height>=44&&box.left>=0&&box.right<=width),`${lang} ${width} ${JSON.stringify(boxes)}`);
+      assert.ok(new Set(shown.map(box=>box.top)).size<=2,`${lang} ${width}: at most two rows`);
       assert.deepEqual((await clippedLabels(page)).filter(x=>x.includes('chip')||x.startsWith('the page')),[],`${lang} ${width}`);
       await page.screenshot({path:path.join(screenshots,`${label}-${width}-${lang}.png`)});
     }

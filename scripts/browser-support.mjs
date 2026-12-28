@@ -22,6 +22,28 @@ export async function expectFocus(page,selector,message,timeout=3000){
   try{await page.waitForFunction(onIt,selector,{timeout});}
   catch{assert.fail(`${message} (focus is on ${await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,90))})`);}
 }
+// In the List the filters open on a first screen (#fhome); each group is on one screen behind it (app.js SCREENS). A check that works
+// with a group goes to its screen the way a visitor does: back to the first screen, then the link. Elsewhere every group is shown at once.
+export const SCREEN_OF={age:'age',unk:'age',place:'place',near:'place',kind:'things',animal:'things',cat:'things',fmt:'things',lang:'language'};
+export async function showScreen(page,screen){
+  const link=page.locator(`#fhome [data-fscreen="${screen}"]`);
+  if(!await link.isVisible()&&await page.locator('#fBack').isVisible())await page.locator('#fBack').click();
+  if(await link.isVisible())await link.click();
+}
+// The chip of a filter, made reachable: its screen, and the choices without results shown when it is one of them.
+export async function panelChip(page,kind,val){
+  const chip=page.locator(`#panel .chip[data-kind="${kind}"][data-val="${val}"]`);
+  if(await chip.isVisible())return chip;
+  await showScreen(page,SCREEN_OF[kind]||'extra');
+  if(!await chip.isVisible()&&await page.locator('#fEmpty').isVisible()&&await page.locator('#fEmpty').getAttribute('aria-expanded')!=='true')await page.locator('#fEmpty').click();
+  return chip;
+}
+// A control of the panel by its selector (#place, #age, #unk, #sort ...), on the screen of its group.
+export async function panelControl(page,selector,screen){
+  const control=page.locator(selector).first();
+  if(!await control.isVisible())await showScreen(page,screen);
+  return control;
+}
 // WCAG 1.4.12 (text spacing): the values a reader may set, as the success criterion names them. Applied to a page, no label may be cut off.
 export const TEXT_SPACING='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
 // GitHub's Linux runners set the interface in DejaVu Sans, a wider face than the Mac's; with TEXT_SPACING_WIDE_FONT=1 the check forces a

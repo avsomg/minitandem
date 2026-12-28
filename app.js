@@ -73,7 +73,9 @@
     todayDate: '', openDate: '',
     // The suggestions from the forecast (views.js outings) in place of the picks: '', 'sunny', 'dry' or 'indoor'; adviceTop: where the page was
     // before. stay, travel: minutes chosen on the page of a card. All of it is in memory only and is never sent.
-    advice: '', adviceTop: 0, stay: null, travel: null, noticeOpen: '', returnPick: null};
+    advice: '', adviceTop: 0, stay: null, travel: null, noticeOpen: '', returnPick: null,
+    // The List's filters (filterScreen): the screen shown ('home' or one of SCREENS) and whether the choices that list nothing are unfolded.
+    fscreen: 'home', fempty: false};
   const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config), advice: () => W.MINITANDEM_FEATURES?.advice === true});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
@@ -88,7 +90,7 @@
 
   const els = {};
   for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
-    'sheet', 'sheetBody', 'sheetDone', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
+    'sheet', 'sheetBody', 'sheetDone', 'sheetNote', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
     'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
   const toast = W.MinitandemToast.create({node: els.toast, document});
@@ -203,7 +205,9 @@
     if (els.panel.dataset.kind !== 'activities') buildPanel();
     els.childcareBox.hidden = true; els.childcareBox.innerHTML = ''; els.viewLead.hidden = true; els.viewGuides.hidden = true; els.viewParts.hidden = true; els.viewParts.innerHTML = '';
     $('label[for="q"]').textContent = t('search.label'); els.q.placeholder = t('search.placeholder');
-    els.fpPlace.dataset.open = 'place'; $('small', els.fpPlace).textContent = t('pill.place');
+    // The List's row of three (styles.css) names the two fields in a word; its value takes the place of the word once one is chosen.
+    const listRow = state.view === 'catalog';
+    els.fpPlace.dataset.open = 'place'; $('small', els.fpPlace).textContent = t(listRow ? 'fhome.place' : 'pill.place'); $('small', els.fpAge).textContent = t(listRow ? 'fhome.age' : 'pill.age');
     const list = lastItems = items();
     const key = list.map(a => a.id).join('|');
     if (key !== resultKey) { state.limit = PAGE; resultKey = key; }
@@ -223,6 +227,9 @@
     els.fpAgeV.textContent = F.ageLabel(a0); els.fpPlaceV.textContent = placeName();
     els.fpAge.classList.toggle('on', Number.isFinite(a0)); els.fpPlace.classList.toggle('on', !!state.f.place); els.fpMore.classList.toggle('on', af > 0);
     els.fpMore.setAttribute('aria-label', af ? t('filters.buttonActive', {n: af}) : t('filters.button'));
+    // The number on Filters: the conditions that the age and place beside it do not already show (the label says all of them).
+    const beyond = activeFilters().filter(f => !['age', 'place'].includes(f.key)).length;
+    els.fpMore.dataset.n = beyond ? String(beyond) : '';
     els.count.innerHTML = (n === total && !C.anyFilter(state.f, a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
     // The count bar holds the count and the way to distances (until a point is set). Below it, in the page flow: how many filters are on,
     // each of them as a chip that removes it, the rainy-day switch while it is off, and Reset.
@@ -230,7 +237,12 @@
     els.fchips.hidden = publicView(); els.resetTop.hidden = !C.anyFilter(state.f, a0);
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = view === 'catalog' ? V.filterChips(activeFilters(), C.quickFilters(state.f)) : V.filterChips(activeFilters());
-    els.sheetDone.textContent = n ? t('filters.show', {n}) : t('filters.none');
+    // Nothing for today, this weekend or the next 7 days, but something without the day: the sheet's button takes off the day alone and says
+    // how many that lists; the other filters stay. Without the day there is nothing either: the button says so as before.
+    const dropDay = view === 'catalog' && !n ? C.withoutDay(state.f, filterContext()) : 0;
+    els.sheetDone.dataset.undo = dropDay ? 'when' : '';
+    els.sheetDone.textContent = dropDay ? t('filters.dropDay', {when: t('when.' + state.f.when), n: dropDay}) : n ? t('filters.show', {n}) : t('filters.none');
+    els.sheetNote.hidden = !dropDay; els.sheetNote.textContent = dropDay ? t('filters.dayNone') : '';
     if (Number.isFinite(a0) && n && !publicView()) {
       // Two counts in one sentence: n, the one the word "card" follows, chooses between "1 card" and "2 cards".
       const s = C.ageSummary(cards, a0);
@@ -291,8 +303,9 @@
     els.tabSaved.toggleAttribute('data-none', !savedCount);
   }
   // On Today the filter panel shows only the age and the point distances are measured from (styles.css), and its titles say so.
+  // In the List the title is that of the filter screen shown (filterScreen).
   function panelTitles(today) {
-    const title = t(today ? 'today.panelTitle' : 'filters.title');
+    const title = today ? t('today.panelTitle') : state.view === 'catalog' ? screenTitle(state.fscreen) : t('filters.title');
     $('#sheetTitle').textContent = title; els.colTitle.textContent = title;
   }
   /* ---------- Today, the start screen ---------- */
@@ -315,7 +328,7 @@
       els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
-    els.sheetDone.textContent = t('today.sheetDone');
+    els.sheetDone.textContent = t('today.sheetDone'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
     askWeather();
     els.todayBox.innerHTML = todayHtml(); els.todayBox.hidden = false;
     askWeather(els.todayBox);
@@ -478,7 +491,7 @@
     if (els.q.value !== state.cf.query) els.q.value = state.cf.query;
     els.qClear.hidden = !state.cf.query; $('.search').hidden = !filtering; els.fbar.hidden = !filtering;
     els.fpAgeV.textContent = F.ageLabel(a0); els.fpAge.classList.toggle('on', Number.isFinite(a0));
-    els.fpPlace.dataset.open = 'near'; $('small', els.fpPlace).textContent = t('childcare.pill.near');
+    els.fpPlace.dataset.open = 'near'; $('small', els.fpPlace).textContent = t('childcare.pill.near'); $('small', els.fpAge).textContent = t('pill.age'); els.fpMore.dataset.n = '';
     els.fpPlaceV.textContent = !state.near ? t('childcare.nearNone') : state.near.kind === 'town' ? state.near.name : t('childcare.nearLocation');
     els.fpPlace.classList.toggle('on', Boolean(state.near));
     els.fpMore.classList.toggle('on', af > 0); els.fpMore.setAttribute('aria-label', af ? t('filters.buttonActive', {n: af}) : t('filters.button'));
@@ -490,7 +503,7 @@
     els.fchips.hidden = !filtering || !(af || CH.anyFilter(state.cf)); els.resetTop.hidden = !(af || CH.anyFilter(state.cf));
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = CV.filterChips(chips);
-    els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none');
+    els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
     els.countNote.hidden = true; els.themeNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true;
     // In German or French: said once at the top while some texts of the places are English (all of them until translations exist).
     const covered = status || I.lang() === 'en' ? null : CH.coverage();
@@ -588,7 +601,77 @@
     $('#adult', panel).setAttribute('aria-checked', String(f.parentMatch));
     $('#sort option[value="near"]', panel).disabled = !state.near;
     $('#sort', panel).value = f.sort;
+    syncScreens(counts);
   }
+  /* ---------- the screens of the List's filters ---------- */
+  // In the List the panel opens on a first screen (views.js filterHome) that leads to the groups, a few at a time; the other views show all
+  // the groups as before. A screen only shows and hides groups of the one panel: every choice is the same filter, wherever it is made.
+  const SCREENS = {age: ['g-age'], place: ['g-place', 'g-near'], things: ['g-kind', 'g-animal', 'g-cat', 'g-fmt'], language: ['g-lang'],
+    extra: ['g-when', 'g-days', 'g-book', 'g-cond', 'g-adult', 'g-price', 'g-status', 'g-sort']};
+  const THINGS = {cat: 'category', fmt: 'format', kind: 'kind', animal: 'animal'};
+  // The phone's sheet only: the desktop column has room for every group at once and keeps them all in view.
+  const screened = () => state.view === 'catalog' && els.panel.dataset.kind === 'activities' && !wide.matches;
+  function screenTitle(screen) {
+    return screen === 'age' ? t('filter.age') : screen === 'place' ? t('fscreen.place') : screen === 'things' ? t('fscreen.things')
+      : screen === 'language' ? t('filter.language') : screen === 'extra' ? t('fscreen.extra') : t('filters.title');
+  }
+  // A filter that is on and the screen where it is changed; the first screen shows its own buttons pressed, so they are not repeated in a line.
+  const screenOf = key => { const kind = key.split(':')[0]; return kind === 'age' ? 'age' : kind === 'place' || kind === 'radius' ? 'place' : THINGS[kind] ? 'things' : kind === 'lang' ? 'language' : 'extra'; };
+  const onHome = key => key === 'fmt:meet' || key === 'indoor' || (key === 'preset' && state.f.preset === 'walkin') || (key === 'price' && state.f.price === 'free') || (key === 'when' && K.DAY_WHEN.includes(state.f.when));
+  function homePressed(kind, val) {
+    const f = state.f;
+    return kind === 'when' ? f.when === val : kind === 'fmt' ? f.formats.has(val) : kind === 'preset' ? f.preset === val : kind === 'price' ? f.price === val : kind === 'indoor' ? f.indoor : false;
+  }
+  function syncScreens(counts) {
+    const panel = els.panel, home = $('#fhome', panel); if (!home) return;
+    const on = screened(), screen = on && SCREENS[state.fscreen] ? state.fscreen : 'home';
+    if (!on) state.fempty = false;
+    // The way back and the first screen come first in the panel, before the distances, so that the reading and Tab order is the order shown.
+    const back = $('#fBack', panel);
+    if (panel.firstElementChild !== back) { panel.prepend(home); panel.prepend(back); }
+    home.hidden = !on || screen !== 'home';
+    back.hidden = !on || screen === 'home';
+    for (const h of $$('.ask', panel)) h.hidden = on;
+    for (const g of $$('.group', panel)) if (g.parentElement === panel) g.hidden = on && !(SCREENS[screen] || []).includes(g.id);
+    // What is chosen behind each way on, in the words of its chips; nothing chosen leaves the line empty (Plus de filtres keeps its hint).
+    const sums = {age: [], place: [], things: [], language: [], extra: []};
+    for (const filter of activeFilters()) if (!onHome(filter.key)) sums[screenOf(filter.key)].push(filter.label);
+    if (state.near?.kind === 'town' && !state.f.place) sums.place.push(state.near.name);
+    if (state.f.sort !== 'default') sums.extra.push(t('sort.' + state.f.sort));
+    for (const small of $$('[data-sum]', home)) small.textContent = sums[small.dataset.sum].join(' · ');
+    for (const b of $$('[data-fkind]', home)) b.setAttribute('aria-pressed', String(homePressed(b.dataset.fkind, b.dataset.fval)));
+    $('#fDayNote', home).hidden = !K.DAY_WHEN.includes(state.f.when);
+    // Activities and places: a choice that lists nothing with the other filters is folded away, unless it is chosen; one button unfolds them.
+    let zeros = 0;
+    for (const id of SCREENS.things) {
+      const g = $('#' + id, panel); if (!g) continue;
+      for (const b of $$('.chip[data-kind]', g)) {
+        const zero = Boolean(counts) && $('.num', b)?.textContent.trim() === '0' && b.getAttribute('aria-pressed') !== 'true';
+        if (zero) zeros++;
+        b.hidden = on && screen === 'things' && zero && !state.fempty;
+      }
+      if (on && screen === 'things' && !$$('.chip[data-kind]', g).some(b => !b.hidden)) g.hidden = true;
+    }
+    const row = $('#fEmptyRow', panel), toggle = $('#fEmpty', panel);
+    row.hidden = !on || screen !== 'things' || !zeros;
+    toggle.setAttribute('aria-expanded', String(state.fempty));
+    toggle.textContent = state.fempty ? t('fscreen.emptyHide') : t('fscreen.emptyShow', {n: zeros});
+  }
+  // Moves to a screen; the focus goes to the way back, or from it to the way on that was taken. The scroll starts at the top of the screen.
+  function filterScreen(screen) {
+    const from = state.fscreen;
+    state.fscreen = SCREENS[screen] ? screen : 'home'; state.fempty = false;
+    panelTitles(false); syncPanel();
+    els.sheetBody.scrollTop = 0;
+    if (state.fscreen === 'home') $(`[data-fscreen="${from}"]`, els.panel)?.focus({preventScroll: true});
+    else $('#fBack', els.panel).focus({preventScroll: true});
+  }
+  // Native dialog cancellation covers Escape even when the focus is in the header or footer.
+  // The second Escape closes the sheet normally, including with a fixed clock.
+  els.sheet.addEventListener('cancel', e => {
+    if (!screened() || state.fscreen === 'home') return;
+    e.preventDefault(); filterScreen('home');
+  });
   function togglePanelValue(kind, val) {
     const f = state.f, toggle = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
     if (kind === 'cat') toggle(f.categories, val); else if (kind === 'fmt') toggle(f.formats, val); else if (kind === 'kind') toggle(f.kinds, val); else if (kind === 'animal') toggle(f.animals, val); else if (kind === 'lang') toggle(f.languages, val);
@@ -632,7 +715,11 @@
     });
     panel.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(P.ageYear(age()) === n ? null : n); }
+      if (b.dataset.fscreen) filterScreen(b.dataset.fscreen);
+      else if (b.id === 'fBack') filterScreen('home');
+      else if (b.dataset.fkind) togglePanelValue(b.dataset.fkind, b.dataset.fval);
+      else if (b.id === 'fEmpty') { state.fempty = !state.fempty; syncPanel(); }
+      else if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(P.ageYear(age()) === n ? null : n); }
       else if (b.dataset.kind) togglePanelValue(b.dataset.kind, b.dataset.val);
       else if (b.dataset.ckind) { CH.toggle(state.cf, b.dataset.ckind, b.dataset.val); state.cLimit = PAGE; render(); }
       else if (b.id === 'unk') { state.f.includeUnknownAge = !state.f.includeUnknownAge; render(); }
@@ -674,12 +761,20 @@
     if (wide.matches) { if (els.sheet.open) els.sheet.close(); els.colBody.appendChild(els.panel); }
     else els.sheetBody.appendChild(els.panel);
   }
+  // Moving between the sheet and the column changes whether the List's filters are shown in screens; each width starts on the first one.
+  function widthChanged() {
+    placePanel();
+    state.fscreen = 'home'; state.fempty = false;
+    if (state.view === 'catalog' && els.panel.dataset.kind === 'activities') { panelTitles(false); syncPanel(); }
+  }
   function openSheet(which) {
     if (wide.matches) return;
+    // In the List the age and the place open on their own screen, Filters and the rest on the first one.
+    if (screened()) { state.fscreen = which === 'age' ? 'age' : which === 'place' || which === 'near' ? 'place' : 'home'; state.fempty = false; panelTitles(false); syncPanel(); }
     els.sheet.showModal();
     const body = els.sheetBody, g = {age: $('#g-age'), place: $('#g-place'), near: $('#g-near')}[which] || null;
     body.scrollTop = 0;
-    if (g) body.scrollTop = g.getBoundingClientRect().top - body.getBoundingClientRect().top - 20;
+    if (g && (!screened() || which === 'place')) body.scrollTop = g.getBoundingClientRect().top - body.getBoundingClientRect().top - 20;
   }
   // "Near me" and "Change": the distance controls at the top of the filters, in the sheet on a phone, in the left column on a wide screen.
   function openNear() {
@@ -839,7 +934,7 @@
   /* ---------- events ---------- */
   function switchView(view) {
     if (state.view === view) return;
-    state.view = view; state.limit = PAGE; setHash(null, true); render(); W.scrollTo(0, 0);
+    state.view = view; state.limit = PAGE; state.fscreen = 'home'; state.fempty = false; setHash(null, true); render(); W.scrollTo(0, 0);
   }
   const actions = {
     'copy-link': () => copy(location.href),
@@ -916,7 +1011,13 @@
     if (d.advice !== undefined) { showAdvice(d.advice, d.adviceDate || ''); return; }
     if (d.today === 'age') { openAge(); return; }
     if (d.today === 'near') { openNear(); return; }
-    if (el.hasAttribute('data-reset')) { reset(); return; }
+    if (el.hasAttribute('data-reset')) {
+      // A reset from the results starts the List over. Inside a group keep the open controls in reach.
+      if (el === els.resetTop && screened()) { state.fscreen = 'home'; state.fempty = false; }
+      reset();
+      if (el === els.resetTop && state.view === 'catalog') (wide.matches ? els.q : els.fpAge).focus({preventScroll: true});
+      return;
+    }
     // A place of the Daycare tab (a row, a map popup, the list of applications); a row opened in a new tab keeps its link.
     if (d.place) { if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return; e.preventDefault(); if (els.utility.open) els.utility.close(); openPlace(d.place); return; }
     if (d.cview) { state.cview = CHM.VIEW_KEYS.includes(d.cview) ? d.cview : 'list'; state.cLimit = PAGE; setHash(null, true); render(); $(`[data-cview="${state.cview}"]`)?.focus(); return; }
@@ -1016,8 +1117,8 @@
   $('#nearOff').addEventListener('click', () => { store.saveNear(''); setNear(null); (els.nearOpen.hidden ? els.results : els.nearOpen).focus({preventScroll: true}); });
   for (const b of $$('.fp')) b.addEventListener('click', () => openSheet(b.dataset.open));
   els.sheetClose.addEventListener('click', () => els.sheet.close());
-  els.sheetDone.addEventListener('click', () => { els.sheet.close(); W.scrollTo({top: 0}); });
-  if (wide.addEventListener) wide.addEventListener('change', placePanel); else wide.addListener(placePanel);
+  els.sheetDone.addEventListener('click', () => { if (els.sheetDone.dataset.undo === 'when' && state.view === 'catalog') removeFilter('when'); els.sheet.close(); W.scrollTo({top: 0}); });
+  if (wide.addEventListener) wide.addEventListener('change', widthChanged); else wide.addListener(widthChanged);
 
   /* ---------- importing files ---------- */
   els.importFile.addEventListener('change', async e => {
