@@ -123,10 +123,14 @@ test('the MEMO family music meeting stays on record after its date and leaves th
 test('Marly parent-child cafe has all published dates',()=>{
   const {byId}=load();
   const cafe=byId.get('cafe-marly');
-  assert.equal(cafe.events.length,12);
+  // The organiser's calendar of 28 December 2026: Wednesdays to July 2027, without 24 March (a workshop takes its place).
+  assert.equal(cafe.events.length,26);
   assert.deepEqual(Array.from(cafe.events,e=>e.date),[
-    '2026-09-30','2026-10-07','2026-10-14','2026-10-21','2026-10-28','2026-11-04',
-    '2026-11-11','2026-11-18','2026-11-25','2026-12-02','2026-12-09','2026-12-16'
+    '2027-01-06','2027-01-13','2027-01-20','2027-01-27','2027-02-03','2027-02-10',
+    '2027-02-17','2027-02-24','2027-03-03','2027-03-10','2027-03-17','2027-03-31',
+    '2027-04-07','2027-04-14','2027-04-21','2027-04-28','2027-05-05','2027-05-12',
+    '2027-05-19','2027-05-26','2027-06-02','2027-06-09','2027-06-16','2027-06-23',
+    '2027-06-30','2027-07-07'
   ]);
   assert.equal(cafe.events[0].start,'09:00');
   assert.equal(cafe.events[0].end,'11:00');

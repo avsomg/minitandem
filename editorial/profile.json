@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:03:56.377Z",
+  "generatedAt": "2026-12-28T12:50:32.759Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
   "total": 325,
   "catalog": 287,
@@ -23,8 +23,8 @@
   },
   "storedStatus": {
     "future": 13,
-    "active": 160,
-    "check": 114
+    "active": 161,
+    "check": 113
   },
   "checkedDates": [
     "2026-12-17",
