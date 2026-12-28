@@ -26,12 +26,15 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   if (!SHELL.includes(url.pathname) && !ON_USE.includes(url.pathname)) return;
+  // The app removes ?lang after reading it. Keep one HTML copy for all entry URLs
+  // so that a subsequent offline reload cannot pair an old page with new scripts.
+  const key = url.pathname === '/' || url.pathname === '/index.html' ? '/index.html' : request;
   event.respondWith(fetch(request).then(response => {
     if (response.ok) {
       const copy = response.clone();
-      event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
+      event.waitUntil(caches.open(CACHE).then(cache => cache.put(key, copy)));
     }
     return response;
   // Offline: the cached copy; a page falls back to the shell, a card-text file that was never loaded fails (the app then shows English).
-  }).catch(async () => (await caches.match(request)) || (ON_USE.includes(url.pathname) ? Response.error() : await caches.match('/index.html'))));
+  }).catch(async () => (await caches.match(key)) || (ON_USE.includes(url.pathname) ? Response.error() : await caches.match('/index.html'))));
 });

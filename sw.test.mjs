@@ -13,10 +13,11 @@ const origin=SITE_ORIGIN;
 function worker({existing=[]}={}){
   const handlers={},stored=new Map(),calls=[],deleted=[];
   let offline=false;
+  const key=request=>{const url=new URL(typeof request==='string'?request:request.url,origin);return url.pathname+url.search;};
   const caches={
-    open:async()=>({addAll:async paths=>{for(const path of paths)stored.set(path,{body:'precache:'+path,ok:true});},put:async(request,response)=>{stored.set(new URL(request.url).pathname,response);}}),
+    open:async()=>({addAll:async paths=>{for(const path of paths)stored.set(path,{body:'precache:'+path,ok:true});},put:async(request,response)=>{stored.set(key(request),response);}}),
     keys:async()=>existing,delete:async key=>{deleted.push(key);return true;},
-    match:async request=>stored.get(typeof request==='string'?request:new URL(request.url).pathname)
+    match:async request=>stored.get(key(request))
   };
   const self={location:{origin},clients:{claim:async()=>{}},skipWaiting:async()=>{},addEventListener:(name,handler)=>{handlers[name]=handler;}};
   const fetch=async request=>{calls.push(request.url);if(offline)throw Error('offline');return {ok:true,body:'fresh:'+request.url,clone(){return this;}};};
@@ -93,4 +94,22 @@ test('same-origin shell is refreshed online and served offline, API is never int
   assert.equal(intercepted,false);
   handlers.fetch({request:{method:'GET',url:'https://elsewhere.example/app.js'},respondWith:()=>{intercepted=true;},waitUntil:()=>{}});
   assert.equal(intercepted,false,'other origins are not intercepted');
+});
+
+test('a language link refreshes the shell used after the app removes the query, including offline reloads',async()=>{
+  const {handlers,stored,setOffline}=worker();
+  let work;handlers.install({waitUntil:promise=>{work=promise;}});await work;
+  const visit=async url=>{
+    let reply,write;
+    handlers.fetch({request:{method:'GET',url:origin+url},respondWith:p=>{reply=p;},waitUntil:p=>{write=p;}});
+    const response=await reply;await write;return response.body;
+  };
+  for(const link of ['/?lang=fr','/index.html?lang=de','/']){
+    setOffline(false);
+    const current=await visit(link);
+    assert.equal(current,'fresh:'+origin+link);
+    setOffline(true);
+    for(const retry of ['/','/index.html','/?lang=en','/index.html?lang=fr'])assert.equal(await visit(retry),current,retry);
+  }
+  assert.equal([...stored.keys()].some(key=>key.includes('?')),false,'URLs with query strings do not become separate page copies');
 });
