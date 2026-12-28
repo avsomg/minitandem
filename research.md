@@ -13358,3 +13358,156 @@ To confirm before visiting:
 - Duration: The meeting runs 08:45–10:45; the option to leave early is not stated [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
 - Indoors: Buvette of the Turnhalle Flamatt [Source](https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/)
 - Coordinates of the address (not the entrance): 46.89046859741211, 7.312708854675293. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Austrasse+8+3175+Flamatt&type=locations&origins=address&limit=5&sr=4326)
+
+## Café-balade · Domino, Fribourg
+
+- Status: Current information available
+- Place: Fribourg
+- District: Sarine / Saane
+- Checked: 2026-12-28
+- Address: Jardin du Domino, Boulevard de Pérolles 33, 1700 Fribourg
+- Age: Age not stated
+- Adult: A family workshop: adults can share questions about bringing up children over a coffee and snack.
+- Language: To be confirmed
+- Schedule: Wednesdays 14:30–16:30 on seven listed dates in 2027: 6 January, 3 February, 3 March, 21 April, 5 May, 2 June and 7 July.
+- Price: Price not published
+- Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
+- Date: 2027-01-06 14:30–16:30
+- Date: 2027-02-03 14:30–16:30
+- Date: 2027-03-03 14:30–16:30
+- Date: 2027-04-21 14:30–16:30
+- Date: 2027-05-05 14:30–16:30
+- Date: 2027-06-02 14:30–16:30
+- Date: 2027-07-07 14:30–16:30
+- No registration is needed.
+- In bad weather the group meets at the Maison des Associations, Boulevard de Pérolles 40, 1st floor.
+- The calendar does not state the age, the price or the language.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The AEF calendar lists seven Wednesday meetings from 6 January to 7 July 2027, each from 14:30 to 16:30. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- **Weather** (Organiser source): The workshop is outdoors, or indoors depending on the weather. In bad weather families go to Boulevard de Pérolles 40, 1st floor. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+
+To confirm before visiting:
+- From what age is the walk suitable, and can a pushchair come along?
+- Does it cost anything?
+- Which language is spoken?
+
+- [AEF calendar: first meeting, place and conditions](https://tockify.com/educationfamiliale/detail/831/1799242200000)
+- [AEF calendar feed: all seven dates](https://tockify.com/api/feeds/ics/educationfamiliale)
+- [AEF: contact](https://www.educationfamiliale.ch/fr/activites-familles)
+
+### Visit conditions
+
+- Booking: No registration is needed. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- Duration: One meeting runs from 14:30 to 16:30, 120 minutes. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- Coordinates of the address (not the entrance): 46.79826354980469, 7.153020858764648. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Boulevard+de+P%C3%A9rolles+33+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
+
+## Café parents-enfants · Romont
+
+- Status: Current information available
+- Place: Romont
+- District: Glâne
+- Checked: 2026-12-28
+- Address: La Maison des Pitchounes, Rue du Château 126, 1680 Romont
+- Age: Age not stated for the café
+- Adult: Adults talk about bringing up children over a coffee and snack and practise it with the children there.
+- Language: To be confirmed
+- Schedule: Thursdays 09:00–11:00 on five listed dates in 2027: 14 January, 18 February, 22 April, 10 June and 1 July.
+- Price: Price not published
+- Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
+- Date: 2027-01-14 09:00–11:00
+- Date: 2027-02-18 09:00–11:00
+- Date: 2027-04-22 09:00–11:00
+- Date: 2027-06-10 09:00–11:00
+- Date: 2027-07-01 09:00–11:00
+- No registration is needed.
+- On 18 March 2027, at the same time and place, the AEF calendar announces a different meeting, the workshop «Créer et jouer»; the venue lists that date among the cafés.
+- The house is on the first floor and can be reached with a pushchair, according to the venue.
+- The age and price of the café are not published; the ages and free entry on the venue page refer to its own play sessions.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The AEF calendar lists five regular cafés from 14 January to 1 July 2027, each on a Thursday from 09:00 to 11:00. The venue page lists the same five dates in 2027 and also 18 March, which the AEF calendar shows as a workshop. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- **Participation** (Organiser source): The venue says that Éducation Familiale offers the café once a month and that no registration is needed. [Source](https://lamaisondespitchounes.ch/activites/)
+
+To confirm before visiting:
+- For which ages is the café meant?
+- Does it cost anything?
+- Which language is spoken?
+
+- [AEF calendar: first meeting and place](https://tockify.com/educationfamiliale/detail/807/1799913600000)
+- [La Maison des Pitchounes: dates and conditions of the café](https://lamaisondespitchounes.ch/activites/)
+- [AEF calendar feed: all dates](https://tockify.com/api/feeds/ics/educationfamiliale)
+- [La Maison des Pitchounes: access](https://lamaisondespitchounes.ch/)
+- [AEF: contact](https://www.educationfamiliale.ch/fr/activites-familles)
+
+### Visit conditions
+
+- Booking: Families can come without registering. [Source](https://lamaisondespitchounes.ch/activites/)
+- Duration: One meeting runs from 09:00 to 11:00, 120 minutes. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- Coordinates of the address (not the entrance): 46.69329071044922, 6.917413711547852. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+du+Ch%C3%A2teau+126+1680+Romont&type=locations&origins=address&limit=5&sr=4326)
+
+## Café parents-enfants · Bulle
+
+- Status: Current information available
+- Place: Bulle
+- District: Gruyère / Greyerz
+- Checked: 2026-12-28
+- Address: Espace Famille, Rue de Vevey 260, 1630 Bulle
+- Age: 0–7 years
+- Adult: Children come with a parent or another accompanying adult; adults can share questions about bringing up children over a coffee and snack.
+- Language: To be confirmed
+- Schedule: Wednesdays 15:00–17:00 on the listed dates, 6 January to 7 July 2027. On 3 March, 17 March and 5 May a themed workshop takes the place of the café.
+- Price: Price not published
+- Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
+- Date: 2027-01-06 15:00–17:00
+- Date: 2027-01-13 15:00–17:00
+- Date: 2027-01-20 15:00–17:00
+- Date: 2027-01-27 15:00–17:00
+- Date: 2027-02-03 15:00–17:00
+- Date: 2027-02-10 15:00–17:00
+- Date: 2027-02-17 15:00–17:00
+- Date: 2027-02-24 15:00–17:00
+- Date: 2027-03-10 15:00–17:00
+- Date: 2027-03-24 15:00–17:00
+- Date: 2027-03-31 15:00–17:00
+- Date: 2027-04-07 15:00–17:00
+- Date: 2027-04-14 15:00–17:00
+- Date: 2027-04-21 15:00–17:00
+- Date: 2027-04-28 15:00–17:00
+- Date: 2027-05-12 15:00–17:00
+- Date: 2027-05-19 15:00–17:00
+- Date: 2027-05-26 15:00–17:00
+- Date: 2027-06-02 15:00–17:00
+- Date: 2027-06-09 15:00–17:00
+- Date: 2027-06-16 15:00–17:00
+- Date: 2027-06-23 15:00–17:00
+- Date: 2027-06-30 15:00–17:00
+- Date: 2027-07-07 15:00–17:00
+- Go to Rue de Vevey 260: the venue shows the entrance at the back of the orange building. The AEF calendar prints Route de la Pâla 137 and the venue’s page for the café 137A; the venue uses 137a as its postal address.
+- The venue says the café runs in school term, but both calendars also list 10 February, 31 March and 7 April, which fall in school holidays. Check before you go.
+- The AEF calendar also has 14 July, in the holidays. It is not yet in the venue’s list, which ends on 7 July, so it is not among the dates here.
+- Themed workshops replace the café on 3 March (sexuality), 17 March (nutrition) and 5 May (Créer et jouer).
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The AEF calendar lists 25 regular cafés on Wednesdays from 6 January to 14 July 2027, each from 15:00 to 17:00, and three themed workshops at the same time and place. The venue’s own list has 27 Wednesdays from 6 January to 7 July, the workshop days included; 14 July is not in it and is left out of the dates here. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- **Format** (Organiser source): The venue describes the café as more structured than its open play sessions, with activities, discussion and a snack. [Source](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
+- **Address** (Organiser source): The contact page gives Rue de Vevey 260 as the address, with directions to it, a photo of the entrance and the words «Accès à l’arrière du bâtiment orange»; Route de la Pâla 137a is for postal mail. The AEF calendar prints Route de la Pâla 137, the venue’s café page 137A. [Source](https://www.espacefamille.net/contact)
+
+To confirm before visiting:
+- Does the café cost anything, and is registration needed?
+- Which language is spoken?
+- Does the café take place on the dates in school holidays, and on 14 July?
+
+- [Espace Famille: the café, its ages and times](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
+- [Espace Famille: visiting and postal address](https://www.espacefamille.net/contact)
+- [AEF calendar feed: all dates](https://tockify.com/api/feeds/ics/educationfamiliale)
+- [AEF calendar: first meeting](https://tockify.com/educationfamiliale/detail/800/1799244000000)
+- [AEF: contact](https://www.educationfamiliale.ch/fr/activites-familles)
+
+### Visit conditions
+
+- Duration: One meeting runs from 15:00 to 17:00, 120 minutes. [Source](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
+- Coordinates of the address (not the entrance): 46.613983154296875, 7.0382866859436035. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Vevey+260+1630+Bulle&type=locations&origins=address&limit=5&sr=4326)

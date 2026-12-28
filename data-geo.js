@@ -1536,6 +1536,42 @@
       "checked": "2026-12-28",
       "precision": "address"
     }
+  },
+  {
+    "id": "aef-domino",
+    "address": "Jardin du Domino, Boulevard de Pérolles 33, 1700 Fribourg",
+    "geo": {
+      "label": "Boulevard de Pérolles 33 1700 Fribourg",
+      "lat": 46.79826354980469,
+      "lon": 7.153020858764648,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Boulevard+de+P%C3%A9rolles+33+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "aef-romont",
+    "address": "La Maison des Pitchounes, Rue du Château 126, 1680 Romont",
+    "geo": {
+      "label": "Rue du Château 126 1680 Romont FR",
+      "lat": 46.69329071044922,
+      "lon": 6.917413711547852,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+du+Ch%C3%A2teau+126+1680+Romont&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
+  },
+  {
+    "id": "aef-bulle",
+    "address": "Espace Famille, Rue de Vevey 260, 1630 Bulle",
+    "geo": {
+      "label": "Rue de Vevey 260 1630 Bulle",
+      "lat": 46.613983154296875,
+      "lon": 7.0382866859436035,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Vevey+260+1630+Bulle&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
   }
 ];
   const byId=new Map(window.ACTIVITIES.map(a=>[a.id,a]));

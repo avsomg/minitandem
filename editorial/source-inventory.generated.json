@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T18:50:35.422Z",
+  "generatedAt": "2026-12-28T20:08:39.021Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1450,13 +1450,18 @@
         "creer-aef",
         "ateliers-familles-courtepin",
         "ne-pour-lire-estavayer",
-        "aef-estavayer-cafe"
+        "aef-estavayer-cafe",
+        "aef-domino",
+        "aef-romont",
+        "aef-bulle"
       ],
       "regions": [
         "sarine",
         "veveyse",
         "see",
-        "broye"
+        "broye",
+        "glane",
+        "gruyere"
       ],
       "labels": [
         "Additional check: Dates",
@@ -1469,7 +1474,9 @@
         "Next dates",
         "Topics of the next meetings",
         "Additional check: Dates and registration",
-        "Additional check: Dates and times"
+        "Additional check: Dates and times",
+        "AEF calendar feed: all seven dates",
+        "AEF calendar feed: all dates"
       ],
       "monitoring": "not-configured"
     },
@@ -1947,15 +1954,21 @@
       "url": "https://www.educationfamiliale.ch/fr/activites-familles",
       "recordIds": [
         "creer-aef",
-        "ateliers-familles-courtepin"
+        "ateliers-familles-courtepin",
+        "aef-domino",
+        "aef-romont",
+        "aef-bulle"
       ],
       "regions": [
         "sarine",
-        "see"
+        "see",
+        "glane",
+        "gruyere"
       ],
       "labels": [
         "Additional check: Workshop listing",
-        "Organiser: format of the workshops for adults and children"
+        "Organiser: format of the workshops for adults and children",
+        "AEF: contact"
       ],
       "monitoring": "not-configured"
     },
@@ -4174,13 +4187,15 @@
       "id": "source-9f580b1dfeb3",
       "url": "https://lamaisondespitchounes.ch/",
       "recordIds": [
-        "pitchounes-romont"
+        "pitchounes-romont",
+        "aef-romont"
       ],
       "regions": [
         "glane"
       ],
       "labels": [
-        "Format, age, hours, free entry and address"
+        "Format, age, hours, free entry and address",
+        "La Maison des Pitchounes: access"
       ],
       "monitoring": "not-configured"
     },
@@ -7591,6 +7606,90 @@
       ],
       "labels": [
         "Municipal flyer: age, registration, contribution and trial session"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-080692c280f0",
+      "url": "https://tockify.com/educationfamiliale/detail/831/1799242200000",
+      "recordIds": [
+        "aef-domino"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "AEF calendar: first meeting, place and conditions"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-99eddd9e4d82",
+      "url": "https://tockify.com/educationfamiliale/detail/807/1799913600000",
+      "recordIds": [
+        "aef-romont"
+      ],
+      "regions": [
+        "glane"
+      ],
+      "labels": [
+        "AEF calendar: first meeting and place"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-9e026b3d1a67",
+      "url": "https://lamaisondespitchounes.ch/activites/",
+      "recordIds": [
+        "aef-romont"
+      ],
+      "regions": [
+        "glane"
+      ],
+      "labels": [
+        "La Maison des Pitchounes: dates and conditions of the café"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-31df989f5c0e",
+      "url": "https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00",
+      "recordIds": [
+        "aef-bulle"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Espace Famille: the café, its ages and times"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-15175ac66c73",
+      "url": "https://www.espacefamille.net/contact",
+      "recordIds": [
+        "aef-bulle"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Espace Famille: visiting and postal address"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-b09aa0b0135d",
+      "url": "https://tockify.com/educationfamiliale/detail/800/1799244000000",
+      "recordIds": [
+        "aef-bulle"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "AEF calendar: first meeting"
       ],
       "monitoring": "not-configured"
     }
