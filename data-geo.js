@@ -1620,6 +1620,18 @@
       "checked": "2026-12-28",
       "precision": "address"
     }
+  },
+  {
+    "id": "maerchen-duedingen",
+    "address": "Bibliothek Düdingen, Brunnenweg 16, 3186 Düdingen",
+    "geo": {
+      "label": "Brunnenweg 16 3186 Düdingen",
+      "lat": 46.849212646484375,
+      "lon": 7.191649436950684,
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Brunnenweg+16+3186+D%C3%BCdingen&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-28",
+      "precision": "address"
+    }
   }
 ];
   const byId=new Map(window.ACTIVITIES.map(a=>[a.id,a]));

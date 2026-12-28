@@ -13739,3 +13739,46 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: The day is open without registration. [Source](https://www.fr.ch/mhnf/evenements/la-chaumiere-sanime-5)
+
+## Geschichten und Märchen · library Düdingen
+
+- Status: Current information available
+- Place: Düdingen
+- District: Sense / Singine
+- Checked: 2026-12-28
+- Address: Bibliothek Düdingen, Brunnenweg 16, 3186 Düdingen
+- Age: From 3 years
+- Adult: Children come with an accompanying person.
+- Language: To be confirmed
+- Schedule: Thursdays 10:00–10:30 on ten listed dates in 2027: 21 January, 18 February, 18 March, 22 April, 20 May, 17 June, 16 September, 14 October, 18 November and 16 December.
+- Price: Price not published
+- Contact: Bibliothek Düdingen; 026 493 18 48; bibliothek-duedingen@sensemail.ch
+- Date: 2027-01-21 10:00–10:30
+- Date: 2027-02-18 10:00–10:30
+- Date: 2027-03-18 10:00–10:30
+- Date: 2027-04-22 10:00–10:30
+- Date: 2027-05-20 10:00–10:30
+- Date: 2027-06-17 10:00–10:30
+- Date: 2027-09-16 10:00–10:30
+- Date: 2027-10-14 10:00–10:30
+- Date: 2027-11-18 10:00–10:30
+- Date: 2027-12-16 10:00–10:30
+- The pages do not state the price, the language or whether registration is needed.
+
+### Additional check: 2026-12-28
+
+- **Schedule** (Organiser source): The events calendar of the commune lists ten Thursdays in 2027, each from 10:00 to 10:30. [Source](https://www.duedingen.ch/anlaesseaktuelles/7867426)
+- **Age** (Organiser source): The meetings are for children from 3 years with an accompanying person. [Source](https://www.duedingen.ch/anlaesseaktuelles/7867426)
+
+To confirm before visiting:
+- Is it free, and is registration needed?
+- Are the stories told in Swiss German or in Standard German?
+
+- [Commune of Düdingen: first meeting, age and time](https://www.duedingen.ch/anlaesseaktuelles/7867426)
+- [Commune of Düdingen: last meeting listed for 2027](https://www.duedingen.ch/anlaesseaktuelles/7867453)
+- [Buchstart register: address and phone of the library](https://www.nepourlire.ch/de/agenda?page=25)
+
+### Visit conditions
+
+- Duration: One meeting runs from 10:00 to 10:30, 30 minutes. [Source](https://www.duedingen.ch/anlaesseaktuelles/7867426)
+- Coordinates of the address (not the entrance): 46.849212646484375, 7.191649436950684. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Brunnenweg+16+3186+D%C3%BCdingen&type=locations&origins=address&limit=5&sr=4326)

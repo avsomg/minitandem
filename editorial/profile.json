@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-28T22:28:29.265Z",
+  "generatedAt": "2026-12-28T22:34:25.737Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
-  "total": 337,
-  "catalog": 299,
+  "total": 338,
+  "catalog": 300,
   "archive": 38,
-  "geocodedCards": 135,
-  "uniqueAddressPoints": 111,
+  "geocodedCards": 136,
+  "uniqueAddressPoints": 112,
   "byRegion": {
-    "sense": 58,
+    "sense": 59,
     "sarine": 82,
     "see": 47,
     "veveyse": 22,
@@ -16,14 +16,14 @@
     "glane": 25
   },
   "byFormat": {
-    "group": 89,
+    "group": 90,
     "individual": 3,
     "event": 28,
     "self": 179
   },
   "storedStatus": {
     "future": 13,
-    "active": 173,
+    "active": 174,
     "check": 113
   },
   "checkedDates": [
@@ -55,12 +55,12 @@
   "unknownFields": {
     "minAge": 222,
     "parent": 147,
-    "language": 276,
-    "price": 190,
+    "language": 277,
+    "price": 191,
     "address": 1
   },
-  "sources": 547,
-  "explicitScheduleEnd": 93,
+  "sources": 549,
+  "explicitScheduleEnd": 94,
   "seeLocalities": [
     "Murten",
     "Kerzers",

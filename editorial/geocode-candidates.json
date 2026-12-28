@@ -7722,5 +7722,22 @@
         "lon": 7.118119239807129
       }
     ]
+  },
+  "Bibliothek Düdingen, Brunnenweg 16, 3186 Düdingen": {
+    "query": "Brunnenweg 16 3186 Düdingen",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Brunnenweg+16+3186+D%C3%BCdingen&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-28",
+    "results": [
+      {
+        "label": "Brunnenweg 16 3186 Düdingen",
+        "lat": 46.849212646484375,
+        "lon": 7.191649436950684
+      },
+      {
+        "label": "Brunnenweg 16a 3186 Düdingen",
+        "lat": 46.84939193725586,
+        "lon": 7.191291332244873
+      }
+    ]
   }
 }

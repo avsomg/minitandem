@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:28:29.265Z",
+  "generatedAt": "2026-12-28T22:34:25.737Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -322,7 +322,8 @@
       "recordIds": [
         "verslimorgen-duedingen",
         "lire-marly",
-        "memo-buchstart"
+        "memo-buchstart",
+        "maerchen-duedingen"
       ],
       "regions": [
         "sense",
@@ -331,7 +332,8 @@
       "labels": [
         "Buchstart register: Düdingen",
         "Né pour lire register: Marly",
-        "Buchstart register: MEMO"
+        "Buchstart register: MEMO",
+        "Buchstart register: address and phone of the library"
       ],
       "monitoring": "not-configured"
     },
@@ -7813,6 +7815,34 @@
       ],
       "labels": [
         "Au Bois de mon Cœur: getting there"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-a753af3299e9",
+      "url": "https://www.duedingen.ch/anlaesseaktuelles/7867426",
+      "recordIds": [
+        "maerchen-duedingen"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Commune of Düdingen: first meeting, age and time"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-d6c31b102722",
+      "url": "https://www.duedingen.ch/anlaesseaktuelles/7867453",
+      "recordIds": [
+        "maerchen-duedingen"
+      ],
+      "regions": [
+        "sense"
+      ],
+      "labels": [
+        "Commune of Düdingen: last meeting listed for 2027"
       ],
       "monitoring": "not-configured"
     }
