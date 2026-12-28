@@ -8942,24 +8942,29 @@ To confirm before visiting:
 - Age: Age not published
 - Adult: Conditions for adult participation not published
 - Language: To be confirmed
-- Schedule: Monday 14:00-21:00; Tuesday 06:00-21:00; Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00 (1 Jan to 31 Dec 2026). No separate family or children swimming times are published.
+- Schedule: Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; reopens Sunday 3 Jan 2027, 09:30-18:00. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.
 - Price: Adults CHF 8; students, apprentices, AVS/AI CHF 7; children aged 6–15 CHF 5. The regional page does not state the unit or period, and lists no price for children under 6.
 - Contact: Piscine couverte, piscine et plage Morat; +41 26 672 36 36
-- This is an ordinary family visit without an instructor, separate from the Baby Bade-Plausch and First Flow courses.
-- The beach, outdoor area and café are seasonal; the opening hours of the indoor pool do not guarantee that they are open.
+- Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027.
+- Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.
+- In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.
+- The beach and outdoor area open in summer; the indoor pool's opening hours do not guarantee that they are open.
 
-### Additional check: 2026-12-09
+### Additional check: 2026-12-28
 
 - **Price** (Organiser source): The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate. [Source](https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/)
-- **Schedule** (Organiser source): The regional page lists the pool's opening hours for every day of the week from 1 Jan to 31 Dec 2026, and a children's play area in the summer outdoor space. No separate family swimming hours or play-area rules are published. [Source](https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/)
 - **Setting** (Organiser source): The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area. [Source](https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/)
+- **Schedule** (Organiser source): The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card. [Source](https://www.schwimmbad-murten.ch/de/)
+- **scheduleValidThrough** (Organiser source): The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date. [Source](https://www.schwimmbad-murten.ch/de/)
 
 To confirm before visiting:
 - The depth of the play pool and the ticket for a child under six are not stated.
 - Is the admission price per visit or per period, and what does a child under 6 pay?
 - Are there age limits or rules for adults staying with children in the family pool?
+- Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?
 
 - [Pool, family area, address, hours and tariff](https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/)
+- [Additional check: schedule](https://www.schwimmbad-murten.ch/de/)
 
 ### Visit conditions
 

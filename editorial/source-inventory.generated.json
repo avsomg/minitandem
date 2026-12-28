@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:50:32.759Z",
+  "generatedAt": "2026-12-28T13:01:37.028Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -5377,6 +5377,20 @@
       ],
       "labels": [
         "Pool, family area, address, hours and tariff"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-df148c86f340",
+      "url": "https://www.schwimmbad-murten.ch/de/",
+      "recordIds": [
+        "murten-family-pool"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: schedule"
       ],
       "monitoring": "not-configured"
     },

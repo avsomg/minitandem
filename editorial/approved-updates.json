@@ -443597,6 +443597,370 @@
       }
     },
     {
+      "jobId": "850753a2-3373-41f5-ac94-08881f928276",
+      "editorJobId": "713fa3e7-68a1-431a-b283-4a2befd92ede",
+      "approvalArtifact": "aa73e281291d4ec423e4de885a41ed3085f9b772cbabd7712c167df47d524359",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "daef8e34d3798e27d2776669751ec7b454f5d9c3eb040f40dd9b0d8d1aaf57b7",
+        "checkedFields": [
+          "schedule",
+          "scheduleValidThrough",
+          "notes",
+          "research.findings",
+          "research.remaining",
+          "days"
+        ],
+        "approvedBindings": [
+          "schedule",
+          "scheduleValidThrough",
+          "notes",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "0277136471555852b9f2b0c3983231051a97590efead703856d13d318f186996",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age not published",
+        "parent": "unknown",
+        "languages": [],
+        "schedule": "Monday 14:00-21:00; Tuesday 06:00-21:00; Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00 (1 Jan to 31 Dec 2026). No separate family or children swimming times are published.",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Lausannestrasse 2, 3280 Murten",
+        "price": "Adults CHF 8; students, apprentices, AVS/AI CHF 7; children aged 6–15 CHF 5. The regional page does not state the unit or period, and lists no price for children under 6.",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Piscine couverte, piscine et plage Morat",
+            "phone": "+41 26 672 36 36",
+            "email": ""
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "label": "Pool, family area, address, hours and tariff"
+          }
+        ],
+        "notes": [
+          "This is an ordinary family visit without an instructor, separate from the Baby Bade-Plausch and First Flow courses.",
+          "The beach, outdoor area and café are seasonal; the opening hours of the indoor pool do not guarantee that they are open."
+        ],
+        "checked": "2026-11-08",
+        "reviewAfter": "2026-10-28",
+        "id": "murten-family-pool",
+        "region": "see",
+        "name": "Piscine de Morat · family swimming",
+        "category": "water",
+        "town": "Murten",
+        "intro": "Covered heated pool in Murten with a family pool (Bassin ludique) that the venue describes as suited to families and children. In summer an outdoor area with lake beach access and a children's play area opens.",
+        "research": {
+          "date": "2026-12-09",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "price",
+              "kind": "official",
+              "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The regional page lists the pool's opening hours for every day of the week from 1 Jan to 31 Dec 2026, and a children's play area in the summer outdoor space. No separate family swimming hours or play-area rules are published.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "practical.indoor",
+              "kind": "official",
+              "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            }
+          ],
+          "remaining": [
+            "The depth of the play pool and the ticket for a child under six are not stated.",
+            "Is the admission price per visit or per period, and what does a child under 6 pay?",
+            "Are there age limits or rules for adults staying with children in the family pool?"
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "The family pool (Bassin ludique) is listed in the covered pool section. The summer outdoor area is a separate part of the venue.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          },
+          "warnings": [
+            "The depth of the play pool and the ticket for a child under six are not stated."
+          ],
+          "playArea": {
+            "value": true,
+            "text": "The pool lists a children's play area in its summer outdoor space; no hours or age rules are published for it.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-11-08"
+          },
+          "costNote": {
+            "value": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "text": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          }
+        },
+        "parentDetails": "Conditions for adult participation not published",
+        "scheduleValidThrough": "2026-12-31",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Lausannestrasse 2 3280 Murten",
+          "lat": 46.926544189453125,
+          "lon": 7.110995769500732,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "07203a9768b01344a36b01903a3fd72e26e53fa2617d83be18bb60e76fa93a27",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "price",
+            "kind": "official",
+            "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "practical.indoor",
+            "kind": "official",
+            "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "remaining": [
+          "The depth of the play pool and the ticket for a child under six are not stated.",
+          "Is the admission price per visit or per period, and what does a child under 6 pay?",
+          "Are there age limits or rules for adults staying with children in the family pool?"
+        ]
+      },
+      "draft": {
+        "cardId": "murten-family-pool",
+        "patch": {
+          "schedule": "Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; reopens Sunday 3 Jan 2027, 09:30-18:00. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.",
+          "scheduleValidThrough": "2027-01-03",
+          "notes": [
+            "Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027.",
+            "Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.",
+            "In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.",
+            "The beach and outdoor area open in summer; the indoor pool's opening hours do not guarantee that they are open."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "supersededFindings": [
+          "07fb0c572b92099901326761e2104224b20abb925c2873d98bcdd62e8089b646"
+        ],
+        "remaining": [],
+        "bindings": [
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Montag 14.00 – 21.00 Dienstag 06.00 – 21.00 Mittwoch 09.30 – 21.00 Donnerstag / Freitag 09.30 – 21.00 Samstag / Sonntag 09.30 – 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo oder 12er Karte möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag bis Samstag 24.12. bis 26.12.2026 geschlossen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag bis Samstag 31.12.2026 bis 02.01.2027 geschlossen Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Das Wasser muss 20 Minuten vor Schliessung verlassen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Während der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag bis Samstag 31.12.2026 bis 02.01.2027 geschlossen Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Restaurant: Betriebsferien vom 24.12.2026 - 03.01.2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo oder 12er Karte möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Während der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "notes",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "quote": "En été, la piscine de Morat s’ouvre sur un espace extérieur permettant de profiter du soleil et de la baignade en plein air.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "704ab2025e261454f47454e14a065f872d946287dd7a5017f3768f0142e3501d"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag bis Samstag 24.12. bis 26.12.2026 geschlossen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Donnerstag bis Samstag 31.12.2026 bis 02.01.2027 geschlossen Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Das Wasser muss 20 Minuten vor Schliessung verlassen werden.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Frühschwimmen am Dienstag NEU: Einlass nur noch mit Abo oder 12er Karte möglich zwischen 06.00-08.00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "1b8b2ec8e59cd8eb1a50abd797374ff76e51eb444bf10a2d86bc043057eba01d",
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "finalUrl": "https://www.schwimmbad-murten.ch/de/",
+            "fetchedAt": "2026-12-28T07:31:01.218Z",
+            "contentType": "text/html; charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "52f83bebc1db9446b328e8708a4b21e9420b72c13bd93a249caea30330e6660c",
+            "rawHash": "96264cd208b3f9e136f2416f9d388f57a5328c452746e30f8a4a508a6b2666c2",
+            "text": "Bitte warten\nIhre Anfrage wird bearbeitet\nAktualisieren Sie die Seite nicht\nGerman\nFrench\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nKategorien\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nHallen-, Schwimm- und Strandbad der Region Murten\nWir danken Ihnen für Ihre Treue und wünschen Ihnen Frohe Weihnachten und einen guten Rutsch ins 2027\nRestaurant: Betriebsferien vom 24.12.2026 - 03.01.2027\nFrühschwimmen am Dienstag NEU: Einlass nur noch mit Abo oder 12er Karte möglich zwischen 06.00-08.00 Uhr\nOnline-Tickets kaufen\nVirtuelle Tour\nÖffnungszeiten Weihnacht und Neujahr\nWochentag\nZeit\nMontag, 21.12.2026\n14.00 - 21.00\nDienstag, 22.12.2026\nMittwoch, 23.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n24.12. bis 26.12.2026\ngeschlossen\nSonntag, 27.12.2026\n09.30 - 18.00\nMontag, 28.12.2026\n14.00 - 21.00\nDienstag, 29.12.2026\nMittwoch, 30.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n31.12.2026 bis 02.01.2027\ngeschlossen\nSonntag, 03.01.2027\n09.30 - 18.00\nÖffnungszeiten Hallenbad\nWochentag\nZeit\nMontag\n14.00 – 21.00\nDienstag\n06.00 – 21.00\nMittwoch\n09.30 – 21.00\nDonnerstag / Freitag\n09.30 – 21.00\nSamstag / Sonntag\n09.30 – 18.00\nDas Wasser muss 20 Minuten vor Schliessung verlassen werden.\nWährend der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.\nDas Wasser vom Nichtschwimmer- / Planschbecken wird jeweils Dienstag und Samstag auf 33 Grad erwärmt.\nÖffnungszeiten Sauna und Sanarium\nWochentag\nZeit\nMontag\nSanarium Damen\n14.00 - 17.00\nMontag\nSanarium Herren\n17.00 - 20.45\nDienstag bis Donnerstag\nSanarium gemischt\n09.30 - 14.00\nDienstag bis Donnerstag\nSauna gemischt\n14.00 - 20.45\nFreitag\nSauna Herren\n09.30 - 14.00\nFreitag\nSauna Frauen\n14.00 - 20.45\nSamstag + Sonntag\nSauna gemischt\n09.30 - 17.45\nInformation\nAllgemeine Geschäftsbedingungen\nDatenschutzerklärung\nImpressum\nKontakt\nKundendienst\nSuche\nKürzlich angesehene Produkte\nNeuheiten\nMein Konto\nMein Konto\nAufträge\nAdressen\nWarenkorb\nWunschliste\nFolgen Sie uns\nNewsletter abonnieren\nBitte warten...\nCopyright © 2026 Schwimmbad Murten. Alle Rechte vorbehalten.\nPowered by n-tree",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "704ab2025e261454f47454e14a065f872d946287dd7a5017f3768f0142e3501d",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "finalUrl": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "fetchedAt": "2026-12-28T07:30:34.153Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "0df23ee3771aafdc1f18d9977f4e3cab0efe7c232e59a2856914622e27f7f70d",
+            "rawHash": "719a223a96ef6df03bb9f7e0f3b21267105ed8caa204dd65c66c765bfd3d9122",
+            "text": "Région de Fribourg\nExplorez le canton de Fribourg et laissez-vous surprendre par la diversité de ses paysages, de ses traditions et de son art de vivre.\n© ATB Pierre Cuony Photographies\n© Pierre Cuony Photographies\n© Switzerland Tourism /Silvano Zeiter\n© UFT/FTV\n© UFT/FTV\n© UFT/FTV\nDécouvrir\nChoisissez une région\nLa Gruyère\nFribourg/\nSarine\nEstavayer-le-Lac\nRégion\nRégion\nLac de Morat\nSchwarzsee -\nSenseland\nRomont Région\nLes Paccots\n- La Veveyse\nQue recherchez-vous?\nRechercher\nFR\nDE\nEN\nChoisissez une région\nBienvenue sur le site de Fribourg Région et de ses régions touristiques. Sélectionnez sur la carte la région que vous souhaitez découvrir et parcourez son offre. Nous vous souhaitons de belles découvertes!\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nVous êtes dans la région de\nRecherche\nNewsletter\nAller au menu principal\nTourisme\nVous êtes dans la région de\nNos incontournables\nLa région en un clin d'oeil\nMorat et sa vieille ville\nVully et son vignoble\nChiètres et le Seeland\nAvenches et son passé romain\nNos activités phares\nNos visites guidées\nChasse au trésor et trails\nOenotourismus\nMorat, ville de la lumière\nPapiliorama\nNavigation\nNos inspirations pour votre séjour\n1 journée à Morat\n1 week-end dans la région Lac de Morat\nPlus de 3 jours dans la région\nActivités pour les familles\nExpériences durables\nQue faire\nCulture & Histoire\nLac et nature\nÉvénements\nRéservez votre activité\nLa bataille de Morat\nVisites guidées\nChasse au trésor et enquêtes\nPetit train\nOffres de groupes\nNavigation\nVélo & VTT\nActivités aquatiques\nRandonnées et picnic\nLégumes et tourisme\nCalendrier des événements\nManifestations principales\nÉvénements culinaires\nBoutique en ligne\nÉvénements\nPlus d'expériences\nBleisure / MICE\nActivités pour les écoles\nOù dormir\nHôtels\nChalets & appartement de vacances\nB&B & Chambres d'hôtes\nCampings\nHébergements collectifs\nAuberges de jeunesse\nOffres forfaitaires\nHébergements insolites\nChoisissez une région\nEstavayer-le-Lac Région\nFribourg et Sarine\nLa Gruyère\nLes Paccots\nMorat\nRomont\nRéserver\nBoire & manger\nRestaurants\nBoulangers & confiseries\nCaves à vin\nTea-Rooms\nBar & Pubs\nPlaces de pique-nique\nEtape Gourmande - Lac de Morat\nBalade gourmande à travers Avenches\nInfos pratiques\nServices\nSéminaires et teambuilding\nTop Events pour entreprises\nLocation de vélos\nCarte d'hôte - Be my guest\nShopping\nNewsletter\nInfos pratiques\nMédias\nNos offices de tourisme\nAccès & Parking\nGrand Tour de Suisse\nVoyager avec un handicap\nBrochures\nToutes les actualités\nDestinations\nAvenches\nChiètres et le Seeland\nVully\nVully-les-Lacs\nBlog\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nSuivez-nous\nTourisme\nRégion de Fribourg (nos offres cantonales)\nNos régions touristiques\nLa Gruyere\nFribourg\nEstavayer-le-Lac\nRégion\nRégion Lac\nde Morat\nSchwarzsee-\nSenseland\nRomont\nLes Paccots\nTerroir Fribourg\nEconomie\nSport\nFormation\nCulture\nBlog\nShop\nA propos\nPiscine couverte, piscine et plage Morat\nLausannestrasse 2\n3280 Murten\n+41 26 672 36 36\nwww.schwimmbad-murten.ch\nDescription\nPiscine couverte et en plein air, plage.\nSauna, solarium, aquafit, restaurant.\nBeachvolley, ping-pong, place pour griller.\nDétente et baignade au cœur de la région des Trois-Lacs\nQue ce soit pour se détendre, nager ou s’amuser en famille, la piscine de Morat offre des infrastructures modernes adaptées à tous les âges. Située à quelques pas du lac de Morat, cette piscine couverte et son espace extérieur avec accès à la plage permettent de profiter d’une expérience aquatique complète tout au long de l’année.\nQue vous soyez un nageur sportif ou que vous recherchiez un endroit idéal pour une sortie en famille, la piscine de Morat répond à toutes les attentes avec ses bassins chauffés et ses espaces ludiques.\nUne piscine couverte moderne et accessible toute l’année\nLa piscine couverte de Morat est idéale pour la natation sportive et la détente, quelles que soient les conditions météorologiques.\nBassin sportif : Parfait pour les nageurs souhaitant s’entraîner ou pratiquer la natation en toute tranquillité.\nBassin ludique : Adapté aux familles et aux enfants, avec une eau chauffée pour un confort optimal.\nEspace bien-être : Possibilité de profiter de la détente avec des jets massants et une eau agréablement tempérée.\nLa piscine couverte permet de nager toute l’année, offrant une alternative aux baignades estivales en plein air.\nUn espace extérieur avec accès à la plage\nEn été, la piscine de Morat s’ouvre sur un espace extérieur permettant de profiter du soleil et de la baignade en plein air.\nPlage aménagée avec accès direct au lac de Morat.\nPelouse ombragée pour se relaxer après la baignade.\nAire de jeux pour enfants, idéale pour les familles.\nSnack-bar et buvette proposant des rafraîchissements et snacks légers.\nGrâce à cette combinaison unique de piscine et plage, les visiteurs peuvent choisir entre une baignade en piscine chauffée et une expérience plus naturelle dans le lac de Morat.\nPourquoi choisir la piscine de Morat ?\nPiscine couverte accessible toute l’année.\nEspace extérieur avec plage et aire de jeux.\nBassin sportif et cours de natation disponibles.\nIdéal pour les familles, les nageurs et les amateurs de bien-être.\nAccès direct au lac pour une expérience unique.\nQue vous souhaitiez faire quelques longueurs, profiter d’une journée en famille ou vous détendre en plein air, la piscine de Morat est un lieu incontournable pour tous les amateurs de baignade et de loisirs aquatiques.\nDates et horaires\nDu 1 janv. au 31 déc. 2026\nLundi\n14:00 - 21:00\nMardi\n06:00 - 21:00\nMercredi - vendredi\n09:30 - 21:00\nSamedi - dimanche\n09:30 - 18:00\nTarifs\nTarifs\nAdultes\n8.- CHF\nEtudiants, apprentis, AVS/AI\n7.- CHF\nEnfants (6-15)\n5.- CHF\nLiens externes\nTempérature de l'eau\nParticularités\nLausannestrasse 2\n3280 Murten\n+41 26 672 36 36\nwww.schwimmbad-murten.ch\nHoraires\nDu 1 janv. au 31 déc. 2026\nLundi\n14:00 - 21:00\nMardi\n06:00 - 21:00\nMercredi - vendredi\n09:30 - 21:00\nSamedi - dimanche\n09:30 - 18:00\nLiens externes\nTempérature de l'eau\nReporter une erreur\nReporter une erreur\nJ’accepte la politique de confidentialité.\nPlus d'informations\nEnvoyer\nCela pourrait aussi vous intéresser\nKerzers\nPiscine à Chiètres\nPraz\nPlage à Praz\nREGION MURTENSEE / RÉGION LAC DE MORAT\nHauptgasse 27\n3280 Murten / Morat\nTél. +41 26 670 51 12\ninfo@regionmurtensee.ch\nVully Tourisme\nRoute du Lac 114\n1787 Môtier\nTél. +41 26 673 18 72\ninfo@levully.ch\nVully-les-Lacs Tourisme\nRoute d'Avenches 11\n1585 Salavaux\nTél. +41 26 520 75 20\ntourisme@vully-les-lacs.ch\nAvenches Tourisme\nPlace de l'Eglise 3\n1580 Avenches\nTél. +41 26 676 99 22\ninfo@avenches.ch\nREGION MURTENSEE / RÉGION LAC DE MORAT\nHauptgasse 27\n3280 Murten / Morat\nTél. +41 26 670 51 12\ninfo@regionmurtensee.ch\nVully Tourisme\nRoute du Lac 114\n1787 Môtier\nTél. +41 26 673 18 72\ninfo@levully.ch\nVully-les-Lacs Tourisme\nRoute d'Avenches 11\n1585 Salavaux\nTél. +41 26 520 75 20\ntourisme@vully-les-lacs.ch\nAvenches Tourisme\nPlace de l'Eglise 3\n1580 Avenches\nTél. +41 26 676 99 22\ninfo@avenches.ch\nContact & horaires d'ouverture\nQui sommes-nous\nMédias\nOffres d'emploi\nLivre blanc du tourisme fribourgeois\nConditions générales de vente\nSuivez-nous\nNewsletter\nInscrivez-vous à notre newsletter et restez informé sur les tendances actuelles.\nS'abonner maintenant\nMorat — Newsletter — FR\n« * » indique les champs nécessaires\nInscription à la newsletter\nTitre*MadameMonsieur\nPrénom*\nNom*\nE-mail*\nPays*SuisseAllemagneFranceItalieAfghanistanAfrique du SudAlbanieAlgérieAndorreAngolaAnguillaAntarctiqueAntigua-et-BarbudaArabie SaouditeArgentineArménieArubaAustralieAutricheAzerbaïdjanBahamasBahreïnBangladeshBelarusBelgiqueBelizeBermudesBhoutanBolivieBonaire, Saint-Eustache et SabaBosnie-HerzégovineBotswanaBrunei DarussalamBrésilBulgarieBurkina FasoBurundiBéninCambodgeCamerounCanadaCap-VertChiliChineChypreColombieComoresCongoCorée (République de)Corée (République populaire démocratique de)Costa RicaCroatieCubaCuraçaoCôte d’IvoireDanemarkDjiboutiDominiqueEspagneEstonieEswatiniFidjiFinlandeFédération RusseGabonGambieGhanaGibraltarGrenadeGroenlandGrèceGuadeloupeGuamGuatemalaGuernseyGuinéeGuinée équatorialeGuinée-BissauGuyaneGuyaneGéorgieGéorgie du Sud et Îles Sandwich du SudHaïtiHondurasHong KongHongrieIndeIndonésieIrakIranIrlandeIslandeIsraëlJamaïqueJaponJerseyJordanieKazakhstanKenyaKirghizistanKiribatiKoweïtLa BarbadeLa RéunionLesothoLettonieLibanLiberiaLibyeLiechtensteinLituanieLuxembourgMacaoMacédoine du NordMadagascarMalaisieMalawiMaldivesMaliMalteMarocMartiniqueMauritanieMayotteMexiqueMicronésieMoldavieMonacoMongolieMontserratMonténégroMozambiqueMyanmarNamibieNauruNicaraguaNigerNigériaNiuéNorvègeNouvelle-CalédonieNouvelle-ZélandeNépalOmanOugandaOuzbékistanPakistanPalauPanamaPapouasie-Nouvelle-GuinéeParaguayPays-BasPhilippinesPolognePolynésie françaisePorto RicoPortugalPérouQatarRoumanieRoyaume-UniRwandaRépublique DominicaineRépublique TchèqueRépublique arabe syrienneRépublique centrafricaineRépublique démocratique du CongoRépublique démocratique populaire du LaosSahara occidentalSaint BarthélemySaint MartinSaint Pierre et MiquelonSaint-Christophe-et-NevisSaint-MarinSaint-SiègeSaint-Vincent-et-les GrenadinesSainte-Hélène, Ascension et Tristan da CunhaSainte-LucieSalvadorSamoaSamoa américainesSao Tomé et PrincipeSerbieSeychellesSierra LeoneSingapourSint MaartenSlovaquieSlovénieSomalieSoudanSoudan du SudSri LankaSurinameSuèdeSénégalTadjikistanTanzanie (République-Unie de)TaïwanTchadTerres Australes FrançaisesTerritoire britannique de l’océan IndienThaïlandeTimor orientalTogoTokelauTongaTrinité et TobagoTunisieTurkménistanTurquieTuvaluUkraineUruguayVanuatuVenezuelaVietnamWallis et FutunaYémenZambieZimbabweÉgypteÉmirats arabes unisÉquateurÉrythréeÉtat palestinienÉtats-UnisÉthiopieÎle BouvetÎle ChristmasÎle MauriceÎle NorfolkÎle de ManÎles CaymanÎles CocosÎles CookÎles FalklandÎles FéroéÎles Heard et McDonaldÎles Mariannes du NordÎles MarshallÎles PitcairnÎles SalomonÎles Turques et CaïquesÎles Vierges américainesÎles Vierges britanniquesÎles de Svalbard et Jan MayenÎles mineures américainesÎles Åland\nRGPD* J’accepte la politique de confidentialité.*\nVoir la politique de confidentialité\nInscription newsletter\nSans titre*\nOui, je souhaite recevoir la newsletter \"Région Lac de Morat\" avec des nouveautés passionnantes et de nombreuses idées de loisirs. *\nSans titre\nOui, je souhaite m'abonner à la newsletter \"Murten Licht LAB\" avec toutes les dernières nouvelles de l'atelier créatif autour du thème de la lumière de Morat Tourisme.\nEnvoyer\nContact\nREGION MURTENSEE / RÉGION LAC DE MORAT\nHauptgasse 27\n3280 Murten / Morat\nTél. +41 26 670 51 12\ninfo@regionmurtensee.ch\nVully Tourisme\nRoute du Lac 114\n1787 Môtier\nTél. +41 26 673 18 72\ninfo@levully.ch\nVully-les-Lacs Tourisme\nRoute d'Avenches 11\n1585 Salavaux\nTél. +41 26 520 75 20\ntourisme@vully-les-lacs.ch\nAvenches Tourisme\nPlace de l'Eglise 3\n1580 Avenches\nTél. +41 26 676 99 22\ninfo@avenches.ch\nNavigation\nContact & horaires d'ouverture\nQui sommes-nous\nMédias\nOffres d'emploi\nLivre blanc du tourisme fribourgeois\nConditions générales de vente\n© REGION MURTENSEE / RÉGION LAC DE MORAT\nPolitique de protection des données\nMentions légales\nCreated by Ethos Digital\nNous utilisons des cookies pour vous offrir une meilleure expérience.\nOK\nPréférences\nA propos des cookies sur ce site\nNous utilisons les cookies pour collecter et analyser des informations sur les performances et pour fournir des fonctionnalités de médias sociaux, newsletters, concours, etc\nPlus d'informations sur notre Politique de protection des données\nOK\nCookies nécessaires\nCertains cookies sont nécessaires pour fournir des fonctionnalités de base. Le site ne fonctionnera pas correctement sans ces cookies et ils sont activés par défaut et ne peuvent pas être désactivés.\nCookies analytiques\nLes cookies analytiques nous aident à améliorer notre site Web en collectant et en rapportant des informations sur son utilisation.\nCookies liés à la publicité (ad_storage)\nCes cookies permettent de gérer les publicités, limiter leur fréquence et mesurer leur efficacité. Ils sont activés uniquement avec votre consentement.\nDonnées des utilisateurs (ad_user_data)\nCes données personnalisent les publicités en fonction de vos interactions et préférences.\nLeur traitement nécessite votre consentement explicite.\nValider\nRefuser\narmAI",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
       "jobId": "7a47bc81-70e2-4188-ab4a-2081b5cada84",
       "editorJobId": "ab97a149-e579-4a10-8d64-6742de3762ec",
       "approvalArtifact": "beb9b8b12003512faffc5ffb9ba6398321ba33c405d52db1fe91eb3043029854",
@@ -444266,6 +444630,241 @@
             "textHash": "83e337ba89827b679f2f525bbcd92e104e15e46214c0debf3329a378c5d47c80",
             "rawHash": "8defaaf63271eddef3bf0ac608e22dc3da35c1fdb690a343ff8804ec9dddebe9",
             "text": "{\n  \"provenance\": {\n    \"sourceSnapshotId\": \"c2b1c2067f6324981620d7cdfdbd767d2c84f409a732dd9ce8b1b72008a99648\",\n    \"parser\": \"ical.js\",\n    \"timeZone\": \"Europe/Zurich\",\n    \"interpretation\": \"Selected source events; dates and times converted by code, not verbatim source quotations.\",\n    \"seriesLink\": {\n      \"provider\": \"https://tockify.com/educationfamiliale\",\n      \"previousSeries\": \"756\",\n      \"series\": \"804\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"checked\": \"2026-12-28\",\n      \"otherActivitiesLeftOut\": 1\n    }\n  },\n  \"events\": [\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1799222400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-06\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-06\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1799827200000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-13\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-13\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1800432000000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-20\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-20\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1801036800000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-01-27\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-01-27\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1801641600000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-03\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-03\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1802246400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-10\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-10\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1802851200000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-17\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-17\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1803456000000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-02-24\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-02-24\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1804060800000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-03\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-03\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1804665600000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-10\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-10\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1805270400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-17\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-17\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1806476400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-03-31\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-03-31\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1807081200000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-07\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-07\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1807686000000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-14\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-14\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1808290800000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-21\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-21\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1808895600000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-04-28\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-04-28\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1809500400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-05\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-05\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1810105200000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-12\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-12\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1810710000000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-19\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-19\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1811314800000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-05-26\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-05-26\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1811919600000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-02\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-02\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1812524400000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-09\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-09\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1813129200000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-16\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-16\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1813734000000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-23\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-23\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1814338800000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-06-30\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-06-30\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    },\n    {\n      \"url\": \"https://tockify.com/educationfamiliale/detail/804/1814943600000\",\n      \"title\": \"Café Parents-Enfants à Marly\",\n      \"description\": \"Retrouvez-nous le temps d’un café et d’un goûter pour des échanges entre adultes, sur le thème de l’éducation. Ensemble, nous nous exercerons à pratiquer l’éducation avec les enfants ici et maintenant.\\n\\n\\n> Flyer d'information https://educationfamiliale.sharepoint.com/:b:/g/cQp2ww6lTNkBRJywcc1Nk0CsEgUDWIj2OiD0OUS3tGmNEkzTjA\\n\\n\",\n      \"location\": \"Marly pour tous, Rte des Ecoles 32, 1723 Marly, Switzerland\",\n      \"start\": {\n        \"date\": \"2027-07-07\",\n        \"time\": \"09:00\"\n      },\n      \"end\": {\n        \"date\": \"2027-07-07\",\n        \"time\": \"11:00\"\n      },\n      \"cancelled\": false,\n      \"recurrenceUnexpanded\": false\n    }\n  ]\n}"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "9974ab71-f4c7-44f7-bf13-1f09aa05e549",
+      "editorJobId": "a0f99716-67f5-49a0-a3be-2ebfc1c43dda",
+      "approvalArtifact": "568d43e039933214e6193e8d3f6b7e19d026b44aeaa65905cb205ef3632c49cf",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "2eb5ebc0952c78022db5904a88c830edd19c153082e08a43f4eaa0a458d129a3",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining",
+          "scheduleValidThrough"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-28",
+      "cardRevision": "07203a9768b01344a36b01903a3fd72e26e53fa2617d83be18bb60e76fa93a27",
+      "baseRecord": {
+        "route": "outside",
+        "format": "self",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Age not published",
+        "parent": "unknown",
+        "languages": [],
+        "schedule": "Indoor pool: Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card); Wednesday to Friday 09:30-21:00; Saturday and Sunday 09:30-18:00. Closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027; reopens Sunday 3 Jan 2027, 09:30-18:00. The water must be left 20 minutes before closing. In the outdoor season the indoor pool's hours may be shortened, or it may close, in good weather. No separate family or children swimming times are published.",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "events": [],
+        "address": "Lausannestrasse 2, 3280 Murten",
+        "price": "Adults CHF 8; students, apprentices, AVS/AI CHF 7; children aged 6–15 CHF 5. The regional page does not state the unit or period, and lists no price for children under 6.",
+        "priceKind": "unknown",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Piscine couverte, piscine et plage Morat",
+            "phone": "+41 26 672 36 36",
+            "email": ""
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "label": "Pool, family area, address, hours and tariff"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "label": "Additional check: schedule"
+          }
+        ],
+        "notes": [
+          "Restaurant: closed for holidays from 24 Dec 2026 to 3 Jan 2027.",
+          "Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.",
+          "In the outdoor season the indoor pool's opening hours may be shortened, or the indoor pool closed, in good weather.",
+          "The beach and outdoor area open in summer; the indoor pool's opening hours do not guarantee that they are open."
+        ],
+        "checked": "2026-11-08",
+        "reviewAfter": "2026-10-28",
+        "id": "murten-family-pool",
+        "region": "see",
+        "name": "Piscine de Morat · family swimming",
+        "category": "water",
+        "town": "Murten",
+        "intro": "Covered heated pool in Murten with a family pool (Bassin ludique) that the venue describes as suited to families and children. In summer an outdoor area with lake beach access and a children's play area opens.",
+        "research": {
+          "date": "2026-12-28",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "price",
+              "kind": "official",
+              "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "practical.indoor",
+              "kind": "official",
+              "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+              "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+            },
+            {
+              "field": "schedule",
+              "kind": "official",
+              "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+              "url": "https://www.schwimmbad-murten.ch/de/"
+            }
+          ],
+          "remaining": [
+            "The depth of the play pool and the ticket for a child under six are not stated.",
+            "Is the admission price per visit or per period, and what does a child under 6 pay?",
+            "Are there age limits or rules for adults staying with children in the family pool?"
+          ]
+        },
+        "practical": {
+          "scenario": "visit",
+          "indoor": {
+            "value": true,
+            "text": "The family pool (Bassin ludique) is listed in the covered pool section. The summer outdoor area is a separate part of the venue.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          },
+          "warnings": [
+            "The depth of the play pool and the ticket for a child under six are not stated."
+          ],
+          "playArea": {
+            "value": true,
+            "text": "The pool lists a children's play area in its summer outdoor space; no hours or age rules are published for it.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-11-08"
+          },
+          "costNote": {
+            "value": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "text": "The regional page lists adults, students/apprentices/AVS/AI and children aged 6–15 without stating a unit or period. It lists no price for children under 6. No all-in family price is calculated.",
+            "source": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/",
+            "checked": "2026-12-09"
+          }
+        },
+        "parentDetails": "Conditions for adult participation not published",
+        "scheduleValidThrough": "2027-01-03",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Lausannestrasse 2 3280 Murten",
+          "lat": 46.926544189453125,
+          "lon": 7.110995769500732,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "f6bd3af061122e82318b0d381eda60ff24e68fa894b894c3d346163c57351944",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "price",
+            "kind": "official",
+            "text": "The regional page lists adults CHF 8, students, apprentices and AVS/AI holders CHF 7, and children aged 6–15 CHF 5. It gives no unit or period and no price for children under 6, so a six-year-old falls in the 6–15 child rate.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "practical.indoor",
+            "kind": "official",
+            "text": "The regional page lists the family pool (Bassin ludique) in the covered pool section, which it describes as accessible all year. In summer the pool opens an outdoor area with a lake beach and a children's play area; no hours or age rules are published for the play area.",
+            "url": "https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's own website lists the indoor pool as closed 24-26 Dec 2026 and 31 Dec 2026 to 2 Jan 2027, reopening Sunday 3 Jan 2027 from 09:30 to 18:00. It also says the water must be left 20 minutes before closing, and that Tuesday entry between 06:00 and 08:00 needs a subscription or 12-entry card.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "remaining": [
+          "The depth of the play pool and the ticket for a child under six are not stated.",
+          "Is the admission price per visit or per period, and what does a child under 6 pay?",
+          "Are there age limits or rules for adults staying with children in the family pool?",
+          "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?"
+        ]
+      },
+      "draft": {
+        "cardId": "murten-family-pool",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "scheduleValidThrough",
+            "kind": "official",
+            "text": "The pool's home page has two separate tables. The dated Christmas and New Year table ends with Sunday 3 Jan 2027 (09:30-18:00). The regular weekly indoor pool hours are in a separate table with no end date. The page does not give an end date for the regular hours, so 3 Jan 2027 stays as the last published date and is not a closing date.",
+            "url": "https://www.schwimmbad-murten.ch/de/"
+          }
+        ],
+        "remaining": [
+          "Do the regular weekly indoor pool hours have an end date, for example when the outdoor season starts?"
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Sonntag, 03.01.2027 09.30 - 18.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "9e8198a1df1c624212e1fe7bee369047d060aee0e76c5ac4aee5dd64aefa1c62"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.schwimmbad-murten.ch/de/",
+            "quote": "Öffnungszeiten Hallenbad Wochentag Zeit Montag 14.00 – 21.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "9e8198a1df1c624212e1fe7bee369047d060aee0e76c5ac4aee5dd64aefa1c62"
+          }
+        ],
+        "reviewLimitations": [
+          "The pool's Kontakt + Anreise page could not be captured (capture-unavailable).",
+          "The Badeordnung and baby swimming PDFs linked from the Regeln page were not supplied as text, and no exact PDF URL is known.",
+          "The pool's own ticket and tariff pages were not captured, so the unit of the admission price is not confirmed."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "9e8198a1df1c624212e1fe7bee369047d060aee0e76c5ac4aee5dd64aefa1c62",
+            "url": "https://www.schwimmbad-murten.ch/de/",
+            "finalUrl": "https://www.schwimmbad-murten.ch/de/",
+            "fetchedAt": "2026-12-28T08:11:36.914Z",
+            "contentType": "text/html; charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "52f83bebc1db9446b328e8708a4b21e9420b72c13bd93a249caea30330e6660c",
+            "rawHash": "ee36b3c7ba146419faa7edfa051631b06fc5a3ec212251a58398e05dfa209d2a",
+            "text": "Bitte warten\nIhre Anfrage wird bearbeitet\nAktualisieren Sie die Seite nicht\nGerman\nFrench\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nKategorien\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nHallen-, Schwimm- und Strandbad der Region Murten\nWir danken Ihnen für Ihre Treue und wünschen Ihnen Frohe Weihnachten und einen guten Rutsch ins 2027\nRestaurant: Betriebsferien vom 24.12.2026 - 03.01.2027\nFrühschwimmen am Dienstag NEU: Einlass nur noch mit Abo oder 12er Karte möglich zwischen 06.00-08.00 Uhr\nOnline-Tickets kaufen\nVirtuelle Tour\nÖffnungszeiten Weihnacht und Neujahr\nWochentag\nZeit\nMontag, 21.12.2026\n14.00 - 21.00\nDienstag, 22.12.2026\nMittwoch, 23.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n24.12. bis 26.12.2026\ngeschlossen\nSonntag, 27.12.2026\n09.30 - 18.00\nMontag, 28.12.2026\n14.00 - 21.00\nDienstag, 29.12.2026\nMittwoch, 30.12.2026\n06.00 - 21.00\n09.30 - 21.00\nDonnerstag bis Samstag\n31.12.2026 bis 02.01.2027\ngeschlossen\nSonntag, 03.01.2027\n09.30 - 18.00\nÖffnungszeiten Hallenbad\nWochentag\nZeit\nMontag\n14.00 – 21.00\nDienstag\n06.00 – 21.00\nMittwoch\n09.30 – 21.00\nDonnerstag / Freitag\n09.30 – 21.00\nSamstag / Sonntag\n09.30 – 18.00\nDas Wasser muss 20 Minuten vor Schliessung verlassen werden.\nWährend der Freibadsaison wird bei günstigem Wetter die Öffnungszeit des Hallenbads verkürzt oder das Hallenbad ganz geschlossen werden.\nDas Wasser vom Nichtschwimmer- / Planschbecken wird jeweils Dienstag und Samstag auf 33 Grad erwärmt.\nÖffnungszeiten Sauna und Sanarium\nWochentag\nZeit\nMontag\nSanarium Damen\n14.00 - 17.00\nMontag\nSanarium Herren\n17.00 - 20.45\nDienstag bis Donnerstag\nSanarium gemischt\n09.30 - 14.00\nDienstag bis Donnerstag\nSauna gemischt\n14.00 - 20.45\nFreitag\nSauna Herren\n09.30 - 14.00\nFreitag\nSauna Frauen\n14.00 - 20.45\nSamstag + Sonntag\nSauna gemischt\n09.30 - 17.45\nInformation\nAllgemeine Geschäftsbedingungen\nDatenschutzerklärung\nImpressum\nKontakt\nKundendienst\nSuche\nKürzlich angesehene Produkte\nNeuheiten\nMein Konto\nMein Konto\nAufträge\nAdressen\nWarenkorb\nWunschliste\nFolgen Sie uns\nNewsletter abonnieren\nBitte warten...\nCopyright © 2026 Schwimmbad Murten. Alle Rechte vorbehalten.\nPowered by n-tree",
+            "captureMethod": "node-pinned-https"
           }
         ]
       }
