@@ -117,27 +117,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-09"
  },
- "aef-villars": {
-  "kind": "Parent-child play café with a staff member",
-  "when": "Fridays 09:00–11:00, last listed date 18 Dec 2026",
-  "price": null,
-  "priceNote": null,
-  "age": null,
-  "verdict": "Age, cost, registration and 2026 dates are unconfirmed. Check with Éducation Familiale before going; the last listed date is 18 December 2026.",
-  "action": "ask",
-  "good": [
-   "Parents or accompanying adults play with their children; they stay and take part.",
-   "An Éducation Familiale staff member is present. Parents can talk over child-rearing questions over coffee and a snack.",
-   "School holidays are excluded from the listed dates.",
-   "Not the same as the separate free Monday Tilou group in the same premises."
-  ],
-  "ask": [
-   "Age limits, cost, registration and language are not published for the Friday café. Check them separately; the Monday Tilou group's conditions do not necessarily apply.",
-   "Is the café running on the listed autumn 2026 dates? The commune page prints dates without a year and excludes 20 and 27 October. Please confirm with Éducation Familiale.",
-   "Does the café take place indoors? The commune page names the centre but does not say. Please confirm with Éducation Familiale."
-  ],
-  "until": "2026-12-18"
- },
  "biberpfad-gurmels": {
   "kind": "Self-guided family walk along a river",
   "when": "Any day, you choose the date",
@@ -197,30 +176,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
    "Do visitors need to register in advance?"
   ],
   "until": "2027-09-14"
- },
- "cafe-marly": {
-  "kind": "Weekly parent-child café with play",
-  "when": "Wednesdays 09:00–11:00",
-  "price": "Free",
-  "priceNote": null,
-  "age": "No child age range published",
-  "verdict": "Just come, no registration. Check dates with the organiser first, especially in school holidays.",
-  "action": "go",
-  "good": [
-   "Parents and children spend time together in a space for play and exchange.",
-   "An early childhood professional is present.",
-   "Open to all parents or anyone concerned with a child's upbringing, not only Marly residents.",
-   "Run by the municipality with the Association Education familiale, at the Maison de quartier."
-  ],
-  "ask": [
-   "Does it take place during school holidays, and is a German-speaking staff member present at a chosen session? Not confirmed.",
-   "What age range of children is the café meant for? The official page publishes none.",
-   "In which language is the café held? The official page does not say.",
-   "Is the café held indoors in the Maison de quartier? The official page only names the venue.",
-   "Are individual session dates and the end of the published schedule confirmed? The calendar page could not be opened, so check with the organiser before you travel.",
-   "Is there a fixed length for one session? The official page gives only the 09:00–11:00 opening window."
-  ],
-  "until": "2026-12-16"
  },
  "christmas-plaffeien": {
   "kind": "Short story sessions for young children",

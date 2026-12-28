@@ -75,7 +75,7 @@ test('Christmas morning, the real catalogue, three languages: nothing by weekly 
 
 test('an ordinary Friday keeps "open now"; a dated session on a holiday keeps its time',()=>{
   for(const lang of LANGS){
-    const {V,C,t,byId}=loadStack({today:'2027-01-15',nowHm:'10:00',lang}),picks=Array.from(C.dayPicks('2027-01-15',{limit:400}).picks);
+    const {V,C,t,byId}=loadStack({today:'2027-01-15',nowHm:'10:00',lang}),picks=Array.from(C.dayPicks('2027-01-15',{limit:400,only:()=>true}).picks); // only: without the cap of two per category
     for(const id of ['espace-famille-bulle','jouons'])assert.equal(picks.find(p=>p.card.id===id)?.timing.state,'open',id);
     assert.ok(V.today({date:'2027-01-15'}).includes(V.esc(t('today.openUntil'))),lang);
     assert.ok(!V.detail(byId.get('jouons')).includes(V.esc(t('card.todayUsual')))&&!V.detail(byId.get('jouons')).includes(V.esc(t('card.todayClosed'))),lang);
