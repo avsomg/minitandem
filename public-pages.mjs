@@ -99,7 +99,7 @@ export function structuredData({card,a,lang,url,title,future}){
   const organizer=a.contacts?.[0]?.name&&contactFree(a.contacts[0].name)?{'@type':'Organization',name:a.contacts[0].name}:undefined;
   const spoken=[...new Set((a.languages||[]).flatMap(code=>SESSION_LANGS[code]||[]))];
   const items=future.length?future.slice(0,10).map(e=>{
-    const own=Boolean(e.address&&e.address!==a.address),english=card.events.find(x=>x.date===e.date&&(x.start||'')===(e.start||''));
+    const english=card.events[a.events.indexOf(e)]||card.events.find(x=>x.date===e.date&&(x.start||'')===(e.start||'')),own=Boolean(english&&!planning.samePlace(card,english));
     return defined({'@type':'Event','@id':`${url}#event-${e.date}${e.start?'T'+e.start.replace(':',''):''}`,name:sessionName(a.name,e.title),
       startDate:zurichDateTime(e.date,e.start),endDate:VALID_TIME.test(e.start||'')&&VALID_TIME.test(e.end||'')?zurichDateTime(e.date,e.end):undefined,
       eventAttendanceMode:SCHEMA+'OfflineEventAttendanceMode',eventStatus:a.status==='active'?SCHEMA+'EventScheduled':undefined,
@@ -190,8 +190,8 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   // Card text that is English although the page is not carries lang="en" (the app marks it the same way).
   const own=value=>fallback?`<span lang="en">${esc(value)}</span>`:esc(value);
   const tbc=t('common.addressTbc');
-  const varyingAddress=P.variedAddress(a),target=P.placeTarget(card),organiser=a.sources.find(s=>/^https:\/\//i.test(s.url)&&liveURL(s.url));
-  const addressHtml=varyingAddress?a.events.map(e=>{const where=P.eventAddress(a,e);return `${esc(F.dateLabel(e.date))}${colon(lang)} ${where?own(where):esc(tbc)}`;}).join('<br>'):P.hasAddress(a)?own(a.address):esc(tbc)+(organiser?'<br>'+link(organiser.url,t('fact.addressSource')):'');
+  const varyingAddress=P.variedAddress(a),addressByDate=P.addressByDate(a),target=P.placeTarget(card),organiser=a.sources.find(s=>/^https:\/\//i.test(s.url)&&liveURL(s.url));
+  const addressHtml=addressByDate?a.events.map(e=>{const where=P.eventAddress(a,e);return `${esc(F.dateLabel(e.date))}${colon(lang)} ${where?own(where):esc(tbc)}`;}).join('<br>'):P.hasAddress(a)?own(a.address):esc(tbc)+(organiser?'<br>'+link(organiser.url,t('fact.addressSource')):'');
   const bounded=F.bounds(a),limits=bounded?F.ageShort(a):'';
   const sameAge=limits.normalize('NFC').toLowerCase()===String(a.age).normalize('NFC').toLowerCase();
   const langs=F.langText(a);
@@ -205,7 +205,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const warnings=P.warnings(a,date).filter(w=>w.text||['scheduleExpired','datesPassed','reviewDue'].includes(w.code)).map(w=>w.text?`<li${en}>${esc(w.text)}</li>`:`<li>${esc(t('warning.'+w.code))}</li>`);
   const future=a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||'')));
   const admission=P.admission(a);
-  const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${varyingAddress?`<br>${where?own(where):esc(tbc)}`:''}</li>`;}).join('');
+  const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
   const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
   const sources=[...new Map([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))].map(s=>[s.url,s])).values()];

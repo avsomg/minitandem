@@ -15,22 +15,49 @@
   const usableAddress=text=>Boolean(String(text??'').trim())&&!addressPlaceholder(text);
   const hasAddress=a=>usableAddress((a.english||a).address)&&usableAddress(a.address);
   const address=a=>hasAddress(a)?a.address:'';
-  // Whether a session is held elsewhere than the card says, and where a session is: '' when that is not known (never the card's address then).
-  const variedAddress=a=>a.events.some(e=>e.address&&e.address!==a.address);
+  // The English wording of a session's own address, '' when it names none. Places are compared in English only: a translation may word the
+  // same address in two ways, or two addresses alike, and must not change what the card offers.
+  const sessionAddress=(a,e)=>!e?.address?'':String(a.english?.events?.[a.events.indexOf(e)]?.address??e.address).trim();
+  const cardAddress=a=>String((a.english||a).address??'').trim();
+  // A calendar often puts the name of the building before the address. Another spelling is the same place only when both full postal
+  // addresses independently match the card's verified street point.
+  const postalText=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
+    .replace(/\s+/g,' ').replace(/^rte\.? /,'route ').replace(/^av\.? /,'avenue ');
+  function atPoint(address,label) {
+    const parts=address.split(',').map(s=>s.trim());
+    if(/^switzerland$/i.test(parts.at(-1)))parts.pop();
+    const town=parts.pop(),street=parts.pop();
+    // A floor in parentheses can precede the street. Any other number there may indicate a second address.
+    const ambiguousPrefix=parts.some(s=>/\d/.test(s.replace(/\(\d{1,2}(?:er|e|ème)\s+étage\)$/iu,'')));
+    if(!/^\d{4} .+$/u.test(town||'')||!/ \d+[a-z]?$/i.test(street||'')||ambiguousPrefix)return false;
+    return postalText(street+' '+town)===label;
+  }
+  function samePlace(a,e) {
+    const session=sessionAddress(a,e),own=cardAddress(a);
+    if(!session||session===own)return true;
+    const card=a.english||a,geo=card.geo||a.geo;
+    if(card.addressPrecision==='area'||geo?.precision!=='address'||!geo.label||!own)return false;
+    const label=postalText(geo.label);
+    return atPoint(own,label)&&atPoint(session,label);
+  }
+  // Whether a session is held elsewhere than the card says; whether the dates name their places one by one (also two rooms of one house);
+  // and where a session is: '' when that is not known (never the card's address then).
+  const variedAddress=a=>a.events.some(e=>!samePlace(a,e));
+  const addressByDate=a=>variedAddress(a)||new Set(a.events.map(e=>sessionAddress(a,e)||cardAddress(a))).size>1;
   function eventAddress(a,e) {
-    if(!e?.address||e.address===a.address)return address(a);
-    const english=a.english?.events?.[a.events.indexOf(e)]?.address??e.address;
+    const english=sessionAddress(a,e);
+    if(!english||english===cardAddress(a))return address(a);
     return usableAddress(english)&&usableAddress(e.address)?e.address:'';
   }
   const OPEN_REMARK='(?:to be confirmed|not published|check the start point)';
   const REMARKS=[new RegExp(`\\s*\\([^()]*${OPEN_REMARK}[^()]*\\)`,'ig'),new RegExp(`\\s*;[^;()]*${OPEN_REMARK}[^;()]*$`,'i')];
   const plainAddress=text=>REMARKS.reduce((value,remark)=>value.replace(remark,''),text).trim();
   // The English wording of the address of the card, or of one of its sessions (e).
-  const englishAddress=(a,e)=>String((e?.address&&e.address!==a.address?a.english?.events?.[a.events.indexOf(e)]?.address??e.address:(a.english||a).address)??'').trim();
+  const englishAddress=(a,e)=>sessionAddress(a,e)||cardAddress(a);
   // What a map service is asked for the card, or for one of its sessions: {query, exact} or null when there is nothing to ask. exact: the
   // card's own address or a confirmed point, one can be led to it; anything else is only looked up. The town alone is never offered.
   function placeTarget(a,e=null) {
-    const card=a.english||a,own=!e?.address||e.address===a.address;
+    const card=a.english||a,own=samePlace(a,e);
     if(eventAddress(a,e)){
       const text=englishAddress(a,e),query=plainAddress(text);
       return query?{query,exact:own&&card.addressPrecision!=='area'&&query===text}:null;
@@ -48,12 +75,8 @@
   // 'byDate' when the card's sessions are held at several places and that day has none, or has several: the card's own address would
   // then lead some families to the wrong door.
   function visitPlace(a,date) {
-    let session=null;
-    if(variedAddress(a)){
-      const day=a.events.filter(e=>e.date===date);
-      if(new Set(day.map(e=>englishAddress(a,e))).size!==1)return {address:'',destination:'',target:null,open:'byDate'};
-      session=day[0];
-    }
+    const day=a.events.filter(e=>e.date===date),session=new Set(day.map(e=>englishAddress(a,e))).size===1?day[0]:null;
+    if(!session&&variedAddress(a))return {address:'',destination:'',target:null,open:'byDate'};
     const where=eventAddress(a,session);
     return {address:where,destination:destination(a,session),target:placeTarget(a,session),open:where?'':'unknown'};
   }
@@ -359,5 +382,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,variedAddress,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

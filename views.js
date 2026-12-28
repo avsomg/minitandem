@@ -282,7 +282,7 @@
       const note = holidaysKnown(days.map(d => d.date)) ? 'week.noteKnown' : 'week.note';
       return jump + `<p class="hint week-note">${esc(t(note))}</p>` + days.map(d => {
         const sessions = d.sessions.length ? `<p class="wsub">${esc(t('week.sessions', {n: d.sessions.length}))}</p><ul class="list">` +
-          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), when: [e.title, e.address && e.address !== s.address ? P.eventAddress(s, e) : ''].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
+          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), when: [e.title, P.samePlace(s, e) && !P.addressByDate(s) ? '' : P.eventAddress(s, e)].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
         const rest = folded(d, 'regular') + folded(d, 'places');
         return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + holidayNotes(d.holidays) + sessions + rest +
           (sessions || rest ? '' : `<p class="hint">${esc(t('week.emptyDay'))}</p>`) + '</section>';
@@ -667,7 +667,7 @@
     function dateRows(a) {
       const byTime = (x, y) => (x.date + (x.start || '')).localeCompare(y.date + (y.start || ''));
       const events = a.events.slice().sort(byTime);
-      const varying = P.variedAddress(a);
+      const varying = P.addressByDate(a);
       const line = e => {
         const future = C.inFuture(e), idx = a.events.indexOf(e);
         return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${esc(P.eventAddress(a, e) || t('common.addressTbc'))}</span>` : ''}</span>` +
@@ -752,7 +752,7 @@
       const facts = (allOf = false) => (allOf ? fr(t('fact.age'), cardText(a.age)) : '') + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') +
         (allOf || upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
         (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
-        fr(t('fact.address'), variedAddress ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
+        fr(t('fact.address'), P.addressByDate(a) ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
         (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
         // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.
         (C.is(a, 'see') ? fr(t('fact.animals'), esc([t('animals.see'), t(C.is(a, 'contact') ? 'animals.contact' : 'animals.contactAsk'), C.is(a, 'ride') ? t('animals.ride') : C.is(a, 'rideMaybe') ? t('animals.rideMaybe') : ''].filter(Boolean).join(' · '))) : '') +

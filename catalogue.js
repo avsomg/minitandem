@@ -70,35 +70,8 @@
   const placeKey = (region, name) => `${region}|${name}`;
   // Only a real bound counts as a published age limit; 'from 0 years' with no upper limit says nothing about who may come.
   const bounded = a => (a.min !== null && a.min > 0) || a.max !== null;
-  // A calendar often prefixes the building name. Accept a spelling variant only when
-  // both full postal addresses independently match the same verified street point.
-  // Keep the event's own wording for directions, room details and calendar exports.
-  const postalText = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-    .replace(/\s+/g, ' ').replace(/^rte\.? /, 'route ').replace(/^av\.? /, 'avenue ');
-  function atPoint(address, label) {
-    const parts = address.split(',').map(s => s.trim());
-    if (/^switzerland$/i.test(parts.at(-1))) parts.pop();
-    const town = parts.pop(), street = parts.pop();
-    // A floor in parentheses can precede the street. Any other number there may indicate a second address.
-    const ambiguousPrefix = parts.some(s => /\d/.test(s.replace(/\(\d{1,2}(?:er|e|ème)\s+étage\)$/iu, '')));
-    if (!/^\d{4} .+$/u.test(town || '') || !/ \d+[a-z]?$/i.test(street || '') || ambiguousPrefix) return false;
-    return postalText(street + ' ' + town) === label;
-  }
-  // The map, its caption, the distance filter and sorting share one test.
-  function onMap(a) {
-    if (!a.geo || a.addressPrecision === 'area') return false;
-    const card = a.english || a;
-    let label;
-    return card.events.every(e => {
-      if (!e.address || e.address === card.address) return true;
-      if (a.geo.precision !== 'address' || !a.geo.label || !card.address) return false;
-      if (!label) {
-        label = postalText(a.geo.label);
-        if (!atPoint(card.address, label)) return false;
-      }
-      return atPoint(e.address, label);
-    });
-  }
+  // The map, its caption, the distance filter and sorting share one test: every session is where the card is (planning.js samePlace).
+  const onMap = a => Boolean(a.geo) && a.addressPrecision !== 'area' && !window.MinitandemPlanning.variedAddress(a);
   function defaultFilters() {
     return {query: '', place: '', categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', price: '', status: '',
       scenario: '', preset: '', indoor: false, radius: 0, parentMatch: false, includeUnknownAge: true, planStatus: '', sort: 'default'};
