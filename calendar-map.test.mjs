@@ -28,3 +28,14 @@ test('one unresolved or moved session prevents a single exact map point and dist
   for(const over of [{geo:null},{geo:{...a.geo,label:'Route des Ecoles 32a 1723 Marly'}},{addressPrecision:'area'},{address:'Address to be confirmed'}])
     assert.equal(K.onMap({...a,...over}),false);
 });
+
+test('a floor in a venue name is compatible with a single verified address, not another house or postal code',()=>{
+  const address='Fribourg Centre – Restaurant Coop (4e étage), Av. de la Gare 10, 1700 Fribourg';
+  const event=address+', Switzerland';
+  const a={...withAddress('aef-centre',event), address, geo:{precision:'address',label:'Avenue de la Gare 10 1700 Fribourg'}};
+  assert.equal(K.onMap(a),true);
+  assert.equal(a.events[0].address,event);
+  for(const other of [event.replace('10,','11,'),event.replace('1700','1701'),event.replace('4e étage','Rue du Lac 4'),'Rue du Lac 4, '+event]){
+    assert.equal(K.onMap({...a,events:[{address:other}]}),false,other);
+  }
+});

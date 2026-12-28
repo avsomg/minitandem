@@ -79,7 +79,9 @@
     const parts = address.split(',').map(s => s.trim());
     if (/^switzerland$/i.test(parts.at(-1))) parts.pop();
     const town = parts.pop(), street = parts.pop();
-    if (!/^\d{4} .+$/u.test(town || '') || !/ \d+[a-z]?$/i.test(street || '') || parts.some(s => /\d/.test(s))) return false;
+    // A floor in parentheses can precede the street. Any other number there may indicate a second address.
+    const ambiguousPrefix = parts.some(s => /\d/.test(s.replace(/\(\d{1,2}(?:er|e|ème)\s+étage\)$/iu, '')));
+    if (!/^\d{4} .+$/u.test(town || '') || !/ \d+[a-z]?$/i.test(street || '') || ambiguousPrefix) return false;
     return postalText(street + ' ' + town) === label;
   }
   // The map, its caption, the distance filter and sorting share one test.
