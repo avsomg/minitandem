@@ -67,7 +67,7 @@ test('every active card says the same in the list, the card, the calendar file a
       assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
       // A short text that itself opens with the registration (action "book") is the card's own first line.
       const own = access !== 'full' && stacks[lang].window.MINITANDEM_SUMMARIES[english.id]?.action === 'book';
-      if (access !== 'free' && !own) assert.ok(detail.includes(esc(access === 'ask' ? F.accessText(a) : t('verdict.' + access))), `${label}: ${access} in the card`);
+      if (access !== 'free' && !own) assert.ok((access === 'ask' ? [F.accessText(a), t('ask.booking')] : [t('verdict.' + access)]).some(text => detail.includes(esc(text))), `${label}: ${access} in the card`);
       for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(F.ruleText(rule))), label + ': the special hours in the card');
     }
   }
@@ -81,6 +81,25 @@ test('Murten says each condition once above the details, and the first line is w
   assert.ok(top.indexOf(F.accessText(a)) > 0 && top.indexOf(F.accessText(a)) < top.indexOf('Tuesday'), 'what to do comes first');
   assert.equal(top.split('only with a subscription').length, 2, 'the Tuesday rule once at the top'); assert.ok(!html.includes(rule), 'and not again as a note');
   assert.ok(html.includes('The water must be left'), 'another note stays'); assert.ok(!top.includes(t('warning.priceUnclear')), 'the price is spoken of once');
+});
+
+test('an age rule that is known is not called unknown: the box names what is missing, the rule stands below it', () => {
+  // Châtel-St-Denis: no minimum age is published, but children under 7 come only with someone aged 16 or over.
+  for (const [lang, missing, rule] of [['en', 'minimum or recommended age', /under 7/], ['de', 'Mindest- oder empfohlenes Alter', /unter 7/], ['fr', 'âge minimum ou conseillé', /moins de 7/]]) {
+    const {V, text, byId} = stacks[lang], html = plain(V.detail(text.shown(byId.get('piscine-chatel'))));
+    assert.ok(html.includes(missing), lang + ': what is missing'); assert.match(html.slice(html.indexOf(missing)).slice(0, 900), rule, lang + ': the known rule in the first tiles');
+  }
+});
+
+test('a fee for the year or the season stays in the card, the plan and the page whatever the booking rule becomes', () => {
+  for (const id of ['danse-turin', 'elki-giffers', 'fsg-domdidier-parent', 'bewegungsinsel']) for (const booking of [null, true, false]) {
+    const a = like(id, booking, {priceKind: 'year'});
+    for (const lang of LANGS) assert.ok(stacks[lang].F.accessText(a).includes(stacks[lang].t('admission.year')), `${lang} ${id} ${booking}`);
+    // The short text of danse-turin says it in its own first line ("before signing up for the year"); then it is not said twice.
+    const own = /year|season/i.test(stacks.en.window.MINITANDEM_SUMMARIES[id]?.verdict ?? ''), html = plain(stacks.en.V.detail(a));
+    assert.equal(html.split(stacks.en.t('admission.year')).length - 1, own && booking !== true ? 0 : 1, `${id} ${booking}: once in the card`);
+  }
+  assert.ok(!stacks.en.F.accessText(like('piscine-chatel', null)).includes(stacks.en.t('admission.year')), 'an optional pass is not a season to buy');
 });
 
 test('"No booking" finds only places whose page says so, never a course, a silent card or a full group', () => {

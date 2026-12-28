@@ -736,7 +736,7 @@
       // First what decides the trip: whether a family can just come and what to do before. What else is not published follows in the same box.
       const asks = access === 'ask' && !C.isOver(card), askBox = asks ? `<p class="verdict ask"><b>${esc(sentence(F.accessText(a)))}</b>${unknown.length ? ' ' + esc(t('verdict.also', {what: unknown.join(', ')})) : ''}</p>` : '';
       let settle = '';
-      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && !over ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b></p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b></p>` : '') +
+      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = access === 'book' || ['course', 'full'].includes(access) && !over ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b>${esc(F.yearText(a))}</p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b>${esc(F.yearText(a))}</p>` : '') +
         askBox + (unknown.length && !asks ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
       // The generic "price to be confirmed" gives way to the card's own sentence about what is open in the price.
       const priceSaid = ((card.english || card).practical?.warnings || []).some(text => /\b(?:price|ticket|fee|tariff|cost)s?\b/i.test(text));
@@ -769,11 +769,14 @@
         // A meet-up of families is said as one: "group or course" would name the very thing it is not.
         fr(t('fact.format'), esc(!C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format)));
       const S = !why && summaryFor(a);
+      // Under the short text's own first line: only what that line leaves out. The English line decides whether it already names the year's fee.
+      const yearSaid = /\b(?:year|season|semester)/i.test(window.MINITANDEM_SUMMARIES?.[a.id]?.verdict ?? ''), yearNote = S && !yearSaid ? F.yearText(a).trim() : '';
+      const underS = !S ? '' : access === 'full' || S.action !== 'book' && settle ? settle : [asks ? t('verdict.ask', {what: t('ask.booking')}) : '', yearNote].filter(Boolean).join(' ');
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
         `<p class="d-kicker">${categoryIcon(a.category, 84)}${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (S.action === 'book' ? '' : settle || askBox) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (underS && !underS.startsWith('<') ? `<p class="verdict ask">${esc(underS)}</p>` : underS) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
         (S ? `<dl class="tiles">` + tile(t('fact.age'), S.age ? esc(S.age) : np2, ageFitNote(a)) + tile(t('tile.when'), S.when ? esc(S.when) : np2) +
           tile(t('fact.price'), S.price ? esc(S.price) : np2, S.priceNote ? `<span class="sub">${esc(S.priceNote)}</span>` : '') +
