@@ -86,11 +86,17 @@ test('real differences stay: another street, another town, two rooms of one hous
     };
     const elsewhere = 'Kirchgemeindehaus, Kirchgässli 2, 3210 Kerzers';
     const moved = made([base.address, elsewhere]);
-    assert.equal(P.variedAddress(moved), true); assert.equal(K.onMap(moved), false); assert.equal(maps(S.V.detail(moved)).filter(u => u.pathname.includes('/dir/')).length, 0, 'no single route');
+    assert.equal(P.variedAddress(moved), true); assert.equal(K.onMap(moved), false); assert.deepEqual(maps(S.V.detail(moved)).map(u => u.pathname.split('/')[2] + ' ' + target(u)), ['search ' + base.address, 'search ' + elsewhere], 'no button for the whole card, one link for each date');
     assert.equal(P.visitPlace(moved, '2027-03-02').target.query, elsewhere); assert.equal(P.visitPlace(moved, '2027-03-01').target.query, base.address); assert.equal(P.visitPlace(moved, '2027-03-09').open, 'byDate');
     assert.ok(count(S.V.detail(moved), elsewhere) > 0, 'the other place is shown');
     // A translation that words both places alike does not hide that they differ.
     const alike = made([base.address, elsewhere], () => 'Treffpunkt'); assert.equal(P.variedAddress(alike), true); assert.equal(P.visitPlace(alike, '2027-03-02').target.query, elsewhere);
+    // Two doors of one street, by date: the page and the app lead to the door of the date, and never offer one of them for all dates.
+    const doors = [66, 60, 66].map(n => `Route de Chantemerle ${n}, 1763 Granges-Paccot`), neighbours = made(doors); neighbours.address = neighbours.english.address = doors[0];
+    neighbours.geo = neighbours.english.geo = {precision: 'address', label: 'route de chantemerle 66 1763 granges-paccot', lat: 46.82, lon: 7.13};
+    assert.equal(P.variedAddress(neighbours), true); assert.equal(K.onMap(neighbours), false);
+    assert.deepEqual(doors.map((_, i) => P.visitPlace(neighbours, `2027-03-0${i + 1}`).target.query), doors);
+    for (const html of [S.V.detail(neighbours), S.page(neighbours.english)]) assert.deepEqual(maps(html).map(target), doors, lang);
     // One house, two rooms: the button stays, every date names its room.
     const rooms = ['Salle bleue', 'Salle rouge'].map(room => `Association Passerelles, ${room}, Rue de Locarno 3, 1700 Fribourg`), house = made(rooms), html = S.V.detail(house);
     assert.equal(P.variedAddress(house), false); assert.equal(P.addressByDate(house), true); assert.equal(K.onMap(house), true); assert.equal(maps(html).length, 1);

@@ -632,8 +632,9 @@
     // Links to Google Maps, only for a card that says where it is (planning.js placeTarget): directions to an address, a search for a
     // described place. Without either there is no link and the text says so; the town centre is not offered instead.
     const mapURL = query => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-    const placeLink = (a, varied = false, target = P.placeTarget(a)) => {
-      return !target ? '' : target.exact && !varied ? link(routeURL(a, target.query), ICON.route(18) + esc(t('card.directions')), 'ghost') : link(mapURL(target.query), ICON.pin(18) + esc(t('card.map')), 'ghost');
+    // Sessions at several places have no link of their own above the dates: each date leads to its place (dateRows).
+    const placeLink = (a, target = P.variedAddress(a) ? null : P.placeTarget(a)) => {
+      return !target ? '' : target.exact ? link(routeURL(a, target.query), ICON.route(18) + esc(t('card.directions')), 'ghost') : link(mapURL(target.query), ICON.pin(18) + esc(t('card.map')), 'ghost');
     };
     const sourceLink = a => { const url = organiserURL(a); return url ? `<span class="sub">${link(url, esc(t('fact.addressSource')) + ICON.out(14), 'inline-link addr-source')}</span>` : ''; };
     const routeURL = (a, address = P.placeTarget(a)?.query) => {
@@ -667,10 +668,11 @@
     function dateRows(a) {
       const byTime = (x, y) => (x.date + (x.start || '')).localeCompare(y.date + (y.start || ''));
       const events = a.events.slice().sort(byTime);
-      const varying = P.addressByDate(a);
+      const varying = P.addressByDate(a), places = P.variedAddress(a);
+      const wherePart = e => { const where = P.eventAddress(a, e), target = places && where && C.inFuture(e) && P.placeTarget(a, e); return !where ? esc(t('common.addressTbc')) : target ? link(mapURL(target.query), `${ICON.pin(14)}<span class="sr">${esc(t('card.map') + F.colon())} </span>${esc(where)}`, 'inline-link') : esc(where); };
       const line = e => {
         const future = C.inFuture(e), idx = a.events.indexOf(e);
-        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${esc(P.eventAddress(a, e) || t('common.addressTbc'))}</span>` : ''}</span>` +
+        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${wherePart(e)}</span>` : ''}</span>` +
           (future ? `<span class="dacts"><button type="button" class="iconbtn" data-plan="${esc(a.id)}" data-plan-event="${idx}" aria-label="${esc(t('dates.plan', {date: F.dayDate(e.date)}))}" title="${esc(t('visit.plan'))}">${ICON.calPlus(20)}</button><button type="button" class="iconbtn" data-ics="${esc(a.id)}" data-event="${idx}" aria-label="${esc(t('dates.ics', {date: F.dayDate(e.date)}))}" title="${esc(t('dates.icsTitle'))}">${ICON.download(20)}</button></span>` : '') + '</li>';
       };
       // Upcoming dates first; dates that have passed are folded away unless they are all there is.
@@ -746,7 +748,7 @@
         tile(t('tile.when'), upcoming.length ? esc(whenShort) : quiet(whenShort, noSchedule)) +
         tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(t('fact.courseHint'))}</span>` : '') +
         tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
-      const langs = F.langText(a), variedAddress = P.variedAddress(a);
+      const langs = F.langText(a);
       // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).
       // allOf: with short fields the tiles hold other words, so the full block repeats the card's own age, schedule and price.
       const facts = (allOf = false) => (allOf ? fr(t('fact.age'), cardText(a.age)) : '') + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') +
@@ -814,7 +816,7 @@
       // The correction form reaches the editors only through the family service; without it, the e-mail under the facts is the way.
       out += `<div class="d-more">${ctx.syncConnected?.() ? `<button type="button" class="linkbtn" data-action="report-change">${ICON.flag(16)} ${esc(t('card.report'))}</button>` : ''}${!C.isArchive(a) ? `<a class="linkbtn" href="${esc(plainPage(a.id))}">${esc(t('card.publicPage'))}</a>` : ''}</div></div>`;
       const url = organiserURL(a), first = a.contacts.find(c => c.phone), mail = a.contacts.find(c => c.email);
-      const secondary = [placeLink(a, variedAddress),
+      const secondary = [placeLink(a),
         first ? `<a class="ghost" href="${esc(phoneHref(first.phone))}">${ICON.phone(18)}${esc(t('card.call'))}</a>` : '', mail ? `<a class="ghost" href="mailto:${esc(mail.email)}">${ICON.mail(18)}${esc(t('card.write'))}</a>` : '',
         `<button type="button" class="ghost" data-action="share-card">${ICON.share(18)}${esc(t('card.share'))}</button>`].filter(Boolean).join('');
       // The bottom bar keeps the one primary action; directions, phone, e-mail and sharing sit under the facts and scroll with the page,
@@ -837,7 +839,7 @@
         const card = C.byId.get(v.activity), a = shown(card), where = P.visitPlace(a, v.date);
         const backup = Number.isFinite(a0) && C.activities.find(c => c.id !== a.id && c.town === a.town && !C.isArchive(c) && P.scenario(c) === 'visit' && C.ageFit(c, a0) === true);
         const packing = v.bring.split('\n').map((line, i) => line.trim() ? `<li>${v['pack' + i] ? '✓ ' : ''}${esc(line.trim())}</li>` : '').join('');
-        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, false, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
+        return `<article class="outing-item"><div class="outing-head"><span>${esc(v.time || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
       }).join('');
       return `<section class="dsec outing"><h3>${esc(t('outing.title'))}</h3><label class="glabel" for="outing-date">${esc(t('outing.date'))}</label><input class="field short" id="outing-date" type="date" value="${esc(day)}">${cards || `<p class="hint">${esc(t('outing.empty'))}</p>`}</section>`;
     }

@@ -35,7 +35,9 @@ test('every published card in every language: a placeholder never reaches a map,
       if (!isPlaceholder(english)) continue;
       without++;
       assert.equal(S.P.hasAddress(card), false, label); assert.equal(S.P.address(card), '', label);
-      if (!(english.areas || []).length) { assert.deepEqual([googleLinks(html).length, googleLinks(page).length], [0, 0], label); }
+      // The card itself leads nowhere; only a coming date that names its own place has a link, to that place.
+      const dated = S.P.variedAddress(card) ? [...english.events].filter(e => e.date >= TODAY && e.address && !SERVICE_WORDS.test(e.address)).map(e => e.address).sort() : [];
+      if (!(english.areas || []).length) for (const out of [html, page]) assert.deepEqual(googleLinks(out).map(target).sort(), dated, label);
       for (const out of [html, page]) {
         assert.ok(!out.includes(`>${card.address}<`), label + ': the placeholder is shown as an address');
         if (!S.P.variedAddress(card)) assert.ok(out.includes(S.t('common.addressTbc').replaceAll("'", '&#39;')), label + ': says that there is no confirmed address');

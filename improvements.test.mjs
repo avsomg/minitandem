@@ -170,6 +170,8 @@ test('public Suniai page lists the venue for each date without a misleading glob
   assert.ok(html.includes(F.dateLabel('2026-11-07')+': Warpelstrasse 9, Düdingen'));
   assert.ok(html.includes(F.dateLabel('2026-10-03')+': Aloha YOGA Paradise'));
   assert.doesNotMatch(html,/>Show on map<\/a>/);
+  // Each coming date leads to its own venue, and says which date it is for.
+  for(const date of ['2026-11-07','2026-12-12'])assert.match(html,new RegExp('query=Warpelstrasse[^"]*"[^>]*>Show on map: '+F.dateLabel(date)+'</a>'));
 });
 test('two Schwarzsee beaches remain separate map searches, not one route destination',()=>{
   const a=allowed.get('beaches');

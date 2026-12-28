@@ -205,7 +205,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const warnings=P.warnings(a,date).filter(w=>w.text||['scheduleExpired','datesPassed','reviewDue'].includes(w.code)).map(w=>w.text?`<li${en}>${esc(w.text)}</li>`:`<li>${esc(t('warning.'+w.code))}</li>`);
   const future=a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||'')));
   const admission=P.admission(a);
-  const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}</li>`;}).join('');
+  const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}${varyingAddress&&where&&P.placeTarget(a,e)?` · ${link(googleSearch(P.placeTarget(a,e).query),`${t('card.map')}${colon(lang)} ${F.dateLabel(e.date)}`)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
   const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
   const sources=[...new Map([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))].map(s=>[s.url,s])).values()];
