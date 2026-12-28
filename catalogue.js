@@ -160,7 +160,10 @@
   function scheduleSlot(schedule, weekday, date = '') {
     const hits = [];
     for (const part of clausesOf(schedule)) {
-      const clause = part.replace(WEEKDAYS_CLOSED, '').replace(DAY_AND_HOLIDAYS, '$1');
+      // Only a whole closing day at the end of the clause is independent of the other days' times.
+      const closing = part.match(/,\s*closed on ([a-z]+)\s*$/i), closedDay = closing && dayOfWord(closing[1]);
+      const openPart = closedDay && closedDay !== weekday ? part.slice(0, closing.index) : part;
+      const clause = openPart.replace(WEEKDAYS_CLOSED, '').replace(DAY_AND_HOLIDAYS, '$1');
       let last = 0;
       for (const match of clause.matchAll(TIMES)) {
         const days = daysBefore(clause.slice(last, match.index));

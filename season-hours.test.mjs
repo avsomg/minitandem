@@ -146,3 +146,14 @@ test('every card, every day until the end of 2027: the hours of the day stand on
   }
   assert.deepEqual(wrong.slice(0,20),[]);assert.ok(named>500&&open>50,`${named} ${open}`);
 });
+
+test('a trailing closed weekday leaves the hours of other days intact in both seasons',()=>{
+  const text='1 October 2026 to 28 February 2027: Tuesday to Sunday 11:00–16:00, closed on Mondays. 1 March 2027 to 30 September 2027: Tuesday to Sunday 11:00–17:00, closed on Mondays. 1 January 2027: 13:00–16:00.';
+  for(const [date,slot] of [['2027-01-01','13:00–16:00'],['2027-02-28','11:00–16:00'],['2027-03-02','11:00–17:00']]){
+    assert.equal(K.dayHours(text,date,{day:ORDINARY,checked:'2026-12-28'}).slot,slot,date);
+  }
+  for(const s of ['Daily 11:00–17:00, closed on Mondays','Tue–Sun 11:00–17:00, closed on Tuesdays'])assert.equal(K.scheduleSlot(s,s.startsWith('Daily')?1:2),null);
+  for(const suffix of ['closed on Wednesday afternoons','closed on public holidays','closed on Mondays and Tuesdays','closed on Mondays until May','closed on 2 March']){
+    assert.equal(K.scheduleSlot('Tue–Sun 11:00–17:00, '+suffix,2),null,suffix);
+  }
+});
