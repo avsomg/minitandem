@@ -52,14 +52,33 @@ export function workPackets(records,sources,monitor,coverage,date,discoveryRepor
     const order={'near-term-family':0,family:1,other:2};
     return order[a.priority]-order[b.priority]||a.dates[0].localeCompare(b.dates[0]);
   }):[];
+  const seriesDiscovery=seriesPackets(discoveryReport,discoveryCurrent);
   return {generatedFor:date,catalogueCards:report.records,coverageCurrent,
     discoveryCurrent,discoveryFeedErrors:discoveryCurrent?discoveryReport.errors||[]:[],
     summary:{reviewCandidates:candidates.length,
       reviewIncluded:review.length,openSourceTasks:sourceFailures.length,sparseMunicipalities:discovery.reduce((sum,packet)=>sum+packet.sparseTotal,0),
       eventSeries:eventDiscovery.length,nearTermFamilySeries:eventDiscovery.filter(item=>item.priority==='near-term-family').length,
-      externalReviewBacklog:externalCurrent?externalReview.length:null,semanticReview:semanticReview.length},
+      externalReviewBacklog:externalCurrent?externalReview.length:null,semanticReview:semanticReview.length,
+      seriesProposalsReady:seriesDiscovery.proposals.filter(item=>item.status==='ready-for-review').length,
+      seriesWarnings:seriesDiscovery.warnings.length,seriesNotChecked:seriesDiscovery.notChecked.length},
     semanticMode:'shadow',semanticStatus,semanticRun:semanticReport?.summary||null,
-    semanticReview,review,sourceFailures,eventDiscovery,externalReview,discovery};
+    semanticReview,review,sourceFailures,eventDiscovery,seriesDiscovery,externalReview,discovery};
+}
+
+// Series watch (series-watch.mjs) for the editors: proposals of a renumbered series, warnings about published dates, and every feed that
+// was not checked. An outdated report or one without a watch is itself "not checked", never an empty all-clear.
+export function seriesPackets(discoveryReport,current){
+  if(!current)return {notChecked:[{feedId:null,reason:'the discovery report is not for this date'}],proposals:[],warnings:[],needsPerson:[]};
+  const sections=discoveryReport.seriesWatch;
+  if(!Array.isArray(sections))return {notChecked:[{feedId:null,reason:'the discovery report has no series watch'}],proposals:[],warnings:[],needsPerson:[]};
+  return {
+    notChecked:sections.filter(section=>section.status!=='checked').map(section=>({feedId:section.feedId,reason:section.reason})),
+    proposals:sections.filter(section=>section.status==='checked').flatMap(section=>section.proposals.filter(item=>item.checkedThisRun!==false).map(item=>({...item,
+      decision:item.status==='ready-for-review'?'proposal-for-review':'wait-for-second-reading'}))),
+    warnings:sections.flatMap(section=>section.warnings.map(item=>({...item,feedId:section.feedId,decision:'urgent-check'}))),
+    needsPerson:sections.flatMap(section=>section.cards.filter(card=>!['current-series-runs','no-continuation','candidate'].includes(card.status)||card.uncheckedDates)
+      .map(card=>({...card,feedId:section.feedId,decision:'person-reads-feed'})))
+  };
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

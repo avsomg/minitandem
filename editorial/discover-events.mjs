@@ -6,10 +6,14 @@ import {loadCatalog,root} from './quality.mjs';
 import {swissStamp,withCalendarZones} from './calendar-time.mjs';
 import {readCantonalCalendar} from './canton-calendar.mjs';
 import {validDate} from './field-contract.mjs';
+import {readSeriesLinks} from './calendar-series.mjs';
+import {watchSeries} from './series-watch.mjs';
 
+// seriesWatch: this feed is also read for renumbered series of the cards that cite the supplier (series-watch.mjs). Same request, no other.
 const feeds=[
   {id:'fribourg-city',url:'https://www.ville-fribourg.ch/agenda.ics?theme',hosts:['www.ville-fribourg.ch']},
-  {id:'aef',url:'https://tockify.com/api/feeds/ics/educationfamiliale',hosts:['tockify.com']},
+  {id:'aef',url:'https://tockify.com/api/feeds/ics/educationfamiliale',hosts:['tockify.com'],
+    seriesWatch:{provider:'https://tockify.com/educationfamiliale',eventUid:'TKF/{calendar}/{series}/'}},
   {id:'fribourg-canton',type:'cantonal-agenda',url:'https://www.fr.ch/evenements',hosts:['www.fr.ch']}
 ];
 const familyTerms=/famill|familie|enfant|kinder|baby|bébé|parent|eltern|ludo|biblio|histoire|geschicht|spiel|éveil|musik|musique|bastel|mini|tout-petit|kleinkind/i;
@@ -143,10 +147,14 @@ export function groupSeries(candidates){
 async function readJson(file,fallback){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(error){if(error.code==='ENOENT')return fallback;throw error;}}
 async function atomicJson(file,value){const temp=`${file}.tmp-${process.pid}`;await fs.writeFile(temp,JSON.stringify(value,null,2)+'\n');await fs.rename(temp,file);}
 
-export async function discover({fetchImpl=fetch,today=swissDate(new Date()),now=new Date().toISOString(),state,records,feedList=feeds,aliases=[]}){
+// seriesLinks: the links of calendar-series.json, or a function that reads them (by default the file). A registry that cannot be read
+// leaves the series watch "not checked" and the rest of discovery as it was.
+export async function discover({fetchImpl=fetch,today=swissDate(new Date()),now=new Date().toISOString(),state,records,feedList=feeds,aliases=[],seriesLinks=readSeriesLinks}){
   const next=structuredClone(state||{schema:1,feeds:{},seen:{}});
-  const candidates=[],errors=[],feedResults={};
+  const candidates=[],errors=[],feedResults={},seriesWatch=[];
   for(const feed of feedList){
+    // The raw answer is kept for the series watch, which judges on its own whether it is a whole calendar.
+    let raw=null,finalUrl=feed.url,failure=null;
     try{
       let events,anchors,coverage=null,issues=[],warnings=[];
       if(feed.type==='cantonal-agenda'){
@@ -158,6 +166,7 @@ export async function discover({fetchImpl=fetch,today=swissDate(new Date()),now=
       if(length>2_000_000)throw Error('Feed too large');
       const ics=await response.text();
       if(ics.length>2_000_000)throw Error('Feed too large');
+      raw=ics;finalUrl=response.url||feed.url;
       events=extractEvents(ics,feed,today);anchors=calendarTitles(ics);
       }
       const result=compareEvents(events,records,next,now,aliases,anchors);
@@ -165,14 +174,33 @@ export async function discover({fetchImpl=fetch,today=swissDate(new Date()),now=
       next.feeds[feed.id]={url:feed.url,lastSuccess:now,events:events.length,...(coverage?{coverage}:{})};
       feedResults[feed.id]={status:issues.length?'partial':'success',events:events.length,...(coverage?{coverage}:{}),...(warnings.length?{warnings}:{})};
       if(issues.length)errors.push({feedId:feed.id,error:'Incomplete source inspection',issues});
-    }catch(error){errors.push({feedId:feed.id,error:String(error.message||error)});feedResults[feed.id]={status:'failed'};}
+    }catch(error){failure=String(error.message||error);errors.push({feedId:feed.id,error:failure});feedResults[feed.id]={status:'failed'};}
+    if(feed.seriesWatch){
+      next.seriesWatch??={};
+      try{
+        let links;
+        try{links=typeof seriesLinks==='function'?seriesLinks():seriesLinks;if(!Array.isArray(links))throw Error('not a list of links');}
+        catch(error){links={error:String(error.message||error).slice(0,200)};}
+        const watched=watchSeries({feed,text:raw,finalUrl,failure:raw===null?failure||'no answer':null,now,records,links,state:next.seriesWatch[feed.id]});
+        next.seriesWatch[feed.id]=watched.state;seriesWatch.push(watched.section);
+      }catch(error){
+        // A fault of the watch itself is reported, never read as "nothing changed"; its state stays as it was.
+        seriesWatch.push({feedId:feed.id,status:'not-checked',reason:`series watch failed: ${String(error.message||error).slice(0,200)}`,cards:[],proposals:[],warnings:[],ended:[]});
+      }
+    }
   }
   candidates.sort((a,b)=>Number(b.familyHint)-Number(a.familyHint)||a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
   const series=groupSeries(candidates);
+  const proposals=seriesWatch.flatMap(section=>section.proposals);
   return {state:next,report:{generatedFor:today,feeds:next.feeds,feedResults,errors,
     summary:{candidates:candidates.length,new:candidates.filter(item=>item.status==='new').length,
       familyHints:candidates.filter(item=>item.familyHint).length,series:series.length,
-      familySeries:series.filter(item=>item.familyHint).length},series,candidates}};
+      familySeries:series.filter(item=>item.familyHint).length,
+      seriesProposalsReady:proposals.filter(item=>item.status==='ready-for-review').length,
+      seriesProposalsWaiting:proposals.filter(item=>item.status==='awaiting-second-reading').length,
+      seriesWarnings:seriesWatch.reduce((sum,section)=>sum+section.warnings.length,0),
+      seriesNotChecked:seriesWatch.filter(section=>section.status!=='checked').map(section=>section.feedId)},
+    series,candidates,seriesWatch}};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

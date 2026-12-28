@@ -47,6 +47,24 @@ test('dated event candidates are separate research-only briefs and stale reports
   assert.equal(packets.eventDiscovery[0].decision,'candidate-research-only');
   assert.deepEqual(workPackets([record],sources,monitor,coverage,'2026-09-29',eventReport).eventDiscovery,[]);
 });
+test('series proposals, published-date warnings and unchecked feeds reach the editors; no report is never an all-clear',()=>{
+  const eventReport={generatedFor:'2026-09-28',errors:[],series:[],seriesWatch:[
+    {feedId:'aef',status:'checked',cards:[{cardId:'cafe',status:'candidate'},{cardId:'twin',status:'needs-person',problems:['similar title']}],
+      proposals:[{key:'aef|cafe|804',cardId:'cafe',status:'ready-for-review'},{key:'aef|other|810',cardId:'other',status:'awaiting-second-reading'}],
+      warnings:[{cardId:'cafe',kind:'not-seen',date:'2026-10-07'}],ended:[]},
+    {feedId:'second',status:'not-checked',reason:'truncated: the calendar does not end',cards:[],proposals:[],warnings:[],ended:[]}]};
+  const packets=workPackets([record],sources,monitor,coverage,'2026-09-28',eventReport),series=packets.seriesDiscovery;
+  assert.deepEqual(series.proposals.map(item=>[item.cardId,item.decision]),[['cafe','proposal-for-review'],['other','wait-for-second-reading']]);
+  assert.deepEqual(series.warnings.map(item=>[item.cardId,item.kind,item.decision]),[['cafe','not-seen','urgent-check']]);
+  assert.deepEqual(series.needsPerson.map(item=>item.cardId),['twin']);
+  assert.deepEqual(series.notChecked,[{feedId:'second',reason:'truncated: the calendar does not end'}]);
+  assert.deepEqual([packets.summary.seriesProposalsReady,packets.summary.seriesWarnings,packets.summary.seriesNotChecked],[1,1,1]);
+  for(const [report,date,reason] of [[eventReport,'2026-09-29',/not for this date/],[null,'2026-09-28',/not for this date/],
+    [{...eventReport,seriesWatch:undefined},'2026-09-28',/no series watch/]]){
+    const stale=workPackets([record],sources,monitor,coverage,date,report).seriesDiscovery;
+    assert.deepEqual([stale.proposals,stale.warnings],[[],[]]);assert.match(stale.notChecked[0].reason,reason);
+  }
+});
 test('external evidence backlog joins research packets only for the current catalogue',()=>{
   const external={generatedFor:'2026-09-28',records:1,queue:[{id:'meeting',status:'pending',decision:'research-only'}]};
   const packets=workPackets([record],sources,monitor,coverage,'2026-09-28',null,external);

@@ -16,9 +16,11 @@ export const exactText=value=>String(value??'').normalize('NFC').replace(/\s+/g,
 const loose=value=>exactText(value).toLocaleLowerCase('fr');
 export const seriesIdentity=(link,series=link.series)=>canonicalUrl(`${link.provider}/detail/${series}`);
 
+// A card may have a chain of links, in file order: 756 -> 804, then 804 -> 861. Each later link continues the last series of the same
+// feed, supplier and calendar, and no series comes back; the last link is the one in force. A chain is only ever appended to.
 export function validateSeriesLinks(registry){
   if(registry?.schema!==1||!Array.isArray(registry.links))throw Error('Invalid calendar series registry');
-  const cards=new Set(),offers=new Set();
+  const cards=new Map(),offers=new Set();
   for(const link of registry.links){
     const problem=['cardId','feed','provider','calendarUid','previousSeries','series','title','location'].find(key=>!text(link?.[key]));
     if(problem)throw Error(`Invalid calendar series link ${link?.cardId||''}: ${problem}`);
@@ -28,19 +30,29 @@ export function validateSeriesLinks(registry){
       canonicalUrl(link.evidence.previousOccurrence)!==seriesIdentity(link,link.previousSeries)||canonicalUrl(link.evidence.nextOccurrence)!==seriesIdentity(link))
       throw Error(`Invalid calendar series link ${link.cardId}: evidence`);
     const offer=[seriesIdentity(link),loose(link.title)].join('|');
-    if(cards.has(link.cardId)||offers.has(offer))throw Error(`Repeated calendar series link ${link.cardId}`);
-    cards.add(link.cardId);offers.add(offer);
+    if(offers.has(offer))throw Error(`Repeated calendar series link ${link.cardId}`);
+    const chain=cards.get(link.cardId);
+    if(chain){
+      const last=chain.at(-1),seen=new Set([chain[0].previousSeries,...chain.map(item=>item.series)]);
+      if(link.feed!==last.feed||link.provider!==last.provider||link.calendarUid!==last.calendarUid||link.previousSeries!==last.series||seen.has(link.series))
+        throw Error(`Repeated calendar series link ${link.cardId}: not a continuation of series ${last.series}`);
+      chain.push(link);
+    }else cards.set(link.cardId,[link]);
+    offers.add(offer);
   }
   return registry.links;
 }
 export const readSeriesLinks=()=>validateSeriesLinks(JSON.parse(fs.readFileSync(file,'utf8')));
 
-// The link of a card for this feed, or null. The card itself must cite the old or the new series, so a link cannot attach a stranger's calendar.
+// The link in force of a card for this feed (the last of its chain), or null. The card itself must cite a series of the chain, so a link
+// cannot attach a stranger's calendar. A single link is returned as it is; the last link of a longer chain carries `earlierSeries`.
 export function seriesLink(record,feed,links=readSeriesLinks()){
-  const link=links.find(item=>item.cardId===record?.id&&item.feed===feed);
-  if(!link)return null;
+  const chain=links.filter(item=>item.cardId===record?.id&&item.feed===feed);
+  if(!chain.length)return null;
+  const link=chain.at(-1),accepted=[chain[0].previousSeries,...chain.map(item=>item.series)];
   const cited=new Set((record.sources||[]).map(source=>canonicalUrl(source.url)));
-  return cited.has(seriesIdentity(link))||cited.has(seriesIdentity(link,link.previousSeries))?link:null;
+  if(!accepted.some(series=>cited.has(seriesIdentity(link,series))))return null;
+  return chain.length===1?link:{...link,earlierSeries:accepted.slice(0,-1)};
 }
 
 // Another address of the supplier's calendar (a trailing slash, a query) must not bring the unfiltered feed to a linked card.
@@ -65,7 +77,7 @@ export function linkedEvents(calendar,raw,link){
   // "Reporté: Café …" or another spelling may be the same programme under a changed notice: a person has to read it.
   if(series.some(item=>item.title!==title&&loose(item.title).includes(loose(title))))fail('a similar title needs a decision');
   if(own.some(item=>item.location!==location))fail('the place differs');
-  const known=new Set([identity,seriesIdentity(link,link.previousSeries)]);
+  const known=new Set([identity,...(link.earlierSeries||[link.previousSeries]).map(series=>seriesIdentity(link,series))]);
   if(all.some(item=>item.title===title&&!known.has(item.identity)))fail('another series has the same title');
   const today=swissStamp(ICAL.Time.fromJSDate(new Date(raw.fetchedAt),true)).date,starts=new Set();
   const events=own.map(item=>{
