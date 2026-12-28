@@ -180,9 +180,9 @@ test('French typography: no space before : ; ? ! or ») and none after «, in th
     for (const part of parts) assert.doesNotMatch(part.replace(/&#39;/g, "'"), / [:;?!»]|« /, url);
   }
   // The colon the pages add themselves (a label before a value) is set with the no-break space.
-  // Since 26 October 2026 every Suniai date is at the card's own address; the Schönberg meetings name their hall on each date.
-  const S = loadStack({lang: 'fr'}), schonberg = read(output, placeURL('aef-schonberg', 'fr'));
-  assert.ok(schonberg.includes(`${S.F.dateLabel('2026-12-16')}${NBSP}: `), 'the address by date');
+  // Since 26 October 2026 every Suniai date is at the card's own address; since 28 December 2026 so are the Schönberg ones. Marly names its place on each date.
+  const S = loadStack({lang: 'fr'}), marly = read(output, placeURL('cafe-marly', 'fr'));
+  assert.ok(marly.includes(`${S.F.dateLabel('2027-01-06')}${NBSP}: `), 'the address by date');
   const beaches = read(output, placeURL('beaches', 'fr'));
   assert.ok(beaches.includes(`${S.t('card.map')}${NBSP}: Gypsera`), 'the map link of an area');
   // The same labels in German and English have a plain colon.

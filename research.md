@@ -2128,30 +2128,42 @@ To confirm before visiting:
 - Place: Fribourg
 - District: Sarine / Saane
 - Checked: 2026-09-28
-- Address: Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg
+- Address: Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
 - Age: Age to be confirmed
 - Adult: Parent-child café: adults meet over coffee and a snack and practise education with the children present. The calendar does not say whether a parent must stay for the whole session or may leave.
 - Language: To be confirmed
-- Schedule: 09:00 to 11:00 on the listed session dates, 4 November to 16 December 2026
+- Schedule: Individually listed sessions, 09:00 to 11:00, on 21 dates from 6 January 2027 to 7 July 2027. No recurrence rule is published; check the calendar before a visit.
 - Price: Price not published
 - Contact: Association pour l’Éducation Familiale; 026 321 48 70; contact@educationfamiliale.ch
-- Date: 2026-11-04 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-11-11 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-11-18 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-11-25 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-12-02 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-12-09 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Date: 2026-12-16 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente,Rte Mon-Repos 9, 1700 Fribourg, Switzerland
-- Adults and children attend together. The price, the age limit and the language of the individual leader are not stated. A French-language card does not guarantee German.
-- A place in the group has not been checked.
-- Only the dates from the published AEF programme have been entered in the calendar.
+- Date: 2027-01-06 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-01-13 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-01-20 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-01-27 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-02-17 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-02-24 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-03-03 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-03-24 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-04-14 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-04-21 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-04-28 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-05-05 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-05-12 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-05-19 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-05-26 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-06-02 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-06-09 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-06-16 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-06-23 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-06-30 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- Date: 2027-07-07 09:00–11:00 · Café Parents-Enfants au Schönberg (Fribourg) · Centre d'animation socioculturelle du Schönberg, Salle polyvalente, Rte Mon-Repos 9, 1700 Fribourg, Switzerland
+- The information flyer linked from the calendar entries could not be read; age, price, registration, language and group size are not confirmed.
+- Only the individually listed dates are confirmed; check the calendar before visiting.
 
-### Additional check: 2026-11-30
+### Additional check: 2026-12-28
 
 - **Adult participation** (Organiser source): The session includes joint participation of adults and children. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **Autumn series** (Organiser source): The official AEF calendar lists the parent-child café at the Schönberg community centre multipurpose room (Route Mon-Repos 9, Fribourg), 09:00–11:00, on individually listed dates from 4 November to 16 December 2026. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Information flyer** (Organiser source): Each calendar entry for this café refers to an information flyer published by the organisation. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
-- **Upcoming sessions** (Organiser source): The official AEF calendar still lists the parent-child café at the Schönberg community centre for Wednesday 2 December 2026 (09:00–11:00 local time) at Rte Mon-Repos 9, Fribourg. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
+- **Upcoming sessions** (Organiser source): The official AEF calendar lists 21 individually dated sessions of the parent-child café at the Schönberg community centre multipurpose room (Rte Mon-Repos 9, Fribourg), 09:00–11:00, from 6 January to 7 July 2027. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 To confirm before visiting:
 - The price, age limits, registration and a German-speaking leader are not stated in the calendar. This is a joint session, not childcare without a parent.
@@ -2162,6 +2174,7 @@ To confirm before visiting:
 - Must an adult accompany each child?
 - Must an adult stay for the whole session, or may they leave?
 - Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed.
+- The information flyer for this café could not be opened during this check, so age, price, registration, language and group size remain unconfirmed.
 
 - [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/758/1790751600000)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)

@@ -94,29 +94,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2026-12-16"
  },
- "aef-schonberg": {
-  "kind": "Parent-child café with coffee and a snack",
-  "when": "Wednesdays 09:00–11:00, to 16 December 2026",
-  "price": null,
-  "priceNote": "Price not published",
-  "age": "Age to be confirmed",
-  "verdict": "Two sessions left: 9 and 16 December. Ask about age, price and registration before going.",
-  "action": "ask",
-  "good": [
-   "Not childcare without a parent: adults and children attend together.",
-   "A French-language card does not guarantee German.",
-   "A place in the group has not been checked."
-  ],
-  "ask": [
-   "What age is the session intended for?",
-   "How much does it cost to take part?",
-   "Is advance registration required?",
-   "In what language is the session held?",
-   "Must an adult accompany each child, and stay for the whole session, or may they leave?",
-   "Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed."
-  ],
-  "until": "2026-12-09"
- },
  "biberpfad-gurmels": {
   "kind": "Self-guided family walk along a river",
   "when": "Any day, you choose the date",

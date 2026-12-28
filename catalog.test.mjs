@@ -190,12 +190,12 @@ test('Estavayer reading workshop has dated bookable sessions for ages 0 to 4',()
   assert.ok(ids(list()).includes(workshop.id));
 });
 
-test('existing Fribourg AEF cafes expose the published autumn series',()=>{
+test('existing Fribourg AEF cafes expose the published series',()=>{
   const {byId}=load();
   // The editorial pipeline keeps these series current (16 October 2026: aef-schonberg dropped its past meetings), so the test pins
   // what must hold for any version: the series runs to its published end, every meeting has an exact date and start time, and
   // its last meeting is that end (the data does not keep the meetings in date order; the interface sorts them).
-  for(const [id,last] of [['aef-mpe','2026-12-15'],['aef-schonberg','2026-12-16'],['aef-centre','2026-12-17'],['aef-passerelles','2026-12-16']]){
+  for(const [id,last] of [['aef-mpe','2026-12-15'],['aef-schonberg','2027-07-07'],['aef-centre','2026-12-17'],['aef-passerelles','2026-12-16']]){
     const record=byId.get(id),dates=record.events.map(e=>e.date);
     assert.ok(record.events.length>0,id);
     assert.ok(record.events.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&/^\d{2}:\d{2}$/.test(e.start)),id);
