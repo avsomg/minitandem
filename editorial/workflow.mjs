@@ -365,6 +365,7 @@ export function validateDraft(draft,card,{historical=false}={}){
   for(const field of Object.keys(draft.patch))if(!PATCH_FIELDS.has(field))throw Error('Unsupported patch field');
   if(!historical){
     assertEnglishPublicText(draft);
+    if(draft.patch.days===null)throw Error('Invalid patch: days must be an array. To clear unsupported weekdays with evidence use [], never null.');
     for(const [field,value] of Object.entries(draft.patch))validateFieldValue(field,value);
     if(Object.hasOwn(draft.patch,'checked')||draft.reviewCoverage)validateFullReview(draft,card);
     if(draft.patch.reviewAfter!==undefined&&(!date(draft.patch.reviewAfter)||draft.patch.reviewAfter<=today()))throw Error('Next review must be in the future');

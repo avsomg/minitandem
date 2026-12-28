@@ -826,3 +826,12 @@ test('an outage note older than the monitor\'s recovery does not send a parked c
   const third=park('note-again',[outage]);assert.equal(third.payload.resumeWhen.sources[0].unavailable,true);
   for(let pass=0;pass<3;pass++)assert.deepEqual(resumeAwaitingSources(f.queue,input,monitor),[]);
 });
+
+test('removing unconfirmed weekdays requires an empty list and preserves the evidence rules',()=>{
+  const withoutDays={...draft,patch:{days:[]}};
+  validateDraft(withoutDays,card);
+  assert.throws(()=>validateDraft({...withoutDays,patch:{days:null}},card),/days.*\[\]/);
+  assert.throws(()=>validateDraft({...withoutDays,patch:{days:[0]}},card),/days/);
+  const prompt=promptFor({id:'j',kind:'integrate',input_revision:'r',payload:{card}});
+  assert.match(prompt,/days must be an array.*\[\].*never null/);
+});
