@@ -693,7 +693,7 @@
     }
     function cost(a) {
       const tariff = a.practical?.tariff;
-      if (!tariff) return a.priceKind === 'course' ? section(t('cost.title'), `<p>${esc(t('cost.courseNote'))}</p>`, 'cost-section') : '';
+      if (!tariff) return a.priceKind === 'course' ? section(t('cost.title'), `<p>${esc(F.courseNote(a))}</p>`, 'cost-section') : '';
       const result = P.familyPrice(a, halfYears(age()), 1);
       return section(t('cost.title'), `<div class="costbox"><label class="costl" for="family-adults">${esc(t('cost.adults'))}<input class="field short" id="family-adults" type="number" min="1" max="4" step="1" value="1"></label>` +
         `<div id="family-children"><label class="costl">${esc(t('cost.childAge'))}<input class="field short family-child-age" type="number" min="0" max="15" step="0.5" value="${esc(halfYears(age()) ?? '')}"></label></div>` +
@@ -760,7 +760,7 @@
       const tile = (label, value, sub = '') => `<div class="tile"><dt>${esc(label)}</dt><dd>${value}${sub}</dd></div>`;
       const tiles = `<dl class="tiles">` + tile(t('fact.age'), ageKnown ? esc(ageShown) : quiet(ageShown, F.ageShort(a) === t('age.notPublished')), (a.age !== ageShown ? sub(a.age) : '') + ageFitNote(a)) +
         tile(t('tile.when'), upcoming.length ? esc(whenShort) : quiet(whenShort, noSchedule)) +
-        tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(t('fact.courseHint'))}</span>` : '') +
+        tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(F.courseText(a))}</span>` : '') +
         tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
       const langs = F.langText(a);
       // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).

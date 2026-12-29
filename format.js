@@ -45,7 +45,10 @@
     const noPrice = a => a.priceKind === 'unknown' && NO_PRICE.test(String((a.english || a).price ?? '').trim());
     // Before you go, in one sentence: what to settle about a place (planning.js access).
     // What a year's or a season's fee means for the first visit is part of it, so it is not lost when only the booking rule changes.
-    const yearText = a => P().byYear(a) ? ' ' + t('admission.year') : '';
+    const yearText = a => P().byYear(a) ? ' ' + t(P().priceUnit(a) === 'period' && !/\b(?:year|season)\b/i.test(first((a.english || a).price).split('(')[0]) ? 'admission.period' : 'admission.year') : '';
+    // What a course price pays for. The unit of the tariff and the duty to buy more than one lesson are two facts: neither is guessed.
+    const courseText = a => { const unit = P().priceUnit(a), bound = a.practical?.commitment?.value; return t('fact.price.' + (unit !== 'lesson' ? unit || 'unclear' : bound === true ? 'lessonBound' : bound === false ? 'lessonSingle' : 'lesson')); };
+    const courseNote = a => courseText(a) + ' ' + t(a.practical?.trial?.value === true ? 'cost.askExtras' : 'cost.askTrial');
     const accessText = a => (text => yearText(a) ? text.replace(/[.]?$/, '.') + yearText(a) : text)(({free: () => t('admission.dropin'), trial: () => t('admission.trial'), book: () => t(P().scenario(a) === 'event' ? 'admission.reservation' : 'admission.book'), course: () => t('admission.course') + '. ' + t('admission.courseJoin'),
       full: () => t('admission.full'), ask: () => t(a.format === 'self' ? 'admission.entry' : 'admission.unknown')}[P().access(a)] || (() => t('admission.self')))());
     // A rule for some hours (planning.js entryRules) as a sentence of its own, with the language's colon.
@@ -76,7 +79,7 @@
     const NBSP = String.fromCharCode(160);
     const mark = sign => (/^fr\b/.test(locale()) ? NBSP : '') + sign;
     const colon = () => mark(':'), semicolon = () => mark(';');
-    return {accessText, yearText, ruleText, dateLabel, shortDate, dayDate, dayLong, dayMonth, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, ageExact, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
+    return {accessText, yearText, courseText, courseNote, ruleText, dateLabel, shortDate, dayDate, dayLong, dayMonth, weekdayLong, weekdayName, clockLabel, first, ageShort, noPrice, priceShort, ageLabel, ageBare, ageExact, parentLong, parentShort, langText, nextText, nextShort, bounds, cell, amount, colon, semicolon};
   }
   window.MinitandemFormat = {create};
 })();

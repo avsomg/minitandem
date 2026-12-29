@@ -940,7 +940,7 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   assert.equal(count(cafe,'class="verdict ask"'),1);
   assert.equal(count(cafe,V.esc(t('fit.unknown',{age:F.ageBare(AGE)}))),1);
   const course=V.detail(byId.get('swim-tentlingen'));
-  assert.ok(course.includes(V.esc(t('fact.courseHint'))),'a course price is labelled as a course price');
+  assert.ok(course.includes(V.esc(t('fact.price.course'))),'a course price is labelled as a course price');
   assert.ok(course.includes(V.esc(t('fact.languages'))));
   assert.ok(course.includes(V.esc(t('admission.course'))));
   assert.ok(course.includes(V.esc(t('cost.title'))));

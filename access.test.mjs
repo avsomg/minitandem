@@ -138,7 +138,9 @@ test('what a family agrees to by signing up stands above the price: certificate,
     const S = stacks[lang], a = S.byId.get('billens-kids-natation'), shown = S.text.shown(a), card = plain(S.V.detail(shown)), terms = P.terms(shown);
     assert.equal(terms.length, 2, lang); assert.match(terms.join(' '), {en: /certificate.*renews.*in advance/, de: /Zeugnis|Attest/, fr: /certificat/}[lang]);
     for (const text of terms) { assert.ok(card.includes(esc(text)) && card.indexOf(esc(text)) < card.indexOf(esc(S.F.first(shown.price))), `${lang}: ${text}`); assert.equal(card.split(esc(text)).length, 2, lang + ': said once'); }
-    assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.ok(card.includes(S.t('fact.courseHint')), lang + ': not the price of one visit');
+    assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.equal(card.split(esc(S.t('fact.price.lessonBound'))).length, 3, lang + ': one lesson, in the tile and under the costs');
+    assert.ok(![S.t('fact.price.course'), S.t('fact.price.period'), S.t('cost.askTrial')].some(text => card.includes(esc(text))), lang + ': never the sum of a course, and the published trial is not asked for');
+    assert.match(shown.price, /CHF 23.*15.*3 .*CHF 50/, lang); assert.ok(card.includes(esc(shown.price)) && card.includes(esc(shown.practical.trial.text)), lang + ': the trial block');
   }
 });
 
@@ -147,4 +149,23 @@ test('one full age group does not make the course full, and the button leads to 
   assert.equal(P.access(baby('When checked, the group was full.')), 'course'); assert.equal(P.access(baby('The group is full for 4–12 months; other ages had places when checked.')), 'course');
   assert.equal(P.access(baby('The course is fully booked.')), 'full');
   assert.equal(stacks.en.V.organiserURL(stacks.en.byId.get('baby-bade-murten')), 'https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern');
+});
+
+test('the unit of a course price and the duty to buy more than one lesson are two facts', () => {
+  const UNITS = {
+    lesson: ['CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.', 'CHF 50 / 50 minutes', 'CHF 20 per lesson'],
+    course: ['CHF 560 / 14 lessons', 'CHF 375 / 15 sessions of 30 minutes', "CHF 30 per course (includes a small z'Vieri)", 'CHF 324.00 for a 12-lesson course (Flottabilité & motricité); free trial lesson', 'CHF 90.- for the one-day course (2 lessons in a row, 100 min)', 'CHF 198.00 per course (11 sessions) on the current listing.', 'CHF 273 for 7 sessions; pool entry included'],
+    period: ['CHF 220 / semester', 'CHF 280 per person per semester for 12 lessons of 45 minutes', 'CHF 120 per month for one 3h30 morning workshop a week', 'CHF 147 per billing cycle (billed every two months) for the 45-minute weekly parent–child class', "CHF 245.00 per child per quarter, including z'Nüni and one lunch a month (CHF 980.00 per year)"],
+    '': ['Price not published', 'CHF 100'],
+  };
+  for (const [unit, prices] of Object.entries(UNITS)) for (const price of prices) assert.equal(P.priceUnit({price}), unit, price);
+  const {F, t} = stacks.en, lesson = value => F.courseText({price: 'CHF 23 per session', practical: {commitment: {value}}});
+  assert.deepEqual([true, false, null].map(lesson), ['lessonBound', 'lessonSingle', 'lesson'].map(k => t('fact.price.' + k)));
+  assert.equal(F.courseText({price: 'CHF 100', practical: {}}), t('fact.price.unclear'));
+  // No course card of the catalogue is left without a unit, and each one says the same unit in every language.
+  for (const a of active.filter(a => a.priceKind === 'course')) {
+    assert.notEqual(P.priceUnit(a), '', a.id + ': ' + a.price);
+    for (const lang of LANGS) { const S = stacks[lang], shown = S.text.shown(a); assert.equal(P.priceUnit(shown), P.priceUnit(a), `${lang} ${a.id}`); if (!S.window.MINITANDEM_SUMMARIES[a.id]) assert.ok(plain(S.V.detail(shown)).includes(esc(S.F.courseText(shown))), `${lang} ${a.id}`); }
+  }
+  assert.match(F.yearText(stacks.en.byId.get('bruenisried-forest-playgroup')), /billing period/);
 });

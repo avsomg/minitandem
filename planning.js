@@ -169,6 +169,12 @@
   }
   // A group paid for the year or the season: one visit cannot be bought, whatever the booking rule is.
   const byYear=a=>a.format!=='self'&&a.priceKind==='year';
+  // What the first amount of the price pays for, as the English price says it: one lesson, a period (month, semester, billing cycle), a whole
+  // course; '' when it does not say. Whether a family has to buy more than that is another fact (practical.commitment).
+  const PERIOD=/^\D*[\d.,–-]+[^;,(]*?(?:\bper|\/|\bfor the)\s+(?:billing cycle|semester|trimester|quarter|month|term|year|season)\b/i;
+  const LESSON=/^\D*[\d.,–-]+[^;,(]*?(?:\bper\s+(?:[^\s;,(]+\s+)?(?:session|lesson|class)\b|\/\s*(?:session|lesson|class|\d+\s*min\w*)\b)/i;
+  const BLOCK=/\bper course\b|\bfor (?:the|an?)\b[^;,(]*\bcourse\b|(?:\/|\bfor)\s*\d+\s+(?:sessions|lessons|classes)\b/i;
+  const priceUnit=a=>{const text=String((a.english||a).price??'').split(';')[0];return PERIOD.test(text)?'period':LESSON.test(text)?'lesson':BLOCK.test(text)?'course':'';};
   // Hours at which not everyone is let in ("entry between 06:00 and 08:00 only with a subscription"): the parts of the schedule that say so,
   // for one day of the week when a date is given. The English schedule decides. Its part is found in the
   // translation by its place or, when one of them has lost a past sentence, by its hours; only without either is the text shown whole.
@@ -433,5 +439,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={access,terms,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={access,terms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();
