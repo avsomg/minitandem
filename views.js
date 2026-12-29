@@ -46,6 +46,7 @@
     paper: size => svg(size, '<path d="M6 3h8l4.5 4.5V21H6z"/><path d="M14 3v5h4.5M9 13h6M9 17h6"/>'),
     paw: size => svg(size, '<path d="M12 12.5c-2.7 0-5 2.600-5 4.800 0 1.5 1 2.400 2.400 2.400 1 0 1.7-.5 2.600-.5s1.600.5 2.600.5c1.400 0 2.400-.9 2.400-2.400 0-2.2-2.3-4.800-5-4.800z"/><circle cx="9" cy="6.5" r="1.7"/><circle cx="15" cy="6.5" r="1.7"/><circle cx="5" cy="11" r="1.600"/><circle cx="19" cy="11" r="1.600"/>'),
     notice: size => svg(size, '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/>'),
+    pushchair: size => svg(size, '<path d="M12 4v7h8.5a8.5 8.5 0 0 0-8.5-7z"/><path d="M12 11H6.5L5 6.5H2.5M6.5 11c.4 3.2 2.6 5 5.5 5h3c3 0 5.1-1.8 5.5-5"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'),
     bubble: size => svg(size, '<path d="M12 4c5 0 9 3.3 9 7.5S17 19 12 19c-1 0-2-.1-2.9-.4L4.5 20.5l1-3.7C3.9 15.4 3 13.5 3 11.5 3 7.3 7 4 12 4z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>'),
     speech: size => svg(size, '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
     lines: size => svg(size, '<path d="M5 7h14M5 12h10M5 17h6"/>')
@@ -777,7 +778,10 @@
       const row = (icon, label, value, more = '', cls = '') => `<div class="kv-r${cls}"><dt>${ICON[icon](26)}<span>${esc(label)}</span></dt><dd>${value}${more}</dd></div>`;
       const strong = (text, lang = '') => text.length > 48 ? `<span class="long"${lang}>${esc(text)}</span>` : `<strong${lang}>${esc(text)}</strong>`;
       const SILENT = /^check the age\.?$|^(?:the )?(?:age(?: limits?| range)?|schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i;
-      const quiet = text => quietWord(/to be confirmed|^check /i.test(text) ? 'first.open' : 'tile.unknown');
+      // At a place families visit on their own, "the hours of free access to the playground are not published" says no more than silence does.
+      const HUSH = /^(?:the )?(?:public |daily )?(?:opening |access )?hours(?: of (?:free access to )?the playground)? (?:is |are )?not (?:published|stated|confirmed)\.?$/i;
+      const silentHours = text => SILENT.test(text) || a.format === 'self' && HUSH.test(text);
+      const quiet = text => quietWord(/to be confirmed|not confirmed|^check /i.test(text) ? 'first.open' : 'tile.unknown');
       const groups = P.ageGroups(a), timed = groups.length && groups.every(g => g.time), left = []; // left: rows with a text the first screen shortened
       const ageRow = (() => {
         const known = F.bounds(a), short = F.ageShort(a), silent = SILENT.test(String((a.english || a).age).trim()), said = known ? {value: short, sub: a.age} : F.lead(a.age, {second: 60});
@@ -810,7 +814,7 @@
         if (S) return row('calendar', t('tile.when'), S.when ? strong(F.capital(S.when)) : quietWord('tile.unknown'), more);
         const day = P.undatedStart(a);
         if (day) return row('calendar', t('first.start'), strong(F.undatedDay(day)), sub(t('first.yearOpen')));
-        if (SILENT.test(String((a.english || a).schedule).trim())) { hoursShown = true; return row('calendar', t('tile.when'), quiet((a.english || a).schedule)); }
+        if (silentHours(String((a.english || a).schedule).trim())) { hoursShown = true; return row('calendar', t('tile.when'), quiet((a.english || a).schedule)); }
         if (gone(card) && C.past(a).length) return row('calendar', t('tile.when'), `<span class="np">${esc(t('row.lastDate', {date: F.dateLabel(C.past(a).at(-1).date)}))}</span>`);
         // "Monday closed; Tuesday to Friday 11:00–21:30": the row starts with the first statement that opens.
         const all = F.statements(a.schedule), source = F.statements((a.english || a).schedule), shut = text => /\bclosed\b/i.test(text) && !/\d{1,2}[:.]\d{2}/.test(text);
@@ -829,7 +833,6 @@
       const termKeys = P.termKeys(a), termsRow = termKeys.length ? row('paper', t('first.terms'), `<span class="long">${esc(F.capital(termKeys.map(k => t('terms.' + k)).join(' · ')))}</span>`) : '';
       const langs = F.langText(a);
       const langRow = langs ? row('bubble', t('first.language'), strong(langs), a.languages.includes('DE') ? sub(t('fact.germanNote')) : '') : a.format !== 'self' ? row('bubble', t('first.language'), strong(t('first.open'))) : '';
-      const rows = `<dl class="kv">${ageRow}${priceRow}${whenRow}${bookingRow}${trialRow}${termsRow}${langRow}</dl>`;
       // The whole schedule, folded: by age group where the page lists one start for each, otherwise statement by statement.
       const pieces = F.statements(a.schedule).flatMap(text => text.split(' · '));
       const byAge = timed ? `<ul class="fold-l">${groups.map(g => `<li><span${en}>${esc(g.label)}</span><strong>${esc(g.time)}</strong>${part && part.english === g.english && part.date ? `<small>${esc(t('first.fullOn', {date: F.shortDate(part.date)}))}</small>` : ''}</li>`).join('')}</ul>${part ? `<p class="hint">${esc(t('first.placesMove'))}</p>` : ''}<p class="hint"${en}>${esc(a.schedule)}</p>` : '';
@@ -843,7 +846,20 @@
       // A meet-up of families is said as one: "group or course" would name the very thing it is not.
       const format = !C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format);
       const silentAdult = /^conditions for adult participation not published\.?$/i.test(String((a.english || a).parentDetails ?? '').trim());
-      const moreRows = `<dl class="kv kv-more">${row('people', t('tile.adult'), adult, silentAdult ? '' : sub(a.parentDetails, en))}${left.join('')}${row('pin', t('fact.address'), address)}${animals ? row('paw', t('fact.animals'), `<span class="long">${esc(animals)}</span>`) : ''}${row('grid', t('fact.format'), `<span class="long">${esc(format)}</span>`)}</dl>`;
+      const adultRow = row('people', t('tile.adult'), adult, silentAdult ? '' : sub(a.parentDetails, en)), adultOpen = !['yes', 'no'].includes(a.parent) && (silentAdult || !a.parentDetails);
+      const addressRow = row('pin', t('fact.address'), address), formatRow = row('grid', t('fact.format'), `<span class="long">${esc(format)}</span>`), animalsRow = animals ? row('paw', t('fact.animals'), `<span class="long">${esc(animals)}</span>`) : '';
+      // A place families visit on their own often publishes little. Two or more facts nobody states then share one quiet line at the end, and
+      // what is known comes first. "Not published" and "to be confirmed" stay apart; a row that says anything more stays a row.
+      const word = html => html.endsWith(`<dd>${quietWord('tile.unknown')}</dd></div>`) ? 'tile.unknown' : html.endsWith(`<dd>${quietWord('first.open')}</dd></div>`) ? 'first.open' : '';
+      const silence = a.format !== 'self' || C.isArchive(card) ? [] : [['age', ageRow], ['price', priceRow], ['times', whenRow], ['adult', adultOpen ? adultRow : '']].map(([k, html]) => ({k, html, word: word(html)})).filter(x => x.word);
+      const sparse = silence.length > 1, spoken = html => sparse && silence.some(x => x.html === html) ? '' : html;
+      const line = key => { const what = silence.filter(x => x.word === key).map(x => t('silent.' + x.k)); return what.length ? t(key === 'first.open' ? 'silent.open' : 'silent.unknown', {what: what.join(', ')}) : ''; };
+      const silentHtml = sparse ? `<p class="d-silent">${esc([line('tile.unknown'), line('first.open')].filter(Boolean).join(' '))}</p>` : '';
+      // What the page does say of the way in and of the play area moves up with its source, and is not said again below.
+      const knownRow = (k, icon) => { const f = a.practical?.[k]; return sparse && f?.text && f.value !== null && f.value !== undefined && take(f.text) ? row(icon, t('practical.' + k), `<span class="long"${en}>${esc(f.text)}</span>`, f.source ? `<span class="sub">${link(f.source, esc(t('card.source')), 'inline-link')}</span>` : '') : ''; };
+      const firstRows = [ageRow, priceRow, whenRow].map(spoken).join('') + bookingRow + trialRow + termsRow + langRow;
+      const laterRows = sparse ? addressRow + formatRow + knownRow('access', 'pushchair') + knownRow('playArea', 'tryout') + spoken(adultRow) + left.join('') + animalsRow : adultRow + left.join('') + addressRow + animalsRow + formatRow;
+      const rows = firstRows ? `<dl class="kv">${firstRows}</dl>` : '', moreRows = `<dl class="kv${rows ? ' kv-more' : ''}">${laterRows}</dl>${silentHtml}`;
       // "Before you go": the terms of enrolling, rules for some hours and the card's own warnings, each said once and not again below.
       const againWarning = text => { const i = own.indexOf(text); return live && i >= 0 && aligned && P.repeatsTerms(a, english[i]); };
       const before = [], add = (text, lang) => { if (take(text)) before.push(`<li${lang}>${esc(text)}</li>`); };

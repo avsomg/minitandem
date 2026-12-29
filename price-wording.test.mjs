@@ -63,7 +63,10 @@ test('the card page says of an unknown price that it is not published, in its ro
   const {V,t}=loadStack(clock);
   for(const text of PLACEHOLDERS){
     const html=V.detail(card('p',{price:text,priceKind:'unknown'})),row=html.match(/<div class="kv-r">.*?<\/div>/gs).find(part=>part.includes(t('first.price')));
-    assert.ok(row.includes(`<span class="np">${V.esc(t('tile.unknown'))}</span>`)||row.includes(V.esc(text)),text);assert.ok(!row.includes(t('price.free')),text);
+    // At a place visited on one's own with several unpublished facts the price is named in their common line instead.
+    if(!row)assert.match(html.match(/<p class="d-silent">[^<]*<\/p>/)?.[0]??'',new RegExp(`${t('silent.unknown').split(':')[0]}: [^.]*${t('silent.price')}`),text);
+    else assert.ok(row.includes(`<span class="np">${V.esc(t('tile.unknown'))}</span>`)||row.includes(V.esc(text)),text);
+    assert.ok(!(row||html).includes(t('price.free')),text);
   }
 });
 

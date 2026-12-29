@@ -924,8 +924,10 @@ test('detail presentation preserves every note, finding, question, price and sou
         ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
       // The schedule stands statement by statement (format.js statements), the price and the age as written or in the short form of the rows.
       const said=html.replace(/<[^>]+>/g,' ').toLowerCase();
-      const silent=/^(?:the )?(?:schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i.test(String(a.schedule).trim());
-      if(silent)assert.ok([t('first.open'),t('tile.unknown')].some(open=>html.includes(`<span class="np">${V.esc(open)}</span>`)),a.id+': an unpublished schedule is said as that');
+      const silent=/^(?:the )?(?:schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i.test(String(a.schedule).trim())
+        // At a place visited on one's own these sentences say the same silence (views.js HUSH); "outside school time" and the like stay in words.
+        ||a.format==='self'&&/^(?:the )?(?:public |daily )?(?:opening |access )?hours(?: of (?:free access to )?the playground)? are not (?:published|stated|confirmed)\.?$/i.test(String(a.schedule).trim());
+      if(silent)assert.ok([t('first.open'),t('tile.unknown')].some(open=>html.includes(`<span class="np">${V.esc(open)}</span>`))||html.match(/<p class="d-silent">[^<]*<\/p>/)?.[0].includes(V.esc(t('silent.times'))),a.id+': an unpublished schedule is said as that');
       else for(const text of F.statements(kept(a.schedule)).flatMap(part=>part.split(' · ')))assert.ok(said.includes(V.esc(text).toLowerCase()),a.id+': '+text);
       const amounts=text=>(String(text).match(/\d+(?:\.\d+)?/g)||[]).map(Number),row=said.slice(said.indexOf('</h2>')+1);
       for(const key of ['price','age']){const text=kept(a[key]);if(text&&!html.includes(V.esc(text)))for(const n of amounts(text).filter(Boolean))assert.ok(amounts(row).includes(n),`${a.id}: ${key} ${n} of "${text}"`);}
