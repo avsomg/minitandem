@@ -129,6 +129,14 @@ test('the page in its own words: slots marked fully booked, the day of reading w
   }
 });
 
+test('full groups named after a count are read when the count agrees',()=>{
+  const S=stacks.en,read=text=>{const part=S.P.groupFull(course(S,'en',text),'2026-12-29');return part&&[part.date,Array.from(part.groups,g=>g.english)];};
+  const said=(n,list)=>`On 29 December 2026 the booking page showed ${n} as fully booked: ${list}. Availability is shown per age group and can change, so check the page for the group you want.`,A='4–12 months (Saturday 9 January, 09:50)',B='12–18 months (Saturday 9 January, 10:25)';
+  assert.deepEqual(read(said('two age groups',`${A} and ${B}`)),['2026-12-29',['4–12 months','12–18 months']]);
+  assert.deepEqual(read(said('one age group',A)),['2026-12-29',['4–12 months']]);
+  for(const text of [said('three age groups',`${A} and ${B}`),said('two age groups',`${A} and 5–6 years`),said('two age groups',`${A} and others`)])assert.deepEqual(read(text),['2026-12-29',[]],text);
+});
+
 test('six sessions of one Saturday are one date in the list, on the card and in its list of dates',()=>{
   const DAYS=['2027-01-09','2027-01-16','2027-01-23'],events=DAYS.flatMap(date=>['09:50','10:25','11:00','11:35','12:10','12:45'].map(start=>({date,start,end:''})));
   for(const lang of LANGS){

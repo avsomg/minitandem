@@ -447,7 +447,11 @@
   const NO_GROUP_FULL=new RegExp('\\b(?:no|none of the|neither of the) (?:\\w+ ){0,3}'+IS_FULL,'i'),IF_FULL=/\b(?:if|when|once|unless) (?:the|a|this) (?:group|session)\b/i;
   const GROUP_NAME=String.raw`\d+\s*(?:[–-]|to)\s*\d+(?: (?:months|years))?`,GROUP_NAMES=`${GROUP_NAME}(?:(?:, and |, | and )${GROUP_NAME})*`;
   const NAMED_FULL=new RegExp(`\\b(?:the (${GROUP_NAMES})(?: age(?:-group)?)?(?: groups?| slots?| group slots?)|(?:groups?|slots?) (${GROUP_NAMES})) ${IS_FULL}`,'gi'),ALL_FULL=new RegExp(`(?<!\\b(?:not|almost|nearly) )\\ball (?:(?:the|of the) )?(?:(\\w+) )?(?:age(?:-group)? )?(?:groups|slots|group slots) ${IS_FULL}`,'gi');
-  function fullGroups(text,groups) {
+  // "showed two age groups as fully booked: 4–12 months (Saturday 9 January, 09:50) and 12–18 months (…)": the names follow, as many as counted.
+  const NAME_NOTED=`${GROUP_NAME}(?: \\([^()]*\\))?`,LISTED_FULL=new RegExp(`\\b(\\w+) (?:age(?:-group)? )?(?:groups?|slots?|group slots?) (${IS_FULL}): (${NAME_NOTED}(?:(?:, and |, | and )${NAME_NOTED})*)(?=[.;]|$)`,'gi');
+  const namesFirst=text=>text.replace(LISTED_FULL,(whole,count,state,list)=>{const names=list.replace(/ \([^()]*\)/g,'');return countOf(count)===listParts(names).length?`the ${names} groups ${state}`:whole;});
+  function fullGroups(note,groups) {
+    const text=namesFirst(note);
     const plain=name=>name.replace(/\s*(?:[–-]|to)\s*/,'–'),out=new Set(),named=[...text.matchAll(NAMED_FULL)],all=[...text.matchAll(ALL_FULL)];
     if(!groups.length||named.length+all.length!==(text.match(new RegExp(PART_FULL,'gi'))||[]).length)return [];
     for(const m of all){if(m[1]&&countOf(m[1])!==groups.length)return [];groups.forEach(g=>out.add(g));}
