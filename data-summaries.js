@@ -241,29 +241,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": "2027-12-20"
  },
- "krabbel-plaffeien": {
-  "kind": "Monthly parent-and-baby meetup",
-  "when": "One Wednesday a month, 09:00–11:00",
-  "price": "Free",
-  "priceNote": "Voluntary donation box; no fixed amount published",
-  "age": "Up to about 4 years",
-  "verdict": "Just come on 16 December, 09:00–11:00; no registration. Ask whether sessions continue after that.",
-  "action": "go",
-  "good": [
-   "Parents attend with their babies and toddlers; children play with others their age while adults meet and share experience.",
-   "Held during school holidays too. Bring a snack for the child; coffee and tea are available for adults.",
-   "Playgroup room is in the primary school, listed as \"1. Stock\". Visitors are asked to keep quiet in the school building."
-  ],
-  "ask": [
-   "Is there a lift and space for a pushchair, or a lift or pushchair route to the playgroup room (listed as \"1. Stock\"), and how are the floors counted?",
-   "How many families come to a session?",
-   "In which languages do people talk at the sessions? Is it possible to speak standard German (Hochdeutsch)?",
-   "Will there be sessions after 16 December 2026?",
-   "Is it necessary to attend sessions regularly?",
-   "Must an adult stay with the child throughout the session?"
-  ],
-  "until": "2026-12-16"
- },
  "krabbel-tafers": {
   "kind": "Parent-and-child crawling group",
   "when": "09:30–11:30; autumn dates not confirmed",

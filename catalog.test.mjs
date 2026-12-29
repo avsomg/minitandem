@@ -643,7 +643,7 @@ test('canton follow-up preserves uncertainty and filters across every district',
 });
 
 test('See follow-up cards use normal filters and do not revive obsolete schedules',()=>{
-  const {C,list,state,store,byId}=load();
+  const {C,P,list,state,store,byId}=load();
   const added=['familybloom-yoga','familybloom-mini-move','stimm-family','suniai-family-yoga','kibim-murten','baby-bade-murten','schlittschuh-gurmels','gym-parents-misery','jeux-apav-vully-2026'];
   assert.equal(new Set(added).size,added.length);
   for(const id of added){
@@ -669,7 +669,11 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.equal(C.ageFit(byId.get('familybloom-yoga'),AGE),true);
   store.personal.age=null;state.f.days.add(6);
   assert.ok(ids(list()).includes('suniai-family-yoga'));
-  for(const id of ['familybloom-yoga','kibim-murten','baby-bade-murten','gym-parents-misery'])assert.ok(!ids(list()).includes(id),id);
+  for(const id of ['familybloom-yoga','kibim-murten','gym-parents-misery'])assert.ok(!ids(list()).includes(id),id);
+  // Since the approved update of 29 December 2026 the pool lists a new block from Saturday 9 January. It is found under Saturday, but its later
+  // dates are not published, so no Saturday is promised.
+  const baby=byId.get('baby-bade-murten');assert.ok(ids(list()).includes(baby.id));assert.equal(baby.status,'check');
+  for(const date of ['2027-01-02','2027-01-09','2027-01-16'])assert.equal(P.matchesWhen(baby,'today',date,'08:00'),false,date);
   // Seven since the approved update of 21 November 2026: the organiser lists 12 December 2026 and the Saturdays to 19 June 2027, two Pyjama-Yoga
   // sessions among them; the 7 November session has passed. Three since the approved update of 30 November 2026: only the sessions with
   // a published time remain (12 December 2026 and the two Pyjama-Yoga sessions on 20 February and 22 May 2027).

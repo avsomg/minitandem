@@ -12,6 +12,17 @@ import {pointedDays,shownUntil,summaryProblems} from './editorial/summary-contra
 
 const BUILD='2026-12-15';
 const stack=(today,lang='en')=>loadStack({today,lang,summaries:true});
+// The playgroup in Plaffeien as it stood until 29 December 2026, when its page got the dates of 2027: 16 December was the last date and the short
+// text pointed to it. Kept here so that these checks do not hang on what the organiser publishes next.
+const PLAFFEIEN='krabbel-plaffeien';
+function lastDateOf2026(s){
+  const card=s.byId.get(PLAFFEIEN);
+  for(const a of new Set([card,card.english||card])){a.events=a.events.filter(e=>e.date==='2026-12-16');assert.equal(a.events.length,1);a.scheduleValidThrough='2026-12-16';}
+  const summary={kind:'Monthly parent-and-baby meetup',when:'One Wednesday a month, 09:00–11:00',price:'Free',priceNote:null,age:'Up to about 4 years',verdict:'Just come on 16 December, 09:00–11:00; no registration.',action:'go',good:['Held during school holidays too.'],ask:['How many families come to a session?'],until:'2026-12-16'};
+  for(const a of new Set([card,card.english||card]))a.summary=summary;
+  s.window.MINITANDEM_SUMMARIES={...s.window.MINITANDEM_SUMMARIES,[PLAFFEIEN]:summary};
+  return s;
+}
 const verdictOf=html=>[...html.matchAll(/<p class="verdict (ok|ask)">(.*?)<\/p>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]);
 
 test('a day named without a year, in a list or as a number is read; history and the start of a range are not',()=>{
@@ -93,7 +104,7 @@ test('the static files of one release: the same dates in HTML, JSON and JSON-LD,
 });
 
 for(const lang of ['en','de','fr'])test(`${lang}: on the last day the advice ends with the session, by the clock of Zurich, and what is still to come stays`,()=>{
-  const at=(today,nowHm)=>{const s=loadStack({today,nowHm,lang,summaries:true});return {...s,html:id=>s.V.detail(s.byId.get(id)),line:id=>s.V.rows([s.byId.get(id)])};};
+  const at=(today,nowHm)=>{const s=lastDateOf2026(loadStack({today,nowHm,lang,summaries:true}));return {...s,html:id=>s.V.detail(s.byId.get(id)),line:id=>s.V.rows([s.byId.get(id)])};};
   const summary=(s,id)=>s.V.esc(s.window.MINITANDEM_SUMMARIES[id].verdict);
   const PL='krabbel-plaffeien',MM='minimove-schonberg';
   for(const time of ['08:00','10:30']){const s=at('2026-12-16',time);assert.equal(s.C.isOver(s.byId.get(PL)),false,time);assert.ok(s.html(PL).includes(summary(s,PL)),time);}
@@ -121,7 +132,7 @@ test('the last day of weekly hours ends with the hours; a session without an end
 // Found by the independent check of b743e8a: in the minute of the end the clock said "over" while the filters still offered the session.
 test('a session is over from the minute it ends, by one rule in every view',()=>{
   for(const [id,date,times] of [['krabbel-plaffeien','2026-12-16',['10:59','11:00','11:01']],['minimove-schonberg','2026-12-13',['11:29','11:30','11:31']]])times.forEach((nowHm,i)=>{
-    const s=loadStack({today:date,nowHm,summaries:true}),a=s.byId.get(id),on=i===0,where=`${id} ${nowHm}`,e=a.events.find(x=>x.date===date);
+    const s=lastDateOf2026(loadStack({today:date,nowHm,summaries:true})),a=s.byId.get(id),on=i===0,where=`${id} ${nowHm}`,e=a.events.find(x=>x.date===date);
     assert.equal(e.end,times[1]);
     assert.equal(s.K.timing([{start:e.start,end:e.end}],nowHm).state,on?'open':'over',where);
     assert.equal(s.C.inFuture(e),on,where+' inFuture');

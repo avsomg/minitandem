@@ -454569,6 +454569,1775 @@
           }
         ]
       }
+    },
+    {
+      "jobId": "4d89eb22-8b49-43c9-8c86-c82071dd1945",
+      "editorJobId": "1346772b-e356-4e59-8e51-9edf01c44d78",
+      "approvalArtifact": "5364f2e0b5a2cc46fc7af89e6d39a079a8cc1076c267f20e39227619f090c625",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "e652f02bad18707fb99141a714a405a94574dc2a6353e0343824e99621480306",
+        "checkedFields": [
+          "checked",
+          "reviewAfter",
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "price",
+          "practical.costNote",
+          "practical.commitment",
+          "research.findings",
+          "research.remaining",
+          "status",
+          "min",
+          "max",
+          "age",
+          "ageUpperUncertainFrom",
+          "parent",
+          "parentDetails",
+          "days",
+          "address",
+          "addressPrecision",
+          "priceKind",
+          "amount",
+          "contacts",
+          "languages",
+          "practical.booking",
+          "practical.duration",
+          "practical.indoor"
+        ],
+        "approvedBindings": [
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "price",
+          "practical.costNote",
+          "practical.commitment",
+          "research.findings.0",
+          "research.findings.1",
+          "review.status",
+          "review.age",
+          "review.ageUpperUncertainFrom",
+          "review.parent",
+          "review.parentDetails",
+          "review.schedule",
+          "review.scheduleValidThrough",
+          "review.days",
+          "review.events",
+          "review.address",
+          "review.addressPrecision",
+          "review.price",
+          "review.priceKind",
+          "review.amount",
+          "review.contacts",
+          "review.practical.booking",
+          "review.practical.commitment",
+          "review.practical.duration",
+          "review.practical.indoor",
+          "review.practical.costNote",
+          "review.coverage"
+        ],
+        "checkedCoverage": [
+          "status",
+          "min",
+          "max",
+          "age",
+          "ageUpperUncertainFrom",
+          "parent",
+          "parentDetails",
+          "schedule",
+          "scheduleValidThrough",
+          "days",
+          "events",
+          "address",
+          "addressPrecision",
+          "price",
+          "priceKind",
+          "amount",
+          "contacts",
+          "languages",
+          "practical.booking",
+          "practical.commitment",
+          "practical.duration",
+          "practical.indoor",
+          "practical.costNote"
+        ]
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "68c7d534de122f70b32d0f02b9b181f33b3251dd98971aad2bc96cfb9fa0c78c",
+      "baseRecord": {
+        "id": "krabbel-plaffeien",
+        "name": "Krabbelgruppe Plaffeien / Oberschrot",
+        "category": "play",
+        "town": "Oberschrot",
+        "route": "local",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": null,
+        "age": "Babies and young children up to about 4 years",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Once a month on a Wednesday, 09:00–11:00, including during school holidays",
+        "days": [
+          3
+        ],
+        "events": [
+          {
+            "date": "2026-11-25",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+          },
+          {
+            "date": "2026-12-16",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "",
+            "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+          }
+        ],
+        "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot",
+        "price": "Free of charge; a donation box is available for a voluntary contribution toward costs (no fixed amount published)",
+        "priceKind": "free",
+        "amount": 0,
+        "contacts": [
+          {
+            "name": "Elternverein Plaffeien und Umgebung",
+            "phone": "",
+            "email": "info@elternverein-plaffeien.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "label": "Official source"
+          }
+        ],
+        "notes": [
+          "No registration; sessions are also held during school holidays. Bring a snack for the child.",
+          "The playgroup room is in the school building on the floor the page calls \"1. Stock\"; the page does not say how floors are counted. Visitors are asked to keep quiet in the school building."
+        ],
+        "checked": "2026-09-27",
+        "scheduleValidThrough": "2026-12-16",
+        "research": {
+          "date": "2026-11-20",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Conditions of attendance",
+              "kind": "official",
+              "text": "Visitors are asked to keep quiet in the school building so as not to disturb lessons.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Schedule",
+              "kind": "official",
+              "text": "The last published session of 2026 is on 16 December. This does not mean the group stops then.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Payment",
+              "kind": "official",
+              "text": "Sessions are free; a voluntary donation can be left in the donation box.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Visit",
+              "kind": "official",
+              "text": "Sessions are held without registration, including during school holidays. Coffee and tea are available for adults; a snack for the child must be brought along.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Location",
+              "kind": "official",
+              "text": "The meeting takes place in the playgroup room of the primary school in Oberschrot, listed as \"1. Stock\". The page does not explain how floors are counted or describe a lift or pushchair route.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Admission",
+              "kind": "official",
+              "text": "The official page says the group is open to everyone.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            },
+            {
+              "field": "Schedule",
+              "kind": "official",
+              "text": "The official page currently lists Wednesday 25 November 2026 and Wednesday 16 December 2026 as the remaining meetings of 2026, from 9:00 to 11:00.",
+              "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+            }
+          ],
+          "remaining": [
+            "Is there a lift and space for a pushchair?",
+            "How many families come to a session?",
+            "In which languages do people talk at the sessions? Is it possible to speak standard German (Hochdeutsch)?",
+            "Will there be sessions after 16 December 2026?",
+            "Is it necessary to attend sessions regularly?",
+            "Must an adult stay with the child throughout the session?",
+            "Is there a lift or pushchair route to the playgroup room (listed as \"1. Stock\"), and how are the floors counted?"
+          ]
+        },
+        "practical": {
+          "scenario": "event",
+          "indoor": {
+            "value": true,
+            "text": "Spielgruppe room",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-09-27"
+          },
+          "booking": {
+            "value": false,
+            "text": "No registration",
+            "note": "No advance registration is required.",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-10-02"
+          },
+          "commitment": {
+            "value": false,
+            "text": "No course fee",
+            "note": "Sessions are free; a contribution to the donation box is voluntary.",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-10-02"
+          },
+          "access": {
+            "value": null,
+            "text": "Playgroup room listed as \"1. Stock\" in the school building; lift and pushchair access are not stated",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-10-23"
+          },
+          "gallery": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+          "duration": {
+            "value": 120,
+            "text": "2 hours (9:00 to 11:00)",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-11-01"
+          },
+          "costNote": {
+            "value": "A donation box is available for a voluntary contribution toward costs; no fixed amount is published.",
+            "text": "A donation box is available for a voluntary contribution toward costs; no fixed amount is published.",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-11-01"
+          }
+        },
+        "intro": "A session for parents with babies and young children. The children play with others of their age, while the adults get to know each other and share experience.",
+        "region": "sense",
+        "reviewAfter": "2026-12-26",
+        "ageUpperUncertainFrom": 4,
+        "parentDetails": "Parents attend the meeting with their babies and toddlers. The page does not publish conditions for active participation.",
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Rishalta 30 1716 Oberschrot",
+          "lat": 46.74296188354492,
+          "lon": 7.283677101135254,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Rishalta+30+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-27",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "9f7f79def651be28c2d9815d300c516932d427092433748e09dad3392dba55c5",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Conditions of attendance",
+            "kind": "official",
+            "text": "Visitors are asked to keep quiet in the school building so as not to disturb lessons.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Visit",
+            "kind": "official",
+            "text": "Sessions are held without registration, including during school holidays. Coffee and tea are available for adults; a snack for the child must be brought along.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Location",
+            "kind": "official",
+            "text": "The meeting takes place in the playgroup room of the primary school in Oberschrot, listed as \"1. Stock\". The page does not explain how floors are counted or describe a lift or pushchair route.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Admission",
+            "kind": "official",
+            "text": "The official page says the group is open to everyone.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The official page lists monthly Wednesday meetings from 27 January 2027 to 15 December 2027, from 9:00 to 11:00, with a summer break between June and September 2027.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Payment",
+            "kind": "official",
+            "text": "The official page states that the meeting is free and asks parents to bring the child's morning snack themselves.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          }
+        ],
+        "remaining": [
+          "Is there a lift and space for a pushchair?",
+          "How many families come to a session?",
+          "In which languages do people talk at the sessions? Is it possible to speak standard German (Hochdeutsch)?",
+          "Is it necessary to attend sessions regularly?",
+          "Must an adult stay with the child throughout the session?",
+          "Is there a lift or pushchair route to the playgroup room (listed as \"1. Stock\"), and how are the floors counted?"
+        ]
+      },
+      "draft": {
+        "cardId": "krabbel-plaffeien",
+        "patch": {
+          "checked": "2026-12-29",
+          "reviewAfter": "2027-06-29",
+          "schedule": "Once a month on Wednesday mornings, 9:00 to 11:00, also during school holidays. Published dates run from 16 December 2026 to 15 December 2027, with a summer break (Sommerpause) in between.",
+          "scheduleValidThrough": "2027-12-15",
+          "events": [
+            {
+              "date": "2026-12-16",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-01-27",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-02-24",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-03-31",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-04-28",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-05-26",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-06-23",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-09-29",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-10-27",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-11-24",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            },
+            {
+              "date": "2027-12-15",
+              "start": "09:00",
+              "end": "11:00",
+              "title": "Krabbelgruppe",
+              "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+            }
+          ],
+          "price": "Free of charge (gratis); no CHF amount is published."
+        },
+        "practicalPatch": {
+          "costNote": {
+            "value": "The meeting is free. Parents bring their child's morning snack (z'Nüni) themselves. No other costs are listed; the page does not state whether the coffee or tea for parents is included.",
+            "text": "The meeting is free. Parents bring their child's morning snack (z'Nüni) themselves. No other costs are listed; the page does not state whether the coffee or tea for parents is included.",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-12-29"
+          },
+          "commitment": {
+            "value": false,
+            "text": "No course fee; each meeting is free",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "checked": "2026-12-29"
+          }
+        },
+        "findings": [
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The official page lists monthly Wednesday meetings from 27 January 2027 to 15 December 2027, from 9:00 to 11:00, with a summer break between June and September 2027.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          },
+          {
+            "field": "Payment",
+            "kind": "official",
+            "text": "The official page states that the meeting is free and asks parents to bring the child's morning snack themselves.",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/"
+          }
+        ],
+        "remaining": [
+          "Is there a lift and space for a pushchair?",
+          "How many families come to a session?",
+          "In which languages do people talk at the sessions? Is it possible to speak standard German (Hochdeutsch)?",
+          "Is it necessary to attend sessions regularly?",
+          "Must an adult stay with the child throughout the session?",
+          "Is there a lift or pushchair route to the playgroup room (listed as \"1. Stock\"), and how are the floors counted?"
+        ],
+        "supersededFindings": [
+          "6de2d31ceaa13b16c0346802d48f202c5d0fae941cedeed7d37ed58d8f4bccd9",
+          "96f1d6321ab266a4b787cabcd9ce3c58e721072b989f49af20a0a7549962f82b",
+          "9b14b8f34fede3785f5e5acf00cf0745ce074d0f10c9b94219caa2cb9cffaf1f"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "Will there be sessions after 16 December 2026?",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "reason": "The official page lists meetings from 27 January 2027 to 15 December 2027."
+          }
+        ],
+        "bindings": [
+          {
+            "field": "schedule",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwochmorgen, ein Mal im Monat, auch während den Schulferien",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-d49c46762415",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwoch, 15. Dezember 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-e890c5bcda39",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "events",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Daten 2026/2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-e302d78c972b",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "price",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "price-d3df2609bf02",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "practical.costNote",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.costNote-44432103140d",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "practical.costNote",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Aus organisatorischen Gründen bitten wir dich für dein Kind/deine Kinder das z'Nüni selbst mitzubringen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "practical.costNote",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Es gibt Kaffee/Tee für die Mamis und Papis.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "practical.commitment",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.commitment-7de1ee89dd36",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwoch, 27. Januar 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwoch, 15. Dezember 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "ab 9:00 Uhr bis 11:00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Sommerpause",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwochmorgen, ein Mal im Monat, auch während den Schulferien",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "research.findings.1",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Aus organisatorischen Gründen bitten wir dich für dein Kind/deine Kinder das z'Nüni selbst mitzubringen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.status",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwoch, 27. Januar 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "status-f224b65d1fc4",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.age",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Treffpunkt für Eltern mit Babies und Kleinkindern bis circa 4 Jahren",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "age-bb3aecb3c1b5",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.ageUpperUncertainFrom",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "bis circa 4 Jahren",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "ageUpperUncertainFrom-5ca20ede707d",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.parent",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Treffpunkt für Eltern mit Babies und Kleinkindern",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "parent-c00cb5514d11",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.parentDetails",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Treffpunkt für Eltern mit Babies und Kleinkindern",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "parentDetails-59e2ea0a22f6",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.schedule",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwochmorgen, ein Mal im Monat, auch während den Schulferien",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-d49c46762415",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.scheduleValidThrough",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwoch, 15. Dezember 2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-e890c5bcda39",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.days",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Mittwochmorgen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "days-191864f7459e",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.events",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Daten 2026/2027",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-e302d78c972b",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.address",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "address-f8bd3df9068d",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.addressPrecision",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "addressPrecision-4730dbcb9781",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.price",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "price-d3df2609bf02",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.priceKind",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "priceKind-23da1f8f0587",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.amount",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.contacts",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "info@elternverein-plaffeien.ch",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "contacts-85c454b069ba",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.practical.booking",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Keine Anmeldung nötig",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.booking-500d0ae7aab3",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.practical.commitment",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.commitment-7de1ee89dd36",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.practical.duration",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "ab 9:00 Uhr bis 11:00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.duration-d94e49fc9886",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.practical.indoor",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "im Spielgruppenraum 1. Stock",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.indoor-69a8c0014c08",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          },
+          {
+            "field": "review.practical.costNote",
+            "source": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "quote": "Das Treffen ist gratis",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.costNote-44432103140d",
+            "snapshotId": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+          }
+        ],
+        "reviewLimitations": [
+          "Only the single official offer page was available; no lift, pushchair access, language or regular-attendance information is published on it."
+        ],
+        "reviewCoverage": {
+          "mode": "full",
+          "fields": [
+            {
+              "field": "status",
+              "value": "active",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "A future meeting on 27 January 2027 is published."
+            },
+            {
+              "field": "min",
+              "value": null,
+              "outcome": "unknown",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "No lower age limit is published."
+            },
+            {
+              "field": "max",
+              "value": null,
+              "outcome": "unknown",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Only an approximate upper age is published."
+            },
+            {
+              "field": "age",
+              "value": "Babies and young children up to about 4 years",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Page says babies and toddlers up to about 4 years."
+            },
+            {
+              "field": "ageUpperUncertainFrom",
+              "value": 4,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Explicitly approximate upper age."
+            },
+            {
+              "field": "parent",
+              "value": "yes",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Meeting point for parents with babies and toddlers."
+            },
+            {
+              "field": "parentDetails",
+              "value": "Parents attend the meeting with their babies and toddlers. The page does not publish conditions for active participation.",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Parent presence is described; no participation conditions are published."
+            },
+            {
+              "field": "schedule",
+              "value": "Once a month on Wednesday mornings, 9:00 to 11:00, also during school holidays. Published dates run from 16 December 2026 to 15 December 2027, with a summer break (Sommerpause) in between.",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Pattern and date list published."
+            },
+            {
+              "field": "scheduleValidThrough",
+              "value": "2027-12-15",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Last listed date."
+            },
+            {
+              "field": "days",
+              "value": [
+                3
+              ],
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Meetings are on Wednesdays."
+            },
+            {
+              "field": "events",
+              "value": [
+                {
+                  "date": "2026-12-16",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-01-27",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-02-24",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-03-31",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-04-28",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-05-26",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-06-23",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-09-29",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-10-27",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-11-24",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                },
+                {
+                  "date": "2027-12-15",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "title": "Krabbelgruppe",
+                  "address": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot"
+                }
+              ],
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Each date is listed individually."
+            },
+            {
+              "field": "address",
+              "value": "Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Full street address published."
+            },
+            {
+              "field": "addressPrecision",
+              "value": "exact",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Street, postcode and town published."
+            },
+            {
+              "field": "price",
+              "value": "Free of charge (gratis); no CHF amount is published.",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Meeting is free."
+            },
+            {
+              "field": "priceKind",
+              "value": "free",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Explicitly free."
+            },
+            {
+              "field": "amount",
+              "value": 0,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "A free meeting means 0 CHF."
+            },
+            {
+              "field": "contacts",
+              "value": [
+                {
+                  "name": "Elternverein Plaffeien und Umgebung",
+                  "phone": "",
+                  "email": "info@elternverein-plaffeien.ch"
+                }
+              ],
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Organisation role address published."
+            },
+            {
+              "field": "languages",
+              "value": [],
+              "outcome": "unknown",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Session language is not stated."
+            },
+            {
+              "field": "practical.booking",
+              "value": false,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "No registration needed."
+            },
+            {
+              "field": "practical.commitment",
+              "value": false,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Free meeting, no course purchase."
+            },
+            {
+              "field": "practical.duration",
+              "value": 120,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "9:00 to 11:00."
+            },
+            {
+              "field": "practical.indoor",
+              "value": true,
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Held in the playgroup room of the school."
+            },
+            {
+              "field": "practical.costNote",
+              "value": "The meeting is free. Parents bring their child's morning snack (z'Nüni) themselves. No other costs are listed; the page does not state whether the coffee or tea for parents is included.",
+              "outcome": "confirmed",
+              "snapshotIds": [
+                "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b"
+              ],
+              "reason": "Free admission and snack request published."
+            }
+          ]
+        },
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "8a423973a1455e38ec0625ff3812def57f277cb39fb49b7cf8d5b1cb8ce24c2b",
+            "url": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "finalUrl": "https://elternverein-plaffeien.ch/angebot/krabbelgruppe/",
+            "fetchedAt": "2026-12-29T01:31:47.419Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "cb333f100c475a6aae82554e943fe8333dc116de9c2b86be3ab51025cd52a06a",
+            "rawHash": "1b0c1bd38043f8e033296e4d1eac616b5e83181f2d91829f2d4e1788948f4957",
+            "text": "Zum Inhalt springen\nKrabbelgruppe\nKrabbelgruppe–der Treffpunkt für Eltern mit Babies und Kleinkindern bis circa 4 Jahren\nIn ungezwungener Atmosphäre können Eltern neue Bekanntschaften schliessen und Erfahrungen austauschen. Die Kinder kommen währenddessen beim Spielen mit Gleichaltrigen in Kontakt. Die Krabbelgruppe ist für alle offen. Es gibt Kaffee/Tee für die Mamis und Papis.\nMittwochmorgen, ein Mal im Monat, auch während den Schulferien\nab 9:00 Uhr bis 11:00 Uhr\nPrimarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot\nim Spielgruppenraum 1. Stock\nKeine Anmeldung nötig\nDas Treffen ist gratis\nWir bitten euch im Schulhaus ruhig zu sein, damit wir den Unterricht nicht stören\nAus organisatorischen Gründen bitten wir dich für dein Kind/deine Kinder das z'Nüni selbst mitzubringen\nDaten 2026/2027\nMittwoch, 16. Dezember 2026\nMittwoch, 27. Januar 2027\nMittwoch, 24. Februar 2027\nMittwoch, 31. März 2027\nMittwoch, 28. April 2027\nMittwoch, 26. Mai 2027\nMittwoch, 23. Juni 2027\nSommerpause\nMittwoch, 29. September 2027\nMittwoch, 27. Oktober 2027\nMittwoch, 24. November 2027\nMittwoch, 15. Dezember 2027\nHaben sie Fragen zur Krabbelgruppe?\nSchreiben sie eine Mail an: info@elternverein-plaffeien.ch\nÜbersicht alle Angebote\nKontakt\nElternverein Plaffeien und Umgebung\n1716 Plaffeien\ninfo@elternverein-plaffeien.ch\nFolgen Sie uns auf Facebook\nWerden Sie Mitglied\nAnmeldeformular ausfüllen\nWerden Sie Gönner\nHerzlichen Dank für Ihre Unterstützung\nFacebook\nRechtliches\nImpressum und Datenschutz\nCopyright © 2020 Elternverein Plaffeien und Umgebung | webdesign by Fabienne Mooser-Kolly\nDiese Website benutzt Cookies. Wenn du die Website weiter nutzt, gehen wir von deinem Einverständnis aus.OKDatenschutzerklärung",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "59a4e7fe-8b65-42ee-8517-47a719bbc125",
+      "editorJobId": "960c36f9-c151-42b4-9cd0-45666f8d8f6f",
+      "approvalArtifact": "9af5d91449a11666a5bcbbae2169d9cf1933002360cd0b9bc1794f86def627a9",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "06611999567edee26286f756d91aff2495cb4b27d78a65ee439591ec6db3267b",
+        "checkedFields": [
+          "status",
+          "max",
+          "age",
+          "parentDetails",
+          "schedule",
+          "days",
+          "price",
+          "amount",
+          "intro",
+          "notes",
+          "practical.booking",
+          "practical.commitment",
+          "practical.costNote",
+          "practical.warnings",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "status",
+          "max",
+          "age",
+          "parentDetails",
+          "schedule",
+          "days",
+          "price",
+          "amount",
+          "intro",
+          "notes",
+          "practical.booking",
+          "practical.commitment",
+          "practical.costNote",
+          "practical.warnings",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "3bb0f43c3f85bda51b0c98d2895a393d8f23edc1f80a345a14a2b1f4721a18fe",
+      "baseRecord": {
+        "region": "see",
+        "route": "outside",
+        "format": "group",
+        "status": "future",
+        "min": null,
+        "max": null,
+        "age": "Last course: 4 months–5 years; new admission age to be confirmed",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Next course to be confirmed; the January–March 2026 programme has ended",
+        "days": [],
+        "events": [],
+        "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+        "price": "Last rate: CHF 216 for 12 sessions, entry not included; new rate to be confirmed",
+        "priceKind": "course",
+        "amount": 216,
+        "contacts": [
+          {
+            "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+            "phone": "026 672 36 36",
+            "email": "info@schwimmbad-murten.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+            "label": "Poster of the completed course: age, format and rate"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/de/imprint",
+            "label": "Pool operator: address and contacts"
+          },
+          {
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "label": "Additional check: status"
+          }
+        ],
+        "notes": [
+          "The last course was led by one instructor. The groups were divided by age and the sessions lasted 30 minutes. The languages on the previous poster were German and French.",
+          "The new course, the cost of the entry ticket, the instructor and the languages of the next course are not confirmed."
+        ],
+        "checked": "2026-09-28",
+        "reviewAfter": "2026-10-20",
+        "id": "baby-bade-murten",
+        "name": "Baby Bade-Plausch · Murten",
+        "category": "water",
+        "town": "Murten",
+        "parentDetails": "A swimming course for a child together with a parent in the water.",
+        "research": {
+          "date": "2026-12-15",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Previous course",
+              "kind": "historical",
+              "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+              "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+            },
+            {
+              "field": "Pool",
+              "kind": "official",
+              "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+              "url": "https://www.schwimmbad-murten.ch/de/imprint"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "The pool's offer page says the current baby courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "On 2026-10-31 the pool's offer page says all current courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026. The page gives no age range, price, schedule or language for the new courses.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "On 2026-11-03 the pool's offer page still says the current courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026. The page gives no age range, price, schedule, language or session length for the new courses.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "On 2026-11-07 the pool's offer page says the current courses are fully booked, new courses start again in January 2027 and registration opens on 21.12.2026. The only programme linked is the September–December 2026 one; the page gives no age range, price, schedule or language for the new courses.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "On 2026-11-21 the pool's offer page still says the current courses are fully booked, new courses start again in January 2027 and registration opens on 21.12.2026. The page publishes no age range, price, schedule, language or session length for the new courses.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            },
+            {
+              "field": "status",
+              "kind": "official",
+              "text": "On 2026-12-15 the pool's offer page says new courses start again in January 2027, with registration from 21.12.2026. The page text does not give an age range, price, schedule, language or session length.",
+              "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+            }
+          ],
+          "remaining": [
+            "New course, price, age and language; the previous schedule cannot be considered current.",
+            "What ages are admitted to the new course, and what does it cost?",
+            "Which days and times will the January 2027 course run, and in which language?",
+            "Does the parent join in the water, and is the course sold as a block?",
+            "How do families register from 21.12.2026?",
+            "How long will each session last, and does it take place in the indoor pool?"
+          ]
+        },
+        "practical": {
+          "booking": {
+            "value": true,
+            "text": "Registration for the new courses opens on 21.12.2026. How to register is not described on the page.",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-15"
+          },
+          "indoor": {
+            "value": null,
+            "text": "Whether the course takes place indoors is not published",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-15"
+          },
+          "duration": {
+            "value": null,
+            "text": "Session length for the new course is not published",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-15"
+          },
+          "costNote": {
+            "value": null,
+            "text": "CHF 216 applied to January–March 2026; pool entry was not included",
+            "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+            "checked": "2026-09-28"
+          },
+          "warnings": [
+            "The website shows only the completed January–March 2026 course"
+          ]
+        },
+        "intro": "Swimming for a young child with a parent in the pool; the new course needs confirmation.",
+        "geo": {
+          "label": "Lausannestrasse 2 3280 Murten",
+          "lat": 46.926544189453125,
+          "lon": 7.110995769500732,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "e65b2707c1f74621381021beeb01faf56d4baeb837713e7b9e4f0c276c3c7bf7",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "How long will each session last, and does it take place in the indoor pool?",
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?"
+        ]
+      },
+      "draft": {
+        "cardId": "baby-bade-murten",
+        "patch": {
+          "status": "check",
+          "max": 5,
+          "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+          "parentDetails": "Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.",
+          "schedule": "Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.",
+          "days": [
+            6
+          ],
+          "price": "CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.",
+          "amount": 198,
+          "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+          "notes": [
+            "On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.",
+            "The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.",
+            "The page does not state whether pool entry is included in the course price or how registration works."
+          ]
+        },
+        "practicalPatch": {
+          "booking": {
+            "value": null,
+            "text": "The course page does not describe how registration works.",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-29"
+          },
+          "commitment": {
+            "value": true,
+            "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-29"
+          },
+          "costNote": {
+            "value": null,
+            "text": "CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included.",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "checked": "2026-12-29"
+          }
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "findings": [
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?"
+        ],
+        "supersededFindings": [
+          "b302689a4742f5224abf4325c1f70b040169e16e394d130412c0b557a7148fe0",
+          "9a49dc20e27ca054bd0c6e38eb6be0054457adb9c46393e664d2441c23c0116a",
+          "e3cec562b58dc4da57be6f85f360c035b9d8e90e70d635e06412c6c1719da47a",
+          "789ee12280f7a086c251876ca492948ae62c2fd00cef40d0b6fc69d6b0d1e82c",
+          "a6605eb0741b0d0a717506669618e17121f927500ce23581918915232dfb5d39",
+          "8bb0ee2792ab4bebabf582580d5a31370e4e38bdc24176a3a88ecfb26df4ebfb"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "New course, price, age and language; the previous schedule cannot be considered current.",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "reason": "The course page now lists a new block with six age groups, Saturday start times and CHF 198.00; language is asked again in the new questions."
+          },
+          {
+            "question": "What ages are admitted to the new course, and what does it cost?",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "reason": "The course page now lists six age groups from 4 months to 5 years at CHF 198.00 each."
+          },
+          {
+            "question": "Which days and times will the January 2027 course run, and in which language?",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "reason": "The page now lists Saturday 9 January with start times for each group; later dates and language are asked again in the new questions."
+          },
+          {
+            "question": "Does the parent join in the water, and is the course sold as a block?",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "reason": "The course is sold as an 11-lesson course ('Babyschwimmen (11x)'); whether the parent joins in the water is asked again in the new questions."
+          },
+          {
+            "question": "How do families register from 21.12.2026?",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "reason": "The page now lists the groups; how registration works is not stated and is asked again in the new questions."
+          }
+        ],
+        "bindings": [
+          {
+            "field": "status",
+            "claimKey": "status-ef991e70a268",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 1)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "max",
+            "claimKey": "max-a8a00f80cb72",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 4 - 5 jährige",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 12 - 18 Mt Samstag, 09. Januar 10:25 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 18-24 Mt Samstag, 09. Januar 11:00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 2-3 jährige Samstag, 09. Januar 11:35 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 3 - 4 jährige Samstag, 09. Januar 12:10 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "age",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 4 - 5 jährige Samstag, 09. Januar 12:45 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "parentDetails",
+            "claimKey": "parentDetails-73ff66d8fddd",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Baby Badeplausch mit Eltern",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 12 - 18 Mt Samstag, 09. Januar 10:25 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 18-24 Mt Samstag, 09. Januar 11:00 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 2-3 jährige Samstag, 09. Januar 11:35 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 3 - 4 jährige Samstag, 09. Januar 12:10 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "schedule",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Kleinkinder 4 - 5 jährige Samstag, 09. Januar 12:45 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "days",
+            "claimKey": "days-1c92e8d15775",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Samstag, 09. Januar",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "price",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "CHF 198.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "price",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babyschwimmen (11x)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "amount",
+            "claimKey": "amount-e792b3a79995",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "CHF 198.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "intro",
+            "claimKey": "intro-8566c7772368",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Baby Badeplausch mit Eltern",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(ausgebucht)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 1)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 5)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 3)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 2)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "notes",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Samstag, 09. Januar",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "practical.booking",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Anzahl der Teilnehmer:",
+            "kind": "official",
+            "scope": "exact-card",
+            "transformation": "clear-unconfirmed",
+            "reason": "The page shows only a participant-count selector and does not state whether or how registration works, so booking is not confirmed.",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "practical.commitment",
+            "claimKey": "practical.commitment-21f782faa0ee",
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babyschwimmen (11x)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "practical.costNote",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Preis wird berechnet",
+            "kind": "official",
+            "scope": "exact-card",
+            "transformation": "clear-unconfirmed",
+            "reason": "The page gives CHF 198.00 per group but does not state whether pool entry is included; the old entry note came from the ended 2026 poster.",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "practical.costNote",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "CHF 198.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "practical.warnings",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(ausgebucht)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "research.findings.0",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(ausgebucht)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "research.findings.0",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "research.findings.0",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "CHF 198.00",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "research.findings.0",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "Babyschwimmen (11x)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          },
+          {
+            "field": "research.findings.0",
+            "claimKey": null,
+            "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "quote": "(Freie Plätze 1)",
+            "kind": "official",
+            "scope": "exact-card",
+            "snapshotId": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "248df83002d835e72daa91dbe83ba7ea867257cae8d5547e26add88f3f981ed8",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+            "finalUrl": "https://www.schwimmbad-murten.ch/de/aquafit-power-marti-10",
+            "fetchedAt": "2026-12-29T01:47:54.780Z",
+            "contentType": "text/html; charset=utf-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "d0a2966be6354cbc60972fbebf88c134d825e0de3b989e388bb5800c2702dd47",
+            "rawHash": "75a6cc0f729bdfb8a0954929ab41a431aaee304dbc4db35ada11962bc437cdf4",
+            "text": "Bitte warten\nIhre Anfrage wird bearbeitet\nAktualisieren Sie die Seite nicht\nGerman\nFrench\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nKategorien\nEintrittstickets (Hallen- und Freibad)\nKurse\nKinderschwimmkurse\nBaby Badeplausch mit Eltern\nAquafit\nSchwimmtraining Erwachsene\nGutscheine\nBelegungsplan\nAngebote\nBadevergnügen\nSchwimmschule + Aquafit\nWellness\nRestaurant\nÜber uns\nTarife\nÖffnungszeiten\nRegeln\nTeam + Jobs\nKontakt + Anreise\nNützliche Links\nTop\n/\nKurse\n/\nBaby Badeplausch mit Eltern\n/\nBabyschwimmen (11x)\nBabyschwimmen (11x)\nProgramm\nPreis wird berechnet\nChoose\nBabykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr\n(ausgebucht)\nCHF 198.00\nBabykurs 12 - 18 Mt Samstag, 09. Januar 10:25 Uhr\n(Freie Plätze 1)\nCHF 198.00\nBabykurs 18-24 Mt Samstag, 09. Januar 11:00 Uhr\n(Freie Plätze 5)\nCHF 198.00\nKleinkinder 2-3 jährige Samstag, 09. Januar 11:35 Uhr\n(Freie Plätze 3)\nCHF 198.00\nKleinkinder 3 - 4 jährige Samstag, 09. Januar 12:10 Uhr\n(Freie Plätze 2)\nCHF 198.00\nKleinkinder 4 - 5 jährige Samstag, 09. Januar 12:45 Uhr\n(Freie Plätze 2)\nCHF 198.00\nAnzahl der Teilnehmer:\nInformation\nAllgemeine Geschäftsbedingungen\nDatenschutzerklärung\nImpressum\nKontakt\nKundendienst\nSuche\nKürzlich angesehene Produkte\nNeuheiten\nMein Konto\nMein Konto\nAufträge\nAdressen\nWarenkorb\nWunschliste\nFolgen Sie uns\nNewsletter abonnieren\nBitte warten...\nCopyright © 2026 Schwimmbad Murten. Alle Rechte vorbehalten.\nPowered by n-tree",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
     }
   ]
 }

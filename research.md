@@ -476,34 +476,41 @@ To confirm before visiting:
 - Status: Current information available
 - Place: Oberschrot
 - District: Sense / Singine
-- Checked: 2026-09-27
+- Checked: 2026-12-29
 - Address: Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
 - Age: Babies and young children up to about 4 years
 - Adult: Parents attend the meeting with their babies and toddlers. The page does not publish conditions for active participation.
 - Language: To be confirmed
-- Schedule: Once a month on a Wednesday, 09:00–11:00, including during school holidays
-- Price: Free of charge; a donation box is available for a voluntary contribution toward costs (no fixed amount published)
+- Schedule: Once a month on Wednesday mornings, 9:00 to 11:00, also during school holidays. Published dates run from 16 December 2026 to 15 December 2027, with a summer break (Sommerpause) in between.
+- Price: Free of charge (gratis); no CHF amount is published.
 - Contact: Elternverein Plaffeien und Umgebung; info@elternverein-plaffeien.ch
-- Date: 2026-11-25 09:00–11:00 · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
-- Date: 2026-12-16 09:00–11:00 · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2026-12-16 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-01-27 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-02-24 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-03-31 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-04-28 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-05-26 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-06-23 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-09-29 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-10-27 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-11-24 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
+- Date: 2027-12-15 09:00–11:00 · Krabbelgruppe · Primarschulhaus Oberschrot, Rishalta 30, 1716 Oberschrot
 - No registration; sessions are also held during school holidays. Bring a snack for the child.
 - The playgroup room is in the school building on the floor the page calls "1. Stock"; the page does not say how floors are counted. Visitors are asked to keep quiet in the school building.
 
-### Additional check: 2026-11-20
+### Additional check: 2026-12-29
 
 - **Conditions of attendance** (Organiser source): Visitors are asked to keep quiet in the school building so as not to disturb lessons. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
-- **Schedule** (Organiser source): The last published session of 2026 is on 16 December. This does not mean the group stops then. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
-- **Payment** (Organiser source): Sessions are free; a voluntary donation can be left in the donation box. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - **Visit** (Organiser source): Sessions are held without registration, including during school holidays. Coffee and tea are available for adults; a snack for the child must be brought along. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - **Location** (Organiser source): The meeting takes place in the playgroup room of the primary school in Oberschrot, listed as "1. Stock". The page does not explain how floors are counted or describe a lift or pushchair route. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - **Admission** (Organiser source): The official page says the group is open to everyone. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
-- **Schedule** (Organiser source): The official page currently lists Wednesday 25 November 2026 and Wednesday 16 December 2026 as the remaining meetings of 2026, from 9:00 to 11:00. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
+- **Schedule** (Organiser source): The official page lists monthly Wednesday meetings from 27 January 2027 to 15 December 2027, from 9:00 to 11:00, with a summer break between June and September 2027. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
+- **Payment** (Organiser source): The official page states that the meeting is free and asks parents to bring the child's morning snack themselves. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 
 To confirm before visiting:
 - Is there a lift and space for a pushchair?
 - How many families come to a session?
 - In which languages do people talk at the sessions? Is it possible to speak standard German (Hochdeutsch)?
-- Will there be sessions after 16 December 2026?
 - Is it necessary to attend sessions regularly?
 - Must an adult stay with the child throughout the session?
 - Is there a lift or pushchair route to the playgroup room (listed as "1. Stock"), and how are the floors counted?
@@ -513,11 +520,11 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: No registration [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
-- Course payment: No course fee [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
+- Course payment: No course fee; each meeting is free [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - Duration: 2 hours (9:00 to 11:00) [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - Indoors: Spielgruppe room [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - Pushchair access: Playgroup room listed as "1. Stock" in the school building; lift and pushchair access are not stated [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
-- Cost calculation: A donation box is available for a voluntary contribution toward costs; no fixed amount is published. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
+- Cost calculation: The meeting is free. Parents bring their child's morning snack (z'Nüni) themselves. No other costs are listed; the page does not state whether the coffee or tea for parents is included. [Source](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - [Organiser's photographs](https://elternverein-plaffeien.ch/angebot/krabbelgruppe/)
 - Coordinates of the address (not the entrance): 46.74296188354492, 7.283677101135254. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Rishalta+30+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326)
 
@@ -6045,38 +6052,34 @@ To confirm before visiting:
 
 ## Baby Bade-Plausch · Murten
 
-- Status: For later; see age and conditions
+- Status: Needs confirmation
 - Place: Murten
 - District: See / Lac
 - Checked: 2026-09-28
 - Address: Hallenbad Murten, Lausannestrasse 2, 3280 Murten
-- Age: Last course: 4 months–5 years; new admission age to be confirmed
-- Adult: A swimming course for a child together with a parent in the water.
+- Age: Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.
+- Adult: Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.
 - Language: To be confirmed
-- Schedule: Next course to be confirmed; the January–March 2026 programme has ended
-- Price: Last rate: CHF 216 for 12 sessions, entry not included; new rate to be confirmed
+- Schedule: Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.
+- Price: CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.
 - Contact: Hallen, Schwimm- und Strandbad der Region Murten; 026 672 36 36; info@schwimmbad-murten.ch
-- The last course was led by one instructor. The groups were divided by age and the sessions lasted 30 minutes. The languages on the previous poster were German and French.
-- The new course, the cost of the entry ticket, the instructor and the languages of the next course are not confirmed.
+- On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.
+- The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.
+- The page does not state whether pool entry is included in the course price or how registration works.
 
-### Additional check: 2026-12-15
+### Additional check: 2026-12-29
 
 - **Previous course** (Historical information): Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - **Pool** (Organiser source): Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36. [Source](https://www.schwimmbad-murten.ch/de/imprint)
-- **status** (Organiser source): The pool's offer page says the current baby courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- **status** (Organiser source): On 2026-10-31 the pool's offer page says all current courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026. The page gives no age range, price, schedule or language for the new courses. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- **status** (Organiser source): On 2026-11-03 the pool's offer page still says the current courses are fully booked, new courses start again in January 2027, and registration opens on 21.12.2026. The page gives no age range, price, schedule, language or session length for the new courses. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- **status** (Organiser source): On 2026-11-07 the pool's offer page says the current courses are fully booked, new courses start again in January 2027 and registration opens on 21.12.2026. The only programme linked is the September–December 2026 one; the page gives no age range, price, schedule or language for the new courses. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- **status** (Organiser source): On 2026-11-21 the pool's offer page still says the current courses are fully booked, new courses start again in January 2027 and registration opens on 21.12.2026. The page publishes no age range, price, schedule, language or session length for the new courses. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- **status** (Organiser source): On 2026-12-15 the pool's offer page says new courses start again in January 2027, with registration from 21.12.2026. The page text does not give an age range, price, schedule, language or session length. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- **Schedule** (Organiser source): On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 
 To confirm before visiting:
-- New course, price, age and language; the previous schedule cannot be considered current.
-- What ages are admitted to the new course, and what does it cost?
-- Which days and times will the January 2027 course run, and in which language?
-- Does the parent join in the water, and is the course sold as a block?
-- How do families register from 21.12.2026?
 - How long will each session last, and does it take place in the indoor pool?
+- Which year is the Saturday 9 January start, and what are the later dates?
+- How long is each session, and in which language is it taught?
+- Is pool entry included in the course price?
+- How do families register for a group?
+- Does the parent join in the water or watch from the side?
 
 - [Poster of the completed course: age, format and rate](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - [Pool operator: address and contacts](https://www.schwimmbad-murten.ch/de/imprint)
@@ -6084,11 +6087,12 @@ To confirm before visiting:
 
 ### Visit conditions
 
-- Booking: Registration for the new courses opens on 21.12.2026. How to register is not described on the page. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Booking: The course page does not describe how registration works. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Course payment: The course is sold as an 11-lesson course with one course price, not per visit. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 - Duration: Session length for the new course is not published [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 - Indoors: Whether the course takes place indoors is not published [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- Cost calculation: CHF 216 applied to January–March 2026; pool entry was not included [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
-- Important: The website shows only the completed January–March 2026 course
+- Cost calculation: CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Important: Places are shown per age group on the pool's course page; check the page for the group you want.
 - Coordinates of the address (not the entrance): 46.926544189453125, 7.110995769500732. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326)
 
 ## Schlittschuh Arena Gurmels
