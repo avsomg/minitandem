@@ -23,7 +23,7 @@ function lastDateOf2026(s){
   s.window.MINITANDEM_SUMMARIES={...s.window.MINITANDEM_SUMMARIES,[PLAFFEIEN]:summary};
   return s;
 }
-const verdictOf=html=>[...html.matchAll(/<p class="verdict (ok|ask)">(.*?)<\/p>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]);
+const noticeOf=html=>[...html.matchAll(/<div class="d-note" role="note">.*?<p>(.*?)<\/p>/gs)].map(m=>m[1].replace(/<[^>]+>/g,''));
 
 test('a day named without a year, in a list or as a number is read; history and the start of a range are not',()=>{
   const days=(verdict,rest={})=>pointedDays({verdict,when:null,good:[],...rest},'2026-12-02');
@@ -44,15 +44,15 @@ test('a summary is shown until the first day it points to, and a new one may not
   assert.deepEqual(summaryProblems(summary,card),[],'an approved one stays valid and is cut off instead');
   assert.deepEqual(summaryProblems({...summary,verdict:'Just come.'},card,{today:'2026-12-07'}),[]);
 });
-// The two first lines of a card whose dates or confirmed hours are behind us; the second names the last confirmed day.
-const endLines=(s,a)=>[s.t('warning.datesPassed'),...(a.scheduleValidThrough?[s.t('warning.scheduleExpired',{date:s.F.dateLabel(a.scheduleValidThrough)})]:[])];
+// The one notice of a card whose dates or confirmed hours are behind us; the second kind names the last confirmed day.
+const endLines=(s,a)=>[s.t('warning.datesPassed'),...(a.scheduleValidThrough?[s.t('first.hours')+' '+s.t('first.hoursMore',{date:s.F.dateLabel(a.scheduleValidThrough)})]:[])];
 test('hours confirmed only up to a day are not a closure: the pool of Murten on 4 January 2027 names the day and keeps its rules',()=>{
   for(const lang of ['en','de','fr']){
     const s=stack('2027-01-04',lang),a=s.records.find(a=>a.id==='murten-family-pool');
     if(a.scheduleValidThrough!=='2027-01-03')return; // The editors may confirm later hours: then there is nothing to say here.
     const own=languageLayer(lang).cards(s.records).shown(a),html=s.V.detail(own),row=s.V.rows([own]),esc=s.V.esc;
-    assert.ok(html.includes(esc(s.t('warning.scheduleExpired',{date:s.F.dateLabel('2027-01-03')}))),lang);
-    assert.ok(html.includes(esc(s.t('ask.booking')))||html.includes(esc(s.F.accessText(a))),lang+': how one gets in');
+    assert.ok(html.includes(esc(s.t('first.hoursMore',{date:s.F.dateLabel('2027-01-03')}))),lang);
+    assert.ok(html.includes(esc(s.F.accessText(a)))||html.includes(esc(s.t('practical.booking'))),lang+': how one gets in');
     const rule=s.P.entryRules(own);
     assert.equal(rule.length,1);assert.match(rule[0],/06:00.*08:00/,lang+': the rule of Tuesday morning');assert.ok(rule[0].length<160&&!rule[0].includes('09:30'),lang+': the rule, not the whole timetable: '+rule[0]);
     assert.ok(html.includes(esc(s.F.ruleText(rule[0]))),lang);
@@ -65,20 +65,19 @@ for(const lang of ['en','de','fr'])test(`${lang}: after the last date no card in
   const before=stack(BUILD,lang),after=stack('2026-12-25',lang),later=stack('2027-04-01',lang);
   const card=(s,id)=>s.records.find(a=>a.id===id),detail=(s,id)=>s.V.detail(card(s,id));
   assert.equal(before.C.isOver(card(before,'krabbel-plaffeien')),false);
-  assert.ok(verdictOf(detail(before,'krabbel-plaffeien')).some(([tone])=>tone==='ok'));
+  assert.deepEqual(noticeOf(detail(before,'krabbel-plaffeien')),[],'nothing stands against the visit');
   for(const s of [after,later]){
     const over=s.records.filter(a=>!s.C.isArchive(a)&&s.C.isOver(a));
     assert.ok(over.length>10);
     for(const a of over){
-      const verdicts=verdictOf(s.V.detail(a));
-      assert.ok(endLines(s,a).some(text=>[s.V.esc?.(text),text].includes(verdicts[0]?.[1])),`${a.id}: ${JSON.stringify(verdicts)}`);
-      assert.ok(verdicts.every(([tone])=>tone==='ask'),a.id);
+      const notices=noticeOf(s.V.detail(a));
+      assert.equal(notices.length,1,a.id);assert.ok(endLines(s,a).some(text=>notices[0].startsWith(s.V.esc(text))),`${a.id}: ${JSON.stringify(notices)}`);
       assert.ok(!s.V.rows([a]).includes(s.t('row.noBooking')),a.id);
     }
   }
   // MiniMove: the season runs to March, the short text named a December Sunday; the app gives the next date itself.
   const mini=detail(after,'minimove-schonberg');
-  assert.ok(mini.includes(after.F.nextShort(after.C.upcoming(card(after,'minimove-schonberg')))));
+  assert.ok(mini.includes(after.V.esc(after.F.capital(after.F.dayLong('2027-01-10')))));
   assert.equal(after.C.upcoming(card(after,'minimove-schonberg'))[0].date,'2027-01-10');
 });
 test('the static files of one release: the same dates in HTML, JSON and JSON-LD, marked with their day, and no advice that expires',t=>{
@@ -111,15 +110,14 @@ for(const lang of ['en','de','fr'])test(`${lang}: on the last day the advice end
   const late=at('2026-12-16','19:00'),card=late.byId.get(PL);
   assert.equal(late.C.isOver(card),true);assert.equal(late.C.statusOf(card),'check');
   assert.ok(!late.html(PL).includes(summary(late,PL)));
-  assert.ok(verdictOf(late.html(PL)).every(([tone])=>tone==='ask')&&verdictOf(late.html(PL)).length>0);
-  assert.ok(endLines(late,card).some(text=>late.html(PL).includes(late.V.esc(text))));
+  assert.equal(noticeOf(late.html(PL)).length,1);assert.ok(endLines(late,card).some(text=>noticeOf(late.html(PL))[0].startsWith(late.V.esc(text))));
   assert.ok(!late.line(PL).includes(late.t('row.noBooking')));
   // MiniMove at 19:00: the session of the 13th is over, those from January are not.
   const early=at('2026-12-13','10:00'),mini=at('2026-12-13','19:00'),move=mini.byId.get(MM);
   assert.ok(early.html(MM).includes(summary(early,MM)));
   assert.ok(!mini.html(MM).includes(summary(mini,MM)));
   assert.equal(mini.C.isOver(move),false);assert.equal(mini.C.upcoming(move)[0].date,'2027-01-10');
-  assert.ok(mini.html(MM).includes(mini.V.esc(mini.F.nextShort(mini.C.upcoming(move)))));
+  assert.ok(mini.html(MM).includes(mini.V.esc(mini.F.capital(mini.F.dayLong('2027-01-10')))));
 });
 test('the last day of weekly hours ends with the hours; a session without an end stays for its day',()=>{
   const s=loadStack(),base={name:'X',town:'Bulle',region:'gruyere',status:'active',min:null,max:null,languages:[],category:'play',format:'group',priceKind:'free',parent:'yes',notes:[],sources:[],practical:{},checked:'2026-12-01',address:'',price:'',age:''};

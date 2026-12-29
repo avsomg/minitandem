@@ -489,7 +489,6 @@ textarea.field { display: block; }
 .d-checked { margin: 2px 0 0; font-size: 13px; color: var(--d); }
 .d-stale { margin: 2px 0 0; font-size: 13px; color: #7c2d12; }
 .results:focus { outline: none; }
-.warns { margin: 12px 0 0; padding: 12px 14px 12px 32px; border-radius: 14px; background: var(--cream); color: var(--cream-ink); display: grid; gap: 4px; font-size: 14.5px; }
 .venue-link { margin-top: 12px; }
 .d-more { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 26px; }
 .d-more a.linkbtn { display: inline-flex; align-items: center; }
@@ -678,20 +677,44 @@ ul.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
   .intro h1 { font-size: 15px; letter-spacing: 0; line-height: 1.35; color: var(--d); }
   .intro .lead { display: none; }
 }
+/* The first screen of a card: one notice on cream when something has to be settled before the trip, then the facts between thin lines,
+   an icon, the name of the fact in grey and its value in bold in one column each (the approved design of 29 December 2026). */
+/* Beside a planned visit: what is still to be settled (views.js beforeYouGo). */
 .verdict { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; background: var(--cream); color: var(--cream-ink); }
-.verdict.ok { background: var(--mint); color: var(--brand); }
 .verdict + .verdict { margin-top: 6px; }
-.tiles { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.tile { padding: 10px 12px; border-radius: 14px; background: var(--surface); min-width: 0; }
-.tile dt { margin: 0; font-size: 12.5px; color: var(--d); }
-.tile dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
-.tile dd .sub, .tile dd .fitnote { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--d); }
-.tile dd .np { font-weight: 400; }
-.tile dd .fitnote svg { display: inline; margin-right: 4px; vertical-align: -2px; }
-/* On a narrow phone (or with large text) a value column would be narrower than a German word: the tiles take one column and a fact's
-   label goes above its value. */
+.d-note { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; margin: 14px -6px 0; padding: 11px 16px; border-radius: 16px; background: var(--cream); color: var(--cream-ink); }
+.d-note p { margin: 0; font-size: 15px; line-height: 1.32; overflow-wrap: anywhere; }
+.d-note strong { display: block; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+.kv { margin: 14px 0 0; border-top: 2px solid #a9bdb3; }
+.kv-r { display: grid; grid-template-columns: 131px minmax(0, 1fr); align-items: start; padding: 7px 0; border-bottom: 1px solid #c3d0c9; }
+.kv dt { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 36px; margin: 0; color: var(--d); font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.kv dt svg { color: var(--brand); }
+.kv dd { align-self: center; margin: 0; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.kv dd strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.kv dd .long { display: block; font-weight: 500; }
+.kv dd .np { display: block; color: var(--d); }
+.kv dd .sub, .kv dd .fitnote { display: block; margin-top: 1px; font-size: 14.5px; font-weight: 400; color: var(--d); }
+.kv dd .fitnote svg { display: inline; margin-right: 4px; vertical-align: -2px; }
+.kv-more { margin-top: 0; border-top: 0; }
+.fold { border-bottom: 1px solid #c3d0c9; }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; color: var(--brand); font-size: 16.5px; font-weight: 500; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary svg { transition: transform 0.2s var(--ease); }
+.fold[open] > summary svg { transform: rotate(90deg); }
+.fold .plain li::first-letter { text-transform: uppercase; }
+.fold > .plain, .fold > .hint:last-child { margin-bottom: 14px; }
+.fold-l { margin: 0 0 8px; padding: 0; list-style: none; }
+.fold-l li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 7px 0; border-top: 1px solid var(--r); font-size: 15.5px; }
+.fold-l li span { flex: 0 0 119px; }
+.fold-l li small { font-size: 14.5px; color: var(--cream-ink); }
+@media (prefers-reduced-motion: reduce) { .fold > summary svg { transition: none; } }
+/* On a narrow phone (or with large text) a value column would be narrower than a German word: the rows keep their columns with
+   less room, and a fact's label further down goes above its value. */
 @media (max-width: 359px) {
-  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .kv-r { grid-template-columns: 112px minmax(0, 1fr); }
+  .kv dt { grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14px; }
+  .kv dt svg { width: 22px; height: 22px; }
+  .kv dd strong { font-size: 16px; }
   .facts .fr, .pr .fr { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 .d-second + .d-report + .facts, .facts:empty { margin-top: 8px; }

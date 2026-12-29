@@ -38,6 +38,15 @@
     umbrella: size => svg(size, '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>'),
     face: size => svg(size, '<circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01M9 14.5q3 3 6 0"/>'),
     grid: size => svg(size, '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'),
+    people: size => svg(size, '<circle cx="8.5" cy="8" r="3"/><path d="M2.5 19v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17" cy="8.5" r="2.3"/><path d="M17 13.2a4.5 4.5 0 0 1 4.5 4.5V19"/>'),
+    ticket: size => svg(size, '<path d="M5 6.5h14a2 2 0 0 1 2 2v1.3a2.3 2.3 0 0 0 0 4.400v1.3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.3a2.3 2.3 0 0 0 0-4.400V8.5a2 2 0 0 1 2-2z"/>'),
+    calendar: size => svg(size, '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 17.2h.01M12 17.2h.01M16 17.2h.01"/>'),
+    booked: size => svg(size, '<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3v3M15 3v3M8.5 13.5l2.5 2.5 4.5-5"/>'),
+    tryout: size => svg(size, '<path d="M12 3.5l2.5 5.3 5.800.7-4.3 4 1.2 5.7-5.2-2.900-5.2 2.900 1.2-5.7-4.3-4 5.800-.7z"/>'),
+    paper: size => svg(size, '<path d="M6 3h8l4.5 4.5V21H6z"/><path d="M14 3v5h4.5M9 13h6M9 17h6"/>'),
+    paw: size => svg(size, '<path d="M12 12.5c-2.7 0-5 2.600-5 4.800 0 1.5 1 2.400 2.400 2.400 1 0 1.7-.5 2.600-.5s1.600.5 2.600.5c1.400 0 2.400-.9 2.400-2.400 0-2.2-2.3-4.800-5-4.800z"/><circle cx="9" cy="6.5" r="1.7"/><circle cx="15" cy="6.5" r="1.7"/><circle cx="5" cy="11" r="1.600"/><circle cx="19" cy="11" r="1.600"/>'),
+    notice: size => svg(size, '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/>'),
+    bubble: size => svg(size, '<path d="M12 4c5 0 9 3.3 9 7.5S17 19 12 19c-1 0-2-.1-2.9-.4L4.5 20.5l1-3.7C3.9 15.4 3 13.5 3 11.5 3 7.3 7 4 12 4z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>'),
     speech: size => svg(size, '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
     lines: size => svg(size, '<path d="M5 7h14M5 12h10M5 17h6"/>')
   };
@@ -730,83 +739,150 @@
       const key = text => C.norm(text).replace(/\s+/g, ' ').trim();
       const take = text => { if (!text) return false; const k = key(text); if (seen.has(k)) return false; seen.add(k); return true; };
       take(a.intro); take(a.parentDetails);
-      // What is not published is one sentence with the way out (ask), booking is one line; the other warnings stay a list.
-      const all = P.warnings(a, C.today(), C.isOver(card)), has = code => all.some(w => w.code === code);
-      const ASK = {ageNotPublished: 'age', priceUnclear: 'price', adultUnconfirmed: 'adult', languageUnconfirmed: 'language'};
-      // A published amount can still leave payment terms open. Keep the specific warning beside the price in that case.
-      if (has('priceUnclear') && a.price?.trim() && !F.noPrice(a)) delete ASK.priceUnclear;
-      const access = P.access(a), unknown = Object.keys(ASK).filter(has).map(k => t('ask.' + ASK[k]));
-      // With every published date over, that comes first and nothing green says "just come".
-      const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code));
-      // First what decides the trip: whether a family can just come and what to do before. What else is not published follows in the same box.
-      const ranOut = hoursRanOut(card), asks = access === 'ask' && (!over || ranOut), askBox = asks ? `<p class="verdict ask"><b>${esc(sentence(F.accessText(a)))}</b>${unknown.length ? ' ' + esc(t('verdict.also', {what: unknown.join(', ')})) : ''}</p>` : '';
-      let settle = '';
-      const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = ['book', 'trial'].includes(access) || ['course', 'full'].includes(access) && (!over || ranOut) ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b>${esc(F.yearText(a))}</p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b>${esc(F.yearText(a))}</p>` : '') +
-        askBox + (unknown.length && !asks ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
-      // The terms of enrolling stand above the details; a warning or a note that says them once more is not shown again.
-      const termsShown = !over || ranOut, ownWarnings = a.practical?.warnings || [], englishWarnings = (a.english || a).practical?.warnings || [];
-      const againWarning = text => { const i = ownWarnings.indexOf(text); return termsShown && i >= 0 && ownWarnings.length === englishWarnings.length && P.repeatsTerms(a, englishWarnings[i]); };
-      // The generic "price to be confirmed" gives way to the card's own sentence about what is open in the price.
-      const priceSaid = ((card.english || card).practical?.warnings || []).some(text => /\b(?:price|ticket|fee|tariff|cost)s?\b/i.test(text));
-      const warnings = all.filter(w => w !== over && !(w.text && againWarning(w.text)) && !(w.code === 'priceUnclear' && priceSaid) && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
-      // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
-      const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (termsShown) for (const text of P.terms(a).reverse()) if (take(text)) warnings.unshift({text, card: true});
-      if (termsShown && P.terms(a).some(text => a.practical.booking?.text?.includes(text.split('. ')[0]))) take(a.practical.booking.text); // the rule itself is said above
-      if (!over || ranOut) for (const rule of P.entryRules(a)) warnings.unshift({text: F.ruleText(rule), card: true});
-      if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
-      else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
-      const upcoming = C.upcoming(a), noSchedule = !upcoming.length && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
-      const np2 = `<span class="np">${esc(t('tile.unknown'))}</span>`, whenShort = upcoming.length ? F.nextShort(upcoming) : seasonLine(a) || F.first(a.schedule).split(' · ')[0] + (moreHours(a) ? ' ' + t('time.more') : '');
-      const priceShort = F.first(a.price), ageKnown = F.bounds(a), ageShown = ageKnown ? F.ageShort(a) : F.first(a.age);
-      // A tile keeps the organiser's own words; a placeholder ("Price not published") is set quieter, never replaced.
-      const quiet = (text, on) => on ? `<span class="np"${en}>${esc(text)}</span>` : cardText(text), sub = text => `<span class="sub"${en}>${esc(text)}</span>`;
-      const tile = (label, value, sub = '') => `<div class="tile"><dt>${esc(label)}</dt><dd>${value}${sub}</dd></div>`;
-      const tiles = `<dl class="tiles">` + tile(t('fact.age'), ageKnown ? esc(ageShown) : quiet(ageShown, F.ageShort(a) === t('age.notPublished')), (a.age !== ageShown ? sub(a.age) : '') + ageFitNote(a)) +
-        tile(t('tile.when'), upcoming.length ? esc(whenShort) : quiet(whenShort, noSchedule)) +
-        tile(t('fact.price'), quiet(priceShort, F.noPrice(a)), a.priceKind === 'course' ? `<span class="sub">${esc(F.courseText(a))}</span>` : '') +
-        tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl>`;
+      // The first screen: at most one notice, only for what stands against the trip or has to be settled before it, then the facts in rows.
+      // What is not published is said in its row, in quiet type; it is never read as free, open to all or without booking.
+      const S = !why && summaryFor(a), all = P.warnings(a, C.today(), C.isOver(card)), access = P.access(a);
+      const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code)), ranOut = hoursRanOut(card), live = !over || ranOut;
+      const own = a.practical?.warnings || [], english = (a.english || a).practical?.warnings || [], aligned = own.length === english.length;
+      const upcoming = C.upcoming(a), part = live && P.groupFull(a), noticed = new Set();
+      const note = notice();
+      // The one notice {title, text, card (the text is the card's own), settles (it is about booking or places)}, the most serious first.
+      function notice() {
+        const plain = (title, text = '', more = {}) => ({title, text, ...more}), place = !P.hasAddress(a) && !a.events.some(e => P.eventAddress(a, e)) && (a.format !== 'self' || !P.placeTarget(a));
+        if (C.isArchive(card)) return plain(warningText(all.find(w => ['closed', 'archived'].includes(w.code)) || {code: 'closed'}));
+        // The short text says in the card's own words what to do; it stands under the action.
+        const advice = S && S.action !== 'go' ? S.verdict : '';
+        const settle = {full: () => plain(t('first.full'), t('first.fullMore') + (P.checkAge(a, C.today()) === null ? '' : ' ' + t('first.lastLook', {date: F.dateLabel(a.checked)})), {settles: true}), book: () => plain(t('first.book'), advice || t('first.bookMore'), {settles: true}),
+          course: () => plain(t('first.course'), advice || t('first.courseMore'), {settles: true}), ask: () => plain(t('first.ask'), advice || t('first.askMore'), {settles: true})}[access];
+        if (over) return !a.events.length ? plain(t('first.hours'), t('first.hoursMore', {date: F.dateLabel(over.date)})) : plain(t('warning.datesPassed'), t('first.passedMore'), {settles: true});
+        const risk = P.obstacle(a);
+        if (risk >= 0 && aligned) { noticed.add(own[risk]); return plain(t('first.risk'), own[risk], {card: true}); }
+        if (C.closedToday?.(card)) return plain(t('card.todayClosed'), S?.action === 'season' ? S.verdict : '');
+        if (P.closedNow(a) || S?.action === 'season') return plain(t('first.closedNow'), S?.action === 'season' ? S.verdict : '');
+        if (access === 'full') { own.forEach((text, i) => { if (aligned && P.noPlaces(english[i])) noticed.add(text); }); return settle(); }
+        if (part) {
+          own.forEach((text, i) => { if (aligned && P.repeatsPlaces(english[i])) noticed.add(text); });
+          const age = part.date ? Math.round((Date.parse(C.today()) - Date.parse(part.date)) / 86400000) : 0, named = part.date && part.group;
+          return plain(t('first.places'), named ? t(age > P.PLACES_DAYS ? 'first.groupFullOld' : 'first.groupFull', {group: part.group, date: F.shortDate(part.date)}) : part.text, {settles: true, card: !named});
+        }
+        const rules = P.entryRules(a);
+        if (settle) { const out = settle(); if (rules.length) { out.text = [out.text, ...rules.map(F.ruleText)].join(' '); out.rules = true; } else if (place && a.format !== 'self') out.text += ' ' + t('first.placeMore'); return out; }
+        if (place) return plain(t('first.place'), advice || t('first.placeMore'));
+        if (rules.length) return plain(t('first.hours'), rules.map(F.ruleText).join(' '), {rules: true});
+        return advice ? plain(t('first.ask'), advice, {settles: true}) : null;
+      }
+      const noteHtml = note ? `<div class="d-note" role="note">${ICON.notice(26)}<p><strong>${esc(note.title)}</strong>${note.text ? ` <span${note.card ? en : ''}>${esc(note.text)}</span>` : ''}</p></div>` : '';
+      // ----- the rows: an icon, the name of the fact, its value and one more line -----
+      const quietWord = key => `<span class="np">${esc(t(key))}</span>`, sub = (text, lang = '') => text ? `<span class="sub"${lang}>${esc(text)}</span>` : '';
+      const row = (icon, label, value, more = '', cls = '') => `<div class="kv-r${cls}"><dt>${ICON[icon](26)}<span>${esc(label)}</span></dt><dd>${value}${more}</dd></div>`;
+      const strong = (text, lang = '') => text.length > 48 ? `<span class="long"${lang}>${esc(text)}</span>` : `<strong${lang}>${esc(text)}</strong>`;
+      const SILENT = /^check the age\.?$|^(?:the )?(?:age(?: limits?| range)?|schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i;
+      const quiet = text => quietWord(/to be confirmed|^check /i.test(text) ? 'first.open' : 'tile.unknown');
+      const groups = P.ageGroups(a), timed = groups.length && groups.every(g => g.time), left = []; // left: rows with a text the first screen shortened
+      const ageRow = (() => {
+        const known = F.bounds(a), short = F.ageShort(a), silent = SILENT.test(String((a.english || a).age).trim()), said = known ? {value: short, sub: a.age} : F.lead(a.age, {second: 60});
+        if (S) return row('people', t('fact.age'), S.age ? strong(S.age) : quietWord('tile.unknown'), ageFitNote(a));
+        if (!known && silent) return row('people', t('fact.age'), quiet((a.english || a).age), ageFitNote(a));
+        if (!known && short === t('age.notPublished')) { left.push(row('people', t('fact.age'), `<span class="long"${en}>${esc(a.age)}</span>`)); return row('people', t('fact.age'), quietWord('first.open'), ageFitNote(a)); }
+        const same = F.capital(String(a.age)).replace(/[.\s]/g, '') === F.capital(said.value).replace(/[.\s]/g, ''), more = groups.length ? t('first.groups', {n: groups.length}) : known ? (same || a.age.length > 84 || F.onlyAge(a.age) ? '' : a.age) : said.sub;
+        if (groups.length ? !timed : known ? !same && !more && !F.onlyAge(a.age) : !said.whole) left.push(row('people', t('fact.age'), `<span class="long"${en}>${esc(a.age)}</span>`));
+        return row('people', t('fact.age'), strong(said.value, known ? '' : en), (!known && !said.whole && !more ? sub(t('first.below')) : sub(more, groups.length ? '' : en)) + ageFitNote(a));
+      })();
+      const priceRow = (() => {
+        const p = F.priceRow(a), open = all.some(w => w.code === 'priceUnclear') && !F.noPrice(a) ? sub(t('warning.priceUnclear')) : '';
+        if (S) return row('ticket', t('first.price'), S.price ? strong(S.price) : quietWord('tile.unknown'), S.price || !/^price not published/i.test(window.MINITANDEM_SUMMARIES[a.id].priceNote || '') ? sub(S.priceNote) : '');
+        if (!p.value) return row('ticket', t('first.price'), quietWord(p.open ? 'first.open' : 'tile.unknown'));
+        if (!p.whole) left.push(row('ticket', t('first.price'), `<span class="long"${en}>${esc(a.price)}</span>`));
+        // Words built here are in the interface's language, the card's own carry its language.
+        const worded = Boolean(P.blockPrice(a)) || p.value === t('price.free'), unit = worded || a.priceKind === 'course' || P.byYear(a);
+        return row('ticket', t('first.price'), strong(p.value, worded ? '' : en), sub(p.sub, unit && p.value !== t('price.free') ? '' : en) + (open && !p.sub ? open : !p.whole && !p.sub ? sub(t('first.below')) : ''));
+      })();
+      let hoursShown = false; // whether the row says the whole schedule
+      const whenRow = (() => {
+        const state = !C.isArchive(card) && !a.events.length && live && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
+        const timedText = /\d{1,2}(?:[:.h]\d{2}|\s?[–-]\s?\d{1,2}\b)/.test((a.english || a).schedule),
+          // A walk or a park without any hour has no hours that could fail to hold today.
+          today = a.format === 'self' && !timedText ? '' : {usual: 'first.todayUsual', unsure: 'first.todayUnsure'}[state], more = today && !C.closedToday?.(card) ? sub(t(today)) : '';
+        if (upcoming.length) {
+          const e = upcoming[0], rest = upcoming.length - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
+          return row('calendar', t(label), strong(F.capital(F.dayLong(e.date))), sub([F.clockLabel(e), rest ? t(rest > 1 ? 'first.moreDates' : 'first.moreDate', {n: rest}) : ''].filter(Boolean).join(' · ')) + (rest && P.variedAddress(a) ? sub(t('first.placesByDate')) : ''));
+        }
+        if (S) return row('calendar', t('tile.when'), S.when ? strong(F.capital(S.when)) : quietWord('tile.unknown'), more);
+        const day = P.undatedStart(a);
+        if (day) return row('calendar', t('first.start'), strong(F.undatedDay(day)), sub(t('first.yearOpen')));
+        if (SILENT.test(String((a.english || a).schedule).trim())) { hoursShown = true; return row('calendar', t('tile.when'), quiet((a.english || a).schedule)); }
+        if (gone(card) && C.past(a).length) return row('calendar', t('tile.when'), `<span class="np">${esc(t('row.lastDate', {date: F.dateLabel(C.past(a).at(-1).date)}))}</span>`);
+        // "Monday closed; Tuesday to Friday 11:00–21:30": the row starts with the first statement that opens.
+        const all = F.statements(a.schedule), source = F.statements((a.english || a).schedule), shut = text => /\bclosed\b/i.test(text) && !/\d{1,2}[:.]\d{2}/.test(text);
+        const from = all.length === source.length && shut(source[0]) ? Math.max(0, source.findIndex(text => !shut(text) && /\d{1,2}[:.]\d{2}/.test(text))) : 0;
+        const season = seasonLine(a), first = from ? {value: all[from], sub: '', whole: false} : F.lead(a.schedule), head = season || F.capital(first.value.split(' · ')[0]);
+        hoursShown = !season && first.whole && head === F.capital(first.value);
+        // What holds in the holidays must not go missing with the rest of a long text.
+        const shownText = head + (hoursShown ? first.sub : ''), off = !hoursShown && !more && /\bholidays?\b/i.test((a.english || a).schedule) && !/holiday|ferien|feiertag|vacances|férié/i.test(shownText) ? sub(t('first.holidays')) : '';
+        return row('calendar', t('tile.when'), strong(head, season ? '' : en), hoursShown ? sub(first.sub, en) + more : (!season && (from || moreHours(a)) ? sub(t('time.more')) : '') + off + more);
+      })();
+      const trial = P.trialPrice(a), count = P.trialCount(a), settled = note?.settles && !(over && ranOut);
+      const bookingRow = !live ? '' : access === 'free' ? row('booked', t('practical.booking'), strong(t('row.noBooking')))
+        : access === 'trial' ? row('booked', t('practical.booking'), strong(count ? t('first.trials', {n: count}) : t('first.trialsSome')), sub(t('first.trialsThen')))
+        : access && !settled ? row('booked', t('practical.booking'), access === 'ask' ? strong(t('first.open')) : strong(t('row.' + access))) : '';
+      const trialRow = trial ? row('tryout', t('practical.trial'), strong(t('price.sessions', {price: F.francs(trial.amount), n: trial.n}))) : '';
+      const termKeys = P.termKeys(a), termsRow = termKeys.length ? row('paper', t('first.terms'), `<span class="long">${esc(F.capital(termKeys.map(k => t('terms.' + k)).join(' · ')))}</span>`) : '';
       const langs = F.langText(a);
-      // Under the tiles: only what adds to them (the organiser's own wording, the full schedule, the address).
-      // allOf: with short fields the tiles hold other words, so the full block repeats the card's own age, schedule and price.
-      const facts = (allOf = false) => (allOf ? fr(t('fact.age'), cardText(a.age)) : '') + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') +
-        (allOf || upcoming.length || a.schedule !== whenShort ? fr(t('fact.schedule'), cardText(a.schedule)) : '') +
-        (allOf || a.price !== priceShort ? fr(t('fact.price'), cardText(a.price)) : '') +
-        fr(t('fact.address'), P.addressByDate(a) ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : cardText(a.address) + (a.addressPrecision === 'area' ? `<span class="sub">${esc(t('fact.areaOnly'))}</span>` : '')) +
-        (langs ? fr(t('fact.languages'), esc(langs) + (a.languages.includes('DE') ? `<span class="sub">${esc(t('fact.germanNote'))}</span>` : '')) : '') +
-        // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.
-        (C.is(a, 'see') ? fr(t('fact.animals'), esc([t('animals.see'), t(C.is(a, 'contact') ? 'animals.contact' : 'animals.contactAsk'), C.is(a, 'ride') ? t('animals.ride') : C.is(a, 'rideMaybe') ? t('animals.rideMaybe') : ''].filter(Boolean).join(' · '))) : '') +
-        // A meet-up of families is said as one: "group or course" would name the very thing it is not.
-        fr(t('fact.format'), esc(!C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format)));
-      const S = !why && summaryFor(a);
-      // Under the short text's own first line: only what that line leaves out. The English line decides whether it already names the year's fee.
-      const yearSaid = /\b(?:year|season|semester)/i.test(window.MINITANDEM_SUMMARIES?.[a.id]?.verdict ?? ''), yearNote = S && !yearSaid ? F.yearText(a).trim() : '';
-      const underS = !S ? '' : access === 'full' || S.action !== 'book' && settle ? settle : [asks ? t('verdict.ask', {what: t('ask.booking')}) : '', yearNote].filter(Boolean).join(' ');
+      const langRow = langs ? row('bubble', t('first.language'), strong(langs), a.languages.includes('DE') ? sub(t('fact.germanNote')) : '') : a.format !== 'self' ? row('bubble', t('first.language'), strong(t('first.open'))) : '';
+      const rows = `<dl class="kv">${ageRow}${priceRow}${whenRow}${bookingRow}${trialRow}${termsRow}${langRow}</dl>`;
+      // The whole schedule, folded: by age group where the page lists one start for each, otherwise statement by statement.
+      const pieces = F.statements(a.schedule).flatMap(text => text.split(' · '));
+      const byAge = timed ? `<ul class="fold-l">${groups.map(g => `<li><span${en}>${esc(g.label)}</span><strong>${esc(g.time)}</strong>${part && part.english === g.english && part.date ? `<small>${esc(t('first.fullOn', {date: F.shortDate(part.date)}))}</small>` : ''}</li>`).join('')}</ul>${part ? `<p class="hint">${esc(t('first.placesMove'))}</p>` : ''}<p class="hint"${en}>${esc(a.schedule)}</p>` : '';
+      const fold = !byAge && (S || hoursShown) ? '' : `<details class="fold"><summary><span>${esc(t(byAge ? 'first.byAge' : 'first.allHours'))}</span>${ICON.chev(22)}</summary>${byAge || `<ul class="plain"${en}>${pieces.map(text => `<li>${esc(text)}</li>`).join('')}</ul>`}</details>`;
+      // Under the rows: who comes along, the texts the rows shortened, the place, the animals and the kind of outing.
+      const adult = ['yes', 'no'].includes(a.parent) ? strong(t('tile.adult.' + a.parent)) : a.format === 'self' ? quietWord('tile.unknown') : strong(t('first.open'));
+      const one = upcoming.length === 1 && P.addressByDate(a) ? P.eventAddress(a, upcoming[0]) : '';
+      const address = one ? `<span class="long"${en}>${esc(one)}</span>` : P.addressByDate(a) ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : `<span class="long"${en}>${esc(a.address)}</span>` + (a.addressPrecision === 'area' ? sub(t('fact.areaOnly')) : '');
+      // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.
+      const animals = C.is(a, 'see') ? [t('animals.see'), t(C.is(a, 'contact') ? 'animals.contact' : 'animals.contactAsk'), C.is(a, 'ride') ? t('animals.ride') : C.is(a, 'rideMaybe') ? t('animals.rideMaybe') : ''].filter(Boolean).join(' · ') : '';
+      // A meet-up of families is said as one: "group or course" would name the very thing it is not.
+      const format = !C.meets(a) ? t('format.' + a.format) : a.format === 'group' ? t('format.meet') : t('format.meet') + ' · ' + t('format.' + a.format);
+      const silentAdult = /^conditions for adult participation not published\.?$/i.test(String((a.english || a).parentDetails ?? '').trim());
+      const moreRows = `<dl class="kv kv-more">${row('people', t('tile.adult'), adult, silentAdult ? '' : sub(a.parentDetails, en))}${left.join('')}${row('pin', t('fact.address'), address)}${animals ? row('paw', t('fact.animals'), `<span class="long">${esc(animals)}</span>`) : ''}${row('grid', t('fact.format'), `<span class="long">${esc(format)}</span>`)}</dl>`;
+      // "Before you go": the terms of enrolling, rules for some hours and the card's own warnings, each said once and not again below.
+      const againWarning = text => { const i = own.indexOf(text); return live && i >= 0 && aligned && P.repeatsTerms(a, english[i]); };
+      const before = [], add = (text, lang) => { if (take(text)) before.push(`<li${lang}>${esc(text)}</li>`); };
+      for (const text of noticed) take(text);
+      if (note?.card) take(note.text);
+      // The short text's own advice is never lost: where another notice took the first place, it opens this list.
+      if (S && live && !note?.text.includes(S.verdict)) add(S.verdict, '');
+      if (live && !note?.rules) for (const rule of P.entryRules(a)) add(F.ruleText(rule), en);
+      // "Sold as one course, not per visit" is what the price row says already.
+      const saidByPrice = P.blockPrice(a) && P.terms(a).length === 1 && /\bnot per visit\b/i.test((a.english || a).practical?.commitment?.text ?? '');
+      if (live && !saidByPrice) for (const text of P.terms(a)) add(text, en);
+      if (live && P.terms(a).some(text => a.practical.booking?.text?.includes(text.split('. ')[0]))) take(a.practical.booking.text); // the rule itself is said above
+      if (S && live && F.yearText(a)) add(F.yearText(a).trim(), '');
+      for (const text of own) if (!againWarning(text)) add(text, en);
+      const beforeHtml = before.length ? section(t('practical.warnings'), `<ul class="plain">${before.join('')}</ul>`, 'before') : '';
+      // The whole texts once more, for the closed block of a card with short fields.
+      const facts = () => fr(t('fact.age'), cardText(a.age)) + (a.parentDetails ? fr(t('fact.parent'), cardText(a.parentDetails)) : '') + fr(t('fact.schedule'), cardText(a.schedule)) + fr(t('fact.price'), cardText(a.price));
       let out = `<div class="d-top"><button type="button" class="ghost" data-close>${ICON.back(18)}${esc(t('card.back'))}</button><span class="d-actions"><span id="detail-save">${saveButton(a)}</span><button type="button" class="iconbtn" data-action="copy-link" aria-label="${esc(t('card.copyLink'))}" title="${esc(t('card.copyLink'))}">${ICON.link(20)}</button></span></div>` +
         `<div class="d-body" tabindex="-1" autofocus>` +
         `<p class="d-kicker">${categoryIcon(a.category, 84)}${esc(t('category.' + a.category))}</p><h2 class="d-name" id="dTitle"${en}>${nm(a.name)}</h2><p class="d-where">${esc(placeLine(a))}</p>` +
         (why ? `<p class="hint d-english">${esc(t(why === 'failed' ? 'card.notLoaded' : 'card.inEnglish'))}</p>` : '') +
-        (S ? `<p class="verdict ${S.action === 'go' ? 'ok' : 'ask'}"><b>${esc(S.verdict)}</b></p>` + (underS && !underS.startsWith('<') ? `<p class="verdict ask">${esc(underS)}</p>` : underS) : verdict) + (warnings.length ? `<ul class="warns">${warnings.map(w => `<li${w.card ? en : ''}>${esc(w.text)}</li>`).join('')}</ul>` : '') +
+        noteHtml + rows + fold + moreRows + beforeHtml + `<!--second-->` +
         (C.venueFor(a) ? `<button type="button" class="ghost venue-link" data-venue="${esc(C.venueFor(a).id)}">${esc(t('card.venue', {name: C.venueFor(a).name}))}</button>` : '') +
-        (S ? `<dl class="tiles">` + tile(t('fact.age'), S.age ? esc(S.age) : np2, ageFitNote(a)) + tile(t('tile.when'), S.when ? esc(S.when) : np2) +
-          tile(t('fact.price'), S.price ? esc(S.price) : np2, S.priceNote ? `<span class="sub">${esc(S.priceNote)}</span>` : '') +
-          tile(t('tile.adult'), ['yes', 'no'].includes(a.parent) ? esc(t('tile.adult.' + a.parent)) : np2) + `</dl><!--second-->` +
-          (a.intro ? `<p class="d-intro">${esc(a.intro)}</p>` : '') + section(t('card.goodToKnow'), bullets(S.good)) : tiles + `<!--second--><dl class="facts">${facts()}</dl>`);
+        (S ? (a.intro ? `<p class="d-intro">${esc(a.intro)}</p>` : '') + section(t('card.goodToKnow'), bullets(S.good)) : '');
       if (a.events.length) out += S ? `<details class="more"><summary>${esc(t('dates.title'))}</summary>${dateRows(a)}</details>` : section(t('dates.title'), dateRows(a));
       const sky = detailWeather(card, date, weather);
       if (sky) out += `<section class="dsec d-wx"><h3>${esc(t('wx.title'))}</h3><div data-wx="detail" data-hours>${sky}</div>${planBox(card, date, weather)}</section>`;
       // With short fields, everything the card says follows in one closed block: nothing is dropped, only folded.
       const cut = out.length;
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);
-      const englishNotes = (a.english || a).notes, notes = a.notes.filter((text, i) => !(englishNotes.length === a.notes.length && (!over && P.repeatsRule(a, englishNotes[i]) || termsShown && P.repeatsTerms(a, englishNotes[i]))) && take(text));
+      const englishNotes = (a.english || a).notes, notes = a.notes.filter((text, i) => !(englishNotes.length === a.notes.length && (!over && P.repeatsRule(a, englishNotes[i]) || live && P.repeatsTerms(a, englishNotes[i]))) && take(text));
       if (notes.length) out += section(t('card.goodToKnow'), bullets(notes, en));
-      const groups = [];
+      const practical = [];
       for (const k of PRACTICAL_ORDER) {
         const f = a.practical?.[k];
-        if (f?.text && take(f.text)) groups.push([k, f]);
+        if (f?.text && take(f.text)) practical.push([k, f]);
       }
       const warn = (a.practical?.warnings || []).filter(text => !againWarning(text) && take(text));
-      if (groups.length || warn.length) out += section(t('card.practical'), `<dl class="pr">${groups.map(([k, f]) => `<div class="fr"><dt>${esc(t('practical.' + k))}</dt><dd>${cardText(f.text)}${f.source ? ' ' + link(f.source, esc(t('card.source')), 'inline-link') : ''}</dd></div>`).join('')}${warn.length ? `<div class="fr"><dt>${esc(t('practical.warnings'))}</dt><dd${en}>${warn.length > 1 ? `<ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : esc(warn[0])}</dd></div>` : ''}</dl>`);
+      if (practical.length || warn.length) out += section(t('card.practical'), `<dl class="pr">${practical.map(([k, f]) => `<div class="fr"><dt>${esc(t('practical.' + k))}</dt><dd>${cardText(f.text)}${f.source ? ' ' + link(f.source, esc(t('card.source')), 'inline-link') : ''}</dd></div>`).join('')}${warn.length ? `<div class="fr"><dt>${esc(t('practical.warnings'))}</dt><dd${en}>${warn.length > 1 ? `<ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : esc(warn[0])}</dd></div>` : ''}</dl>`);
       out += cost(a);
       // A heading that is a field name shows the interface's label for the field (fieldLabel). The English heading decides, since a
       // translation may have rendered the name word by word ("Angaben zum Elternteil"); when a finding was dropped as over (planning.js
@@ -823,7 +899,7 @@
       if (S) {
         const full = out.slice(cut);
         out = out.slice(0, cut) + (S.ask.length ? section(t('card.askTitle'), bullets(S.ask) + (askTo ? `<div class="rowbtns"><a class="ghost" href="mailto:${esc(askTo)}?subject=${encodeURIComponent(t('card.askSubject', {name: a.name}))}&amp;body=${encodeURIComponent(S.ask.map(q => '– ' + q).join('\n'))}">${ICON.mail(18)}${esc(t('card.askMail'))}</a></div>` : '')) : '') +
-          `<details class="more how full-text"><summary>${esc(t('card.fullText'))}</summary><dl class="facts">${facts(true)}</dl>${full}</details>`;
+          `<details class="more how full-text"><summary>${esc(t('card.fullText'))}</summary><dl class="facts">${facts()}</dl>${full}</details>`;
       }
       out += visitPlans(a) + notesBox(a);
       const contacts = a.contacts.map(c => `<div class="contact">${c.name ? `<strong${en}>${esc(c.name)}</strong>` : ''}${c.phone ? `<a href="${esc(phoneHref(c.phone))}">${ICON.phone(16)} ${esc(c.phone)}</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}">${ICON.mail(16)} ${esc(c.email)}</a>` : ''}</div>`).join('');

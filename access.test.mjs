@@ -65,9 +65,12 @@ test('every active card says the same in the list, the card, the calendar file a
       const mark = {book: 'row.book', trial: 'row.trial', course: a.practical?.commitment?.value === true ? 'row.term' : 'row.course', full: 'row.full', free: 'row.noBooking', ask: 'ask.booking'}[access];
       assert.ok(row.includes(esc(t(mark))), `${label}: ${access} in the list`);
       assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
-      // A short text that itself opens with the registration (action "book") is the card's own first line.
-      const own = access !== 'full' && stacks[lang].window.MINITANDEM_SUMMARIES[english.id]?.action === 'book';
-      if (access !== 'free' && !own) assert.ok((access === 'ask' ? [F.accessText(a), t('ask.booking')] : [t('verdict.' + access)]).some(text => detail.includes(esc(text))), `${label}: ${access} in the card`);
+      // Once on the first screen: as the notice's title or as the row "Booking"; the whole sentence stands with the dates and the practical facts.
+      const first = plain(V.detail(a).split('<dl class="kv kv-more">')[0]), groupsFull = Boolean(P.groupFull(a)), byTrial = P.trialCount(a);
+      const says = {free: ['row.noBooking'], trial: [byTrial ? 'first.trials' : 'first.trialsSome'], book: ['first.book', 'row.book'], course: ['first.course', 'row.course'], full: ['first.full', 'row.full'], ask: ['first.ask', 'first.open']}[access];
+      if (!(access === 'course' && groupsFull)) assert.ok(says.some(key => first.includes(esc(t(key, {n: byTrial})))), `${label}: ${access} on the first screen`);
+      else assert.ok(first.includes(esc(t('first.places'))), label + ': which places to check');
+      if (access !== 'free') assert.ok(!first.includes(esc(t('row.noBooking'))), label + ': no invented "no booking"');
       for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(F.ruleText(rule))), label + ': the special hours in the card');
     }
   }
@@ -77,17 +80,17 @@ test('Murten says each condition once above the details, and the first line is w
   const rule = 'Tuesday early swimming (06:00-08:00) is open only with a subscription or 12-entry card.';
   const a = like('murten-family-pool', null, {notes: [rule, 'The water must be left 20 minutes before closing.'], schedule: 'Monday 14:00-21:00; Tuesday 06:00-21:00 (entry between 06:00 and 08:00 only with a subscription or 12-entry card)'});
   a.practical.warnings = ['The depth of the play pool and the ticket for a child under six are not stated.'];
-  const {V, F, t} = stacks.en, html = plain(V.detail(a)), top = html.slice(0, html.indexOf(t('fact.age')));
-  assert.ok(top.indexOf(F.accessText(a)) > 0 && top.indexOf(F.accessText(a)) < top.indexOf('Tuesday'), 'what to do comes first');
+  const {V, F, t} = stacks.en, html = plain(V.detail(a)), top = html.slice(0, html.indexOf(t('fact.age'))), rows = html.slice(top.length, html.indexOf(t('fact.address')));
+  assert.ok(top.indexOf(t('first.ask')) > 0 && top.indexOf(t('first.ask')) < top.indexOf('Tuesday'), 'what to do comes first');
   assert.equal(top.split('only with a subscription').length, 2, 'the Tuesday rule once at the top'); assert.ok(!html.includes(rule), 'and not again as a note');
-  assert.ok(html.includes('The water must be left'), 'another note stays'); assert.ok(!top.includes(t('warning.priceUnclear')), 'the price is spoken of once');
+  assert.ok(html.includes('The water must be left'), 'another note stays'); assert.ok(!top.includes(t('warning.priceUnclear')), 'the price is spoken of in its own row'); assert.ok(rows.split(t('warning.priceUnclear')).length <= 2, 'once');
 });
 
-test('an age rule that is known is not called unknown: the box names what is missing, the rule stands below it', () => {
+test('an age rule that is known is not called unknown: the rule itself stands in the row of the age', () => {
   // Châtel-St-Denis: no minimum age is published, but children under 7 come only with someone aged 16 or over.
-  for (const [lang, missing, rule] of [['en', 'minimum or recommended age', /under 7/], ['de', 'Mindest- oder empfohlenes Alter', /unter 7/], ['fr', 'âge minimum ou conseillé', /moins de 7/]]) {
-    const {V, text, byId} = stacks[lang], html = plain(V.detail(text.shown(byId.get('piscine-chatel'))));
-    assert.ok(html.includes(missing), lang + ': what is missing'); assert.match(html.slice(html.indexOf(missing)).slice(0, 900), rule, lang + ': the known rule in the first tiles');
+  for (const [lang, rule] of [['en', /under 7/], ['de', /unter 7/], ['fr', /moins de 7/]]) {
+    const {V, text, byId} = stacks[lang], row = plain(V.detail(text.shown(byId.get('piscine-chatel'))).match(/<div class="kv-r">.*?<\/div>/s)[0]);
+    assert.ok(row.includes(stacks[lang].t('fact.age')), lang + ': the first row is the age'); assert.match(row, rule, lang + ': the known rule in it'); assert.ok(!row.includes(stacks[lang].t('tile.unknown')), lang + ': not called unpublished');
   }
 });
 
@@ -95,9 +98,10 @@ test('a fee for the year or the season stays in the card, the plan and the page 
   for (const id of ['danse-turin', 'elki-giffers', 'fsg-domdidier-parent', 'bewegungsinsel']) for (const booking of [null, true, false]) {
     const a = like(id, booking, {priceKind: 'year'});
     for (const lang of LANGS) assert.ok(stacks[lang].F.accessText(a).includes(stacks[lang].t('admission.year')), `${lang} ${id} ${booking}`);
-    // The short text of danse-turin says it in its own first line ("before signing up for the year"); then it is not said twice.
-    const own = /year|season/i.test(stacks.en.window.MINITANDEM_SUMMARIES[id]?.verdict ?? ''), html = plain(stacks.en.V.detail(a));
-    assert.equal(html.split(stacks.en.t('admission.year')).length - 1, own && booking !== true ? 0 : 1, `${id} ${booking}: once in the card`);
+    // On the card the row of the price says it, once; a short text that says it itself takes the place of the row's own words.
+    const own = /year|season/i.test(JSON.stringify(stacks.en.window.MINITANDEM_SUMMARIES[id] ?? '')), html = plain(stacks.en.V.detail(a));
+    assert.ok(html.split(stacks.en.t('price.year')).length === 2 || own && /year|season/i.test(html), `${id} ${booking}: once in the card`);
+    assert.ok(html.split(stacks.en.t('admission.year')).length <= 2, `${id} ${booking}: the advice no more than once`);
   }
   assert.ok(!stacks.en.F.accessText(like('piscine-chatel', null)).includes(stacks.en.t('admission.year')), 'an optional pass is not a season to buy');
 });
@@ -127,18 +131,20 @@ test('trial lessons without booking are said as that: in the row, the card, the 
   for (const lang of LANGS) {
     const S = stacks[lang], a = S.byId.get('fsg-chatel-parent-remaufens');
     if (P.access(a) !== 'trial') assert.fail('the card no longer says that only the trial lessons need no booking');
-    const [row, verdict] = SAYS[lang], shown = S.text.shown(a), card = plain(S.V.detail(shown));
-    assert.match(plain(S.V.row(a)), row, lang); assert.match(card, verdict, lang); assert.match(S.F.accessText(a), verdict, lang);
-    assert.equal(card.split(esc(shown.practical.booking.text)).length, 2, lang + ': the condition stands once'); const html = S.V.detail(shown); assert.ok(html.indexOf(esc(shown.practical.booking.text)) < html.indexOf('class="tiles"'), lang + ': above the details');
+    const [row, rule] = SAYS[lang], shown = S.text.shown(a), card = plain(S.V.detail(shown));
+    assert.match(plain(S.V.row(a)), row, lang); assert.match(S.F.accessText(a), rule, lang);
+    assert.ok(card.includes(esc(S.t('first.trials', {n: 3}))) && card.includes(esc(S.t('first.trialsThen'))), lang + ': three trial lessons, then sign up'); assert.ok(!card.includes(esc(S.t('row.noBooking'))), lang);
+    assert.equal(card.split(esc(shown.practical.booking.text)).length, 2, lang + ': the condition stands once'); const html = S.V.detail(shown); assert.ok(html.indexOf(esc(shown.practical.booking.text)) < html.indexOf(esc(S.t('card.reportError'))), lang + ': before the details');
   }
 });
 
-test('what a family agrees to by signing up stands above the price: certificate, payment ahead, renewal', () => {
+test('what a family agrees to by signing up stands on the first screen: certificate, payment ahead, no refund, renewal', () => {
   for (const lang of LANGS) {
     const S = stacks[lang], a = S.byId.get('billens-kids-natation'), shown = S.text.shown(a), card = plain(S.V.detail(shown)), terms = P.terms(shown);
     assert.equal(terms.length, 2, lang); assert.match(terms.join(' '), {en: /certificate.*in advance.*renews/, de: /Zeugnis|Attest/, fr: /certificat/}[lang]);
-    for (const text of terms) { assert.ok(card.includes(esc(text)) && card.indexOf(esc(text)) < card.indexOf(esc(S.F.first(shown.price))), `${lang}: ${text}`); assert.equal(card.split(esc(text)).length, 2, lang + ': said once'); }
-    assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.equal(card.split(esc(S.t('fact.price.lessonBound'))).length, 3, lang + ': one lesson, in the tile and under the costs');
+    const first = plain(S.V.detail(shown).split('<details')[0]); for (const key of ['certificate', 'advance', 'refund', 'renew']) assert.ok(first.toLowerCase().includes(esc(S.t('terms.' + key)).toLowerCase()), `${lang}: ${key}`);
+    for (const text of terms) { assert.ok(card.includes(esc(text)) && card.indexOf(esc(text)) < card.indexOf(esc(S.t('card.reportError'))), `${lang}: ${text}`); assert.equal(card.split(esc(text)).length, 2, lang + ': said once'); }
+    assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.ok(first.includes(esc(S.t('price.lessonBound'))) && card.includes(esc(S.t('fact.price.lessonBound'))), lang + ': one lesson, in the row and under the costs'); assert.ok(first.includes(esc(S.t('price.sessions', {price: S.F.francs(50), n: 3}))), lang + ': the trial and its price');
     assert.ok(![S.t('fact.price.course'), S.t('fact.price.period'), S.t('cost.askTrial')].some(text => card.includes(esc(text))), lang + ': never the sum of a course, and the published trial is not asked for');
     assert.match(shown.price, /CHF 23.*15.*3 .*CHF 50/, lang); assert.ok(card.includes(esc(shown.price)) && card.includes(esc(shown.practical.trial.text)), lang + ': the trial block');
   }

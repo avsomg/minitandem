@@ -59,9 +59,12 @@ test('the list clamps the organiser\'s own words in the price slot and never the
   assert.doesNotMatch(css,/\.r-age[^{]*\{[^}]*-webkit-line-clamp/,'the age slot holds interface phrases and grows with them');
 });
 
-test('the card page keeps the organiser\'s wording of an unknown price',()=>{
-  const {V}=loadStack(clock);
-  for(const text of PLACEHOLDERS)assert.ok(V.detail(card('p',{price:text,priceKind:'unknown'})).includes(V.esc(text)),text);
+test('the card page says of an unknown price that it is not published, in its row, and never calls it free',()=>{
+  const {V,t}=loadStack(clock);
+  for(const text of PLACEHOLDERS){
+    const html=V.detail(card('p',{price:text,priceKind:'unknown'})),row=html.match(/<div class="kv-r">.*?<\/div>/gs).find(part=>part.includes(t('first.price')));
+    assert.ok(row.includes(`<span class="np">${V.esc(t('tile.unknown'))}</span>`)||row.includes(V.esc(text)),text);assert.ok(!row.includes(t('price.free')),text);
+  }
 });
 
 test('the real catalogue: one phrase for the placeholder in every language, with the translated cards too',()=>{

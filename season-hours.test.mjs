@@ -48,7 +48,7 @@ for(const [id,winter,summer] of [['maison-cailler-broc','10:00–17:00','10:00�
     has(rowOf(s,id),'list');
     s.state.f.when='today';has(rowOf(s,id),'day row');s.state.f.when='';
     has(s.V.weekGroup(s.C.week([a],K.defaultFilters())[0],'places'),'week');
-    has(s.V.detail(a).match(/<dl class="tiles">.*?<\/dl>/s)[0],'tile');
+    has(s.V.detail(a).match(/<dl class="kv">.*?<\/dl>/s)[0],'row');
   }
 });
 test('each part of a schedule with its own days, hours and heading',()=>{
@@ -91,7 +91,7 @@ test('what the text leaves open is said to need checking, not decided',()=>{
   assert.ok(hours('Daily 09:00–18:30 until 30.09; after that the hours change by season','2026-12-03').startsWith('unsure'));
   for(const lang of ['en','de','fr']){
     const s=on('2027-06-15',lang),a=s.byId.get('maison-cailler-broc');
-    assert.ok(s.V.detail(a).includes(s.V.esc(s.t('card.todayUnsure'))),lang);
+    assert.ok(s.V.detail(a).includes(s.V.esc(s.t('first.todayUnsure'))),lang);
     s.state.f.when='today';assert.ok(rowOf(s,a.id).includes(s.V.esc(s.t('row.holiday.unsure'))),lang);
   }
 });
@@ -103,7 +103,7 @@ test('hours without a season stay as they were',()=>{
 
 // Found by the independent check of b743e8a: one unclear day within the next seven put the first line of the text ("10:00–18:00 until
 // 31.10") on the card, also on a day whose own hours are certain. For one day every view gives the same hours, or says that they are to be checked.
-const tileOf=(s,a)=>s.V.detail(a).match(/<dl class="tiles">.*?<\/dl>/s)[0];
+const tileOf=(s,a)=>s.V.detail(a).match(/<dl class="kv">.*?<\/dl>/s)[0];
 const weekRow=(s,a,date)=>{const d=s.C.week([a],K.defaultFilters()).find(x=>x.date===date),kind=['places','regular'].find(k=>d[k].includes(a));return kind?s.V.weekGroup(d,kind):'';};
 const slotsIn=html=>html.match(/\d\d:\d\d–\d\d:\d\d/g)||[];
 const CHANGE=[
@@ -136,7 +136,7 @@ test('every card, every day until the end of 2027: the hours of the day stand on
   for(const a of s.C.activities)for(let date='2026-12-25';date<='2027-12-31';date=K.addDays(date,1)){
     if(!s.C.repeatsOn(a,date))continue;
     const r=s.C.hoursOn(a,date),part=K.scheduleOn(a.schedule,date,a.checked);
-    // The whole text holds on this day, or a holiday has hours of its own; the card says the second on top (card.todayUsual).
+    // The whole text holds on this day, or a holiday has hours of its own; the card says the second on top (first.todayUsual).
     if(!(part.chosen||part.unsure)||r.state==='usual')continue;
     const own=(s.C.seasonHours(a,date)||[]).find(g=>g.days.includes(K.weekdayOf(date)));
     // Conditional hours (hoursCertain) keep their time and the mark "check".

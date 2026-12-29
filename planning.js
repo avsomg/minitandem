@@ -398,6 +398,74 @@
     if(a.english)Object.defineProperty(copy,'english',{value:a.english});
     return copy;
   }
+  // ---- The first screen of a card ----
+  // What the English card says in words, as values the interface can word in any language. Nothing is guessed: without a match there is
+  // nothing, and the card's own text is shown. The rules read wording, never a card's id.
+  const COUNT_WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+  const countOf=text=>/^\d+$/.test(text)?Number(text):Math.max(0,COUNT_WORDS.indexOf(String(text).toLowerCase()));
+  const listParts=text=>text.replace(/[.\s]+$/,'').split(/\s*,\s*|\s+(?:and|und|et)\s+/).filter(Boolean);
+  // "Six age groups: 4–12 months, … and 4–5 years." with "starting at 09:50, … and 12:45": one start for each group, in the same order.
+  // [{label, english, time}], [] when a number does not agree; the labels are the shown card's own words. time '' without such a list.
+  function ageGroups(a) {
+    const english=(a.english||a),head=String(english.age??'').match(/^(\w+) age groups:\s*(.+)$/i);
+    if(!head)return [];
+    const names=listParts(head[2]),own=listParts(String(a.age??'').replace(/^[^:]*:\s*/,''));
+    if(names.length<2||countOf(head[1])!==names.length||own.length!==names.length)return [];
+    const starts=String(english.schedule??'').match(/\bstarting at ((?:\d{1,2}:\d\d(?:, | and )?)+)/i)?.[1].match(/\d{1,2}:\d\d/g)||[];
+    return names.map((name,i)=>({label:own[i],english:name,time:starts.length===names.length?starts[i]:''}));
+  }
+  // One of several groups had no place when the page was read ("On 2026-12-29 the course page showed the 4–12 months group as full and the
+  // other five groups with free places"): {date, group, text}. It is never said of the whole course. How many places the others had is not
+  // repeated: such a number is out of date within hours. date '' and group '' when the note does not name them; text is the note.
+  const PART_FULL=/\b(?:was|were|is|as) (?:now |currently )?full\b/i;
+  function groupFull(a) {
+    if(a.format==='self'||full(a))return null;
+    const english=(a.english||a).notes||[],i=english.findIndex(text=>PART_FULL.test(text)&&!/\b(?:if|when|once|unless) (?:the|a|this) group\b/i.test(text));
+    if(i<0)return null;
+    const date=english[i].match(/\bon (20\d\d-\d\d-\d\d)\b/i)?.[1]||'',name=english[i].match(/\bthe (\d+\s*[–-]\s*\d+ (?:months|years)) group as full\b/i)?.[1]||'';
+    const group=ageGroups(a).find(g=>name&&g.english.replace(/\s|-/g,'')===name.replace(/\s|-/g,''));
+    return {date:validDate(date)?date:'',group:group?.label||'',english:group?.english||'',text:a.notes?.length===english.length?a.notes[i]:''};
+  }
+  // After this many days what was seen of the free places is said as past.
+  const PLACES_DAYS=14;
+  // "Saturday 9 January (year not printed): …": a start with a weekday and a day but no year. {weekday 1-7, day, month}.
+  function undatedStart(a) {
+    const m=String((a.english||a).schedule??'').match(/^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day (\d{1,2}) ([A-Z][a-z]+) \(year not \w+\)/);
+    return m&&MONTHS[m[3].toLowerCase()]?{weekday:['Mon','Tues','Wednes','Thurs','Fri','Satur','Sun'].indexOf(m[1])+1,day:Number(m[2]),month:MONTHS[m[3].toLowerCase()]}:null;
+  }
+  // The amount of a course price and the number of its lessons, when the first sentence of the price names one of each: "CHF 560 / 14 lessons",
+  // "CHF 324.00 for a 12-lesson course", "CHF 198.00 … for the course 'Babyschwimmen (11x)' (11 lessons)".
+  function blockPrice(a) {
+    if(priceUnit(a)!=='course')return null;
+    const text=String((a.english||a).price??'').split(/;|(?<=[a-z)])\.\s/)[0],amounts=text.match(/\bCHF\s*\d/g)||[],m=text.match(/^CHF (\d+(?:\.\d\d)?)(?:\.[-–])?(?=\s)/);
+    const n=new Set([...text.matchAll(/(\d+)[\s-](?:lessons?|sessions?|classes)\b/g)].map(x=>Number(x[1])));
+    return m&&amounts.length===1&&n.size===1&&[...n][0]>1?{amount:Number(m[1]),n:[...n][0]}:null;
+  }
+  // "Trial: 3 lessons for CHF 50": what a block of trial lessons costs.
+  function trialPrice(a) {
+    const m=a.practical?.trial?.value===true&&String((a.english||a).price??'').match(/\bTrial: (\d+) (?:lessons|sessions) for CHF (\d+(?:\.\d\d)?)/);
+    return m?{n:Number(m[1]),amount:Number(m[2])}:null;
+  }
+  // How many trial lessons need no booking (access 'trial'); 0 when the card names no number.
+  function trialCount(a) {
+    const m=String((a.english||a).practical?.trial?.text??'').match(/^(\w+) trial (?:lessons|sessions)\b/i);
+    return m?countOf(m[1]):0;
+  }
+  // What enrolling binds a family to, as keys: a certificate, payment ahead, no money back, renewal by default.
+  const TERM_WORDS={certificate:/\bmedical certificate\b[^.]*\b(?:must|required|needed)\b/i,advance:/\bpayable in advance\b/i,refund:/\bnon-refundable\b/i,renew:/\brenews (?:automatically|by default)\b|\botherwise (?:it )?renews\b/i};
+  function termKeys(a) {
+    if(a.format==='self')return [];
+    const english=a.english||a,p=english.practical||{},text=[english.price,p.booking?.text,p.commitment?.text,p.costNote?.text,...english.notes||[]].join(' ');
+    return Object.keys(TERM_WORDS).filter(key=>TERM_WORDS[key].test(text));
+  }
+  // What stands against a trip, in the card's own warnings and schedule: a reported closure, works, a group nobody knows to be running.
+  // The position of the warning, so that the shown card's own words are used; -1 without one.
+  const OBSTACLE=/\bdo not plan a visit\b|\brenovation\b|\bnot confirmed that the group\b|\bconfirm that the group is running\b/i;
+  const obstacle=a=>((a.english||a).practical?.warnings||[]).findIndex(text=>OBSTACLE.test(text));
+  const closedNow=a=>/\bcurrently closed\b/i.test(String((a.english||a).schedule??''));
+  // "Places are shown per age group on the course page; check the page …": says once more what the notice about the places says.
+  const repeatsPlaces=text=>/\bplaces\b.*\bper (?:\w+ )?group\b.*\bcheck\b/i.test(String(text??''));
+  const noPlaces=text=>FULL.test(String(text??''));
   const admissionKeys=['dropin','reservation','course','unknown'];
   function admission(a) {
     // A published course lesson is never an invitation to join an ongoing group.
@@ -454,5 +522,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={ageGroups,groupFull,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

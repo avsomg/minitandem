@@ -85,7 +85,7 @@ try{
   await page.screenshot({path:path.join(screenshots,'iphone15-swimming.png')});
   await page.locator('#list .row[data-id="swim-tentlingen"]').click();
   assert.match(await page.locator('#detail').innerText(),/Booking commits you to payment/);
-  assert.match(await page.locator('#detail .facts').innerText(),/CHF 375/);
+  assert.match(await page.locator('#detail .kv').first().innerText(),/CHF 375/);
   assert.equal(await page.locator('#detail .drow').count(),15);
   await noOverflow();
   await page.screenshot({path:path.join(screenshots,'iphone15-swim-detail.png')});

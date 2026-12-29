@@ -116,7 +116,7 @@ test('on the card page and in the list: a notice that is over is gone on the day
     const V=W.MinitandemViews.create({t:S.t,C,P:S.P,X:W.MinitandemExchange,F:S.F,store:{personal:{favorites:[],age:null,notes:{},statuses:{},visits:{}}},state:()=>S.state});
     const page=V.detail(cards[0]);
     assert.equal(page.includes('Closed 3–10 October 2026'),!over,today+': the closure warning');
-    assert.equal(page.includes('closed 3–10 October 2026'),!over,today+': the closure in the schedule');
+    assert.equal(/closed 3–10 October 2026/i.test(page.match(/<dl class="kv">.*?<\/dl>/s)[0]),!over,today+': the closure in the schedule');
     assert.equal(page.includes('next published meeting'),!over,today+': the next meeting');
     assert.ok(page.includes('Bring a towel')&&page.includes('Good to know.'),today+': what is not over stays');
     assert.equal(V.rows(cards).includes('Wed 09:00–10:00'),true);
@@ -146,7 +146,7 @@ test('the real cards: which are affected on 17 October 2026, in all three langua
     // A closure that has not ended yet stays: L’île aux trésors is closed on 12 December 2026.
     const warning=(shown?shown.card(S.byId.get('ile')):S.byId.get('ile')).practical.warnings[0];
     assert.match(warning,closureAhead[lang],lang+': the closure ahead, in this language');
-    assert.ok(ile.includes(V.esc(warning))&&/class="warns"/.test(ile),lang+': an open closure stays on the card of L’île aux trésors');
+    assert.ok(ile.includes(V.esc(warning))&&/class="dsec before"/.test(ile),lang+': an open closure stays on the card of L’île aux trésors');
     assert.ok(!nextMeeting[lang].test(krabbel),lang+': no "next published meeting 15 October" on the card of Krabbelgruppe Ursen');
     assert.ok(krabbel.includes(shown?shown.card(S.byId.get('krabbel-ursen')).research.findings[0].text.split('. ')[0]:S.byId.get('krabbel-ursen').research.findings[0].text.split('. ')[0]),lang+': the rest of that finding stays');
   }

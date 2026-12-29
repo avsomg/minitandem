@@ -682,7 +682,7 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.equal(byId.get('familybloom-yoga').amount,null);
   assert.equal(byId.get('stimm-family').min,null,'stimm-family: historical age must remain unconfirmed');
   // A fitting age is no free place: the full group and "choose your group" stay on the card.
-  const page=V.detail(baby);assert.match(page,/4–12 months group as full/);assert.match(page,/Places are shown per age group/);assert.ok(!page.includes(t('admission.dropin')));
+  const page=V.detail(baby);assert.match(page,/4–12 months group as full/);assert.ok(page.includes(V.esc(t('first.places')))&&page.includes(V.esc(t('first.placesMove'))));assert.ok(!page.includes(t('admission.dropin')));
   const gym=byId.get('gym-parents-misery');
   assert.equal(gym.status,'check','gym-parents-misery: the undated brochure keeps the card on check');
   // Since the review of 10 December 2026 the note reads "... and it does not give the current season."
@@ -776,7 +776,7 @@ test('source-linked details escape text, refuse unsafe links and preserve unknow
   assert.ok(html.includes('a&quot;b@example.ch'));
   // Unknowns stay visible as unknowns; sections without content are not invented.
   const bare=V.detail({...base,address:'',sources:[],contacts:[],research:undefined,intro:''});
-  assert.ok(bare.includes(`<span class="np">${V.esc(t('common.notPublished'))}</span>`));
+  assert.ok(bare.includes(`<span class="np">${V.esc(t('common.addressTbc'))}</span>`));
   assert.ok(bare.includes(V.esc(t('card.noContact'))));
   assert.ok(bare.includes(V.esc(t('card.noSources'))));
   assert.ok(bare.includes(V.esc(t('card.noDescription'))));
@@ -920,8 +920,15 @@ test('detail presentation preserves every note, finding, question, price and sou
       for(const text of terms)assert.ok(html.includes(V.esc(text)),a.id+': the terms are shown: '+text);
       const split=rule&&terms.length>1&&!html.includes(V.esc(rule));
       if(split)for(const part of rule.split(/(?<=[.!?])\s+/))assert.ok(html.includes(V.esc(part))||P.repeatsTerms(a,part),a.id+': '+part);
-      const texts=[...a.notes.filter(note=>!repeated.includes(note)&&!again.includes(note)),a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
+      const texts=[...a.notes.filter(note=>!repeated.includes(note)&&!again.includes(note)),a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
         ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
+      // The schedule stands statement by statement (format.js statements), the price and the age as written or in the short form of the rows.
+      const said=html.replace(/<[^>]+>/g,' ').toLowerCase();
+      const silent=/^(?:the )?(?:schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i.test(String(a.schedule).trim());
+      if(silent)assert.ok([t('first.open'),t('tile.unknown')].some(open=>html.includes(`<span class="np">${V.esc(open)}</span>`)),a.id+': an unpublished schedule is said as that');
+      else for(const text of F.statements(kept(a.schedule)).flatMap(part=>part.split(' · ')))assert.ok(said.includes(V.esc(text).toLowerCase()),a.id+': '+text);
+      const amounts=text=>(String(text).match(/\d+(?:\.\d+)?/g)||[]).map(Number),row=said.slice(said.indexOf('</h2>')+1);
+      for(const key of ['price','age']){const text=kept(a[key]);if(text&&!html.includes(V.esc(text)))for(const n of amounts(text).filter(Boolean))assert.ok(amounts(row).includes(n),`${a.id}: ${key} ${n} of "${text}"`);}
       // An address that differs by date is shown with each date instead of once at the top.
       if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(P.hasAddress(a)?a.address:t('common.addressTbc'));
       for(const text of texts)assert.ok(!kept(text)||html.includes(V.esc(kept(text))),a.id+': '+text);
@@ -950,20 +957,20 @@ test('cafe, class and event keep their own facts and keep essential questions ou
   const open=(html,part)=>count(html.slice(0,html.indexOf(part)),'<details')-count(html.slice(0,html.indexOf(part)),'</details>');
   const cafe=V.detail(byId.get('alice-marly'));
   assert.ok(cafe.includes(V.esc(t('category.dining'))));
-  assert.ok(cafe.includes(V.esc(t('fact.schedule'))));
+  assert.ok(cafe.includes(V.esc(t('tile.when'))));
   const intro=V.esc(byId.get('alice-marly').intro);
   assert.ok(cafe.includes(intro));
   assert.ok(cafe.indexOf(intro)<cafe.indexOf(V.esc(t('card.askTitle'))));
   assert.ok(cafe.indexOf(V.esc(t('card.askTitle')))<cafe.indexOf(V.esc(t('card.contacts'))));
   assert.equal(open(cafe,V.esc(t('card.askTitle'))),0,'the questions are not inside a disclosure');
   assert.ok(cafe.includes('data-action="copy-questions"'));
-  // The unknown age is named once in the sentence of what to ask (December 2026: no separate warning) and once as a note for the chosen age.
+  // The unknown age is named in its own row (December 2026: no separate warning) and once as a note for the chosen age.
   assert.equal(count(cafe,V.esc(t('warning.ageNotPublished'))),0);
-  assert.equal(count(cafe,'class="verdict ask"'),1);
+  assert.ok(count(cafe,'class="d-note"')<=1);
   assert.equal(count(cafe,V.esc(t('fit.unknown',{age:F.ageBare(AGE)}))),1);
   const course=V.detail(byId.get('swim-tentlingen'));
   assert.ok(course.includes(V.esc(t('fact.price.course'))),'a course price is labelled as a course price');
-  assert.ok(course.includes(V.esc(t('fact.languages'))));
+  assert.ok(course.includes(V.esc(t('first.language'))));
   assert.ok(course.includes(V.esc(t('admission.course'))));
   assert.ok(course.includes(V.esc(t('cost.title'))));
   const event=V.detail(byId.get('christmas-plaffeien'));
@@ -1255,17 +1262,17 @@ test('the status filter "for when older" lists the cards flagged for later while
 
 test('a published contribution with unknown terms is not described as an unpublished price',()=>{
   for(const lang of ['en','fr','de']){
-    const {V,t,byId}=loadStack({lang,today:'2027-01-04'});
+    const {V,F,t,byId}=loadStack({lang,today:'2027-01-04'});
     const group=byId.get('krabbel-flamatt');
     const partial={...group,summary:null,priceKind:'unknown',price:'CHF 5 per family; frequency not stated.'};
     const warning=V.esc(t('warning.priceUnclear'));
-    const price=t('ask.price'),banner=html=>html.match(/<p class="verdict ask">.*?<\/p>/g)?.join(' ')||'';
+    const row=html=>html.match(/<div class="kv-r">.*?<\/div>/gs).find(text=>text.includes(V.esc(t('first.price')))),none=V.esc(t('tile.unknown'));
     const html=V.detail(partial);
-    assert.ok(html.includes('CHF 5')&&html.includes(warning),lang);
-    assert.ok(!banner(html).includes(price)&&banner(html).includes(t('ask.language')),lang);
+    assert.ok(html.includes('CHF 5')&&(row(html).includes(warning)||row(html).includes('Frequency not stated')),lang);
+    assert.ok(row(html).includes(V.esc(F.francs(5)))&&!row(html).includes(none),lang);
     const missing=V.detail({...partial,price:'Price not published.'});
-    assert.ok(banner(missing).includes(price)&&!missing.includes(warning),lang);
+    assert.ok(row(missing).includes(none)&&!missing.includes(warning),lang);
     const free=V.detail({...partial,price:'Free',priceKind:'free'});
-    assert.ok(!banner(free).includes(price)&&!free.includes(warning),lang);
+    assert.ok(!row(free).includes(none)&&row(free).includes(V.esc(t('price.free')))&&!free.includes(warning),lang);
   }
 });

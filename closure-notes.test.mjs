@@ -88,7 +88,7 @@ test('hours printed for the very days speak against a note that closes them; a s
   const cailler=S.byId.get('maison-cailler-broc'),state=date=>S.C.hoursOn(cailler,date).state;
   assert.deepEqual(['2026-12-25','2026-12-26','2027-01-01'].map(state),['closed','unsure','closed']);
   for(const date of ['2026-12-27','2026-12-28','2027-01-02'])assert.ok(!['closed','unsure'].includes(state(date)),date);
-  for(const lang of LANGS){const s=loadStack({today:'2026-12-26',lang});assert.ok(!s.V.detail(s.byId.get('maison-cailler-broc')).includes(s.V.esc(s.t('card.todayClosed'))),lang);assert.ok(s.V.detail(s.byId.get('maison-cailler-broc')).includes(s.V.esc(s.t('card.todayUnsure'))),lang);}
+  for(const lang of LANGS){const s=loadStack({today:'2026-12-26',lang});assert.ok(!s.V.detail(s.byId.get('maison-cailler-broc')).includes(s.V.esc(s.t('card.todayClosed'))),lang);assert.ok(s.V.detail(s.byId.get('maison-cailler-broc')).includes(s.V.esc(s.t('first.todayUnsure'))),lang);}
   // The wording of the organiser's own page, proposed through the editorial process: open on the Saturday as on any other day.
   const official='November to March: daily 10:00–17:00; April to October: daily 10:00–18:00. 24 Dec 2026: 10:00–16:00; 31 Dec 2026: 10:00–16:00. Closed 25 Dec and 1 Jan.';
   const slot=date=>{const h=K.dayHours(official,date,{day:{public:false,school:''}});return [h.state,h.slot].join(' ').trim();};

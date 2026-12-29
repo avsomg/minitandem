@@ -66,7 +66,7 @@ test('Christmas morning, the real catalogue, three languages: nothing by weekly 
     const espace=pickHtml(html,'espace-famille-bulle');
     assert.ok(espace.includes('09:00–11:30')&&espace.includes(V.esc(t('today.usual'))),lang);
     // The card page says the same as the list, and the closed one says it is closed.
-    assert.ok(V.detail(byId.get('espace-famille-bulle')).includes(V.esc(t('card.todayUsual'))),lang);
+    assert.ok(V.detail(byId.get('espace-famille-bulle')).includes(V.esc(t('first.todayUsual'))),lang);
     assert.ok(V.detail(byId.get('jouons')).includes(V.esc(t('card.todayClosed'))),lang);
     assert.ok(!C.week(C.activities,K.defaultFilters())[0].regular.some(a=>a.id==='jouons'),'the week view');
     assert.equal(C.whenInfo(byId.get('jouons'),{when:'today',days:new Set()}),null,'the day filter');
@@ -78,7 +78,7 @@ test('an ordinary Friday keeps "open now"; a dated session on a holiday keeps it
     const {V,C,t,byId}=loadStack({today:'2027-01-15',nowHm:'10:00',lang}),picks=Array.from(C.dayPicks('2027-01-15',{limit:400,only:()=>true}).picks); // only: without the cap of two per category
     for(const id of ['espace-famille-bulle','jouons'])assert.equal(picks.find(p=>p.card.id===id)?.timing.state,'open',id);
     assert.ok(V.today({date:'2027-01-15'}).includes(V.esc(t('today.openUntil'))),lang);
-    assert.ok(!V.detail(byId.get('jouons')).includes(V.esc(t('card.todayUsual')))&&!V.detail(byId.get('jouons')).includes(V.esc(t('card.todayClosed'))),lang);
+    assert.ok(!V.detail(byId.get('jouons')).includes(V.esc(t('first.todayUsual')))&&!V.detail(byId.get('jouons')).includes(V.esc(t('card.todayClosed'))),lang);
   }
   const session={id:'xmas',name:'Xmas',town:'Bulle',region:'gruyere',status:'active',events:[{date:'2026-12-25',start:'09:00',end:'11:00'}],days:[],min:null,max:null,languages:[],category:'events',format:'event',priceKind:'free',parent:'yes',notes:[],sources:[],practical:{},checked:'2026-12-01',address:'',schedule:'',price:'',age:''};
   const C=K.create({activities:[session],regions:{gruyere:''},planning:S.P,holidays:S.window.MINITANDEM_HOLIDAYS,clock:{today:()=>'2026-12-25',nowHm:()=>'09:33'}});

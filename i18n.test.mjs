@@ -129,6 +129,6 @@ test('card content does not come from the interface dictionaries: without a card
   const texts=LANGS.map(lang=>{const s=loadStack({lang});return s.V.detail(s.byId.get(card));});
   const name=loadStack().byId.get(card).name;
   const schedule=loadStack().byId.get(card).schedule;
-  for(const html of texts){assert.ok(html.includes(loadStack().V.esc(name).replace(/ · /g,' · ')));assert.ok(html.includes(loadStack().V.esc(schedule)));}
+  for(const html of texts){assert.ok(html.includes(loadStack().V.esc(name).replace(/ · /g,' · ')));for(const part of loadStack().F.statements(schedule).flatMap(text=>text.split(' · ')))assert.ok(html.includes(loadStack().V.esc(part)),part);}
   assert.notEqual(texts[0],texts[1]);assert.notEqual(texts[0],texts[2]);
 });

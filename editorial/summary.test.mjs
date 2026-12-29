@@ -141,9 +141,12 @@ test('the app shows the short fields in the card\'s language, and keeps every te
   const row=en.V.rows([a]),page=en.V.detail(a);
   assert.match(row,/class="row has-summary/);assert.ok(row.includes('Baby swimming with a parent'));
   assert.ok(page.includes(en.V.esc ? en.V.esc(summary.verdict) : summary.verdict));
-  const fold=page.indexOf('class="more how full-text"');
+  // The one notice under the title may say what stands against the trip (a full group); every other note stays in the closed block.
+  const notices=page.match(/<div class="d-note"[\s\S]*?<\/div>/g)||[],rest=notices.reduce((html,one)=>html.replace(one,''),page);
+  assert.ok(notices.length<=1);
+  const fold=rest.indexOf('class="more how full-text"');
   assert.ok(fold>0);
-  for(const note of a.notes)assert.ok(page.indexOf(note.replace(/&/g,'&amp;').replace(/</g,'&lt;'))>fold||!page.includes(note),'a note is in the closed block');
+  for(const note of a.notes)assert.ok(rest.indexOf(note.replace(/&/g,'&amp;').replace(/</g,'&lt;'))>fold||!rest.includes(note),'a note is in the closed block');
   // Past its date the card shows its usual page.
   en.window.MINITANDEM_SUMMARIES={[a.id]:{...short,until:'2026-12-01'}};
   assert.doesNotMatch(en.V.rows([a]),/has-summary/);
