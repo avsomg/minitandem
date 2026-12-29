@@ -52,3 +52,25 @@ test('only the numeric fields are checked, and a null value (an unknown claim) i
   assert.equal(numberProblem('age',3,'nothing numeric here'),null);assert.equal(numberProblem('min',null,'no age'),null);assert.equal(numberProblem('priceKind','free','x'),null);
   assert.match(numberProblem('amount',45,'Eintritt CHF 12.-'),/^amount 45 is not written in its quote/);assert.equal(numberProblem('amount',12,'Eintritt CHF 12.-'),null);
 });
+
+// "Mt" is a Swiss German short form of Monate, but also a mountain and a wrong spelling of metres. It is read for an age only.
+test('"Mt" after a child or an age is months, alone and in a range, and never years',()=>{
+  const real='Babykurs 4-12 Mt Samstag, 09. Januar 09:50 Uhr';
+  for(const [field,value,quote] of [['min',0.33,real],['max',1,real],['min',1/3,'Babykurs 4-12 Mt'],['min',0.33,'Babykurs 4 – 12 Mt.'],['max',1.5,'Babykurs 12 - 18 Mt Samstag'],
+    ['min',0.33,'Kinder ab 4 Mt.'],['min',0.5,'Alter: 6 Mt'],['min',0.33,'Babys 4 Mt. bis 12 Mt.'],['min',1.5,'Kinder 18 Mt bis 3 Jahre'],['max',3,'Kinder 18 Mt bis 3 Jahre']])
+    assert.equal(writesNumber(field,value,quote),true,`${field} ${value} in ${JSON.stringify(quote)}`);
+  for(const [field,value,quote] of [['min',4,real],['max',12,real],['min',4,'Babykurs 4-12 Mt'],['max',12,'Babykurs 4-12 Mt.'],['min',4,'Kinder ab 4 Mt.'],['min',0.25,real],['min',0.42,real],
+    ['min',18,'Kinder 18 Mt bis 3 Jahre'],['max',0.25,'Kinder 18 Mt bis 3 Jahre']])
+    assert.equal(writesNumber(field,value,quote),false,`${field} ${value} in ${JSON.stringify(quote)}`);
+});
+test('"Mt" without an age, as metres, as a mountain or inside another word is no month',()=>{
+  const months=[4,3,6,12,25].map(n=>n/12);
+  for(const quote of ['4-12 Mt','Becken 25 Mt','Kinderbecken 25 Mt lang','Kinder 25 Mt lang','Babykurs 3 Mt','Abo 12 Mt für Kinder ab 4 Jahren','Kinder 3-6 Mt. Pèlerin','Kinder 3-6, Mt. Vully',
+    'Kinder ab 4 Mts','Kinder ab 4 mt','Kinder 4-12 Montag','Kinder ab 4 MT','Kinder ab 2 Jahre 6 Mt'])
+    for(const value of months)for(const field of ['min','max'])assert.equal(writesNumber(field,value,quote),false,`${field} ${value} in ${JSON.stringify(quote)}`);
+  // The years beside it stay readable, the figure of an unclear "Mt" is not one of them.
+  assert.equal(writesNumber('min',4,'Abo 12 Mt für Kinder ab 4 Jahren'),true);assert.equal(writesNumber('min',3,'Kinder ab 3 Jahren, Mt. Vully'),true);
+  assert.equal(writesNumber('max',6,'Kinder 3-6 Mt. Pèlerin'),false);assert.equal(writesNumber('min',12,'Abo 12 Mt für Kinder ab 4 Jahren'),false);
+  // Other fields keep their own units: a price, a group or a length is not divided by twelve.
+  assert.equal(writesNumber('amount',4,'Babykurs 4-12 Mt'),true);for(const field of ['amount','practical.groupSize','practical.duration'])assert.equal(writesNumber(field,0.33,'Babykurs 4-12 Mt'),false,field);
+});

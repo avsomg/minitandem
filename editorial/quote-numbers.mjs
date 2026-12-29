@@ -27,10 +27,26 @@ const valueOf=token=>/^\d/.test(token)?Number(token.replace(',','.')):VALUE.get(
 // Lower case, no accents, no ß, one kind of apostrophe and space.
 const fold=text=>String(text).normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').toLowerCase().replace(/[’‘]/g,"'").replace(/[  ]/g,' ');
 
+// "Mt" and "Mt." are Swiss German for months, but also a mountain ("Mt. Vully") or metres. Only this spelling, on its own, is a unit here, and
+// only an age reads it. It is a month where the figure stands right after a word for the child or its age: "Babykurs 4-12 Mt", "Kinder ab 4 Mt.",
+// "Alter: 6 Mt", "Kinder 18 Mt bis 3 Jahre". A lone figure after the name of a course is not an age (it may be how long the course runs).
+// Anywhere else the figure before "Mt" is refused: it is never a number of years.
+// So is a "Mt" before a capitalised word that is not a weekday: "3-6 Mt. Vully" may name the mountain, and then neither reading is safe.
+const MT='\uE000',MT_UNCLEAR='\uE001';
+const DAY_AFTER=/^\s*(?:(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)s?|Mo|Di|Mi|Do|Fr|Sa|So)(?![\p{L}])/u;
+const markMt=text=>String(text).replace(/(?<![\p{L}\p{M}])Mt(?![\p{L}\p{M}\d])\.?/gu,(whole,at,all)=>{
+  const after=all.slice(at+whole.length);
+  return ` ${/^\s*\p{Lu}/u.test(after)&&!DAY_AFTER.test(after)?MT_UNCLEAR:MT} `;
+});
+const CHILD=String.raw`(?:(?:klein)?kind(?:er|ern)?|bab(?:ys?|ies)|sauglinge?n?|bebes?|enfants?|child(?:ren)?|infants?|toddlers?)`;
+const COURSE=String.raw`(?:baby|kleinkinder|kinder)-?(?:kurse?|gruppen?|schwimmen)`;
+const AGED=String.raw`(?:alter|ages?|aged)`;
+const NOT_AN_AGE=String.raw`(?!\s*(?:lang|breit|tief|hoch|weit|long|wide|deep|x\b|laufzeit|dauer|kurs|abo|gultig|entfernt))`;
+
 // Every figure the text writes for this field, as [value, tolerance]. A pattern that reads a figure removes it from the text, so
 // that "10:45" is a time and not the numbers 10 and 45, and "2½" is 2.5 and not 2.
 export function writtenNumbers(text,field){
-  let rest=fold(text);const found=[];
+  let rest=fold(AGE.has(field)?markMt(text):text);const found=[];
   const add=(value,tolerance=1e-9)=>{if(Number.isFinite(value))found.push([value,tolerance]);};
   const read=(pattern,fn)=>{rest=rest.replace(new RegExp(pattern,'gu'),(...args)=>{fn(...args);return ' ';});};
   const age=AGE.has(field),duration=field==='practical.duration';
@@ -66,6 +82,15 @@ export function writtenNumbers(text,field){
       if(Number(m)<60)add(valueOf(h)*60+Number(m),0.5);else{add(valueOf(h)*60,0.5);add(Number(m));}
     });
     read(String.raw`(${NUM})(?:\s*${TO}\s*(${NUM}))?\s*${hour}`,(_,a,b)=>{add(valueOf(a)*60,0.5);if(b)add(valueOf(b)*60,0.5);});
+  }
+  if(age&&/[\uE000\uE001]/.test(rest)){
+    const from=String.raw`(?:ab|von|des|de|from)`,years=String.raw`(?:jahr\w*|ans?\b|years?\b)`,start=String.raw`(?<![\p{L}\d-])`,months=n=>add(valueOf(n)/12,0.005);
+    // Years and months together are not read: neither figure alone is the age.
+    read(String.raw`(?:${NUM})\s*${years}\s*(?:,\s*)?(?:et|und|and)?\s*(?:${NUM})\s*${MT}`,()=>{});
+    read(String.raw`${start}(?:${CHILD}|${COURSE}|${AGED})\s*[:(]?\s*(?:${from}\s+)?(${NUM})\s*(?:${MT}\s*)?${TO}\s*(${NUM})\s*${MT}${NOT_AN_AGE}`,(_,a,b)=>{months(a);months(b);});
+    read(String.raw`${start}(?:${CHILD}|${COURSE}|${AGED})\s*[:(]?\s*(?:${from}\s+)?(${NUM})\s*${MT}(?=\s*${TO}\s*(?:${NUM})\s*${years})`,(_,a)=>months(a));
+    read(String.raw`${start}(?:(?:${CHILD}|${COURSE}|${AGED})\s*[:(]?\s*${from}\s+|${AGED}\s*[:(]?\s*)(${NUM})\s*${MT}${NOT_AN_AGE}`,(_,a)=>months(a));
+    read(String.raw`(?:(?:${NUM})\s*${TO}\s*)?(?:${NUM})\s*(?:${MT}|${MT_UNCLEAR})`,()=>{});
   }
   // Months and weeks for an age in years: "18 Monate", "6 bis 18 Monate", "2 Jahre und 6 Monate". The years themselves are plain figures.
   if(age){
