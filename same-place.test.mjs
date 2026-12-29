@@ -104,3 +104,15 @@ test('real differences stay: another street, another town, two rooms of one hous
     assert.equal(P.visitPlace(house, '2027-03-02').address, rooms[1]);
   }
 });
+
+test('an address written without a comma is the same place, another number or room is not', () => {
+  for (const lang of ['en', 'de', 'fr']) {
+    const S = loadStack({lang, today: '2026-12-29', nowHm: '09:00', summaries: true}), english = S.records.find(a => a.id === 'verslimorgen-duedingen'), a = S.text ? S.text.shown(english) : english;
+    assert.equal(a.events.length, 10, lang); assert.equal(S.P.variedAddress(a), false, lang); assert.equal(S.P.addressByDate(a), false, lang);
+    assert.ok(!S.V.detail(a).includes(S.t('fact.addressByDate')), lang);
+    for (const other of ['Brunnenweg 18, 3186 Düdingen', 'Saal, Brunnenweg 16, 3186 Düdingen']) {
+      const moved = {...english, english: undefined, events: english.events.map((e, i) => i ? e : {...e, address: other})};
+      assert.equal(S.P.variedAddress(moved), true, other); assert.equal(S.P.addressByDate(moved), true, other);
+    }
+  }
+});

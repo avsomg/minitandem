@@ -189267,6 +189267,1253 @@
         "Are the trial lessons free?"
       ]
     }
+  },
+  {
+    "jobId": "89b94ea7-f9fe-44e8-9233-9cdb90e6fc0d",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "id": "elki-plaffeien",
+      "name": "ElKi Plaffeien",
+      "category": "movement",
+      "town": "Plaffeien",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": 2.5,
+      "max": null,
+      "age": "From 2.5 years until the first year of Kindergarten",
+      "parent": "yes",
+      "languages": [
+        "DE"
+      ],
+      "schedule": "Monday 17:00–18:00",
+      "days": [
+        1
+      ],
+      "events": [],
+      "address": "OS-Turnhalle 1",
+      "price": "CHF 120 ElKi membership contribution (Mitgliederbeitrag); a second child is CHF 60. The period the fee covers is not stated.",
+      "priceKind": "unknown",
+      "amount": 120,
+      "contacts": [
+        {
+          "name": "TV Plaffeien",
+          "phone": "",
+          "email": "info@tvplaffeien.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+          "label": "Official source"
+        },
+        {
+          "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+          "label": "Fees"
+        },
+        {
+          "url": "https://www.tvplaffeien.ch/home",
+          "label": "Trial visit"
+        }
+      ],
+      "notes": [
+        "An accompanying adult is welcome. The page does not say whether the adult takes part actively.",
+        "The group page lists no dated sessions.",
+        "The CHF 120 ElKi fee (CHF 60 for a second child) is a club membership contribution set on 10 March 2025. The period it covers is not stated."
+      ],
+      "checked": "2026-09-27",
+      "ageUpperUncertainFrom": null,
+      "research": {
+        "date": "2026-12-16",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Trial visit",
+            "kind": "official",
+            "text": "The club invites people to an introductory visit with no obligation to join. For ElKi, the age of 2.5 years, an accompanying adult, Monday 17:00–18:00 and OS-Turnhalle 1 are confirmed separately, and the group leader is named. Agree the conditions of the first visit with the leader.",
+            "url": "https://www.tvplaffeien.ch/home"
+          },
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "In the fee table adopted on 10 March 2025, ElKi costs CHF 120, second child CHF 60. The period and whether the adult is included in this fee are not explained directly.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          },
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "The club's fee table lists ElKi at CHF 120 and a second ElKi child at CHF 60 as membership contributions set on 10 March 2025. The period the fee covers is not stated.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The ElKi group page lists Monday 17:00–18:00 at the school gymnasium hall (OS-Turnhalle 1). Its dates section currently shows no dated sessions.",
+            "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche"
+          }
+        ],
+        "remaining": [
+          "The cost of a trial visit, the group size, the fee period and the leader's qualification are not published.",
+          "Is a trial visit possible for ElKi, and does it cost anything?",
+          "Is registration needed, and is club membership required to attend?",
+          "What period does the CHF 120 fee cover?",
+          "How many children are in the group?",
+          "Which dates does the group meet this season?",
+          "What language is used in the sessions?"
+        ]
+      },
+      "practical": {
+        "indoor": {
+          "value": true,
+          "text": "Sessions in the OS sports hall",
+          "source": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+          "checked": "2026-09-27"
+        },
+        "trial": {
+          "value": null,
+          "text": "The club invites people to an introductory visit with no obligation; agree participation and the price of the ElKi trial with the leader",
+          "source": "https://www.tvplaffeien.ch/home",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 60,
+          "text": "60 minutes",
+          "source": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+          "checked": "2026-09-27"
+        },
+        "costNote": {
+          "value": "Membership contribution, not a per-session price: CHF 120 for ElKi (CHF 60 for a second child). Period, whether membership is needed to attend, and any trial cost are not stated.",
+          "text": "Membership contribution, not a per-session price: CHF 120 for ElKi (CHF 60 for a second child). Period, whether membership is needed to attend, and any trial cost are not stated.",
+          "source": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+          "checked": "2026-12-16"
+        }
+      },
+      "intro": "ElKi (parent-child gymnastics): children from 2.5 years up to starting kindergarten come with an accompanying adult, and together they jump, do gymnastics, climb and play.",
+      "region": "sense",
+      "reviewAfter": "2026-12-26",
+      "addressPrecision": "area",
+      "parentDetails": "Children come with an accompanying adult. The page does not say whether the adult must stay or actively take part in the session."
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Trial visit",
+          "kind": "official",
+          "text": "The club invites people to an introductory visit with no obligation to join. For ElKi, the age of 2.5 years, an accompanying adult, Monday 17:00–18:00 and OS-Turnhalle 1 are confirmed separately, and the group leader is named. Agree the conditions of the first visit with the leader.",
+          "url": "https://www.tvplaffeien.ch/home"
+        },
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "In the fee table adopted on 10 March 2025, ElKi costs CHF 120, second child CHF 60. The period and whether the adult is included in this fee are not explained directly.",
+          "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+        },
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The club's fee table lists ElKi at CHF 120 and a second ElKi child at CHF 60 as membership contributions set on 10 March 2025. The period the fee covers is not stated.",
+          "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The ElKi group page lists Monday 17:00–18:00 at the school gymnasium hall (OS-Turnhalle 1). Its dates section currently shows no dated sessions.",
+          "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche"
+        },
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The ElKi group page gives its fee only as a reference to the club's membership fee page. That page lists ElKi at CHF 120 and a second ElKi child at CHF 60, set by the General Assembly of 10 March 2025. Neither page states the period the fee covers or whether membership is required to take part, so the price type stays unknown.",
+          "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+        }
+      ],
+      "remaining": [
+        "The cost of a trial visit, the group size, the fee period and the leader's qualification are not published.",
+        "Is a trial visit possible for ElKi, and does it cost anything?",
+        "Is registration needed, and is club membership required to attend?",
+        "What period does the CHF 120 fee cover?",
+        "How many children are in the group?",
+        "Which dates does the group meet this season?",
+        "What language is used in the sessions?",
+        "What period does the CHF 120 ElKi membership fee cover (year, season or other)?",
+        "Is club membership required to take part in ElKi?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "elki-plaffeien",
+      "findings": [
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The ElKi group page gives its fee only as a reference to the club's membership fee page. That page lists ElKi at CHF 120 and a second ElKi child at CHF 60, set by the General Assembly of 10 March 2025. Neither page states the period the fee covers or whether membership is required to take part, so the price type stays unknown.",
+          "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+        }
+      ],
+      "remaining": [
+        "What period does the CHF 120 ElKi membership fee cover (year, season or other)?",
+        "Is club membership required to take part in ElKi?"
+      ]
+    }
+  },
+  {
+    "jobId": "505743d8-8527-4126-ac89-bbed907cc2ad",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "id": "verslimorgen-duedingen",
+      "name": "Verslimorgen · library Düdingen",
+      "category": "books",
+      "town": "Düdingen",
+      "route": "fribourg",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": 3,
+      "age": "Children up to 3 years old (bis 3 Jahren), accompanied by an adult (mit Begleitperson). No lower age is published.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Thursdays 10:00–10:30 on the published 2026 dates: 15 Jan, 12 Feb, 5 Mar, 2 Apr, 7 May, 11 Jun, 3 Sep, 1 Oct, 5 Nov and 3 Dec 2026. No 2027 dates are published in the sources checked.",
+      "days": [
+        4
+      ],
+      "events": [
+        {
+          "date": "2026-01-15",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-02-12",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-03-05",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-04-02",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-05-07",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-06-11",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-09-03",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-10-01",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-11-05",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        },
+        {
+          "date": "2026-12-03",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16 3186 Düdingen"
+        }
+      ],
+      "address": "Brunnenweg 16 3186 Düdingen",
+      "price": "Free admission (Eintritt frei); no currency amount or unit published.",
+      "priceKind": "free",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Schul- und Gemeindebibliothek Düdingen",
+          "phone": "026 493 18 48",
+          "email": "bibliothek-duedingen@sensemail.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nepourlire.ch/de/agenda?page=25",
+          "label": "Buchstart register: Düdingen"
+        },
+        {
+          "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "label": "Library listing: times and dates"
+        }
+      ],
+      "notes": [
+        "The poster lists dates in 2026 only. The last listed date, 3 December 2026, has passed, and no 2027 dates were found.",
+        "The session language and any registration requirement are not stated for this card."
+      ],
+      "checked": "2026-12-10",
+      "reviewAfter": "2026-09-30",
+      "scheduleValidThrough": "2026-12-03",
+      "research": {
+        "date": "2026-12-10",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. No 2027 dates were found. Admission is free.",
+            "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. Admission is free.",
+            "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png"
+          }
+        ],
+        "remaining": [
+          "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "From what age can children attend?",
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "Ask the library whether advance registration is needed.",
+          "Will the library publish Verslimorgen dates for 2027?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "commitment": {
+          "value": false,
+          "text": "No course or subscription purchase; admission is free.",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        },
+        "costNote": {
+          "value": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+          "text": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        },
+        "duration": {
+          "value": 30,
+          "text": "About 30 minutes per session (10:00–10:30).",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        }
+      },
+      "region": "sense",
+      "parentDetails": "An accompanying adult is part of the published format (mit Begleitperson). The published text does not say whether the adult actively takes part or only watches.",
+      "addressPrecision": "exact",
+      "intro": "A Bookstart session for children up to 3 years with an accompanying adult, with rhymes, songs, stories and finger plays."
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+        }
+      ],
+      "remaining": [
+        "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+        "In what language is the session held?",
+        "Does the adult need to take part in the session?",
+        "From what age can children attend?",
+        "Is advance registration needed?",
+        "Is it possible to observe from the side first, without taking part?",
+        "Ask the library whether advance registration is needed.",
+        "Will the library publish Verslimorgen dates for 2027?",
+        "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "active",
+        "schedule": "One confirmed session: 7 January 2027, 10:00–10:30, at the Düdingen library. The 2026 dates have passed and no further 2027 dates are published in the sources checked.",
+        "scheduleValidThrough": "2027-01-07",
+        "events": [
+          {
+            "date": "2027-01-07",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          }
+        ],
+        "price": "Free (Eintritt frei)",
+        "amount": 0,
+        "notes": [
+          "The 2026 poster listed sessions on 2026 dates only, and all of them have passed.",
+          "The only 2027 session confirmed so far is on 7 January 2027, 10:00–10:30."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "verslimorgen-duedingen",
+      "findings": [
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+        }
+      ],
+      "remaining": [
+        "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+      ]
+    }
+  },
+  {
+    "jobId": "15a4a1d3-7aeb-46b4-8f64-139a6e5cae2d",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "id": "danse-turin",
+      "name": "Danse parent-enfant · FDance Fitness",
+      "category": "movement",
+      "town": "Marly",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": 2,
+      "max": 4,
+      "age": "2–4 years",
+      "parent": "yes",
+      "languages": [
+        "FR"
+      ],
+      "schedule": "Tuesday 09:15–10:15",
+      "days": [
+        2
+      ],
+      "events": [],
+      "address": "FDance Fitness, Route de Chésalles 7, Marly",
+      "price": "CHF 540 / September–June / adult–child pair",
+      "priceKind": "year",
+      "amount": 540,
+      "contacts": [
+        {
+          "name": "",
+          "phone": "",
+          "email": "contact@cristinadanse.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cristinadanse.ch/danse-parent-enfant/",
+          "label": "Official source"
+        },
+        {
+          "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/",
+          "label": "Instructor"
+        }
+      ],
+      "notes": [
+        "With a second child, the total cost for September–June is CHF 720.",
+        "Ask about places and a trial session."
+      ],
+      "checked": "2026-09-27",
+      "research": {
+        "date": "2026-09-27",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Instructor",
+            "kind": "official",
+            "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+            "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+          },
+          {
+            "field": "Participation and clothing",
+            "kind": "official",
+            "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          }
+        ],
+        "remaining": [
+          "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session."
+        ]
+      },
+      "region": "sarine",
+      "reviewAfter": "2026-12-26",
+      "geo": {
+        "label": "Route de Chésalles 7 1723 Marly",
+        "lat": 46.771568298339844,
+        "lon": 7.159298896789551,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=FDance+Fitness+Route+de+Ch%C3%A9salles+7+Marly&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Instructor",
+          "kind": "official",
+          "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+          "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+        },
+        {
+          "field": "Participation and clothing",
+          "kind": "official",
+          "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        },
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        }
+      ],
+      "remaining": [
+        "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.",
+        "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "danse-turin",
+      "findings": [
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        }
+      ],
+      "remaining": [
+        "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+      ]
+    }
+  },
+  {
+    "jobId": "c4cc1b07-da10-43be-bbea-67500624db78",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 1,
+      "max": null,
+      "age": "Motricité group, 12 months to 3 or 4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Weekly, outside school holidays; the specific day and time to be confirmed.",
+      "days": [],
+      "events": [],
+      "address": "Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens",
+      "price": "CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.",
+      "priceKind": "course",
+      "amount": 23,
+      "contacts": [
+        {
+          "name": "Kids Natation",
+          "phone": "",
+          "email": "info@kidsnatation.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kidsnatation.ch/accueil-2/",
+          "label": "Operator: age, parent, price and trial block"
+        },
+        {
+          "url": "https://www.kidsnatation.ch/contact/",
+          "label": "Operator: pool address and contact"
+        }
+      ],
+      "notes": [
+        "The website mentions a paediatrician's certificate at registration and automatic renewal for each period: arrange any cancellation with the operator in advance.",
+        "This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable."
+      ],
+      "checked": "2026-11-07",
+      "reviewAfter": "2026-12-07",
+      "id": "billens-kids-natation",
+      "region": "glane",
+      "name": "Kids Natation · in the water with a parent",
+      "category": "water",
+      "town": "Billens-Hennens",
+      "parentDetails": "An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.",
+      "intro": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Enrolment and fee",
+            "kind": "official",
+            "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+          "Which weekday and time does the Motricité group meet?",
+          "In which language are the sessions given?",
+          "Is the pool area for this course indoors?",
+          "How many children are in a group?",
+          "Is a place free in the Motricité group when registering?"
+        ]
+      },
+      "practical": {
+        "scenario": "course",
+        "indoor": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-11-07"
+        },
+        "warnings": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed."
+        ],
+        "trial": {
+          "value": true,
+          "text": "Three trial courses are offered for CHF 50, payable in advance.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-11-07"
+        },
+        "commitment": {
+          "value": true,
+          "text": "Courses are billed per period, payable in advance and non-refundable.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-11-07"
+        },
+        "booking": {
+          "value": true,
+          "text": "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        },
+        "duration": {
+          "value": 15,
+          "text": "Motricité session: 15 minutes.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        }
+      },
+      "ageUpperUncertainFrom": 3,
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route de l'Hôpital 1 1681 Billens",
+        "lat": 46.69464111328125,
+        "lon": 6.90288782119751,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Enrolment and fee",
+          "kind": "official",
+          "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Conditions of enrolment",
+          "kind": "official",
+          "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        }
+      ],
+      "remaining": [
+        "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+        "Which weekday and time does the Motricité group meet?",
+        "In which language are the sessions given?",
+        "Is the pool area for this course indoors?",
+        "How many children are in a group?",
+        "Is a place free in the Motricité group when registering?",
+        "Are there exceptions to the medical certificate requirement?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "notes": [
+          "Courses are billed per period and are payable in advance and non-refundable.",
+          "Enrolment renews automatically from period to period unless the operator is told otherwise.",
+          "Cancellation must be made at least 4 lessons before the next billing.",
+          "A medical certificate from the child's paediatrician must be presented at registration."
+        ]
+      },
+      "practicalPatch": {
+        "commitment": {
+          "value": true,
+          "text": "Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        }
+      },
+      "warnings": [
+        "A medical certificate from the child's paediatrician must be presented at registration.",
+        "Enrolment renews automatically from period to period unless the operator is told otherwise; cancel at least 4 lessons before the next billing."
+      ],
+      "cardId": "billens-kids-natation",
+      "findings": [
+        {
+          "field": "Conditions of enrolment",
+          "kind": "official",
+          "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        }
+      ],
+      "remaining": [
+        "Are there exceptions to the medical certificate requirement?"
+      ]
+    }
+  },
+  {
+    "jobId": "cbe944a7-f984-481a-81c4-900ac664af9e",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "id": "verslimorgen-duedingen",
+      "name": "Verslimorgen · library Düdingen",
+      "category": "books",
+      "town": "Düdingen",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": 3,
+      "age": "Children up to 3 years old (bis 3 Jahren), accompanied by an adult (mit Begleitperson). No lower age is published.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "One confirmed session: 7 January 2027, 10:00–10:30, at the Düdingen library. The 2026 dates have passed and no further 2027 dates are published in the sources checked.",
+      "days": [
+        4
+      ],
+      "events": [
+        {
+          "date": "2027-01-07",
+          "start": "10:00",
+          "end": "10:30",
+          "title": "Verslimorgen",
+          "address": "Brunnenweg 16, 3186 Düdingen"
+        }
+      ],
+      "address": "Brunnenweg 16 3186 Düdingen",
+      "price": "Free (Eintritt frei)",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Schul- und Gemeindebibliothek Düdingen",
+          "phone": "026 493 18 48",
+          "email": "bibliothek-duedingen@sensemail.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nepourlire.ch/de/agenda?page=25",
+          "label": "Buchstart register: Düdingen"
+        },
+        {
+          "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "label": "Library listing: times and dates"
+        },
+        {
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+          "label": "Additional check: Dates and times"
+        }
+      ],
+      "notes": [
+        "The 2026 poster listed sessions on 2026 dates only, and all of them have passed.",
+        "The only 2027 session confirmed so far is on 7 January 2027, 10:00–10:30."
+      ],
+      "checked": "2026-12-10",
+      "reviewAfter": "2026-09-30",
+      "scheduleValidThrough": "2027-01-07",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+          }
+        ],
+        "remaining": [
+          "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "From what age can children attend?",
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "Ask the library whether advance registration is needed.",
+          "Will the library publish Verslimorgen dates for 2027?",
+          "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "commitment": {
+          "value": false,
+          "text": "No course or subscription purchase; admission is free.",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        },
+        "costNote": {
+          "value": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+          "text": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        },
+        "duration": {
+          "value": 30,
+          "text": "About 30 minutes per session (10:00–10:30).",
+          "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+          "checked": "2026-12-10"
+        }
+      },
+      "region": "sense",
+      "parentDetails": "An accompanying adult is part of the published format (mit Begleitperson). The published text does not say whether the adult actively takes part or only watches.",
+      "addressPrecision": "exact",
+      "intro": "A Bookstart session for children up to 3 years with an accompanying adult, with rhymes, songs, stories and finger plays."
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+          "url": "https://www.nepourlire.ch/de/agenda?page=25"
+        },
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+        },
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The Düdingen commune calendar has a separate page for each of ten Verslimorgen Bookstart sessions in 2027 (7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov, 2 Dec), each 10:00–10:30 at the library, for children up to 3 years with an accompanying adult, free admission.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927660"
+        }
+      ],
+      "remaining": [
+        "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+        "In what language is the session held?",
+        "Does the adult need to take part in the session?",
+        "From what age can children attend?",
+        "Is advance registration needed?",
+        "Is it possible to observe from the side first, without taking part?",
+        "Ask the library whether advance registration is needed.",
+        "Will the library publish Verslimorgen dates after 2 December 2027?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "events": [
+          {
+            "date": "2027-01-07",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-02-04",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-03-04",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-04-15",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-05-13",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-06-10",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-09-02",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-10-07",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-11-04",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          },
+          {
+            "date": "2027-12-02",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          }
+        ],
+        "schedule": "Ten Thursday sessions in 2027, each 10:00–10:30 at the Düdingen library: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec 2027. No dates after 2 December 2027 are published yet.",
+        "scheduleValidThrough": "2027-12-02",
+        "notes": [
+          "The Düdingen commune calendar lists ten Verslimorgen sessions in 2027, all on Thursdays, 10:00–10:30: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec.",
+          "There are no sessions listed between 10 June and 2 September 2027, and none after 2 December 2027.",
+          "The commune listing shows no registration line; families can ask the library whether registration is needed."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "verslimorgen-duedingen",
+      "findings": [
+        {
+          "field": "Dates and times",
+          "kind": "official",
+          "text": "The Düdingen commune calendar has a separate page for each of ten Verslimorgen Bookstart sessions in 2027 (7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov, 2 Dec), each 10:00–10:30 at the library, for children up to 3 years with an accompanying adult, free admission.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7927660"
+        }
+      ],
+      "remaining": [
+        "Is advance registration needed?",
+        "Is it possible to observe from the side first, without taking part?",
+        "In what language is the session held?",
+        "Does the adult need to take part in the session?",
+        "Will the library publish Verslimorgen dates after 2 December 2027?"
+      ]
+    }
+  },
+  {
+    "jobId": "425bfb20-cf86-40f4-9fd6-9678d8085b27",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 1,
+      "max": null,
+      "age": "Motricité group, 12 months to 3 or 4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Weekly, outside school holidays; the specific day and time to be confirmed.",
+      "days": [],
+      "events": [],
+      "address": "Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens",
+      "price": "CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.",
+      "priceKind": "course",
+      "amount": 23,
+      "contacts": [
+        {
+          "name": "Kids Natation",
+          "phone": "",
+          "email": "info@kidsnatation.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kidsnatation.ch/accueil-2/",
+          "label": "Operator: age, parent, price and trial block"
+        },
+        {
+          "url": "https://www.kidsnatation.ch/contact/",
+          "label": "Operator: pool address and contact"
+        }
+      ],
+      "notes": [
+        "Courses are billed per period and are payable in advance and non-refundable.",
+        "Enrolment renews automatically from period to period unless the operator is told otherwise.",
+        "Cancellation must be made at least 4 lessons before the next billing.",
+        "A medical certificate from the child's paediatrician must be presented at registration."
+      ],
+      "checked": "2026-11-07",
+      "reviewAfter": "2026-12-07",
+      "id": "billens-kids-natation",
+      "region": "glane",
+      "name": "Kids Natation · in the water with a parent",
+      "category": "water",
+      "town": "Billens-Hennens",
+      "parentDetails": "An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.",
+      "intro": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Enrolment and fee",
+            "kind": "official",
+            "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Conditions of enrolment",
+            "kind": "official",
+            "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+          "Which weekday and time does the Motricité group meet?",
+          "In which language are the sessions given?",
+          "Is the pool area for this course indoors?",
+          "How many children are in a group?",
+          "Is a place free in the Motricité group when registering?",
+          "Are there exceptions to the medical certificate requirement?"
+        ]
+      },
+      "practical": {
+        "scenario": "course",
+        "indoor": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-11-07"
+        },
+        "warnings": [
+          "A medical certificate from the child's paediatrician must be presented at registration.",
+          "Enrolment renews automatically from period to period unless the operator is told otherwise; cancel at least 4 lessons before the next billing."
+        ],
+        "trial": {
+          "value": true,
+          "text": "Three trial courses are offered for CHF 50, payable in advance.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-11-07"
+        },
+        "commitment": {
+          "value": true,
+          "text": "Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        },
+        "booking": {
+          "value": true,
+          "text": "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        },
+        "duration": {
+          "value": 15,
+          "text": "Motricité session: 15 minutes.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        }
+      },
+      "ageUpperUncertainFrom": 3,
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route de l'Hôpital 1 1681 Billens",
+        "lat": 46.69464111328125,
+        "lon": 6.90288782119751,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Enrolment and fee",
+          "kind": "official",
+          "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Conditions of enrolment",
+          "kind": "official",
+          "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        },
+        {
+          "field": "Trial offer",
+          "kind": "official",
+          "text": "The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        }
+      ],
+      "remaining": [
+        "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+        "Which weekday and time does the Motricité group meet?",
+        "In which language are the sessions given?",
+        "Is the pool area for this course indoors?",
+        "How many children are in a group?",
+        "Is a place free in the Motricité group when registering?",
+        "Are there exceptions to the medical certificate requirement?",
+        "Is the CHF 50 for the three trial lessons credited against later enrolment?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "trial": {
+          "value": true,
+          "text": "Three trial lessons are offered for CHF 50 in total, paid in advance. This is a paid trial, not a free one.",
+          "source": "https://www.kidsnatation.ch/accueil-2/",
+          "checked": "2026-12-29"
+        }
+      },
+      "cardId": "billens-kids-natation",
+      "findings": [
+        {
+          "field": "Trial offer",
+          "kind": "official",
+          "text": "The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment.",
+          "url": "https://www.kidsnatation.ch/accueil-2/"
+        }
+      ],
+      "remaining": [
+        "Is the CHF 50 for the three trial lessons credited against later enrolment?"
+      ]
+    }
   }
 ];
 })();

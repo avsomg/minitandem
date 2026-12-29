@@ -106,24 +106,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": null
  },
- "danse-turin": {
-  "kind": "Parent-child dance class (school-year course)",
-  "when": "Tuesday 09:15–10:15",
-  "price": "CHF 540 for September–June, per adult–child pair",
-  "priceNote": "Second child from the same family: CHF 720 total for September–June",
-  "age": "2–4 years",
-  "verdict": "Ask about places and a trial session before signing up for the year.",
-  "action": "ask",
-  "good": [
-   "The adult dances with the child: songs with movements, games and simple dances.",
-   "Bring comfortable clothing, ballet shoes or non-slip socks, and tie hair back.",
-   "The instructor's biography does not confirm a university degree in child psychology."
-  ],
-  "ask": [
-   "What does a trial session cost, are places available, can we join after September, and what is the language of the specific session?"
-  ],
-  "until": null
- },
  "espace-famille-bulle": {
   "kind": "Indoor play space, play on your own with an adult",
   "when": "Mon, Thu 14:00–17:30; Tue, Fri, Sat 09:00–11:30",
@@ -235,29 +217,29 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   "until": "2027-05-22"
  },
  "krabbel-kerzers": {
-  "kind": "Playgroup for babies and toddlers with parents",
+  "kind": "Playgroup with parents or grandparents",
   "when": "Mondays 09:00–11:00, school term only",
   "price": null,
-  "priceNote": null,
-  "age": "0 to 4 years",
-  "verdict": "Next session is Monday 14 December. Registration is desired but not stated as required; price is not published, so ask first.",
+  "priceNote": "Price not published",
+  "age": "0–4 years",
+  "verdict": "Registration is desired, not stated as required. Price isn't published, so ask first. No group in summer or Christmas school holidays.",
   "action": "ask",
   "good": [
-   "Parents or grandparents are present during play and snack time.",
-   "No group in the Kerzers summer and Christmas school holidays; short-notice changes come via a WhatsApp chat.",
-   "Once a month a family support team member is there for parenting questions, an informal offer.",
-   "Held in the parish hall (Kirchgemeindehaus)."
+   "Parents or grandparents are present during play and snack time; whether they must stay is not published.",
+   "Short-notice changes are announced via a WhatsApp chat.",
+   "Once a month a family support team member is in the group for parenting questions, as an informal offer.",
+   "Held in the parish hall; the organiser does not explicitly say it is indoors."
   ],
   "ask": [
-   "What does it cost, and in which language is the group run? The cost is to be confirmed at first contact.",
-   "Which room in the church house does the group use (room number to confirm at first contact), and is it accessible with a pushchair?",
-   "On which dates does the monthly family-support visit take place?",
+   "What does it cost, and in which language is the group run? Confirm the cost at first contact.",
+   "Which room in the church house does the group use (confirm the room number), and is it accessible with a pushchair?",
+   "Which entrance of the church house do families use for the group?",
    "Is registration required, or only welcome?",
    "Does an adult stay with the child for the whole session?",
-   "Which entrance of the church house do families use for the group?",
-   "Is the group held indoors for the whole session?"
+   "Is the group held indoors for the whole session?",
+   "On which dates does the monthly family-support visit take place?"
   ],
-  "until": "2026-12-14"
+  "until": "2027-12-20"
  },
  "krabbel-plaffeien": {
   "kind": "Monthly parent-and-baby meetup",

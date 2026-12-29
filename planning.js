@@ -32,9 +32,11 @@
     if(!/^\d{4} .+$/u.test(town||'')||!/ \d+[a-z]?$/i.test(street||'')||ambiguousPrefix)return false;
     return postalText(street+' '+town)===label;
   }
+  // The same words with another comma or space are the same address; any other word or number is not.
+  const bareAddress=text=>String(text??'').replace(/[\s,]+/g,' ').trim();
   function samePlace(a,e) {
     const session=sessionAddress(a,e),own=cardAddress(a);
-    if(!session||session===own)return true;
+    if(!session||bareAddress(session)===bareAddress(own))return true;
     const card=a.english||a,geo=card.geo||a.geo;
     if(card.addressPrecision==='area'||geo?.precision!=='address'||!geo.label||!own)return false;
     const label=postalText(geo.label);
@@ -43,7 +45,7 @@
   // Whether a session is held elsewhere than the card says; whether the dates name their places one by one (also two rooms of one house);
   // and where a session is: '' when that is not known (never the card's address then).
   const variedAddress=a=>a.events.some(e=>!samePlace(a,e));
-  const addressByDate=a=>variedAddress(a)||new Set(a.events.map(e=>sessionAddress(a,e)||cardAddress(a))).size>1;
+  const addressByDate=a=>variedAddress(a)||new Set(a.events.map(e=>bareAddress(sessionAddress(a,e)||cardAddress(a)))).size>1;
   function eventAddress(a,e) {
     const english=sessionAddress(a,e);
     if(!english||english===cardAddress(a))return address(a);
@@ -157,10 +159,23 @@
   const trialOnly=a=>a.practical?.booking?.value===false&&a.practical?.trial?.value===true&&(e=>TRIAL_FIRST.test(e.practical?.booking?.text??'')||TRIAL_FIRST.test(e.practical?.trial?.text??''))(a.english||a);
   // What a family agrees to when it signs up (a certificate, payment ahead, renewal by default, a course sold only as a whole), as the card says it.
   const TERMS=/\bcertificate\b|\brenew|\bpayable in advance\b|\bnon-refundable\b/i;
-  function terms(a) {
-    const p=a.practical||{},english=(a.english||a).practical||{};
-    return [trialOnly(a)||p.booking?.value===true&&TERMS.test(english.booking?.text??'')?p.booking.text:'',p.commitment?.value===true?p.commitment.text:''].filter(Boolean);
+  // Whether an English sentence only repeats what another text says: nearly all its words, every number and every "not" or "only" stand there.
+  const wordsOf=text=>[...new Set(String(text??'').toLowerCase().match(/[\p{L}\d'’]+/gu)||[])],STRICT=/^(?:not|no|never|only|\d+)$/;
+  function saidIn(text,other) {
+    const words=wordsOf(text),there=new Set(wordsOf(other)),long=words.filter(word=>word.length>3);
+    return long.length>2&&words.every(word=>!STRICT.test(word)||there.has(word))&&long.filter(word=>there.has(word)).length/long.length>=.75;
   }
+  const sentences=text=>String(text??'').split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+  function terms(a) {
+    const p=a.practical||{},english=(a.english||a).practical||{},bound=p.commitment?.value===true;
+    let booking=trialOnly(a)||p.booking?.value===true&&TERMS.test(english.booking?.text??'')?p.booking.text:'';
+    // A sentence of the booking rule that the commitment says too is left to the commitment. The English card decides, sentence by sentence.
+    const parts=sentences(english.booking?.text),shown=sentences(booking);
+    if(booking&&bound&&parts.length===shown.length)booking=shown.filter((_,i)=>!saidIn(parts[i],english.commitment?.text)).join(' ');
+    return [booking,bound?p.commitment.text:''].filter(Boolean);
+  }
+  // The same terms once more in a warning or a note of the card: shown once, above.
+  const repeatsTerms=(a,text)=>{const said=terms(a.english||a);return said.length>0&&saidIn(text,said.join(' '));};
   function access(a) {
     if(full(a))return 'full';
     if(admission(a)==='course')return 'course';
@@ -439,5 +454,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={access,terms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

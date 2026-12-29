@@ -136,7 +136,7 @@ test('trial lessons without booking are said as that: in the row, the card, the 
 test('what a family agrees to by signing up stands above the price: certificate, payment ahead, renewal', () => {
   for (const lang of LANGS) {
     const S = stacks[lang], a = S.byId.get('billens-kids-natation'), shown = S.text.shown(a), card = plain(S.V.detail(shown)), terms = P.terms(shown);
-    assert.equal(terms.length, 2, lang); assert.match(terms.join(' '), {en: /certificate.*renews.*in advance/, de: /Zeugnis|Attest/, fr: /certificat/}[lang]);
+    assert.equal(terms.length, 2, lang); assert.match(terms.join(' '), {en: /certificate.*in advance.*renews/, de: /Zeugnis|Attest/, fr: /certificat/}[lang]);
     for (const text of terms) { assert.ok(card.includes(esc(text)) && card.indexOf(esc(text)) < card.indexOf(esc(S.F.first(shown.price))), `${lang}: ${text}`); assert.equal(card.split(esc(text)).length, 2, lang + ': said once'); }
     assert.ok(plain(S.V.row(a)).includes(S.t('row.term')), lang); assert.equal(card.split(esc(S.t('fact.price.lessonBound'))).length, 3, lang + ': one lesson, in the tile and under the costs');
     assert.ok(![S.t('fact.price.course'), S.t('fact.price.period'), S.t('cost.askTrial')].some(text => card.includes(esc(text))), lang + ': never the sum of a course, and the published trial is not asked for');
@@ -168,4 +168,15 @@ test('the unit of a course price and the duty to buy more than one lesson are tw
     for (const lang of LANGS) { const S = stacks[lang], shown = S.text.shown(a); assert.equal(P.priceUnit(shown), P.priceUnit(a), `${lang} ${a.id}`); if (!S.window.MINITANDEM_SUMMARIES[a.id]) assert.ok(plain(S.V.detail(shown)).includes(esc(S.F.courseText(shown))), `${lang} ${a.id}`); }
   }
   assert.match(F.yearText(stacks.en.byId.get('bruenisried-forest-playgroup')), /billing period/);
+});
+
+test('terms said once: a warning or a note that repeats them is not shown again, one that adds something stays', () => {
+  const a = like('billens-kids-natation', true, {notes: ['Cancellation must be made at least 4 lessons before the next billing.', 'This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable.']});
+  a.practical = {...a.practical, booking: {value: true, text: "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise."},
+    commitment: {value: true, text: 'Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing.'}};
+  assert.deepEqual([...P.terms(a)], ["Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering.", a.practical.commitment.text]);
+  assert.ok(P.repeatsTerms(a, "A medical certificate from the child's paediatrician must be presented at registration.")); assert.ok(P.repeatsTerms(a, a.notes[0])); assert.ok(!P.repeatsTerms(a, a.notes[1]));
+  // Another number or a "not" is another condition.
+  assert.ok(!P.repeatsTerms(a, 'Cancellation must be made at least 6 lessons before the next billing.')); assert.ok(!P.repeatsTerms(a, 'Enrolment does not renew automatically from period to period.'));
+  for (const lang of LANGS) for (const english of active.filter(a => P.terms(a).length > 1)) { const shown = stacks[lang].text.shown(english); assert.equal(P.terms(shown).length, P.terms(english).length, `${lang} ${english.id}`); }
 });

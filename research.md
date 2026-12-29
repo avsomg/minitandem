@@ -604,7 +604,7 @@ To confirm before visiting:
 
 ## Verslimorgen · library Düdingen
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Düdingen
 - District: Sense / Singine
 - Checked: 2026-12-10
@@ -612,28 +612,29 @@ To confirm before visiting:
 - Age: Children up to 3 years old (bis 3 Jahren), accompanied by an adult (mit Begleitperson). No lower age is published.
 - Adult: An accompanying adult is part of the published format (mit Begleitperson). The published text does not say whether the adult actively takes part or only watches.
 - Language: To be confirmed
-- Schedule: Thursdays 10:00–10:30 on the published 2026 dates: 15 Jan, 12 Feb, 5 Mar, 2 Apr, 7 May, 11 Jun, 3 Sep, 1 Oct, 5 Nov and 3 Dec 2026. No 2027 dates are published in the sources checked.
-- Price: Free admission (Eintritt frei); no currency amount or unit published.
+- Schedule: Ten Thursday sessions in 2027, each 10:00–10:30 at the Düdingen library: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec 2027. No dates after 2 December 2027 are published yet.
+- Price: Free (Eintritt frei)
 - Contact: Schul- und Gemeindebibliothek Düdingen; 026 493 18 48; bibliothek-duedingen@sensemail.ch
-- Date: 2026-01-15 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-02-12 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-03-05 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-04-02 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-05-07 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-06-11 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-09-03 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-10-01 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-11-05 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- Date: 2026-12-03 10:00–10:30 · Verslimorgen · Brunnenweg 16 3186 Düdingen
-- The poster lists dates in 2026 only. The last listed date, 3 December 2026, has passed, and no 2027 dates were found.
-- The session language and any registration requirement are not stated for this card.
+- Date: 2027-01-07 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-02-04 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-03-04 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-04-15 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-05-13 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-06-10 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-09-02 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-10-07 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-11-04 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- Date: 2027-12-02 10:00–10:30 · Verslimorgen · Brunnenweg 16, 3186 Düdingen
+- The Düdingen commune calendar lists ten Verslimorgen sessions in 2027, all on Thursdays, 10:00–10:30: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec.
+- There are no sessions listed between 10 June and 2 September 2027, and none after 2 December 2027.
+- The commune listing shows no registration line; families can ask the library whether registration is needed.
 
-### Additional check: 2026-12-10
+### Additional check: 2026-12-29
 
 - **Participation** (Organiser source): The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session. [Source](https://www.nepourlire.ch/de/agenda?page=25)
 - **Address** (Organiser source): The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen. [Source](https://www.nepourlire.ch/de/agenda?page=25)
-- **Dates and times** (Organiser source): The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. No 2027 dates were found. Admission is free. [Source](https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png)
-- **Dates and times** (Organiser source): The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. Admission is free. [Source](https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png)
+- **Dates and times** (Organiser source): The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free. [Source](https://www.duedingen.ch/anlaesseaktuelles/7927633)
+- **Dates and times** (Organiser source): The Düdingen commune calendar has a separate page for each of ten Verslimorgen Bookstart sessions in 2027 (7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov, 2 Dec), each 10:00–10:30 at the library, for children up to 3 years with an accompanying adult, free admission. [Source](https://www.duedingen.ch/anlaesseaktuelles/7927660)
 
 To confirm before visiting:
 - Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.
@@ -643,10 +644,12 @@ To confirm before visiting:
 - Is advance registration needed?
 - Is it possible to observe from the side first, without taking part?
 - Ask the library whether advance registration is needed.
-- Will the library publish Verslimorgen dates for 2027?
+- Will the library publish Verslimorgen dates after 2 December 2027?
 
 - [Buchstart register: Düdingen](https://www.nepourlire.ch/de/agenda?page=25)
 - [Library listing: times and dates](https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png)
+- [Additional check: Dates and times](https://www.duedingen.ch/anlaesseaktuelles/7927633)
+- [Additional check: Dates and times](https://www.duedingen.ch/anlaesseaktuelles/7927660)
 
 ### Visit conditions
 
@@ -700,12 +703,13 @@ To confirm before visiting:
 - The group page lists no dated sessions.
 - The CHF 120 ElKi fee (CHF 60 for a second child) is a club membership contribution set on 10 March 2025. The period it covers is not stated.
 
-### Additional check: 2026-12-16
+### Additional check: 2026-12-29
 
 - **Trial visit** (Organiser source): The club invites people to an introductory visit with no obligation to join. For ElKi, the age of 2.5 years, an accompanying adult, Monday 17:00–18:00 and OS-Turnhalle 1 are confirmed separately, and the group leader is named. Agree the conditions of the first visit with the leader. [Source](https://www.tvplaffeien.ch/home)
 - **Cost** (Organiser source): In the fee table adopted on 10 March 2025, ElKi costs CHF 120, second child CHF 60. The period and whether the adult is included in this fee are not explained directly. [Source](https://www.tvplaffeien.ch/verein/mitgliederbeitrag)
 - **Cost** (Organiser source): The club's fee table lists ElKi at CHF 120 and a second ElKi child at CHF 60 as membership contributions set on 10 March 2025. The period the fee covers is not stated. [Source](https://www.tvplaffeien.ch/verein/mitgliederbeitrag)
 - **Schedule** (Organiser source): The ElKi group page lists Monday 17:00–18:00 at the school gymnasium hall (OS-Turnhalle 1). Its dates section currently shows no dated sessions. [Source](https://www.tvplaffeien.ch/gruppen/kinder_jugendliche)
+- **Cost** (Organiser source): The ElKi group page gives its fee only as a reference to the club's membership fee page. That page lists ElKi at CHF 120 and a second ElKi child at CHF 60, set by the General Assembly of 10 March 2025. Neither page states the period the fee covers or whether membership is required to take part, so the price type stays unknown. [Source](https://www.tvplaffeien.ch/verein/mitgliederbeitrag)
 
 To confirm before visiting:
 - The cost of a trial visit, the group size, the fee period and the leader's qualification are not published.
@@ -715,6 +719,8 @@ To confirm before visiting:
 - How many children are in the group?
 - Which dates does the group meet this season?
 - What language is used in the sessions?
+- What period does the CHF 120 ElKi membership fee cover (year, season or other)?
+- Is club membership required to take part in ElKi?
 
 - [Official source](https://www.tvplaffeien.ch/gruppen/kinder_jugendliche)
 - [Fees](https://www.tvplaffeien.ch/verein/mitgliederbeitrag)
@@ -1885,16 +1891,21 @@ To confirm before visiting:
 - With a second child, the total cost for September–June is CHF 720.
 - Ask about places and a trial session.
 
-### Additional check: 2026-09-27
+### Additional check: 2026-12-29
 
 - **Instructor** (Organiser source): The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology. [Source](https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/)
 - **Participation and clothing** (Organiser source): The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720. [Source](https://cristinadanse.ch/danse-parent-enfant/)
+- **Registration** (Organiser source): The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when. [Source](https://cristinadanse.ch/danse-parent-enfant/)
 
 To confirm before visiting:
 - The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.
+- Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions.
 
 - [Official source](https://cristinadanse.ch/danse-parent-enfant/)
 - [Instructor](https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/)
+
+### Visit conditions
+
 - Coordinates of the address (not the entrance): 46.771568298339844, 7.159298896789551. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=FDance+Fitness+Route+de+Ch%C3%A9salles+7+Marly&type=locations&origins=address&limit=5&sr=4326)
 
 ## Piscine de Marly · parents-enfants PE2
@@ -11305,14 +11316,18 @@ To confirm before visiting:
 - Schedule: Weekly, outside school holidays; the specific day and time to be confirmed.
 - Price: CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.
 - Contact: Kids Natation; info@kidsnatation.ch
-- The website mentions a paediatrician's certificate at registration and automatic renewal for each period: arrange any cancellation with the operator in advance.
-- This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable.
+- Courses are billed per period and are payable in advance and non-refundable.
+- Enrolment renews automatically from period to period unless the operator is told otherwise.
+- Cancellation must be made at least 4 lessons before the next billing.
+- A medical certificate from the child's paediatrician must be presented at registration.
 
 ### Additional check: 2026-12-29
 
 - **Availability and format** (Organiser source): The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50. [Source](https://www.kidsnatation.ch/accueil-2/)
 - **Enrolment and fee** (Organiser source): Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult. [Source](https://www.kidsnatation.ch/accueil-2/)
 - **Registration** (Organiser source): Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Conditions of enrolment** (Organiser source): Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Trial offer** (Organiser source): The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment. [Source](https://www.kidsnatation.ch/accueil-2/)
 
 To confirm before visiting:
 - Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.
@@ -11321,6 +11336,8 @@ To confirm before visiting:
 - Is the pool area for this course indoors?
 - How many children are in a group?
 - Is a place free in the Motricité group when registering?
+- Are there exceptions to the medical certificate requirement?
+- Is the CHF 50 for the three trial lessons credited against later enrolment?
 
 - [Operator: age, parent, price and trial block](https://www.kidsnatation.ch/accueil-2/)
 - [Operator: pool address and contact](https://www.kidsnatation.ch/contact/)
@@ -11328,11 +11345,12 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise. [Source](https://www.kidsnatation.ch/accueil-2/)
-- Trial: Three trial courses are offered for CHF 50, payable in advance. [Source](https://www.kidsnatation.ch/accueil-2/)
-- Course payment: Courses are billed per period, payable in advance and non-refundable. [Source](https://www.kidsnatation.ch/accueil-2/)
+- Trial: Three trial lessons are offered for CHF 50 in total, paid in advance. This is a paid trial, not a free one. [Source](https://www.kidsnatation.ch/accueil-2/)
+- Course payment: Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing. [Source](https://www.kidsnatation.ch/accueil-2/)
 - Duration: Motricité session: 15 minutes. [Source](https://www.kidsnatation.ch/accueil-2/)
 - Indoors: To be confirmed [Source](https://www.kidsnatation.ch/accueil-2/)
-- Important: Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.
+- Important: A medical certificate from the child's paediatrician must be presented at registration.
+- Important: Enrolment renews automatically from period to period unless the operator is told otherwise; cancel at least 4 lessons before the next billing.
 - Coordinates of the address (not the entrance): 46.69464111328125, 6.90288782119751. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326)
 
 ## Châtillon playground

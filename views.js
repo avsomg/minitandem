@@ -743,12 +743,16 @@
       let settle = '';
       const verdict = (over ? `<p class="verdict ask"><b>${esc(warningText(over))}</b></p>` : '') + (settle = ['book', 'trial'].includes(access) || ['course', 'full'].includes(access) && (!over || ranOut) ? `<p class="verdict ask"><b>${esc(t('verdict.' + access))}</b>${esc(F.yearText(a))}</p>` : '') + (access === 'free' && !over ? `<p class="verdict ok"><b>${esc(t('verdict.noBooking'))}</b>${esc(F.yearText(a))}</p>` : '') +
         askBox + (unknown.length && !asks ? `<p class="verdict ask">${esc(t('verdict.ask', {what: unknown.join(', ')}))}</p>` : '');
+      // The terms of enrolling stand above the details; a warning or a note that says them once more is not shown again.
+      const termsShown = !over || ranOut, ownWarnings = a.practical?.warnings || [], englishWarnings = (a.english || a).practical?.warnings || [];
+      const againWarning = text => { const i = ownWarnings.indexOf(text); return termsShown && i >= 0 && ownWarnings.length === englishWarnings.length && P.repeatsTerms(a, englishWarnings[i]); };
       // The generic "price to be confirmed" gives way to the card's own sentence about what is open in the price.
       const priceSaid = ((card.english || card).practical?.warnings || []).some(text => /\b(?:price|ticket|fee|tariff|cost)s?\b/i.test(text));
-      const warnings = all.filter(w => w !== over && !(w.code === 'priceUnclear' && priceSaid) && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
+      const warnings = all.filter(w => w !== over && !(w.text && againWarning(w.text)) && !(w.code === 'priceUnclear' && priceSaid) && !ASK[w.code] && !['bookingRequired', 'reviewDue', 'confirmWithOrganiser'].includes(w.code)).map(w => ({text: warningText(w), card: !w.code})).filter(w => take(w.text));
       // Weekly hours that today may not hold (or that the text itself rules out today): the same rule as Today and the week view.
       const todayHours = !C.isArchive(card) && !a.events.length && a.days.includes(window.MinitandemCatalogue.weekdayOf(C.today())) && !(a.scheduleValidThrough && a.scheduleValidThrough < C.today()) ? C.hoursOn(card, C.today()).state : '';
-      if (!over || ranOut) for (const text of P.terms(a).reverse()) if (take(text)) warnings.unshift({text, card: true});
+      if (termsShown) for (const text of P.terms(a).reverse()) if (take(text)) warnings.unshift({text, card: true});
+      if (termsShown && P.terms(a).some(text => a.practical.booking?.text?.includes(text.split('. ')[0]))) take(a.practical.booking.text); // the rule itself is said above
       if (!over || ranOut) for (const rule of P.entryRules(a)) warnings.unshift({text: F.ruleText(rule), card: true});
       if (C.closedToday?.(card)) warnings.unshift({text: t('card.todayClosed')});
       else if (['usual', 'unsure'].includes(todayHours)) warnings.unshift({text: t({usual: 'card.todayUsual', unsure: 'card.todayUnsure'}[todayHours])});
@@ -794,14 +798,14 @@
       // With short fields, everything the card says follows in one closed block: nothing is dropped, only folded.
       const cut = out.length;
       out += section(t('card.about'), `<p${a.intro ? en : ''}>${a.intro ? esc(a.intro) : `<span class="np">${esc(t('card.noDescription'))}</span>`}</p>`);
-      const englishNotes = (a.english || a).notes, notes = a.notes.filter((text, i) => !(!over && englishNotes.length === a.notes.length && P.repeatsRule(a, englishNotes[i])) && take(text));
+      const englishNotes = (a.english || a).notes, notes = a.notes.filter((text, i) => !(englishNotes.length === a.notes.length && (!over && P.repeatsRule(a, englishNotes[i]) || termsShown && P.repeatsTerms(a, englishNotes[i]))) && take(text));
       if (notes.length) out += section(t('card.goodToKnow'), bullets(notes, en));
       const groups = [];
       for (const k of PRACTICAL_ORDER) {
         const f = a.practical?.[k];
         if (f?.text && take(f.text)) groups.push([k, f]);
       }
-      const warn = (a.practical?.warnings || []).filter(take);
+      const warn = (a.practical?.warnings || []).filter(text => !againWarning(text) && take(text));
       if (groups.length || warn.length) out += section(t('card.practical'), `<dl class="pr">${groups.map(([k, f]) => `<div class="fr"><dt>${esc(t('practical.' + k))}</dt><dd>${cardText(f.text)}${f.source ? ' ' + link(f.source, esc(t('card.source')), 'inline-link') : ''}</dd></div>`).join('')}${warn.length ? `<div class="fr"><dt>${esc(t('practical.warnings'))}</dt><dd${en}>${warn.length > 1 ? `<ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : esc(warn[0])}</dd></div>` : ''}</dl>`);
       out += cost(a);
       // A heading that is a field name shows the interface's label for the field (fieldLabel). The English heading decides, since a

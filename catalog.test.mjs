@@ -898,8 +898,14 @@ test('detail presentation preserves every note, finding, question, price and sou
       // A note that only repeats a rule for some hours (planning.js repeatsRule) is said once, by the rule itself at the top and by the schedule.
       const repeated=C.isOver(a)?[]:a.notes.filter(note=>P.repeatsRule(a,note));
       if(repeated.length)for(const rule of P.entryRules(a))assert.ok(html.includes(V.esc(F.ruleText(rule))),a.id+': the rule a note repeated is shown');
-      const texts=[...a.notes.filter(note=>!repeated.includes(note)),a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
-        ...Object.values(a.practical||{}).map(f=>f?.text).filter(Boolean),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
+      // What a family agrees to by enrolling (planning.js terms) stands at the top in full; only a text that repeats it may be left out below, and
+      // of the booking rule only the sentences the commitment says too.
+      const terms=C.isOver(a)?[]:P.terms(a),again=terms.length?a.notes.filter(note=>P.repeatsTerms(a,note)):[],rule=a.practical?.booking?.text;
+      for(const text of terms)assert.ok(html.includes(V.esc(text)),a.id+': the terms are shown: '+text);
+      const split=rule&&terms.length>1&&!html.includes(V.esc(rule));
+      if(split)for(const part of rule.split(/(?<=[.!?])\s+/))assert.ok(html.includes(V.esc(part))||P.repeatsTerms(a,part),a.id+': '+part);
+      const texts=[...a.notes.filter(note=>!repeated.includes(note)&&!again.includes(note)),a.schedule,a.price,a.age,a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
+        ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
       // An address that differs by date is shown with each date instead of once at the top.
       if(!a.events.some(e=>e.address&&e.address!==a.address))texts.push(P.hasAddress(a)?a.address:t('common.addressTbc'));
       for(const text of texts)assert.ok(!kept(text)||html.includes(V.esc(kept(text))),a.id+': '+text);

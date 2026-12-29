@@ -452156,6 +452156,2419 @@
           }
         ]
       }
+    },
+    {
+      "jobId": "89b94ea7-f9fe-44e8-9233-9cdb90e6fc0d",
+      "editorJobId": "c580698c-e46d-42c4-831c-5c44514202a6",
+      "approvalArtifact": "528446840d10cd63c1483b1fc312782cb492d89f15889cbb98970428124eb6d4",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "35b2cfd4be12ed3ecea04ac4a28accefcf2aa7cbcf341072faeae0a5233a982d",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining",
+          "price",
+          "priceKind"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "8d62a0ecef351c9b3daee4a6ffb1d145ebc73ac269ed645d3d315be2397084c2",
+      "baseRecord": {
+        "id": "elki-plaffeien",
+        "name": "ElKi Plaffeien",
+        "category": "movement",
+        "town": "Plaffeien",
+        "route": "local",
+        "format": "group",
+        "status": "active",
+        "min": 2.5,
+        "max": null,
+        "age": "From 2.5 years until the first year of Kindergarten",
+        "parent": "yes",
+        "languages": [
+          "DE"
+        ],
+        "schedule": "Monday 17:00–18:00",
+        "days": [
+          1
+        ],
+        "events": [],
+        "address": "OS-Turnhalle 1",
+        "price": "CHF 120 ElKi membership contribution (Mitgliederbeitrag); a second child is CHF 60. The period the fee covers is not stated.",
+        "priceKind": "unknown",
+        "amount": 120,
+        "contacts": [
+          {
+            "name": "TV Plaffeien",
+            "phone": "",
+            "email": "info@tvplaffeien.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "label": "Official source"
+          },
+          {
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "label": "Fees"
+          },
+          {
+            "url": "https://www.tvplaffeien.ch/home",
+            "label": "Trial visit"
+          }
+        ],
+        "notes": [
+          "An accompanying adult is welcome. The page does not say whether the adult takes part actively.",
+          "The group page lists no dated sessions.",
+          "The CHF 120 ElKi fee (CHF 60 for a second child) is a club membership contribution set on 10 March 2025. The period it covers is not stated."
+        ],
+        "checked": "2026-09-27",
+        "ageUpperUncertainFrom": null,
+        "research": {
+          "date": "2026-12-16",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Trial visit",
+              "kind": "official",
+              "text": "The club invites people to an introductory visit with no obligation to join. For ElKi, the age of 2.5 years, an accompanying adult, Monday 17:00–18:00 and OS-Turnhalle 1 are confirmed separately, and the group leader is named. Agree the conditions of the first visit with the leader.",
+              "url": "https://www.tvplaffeien.ch/home"
+            },
+            {
+              "field": "Cost",
+              "kind": "official",
+              "text": "In the fee table adopted on 10 March 2025, ElKi costs CHF 120, second child CHF 60. The period and whether the adult is included in this fee are not explained directly.",
+              "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+            },
+            {
+              "field": "Cost",
+              "kind": "official",
+              "text": "The club's fee table lists ElKi at CHF 120 and a second ElKi child at CHF 60 as membership contributions set on 10 March 2025. The period the fee covers is not stated.",
+              "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+            },
+            {
+              "field": "Schedule",
+              "kind": "official",
+              "text": "The ElKi group page lists Monday 17:00–18:00 at the school gymnasium hall (OS-Turnhalle 1). Its dates section currently shows no dated sessions.",
+              "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche"
+            }
+          ],
+          "remaining": [
+            "The cost of a trial visit, the group size, the fee period and the leader's qualification are not published.",
+            "Is a trial visit possible for ElKi, and does it cost anything?",
+            "Is registration needed, and is club membership required to attend?",
+            "What period does the CHF 120 fee cover?",
+            "How many children are in the group?",
+            "Which dates does the group meet this season?",
+            "What language is used in the sessions?"
+          ]
+        },
+        "practical": {
+          "indoor": {
+            "value": true,
+            "text": "Sessions in the OS sports hall",
+            "source": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "checked": "2026-09-27"
+          },
+          "trial": {
+            "value": null,
+            "text": "The club invites people to an introductory visit with no obligation; agree participation and the price of the ElKi trial with the leader",
+            "source": "https://www.tvplaffeien.ch/home",
+            "checked": "2026-09-27"
+          },
+          "duration": {
+            "value": 60,
+            "text": "60 minutes",
+            "source": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "checked": "2026-09-27"
+          },
+          "costNote": {
+            "value": "Membership contribution, not a per-session price: CHF 120 for ElKi (CHF 60 for a second child). Period, whether membership is needed to attend, and any trial cost are not stated.",
+            "text": "Membership contribution, not a per-session price: CHF 120 for ElKi (CHF 60 for a second child). Period, whether membership is needed to attend, and any trial cost are not stated.",
+            "source": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "checked": "2026-12-16"
+          }
+        },
+        "intro": "ElKi (parent-child gymnastics): children from 2.5 years up to starting kindergarten come with an accompanying adult, and together they jump, do gymnastics, climb and play.",
+        "region": "sense",
+        "reviewAfter": "2026-12-26",
+        "addressPrecision": "area",
+        "parentDetails": "Children come with an accompanying adult. The page does not say whether the adult must stay or actively take part in the session."
+      },
+      "appliedRecordRevision": "5dcc2afa1bcad8f59382e580b68190ecde2c1428e56422f2caaa194d7b12515f",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Trial visit",
+            "kind": "official",
+            "text": "The club invites people to an introductory visit with no obligation to join. For ElKi, the age of 2.5 years, an accompanying adult, Monday 17:00–18:00 and OS-Turnhalle 1 are confirmed separately, and the group leader is named. Agree the conditions of the first visit with the leader.",
+            "url": "https://www.tvplaffeien.ch/home"
+          },
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "In the fee table adopted on 10 March 2025, ElKi costs CHF 120, second child CHF 60. The period and whether the adult is included in this fee are not explained directly.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          },
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "The club's fee table lists ElKi at CHF 120 and a second ElKi child at CHF 60 as membership contributions set on 10 March 2025. The period the fee covers is not stated.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The ElKi group page lists Monday 17:00–18:00 at the school gymnasium hall (OS-Turnhalle 1). Its dates section currently shows no dated sessions.",
+            "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche"
+          },
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "The ElKi group page gives its fee only as a reference to the club's membership fee page. That page lists ElKi at CHF 120 and a second ElKi child at CHF 60, set by the General Assembly of 10 March 2025. Neither page states the period the fee covers or whether membership is required to take part, so the price type stays unknown.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          }
+        ],
+        "remaining": [
+          "The cost of a trial visit, the group size, the fee period and the leader's qualification are not published.",
+          "Is a trial visit possible for ElKi, and does it cost anything?",
+          "Is registration needed, and is club membership required to attend?",
+          "What period does the CHF 120 fee cover?",
+          "How many children are in the group?",
+          "Which dates does the group meet this season?",
+          "What language is used in the sessions?",
+          "What period does the CHF 120 ElKi membership fee cover (year, season or other)?",
+          "Is club membership required to take part in ElKi?"
+        ]
+      },
+      "draft": {
+        "cardId": "elki-plaffeien",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Cost",
+            "kind": "official",
+            "text": "The ElKi group page gives its fee only as a reference to the club's membership fee page. That page lists ElKi at CHF 120 and a second ElKi child at CHF 60, set by the General Assembly of 10 March 2025. Neither page states the period the fee covers or whether membership is required to take part, so the price type stays unknown.",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag"
+          }
+        ],
+        "remaining": [
+          "What period does the CHF 120 ElKi membership fee cover (year, season or other)?",
+          "Is club membership required to take part in ElKi?"
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "quote": "siehe Mitgliederbeitrag",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "7b471e22f91946821c7fb37ba74058d004f6f88aa726c7e23117c3d5ae8abf6a"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "quote": "Die Generalversammlung vom 10.03.2025 hat die Mitgliederbeiträge wie folgt festgelegt:",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "c3b160d4d771776d5095ad8c78ef7b3578bead59479610333a6f93affe1f6845"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "quote": "ElKi\nCHF 120.—",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "c3b160d4d771776d5095ad8c78ef7b3578bead59479610333a6f93affe1f6845"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "quote": "ElKi zweites Kind\nCHF 60.—",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "c3b160d4d771776d5095ad8c78ef7b3578bead59479610333a6f93affe1f6845"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "7b471e22f91946821c7fb37ba74058d004f6f88aa726c7e23117c3d5ae8abf6a",
+            "url": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "finalUrl": "https://www.tvplaffeien.ch/gruppen/kinder_jugendliche",
+            "fetchedAt": "2026-12-28T23:40:11.733Z",
+            "contentType": "text/html;charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "0c41690dbe0c2afff5f924b20e563d5844b46e8fbc44de64fcc4ce737bfb9d71",
+            "rawHash": "43dfd9a197446092cc26ae6828eaeeb2b2a9b5c5b609ee1106cf5f44a0522a69",
+            "text": "ElKi (Eltern-Kind-Turnen)\nGemeinsam hüpfen, turnen, klettern und lachen wir. Alle Kinder, ab 2.5 Jahren bis zum 1. Kindergarten sind mit einer Begleitperson herzlich Willkommen.\nZeit:\nMontag, 17.00 - 18.00 Uhr\nOrt:\nOS-Turnhalle 1\nMitgliederbeitrag:\nsiehe Mitgliederbeitrag\nLeiterin\nName\nFunktion\nTamara Schwick\nLeiterin\nKontakt\nNeuigkeiten\nDaten nicht gefunden\nBitte entschuldigen Sie, die gewünschte Information konnte nicht gefunden werden. Wahrscheinlich wurde diese Information entfernt.\nTermine\nDaten nicht gefunden\nBitte entschuldigen Sie, die gewünschte Information konnte nicht gefunden werden. Wahrscheinlich wurde diese Information entfernt.\nKontakt\n© TV Plaffeien\nImpressum\nDatenschutz",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "c3b160d4d771776d5095ad8c78ef7b3578bead59479610333a6f93affe1f6845",
+            "url": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "finalUrl": "https://www.tvplaffeien.ch/verein/mitgliederbeitrag",
+            "fetchedAt": "2026-12-28T23:40:11.602Z",
+            "contentType": "text/html;charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "7fcc92d6d5fdcf6254be4f87f849015b23090e427de91685b8f9aedbe045475d",
+            "rawHash": "f65816b56d74ae921042864bbd69bed58d08ac215d433a5b55ba99644ed9a58a",
+            "text": "Mitgliederbeitrag\nDie Generalversammlung vom 10.03.2025 hat die Mitgliederbeiträge wie folgt festgelegt:\nMitglied\nBeitrag\nAktivmitglieder ab 21 Jahre\nCHF 120.—\nAktivmitglieder von 16 bis 20 Jahre\nCHF 90.—\nElKi\nCHF 120.—\nElKi zweites Kind\nCHF 60.—\nKinder & Jugendliche bis 1—16 Jahre\nCHF 70.—\nPassivmitglieder\nCHF 20.—\nKontakt\n© TV Plaffeien\nImpressum\nDatenschutz",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "505743d8-8527-4126-ac89-bbed907cc2ad",
+      "editorJobId": "6700ece1-fcea-4543-8685-691d62998054",
+      "approvalArtifact": "d2a2138bcf733173d7eb04e1075aa5132af71c1c61a8df9d891936b868a14a5b",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "8102e7665f07b48b0e3a8472d57a568f9715c84155ac40ce6eb366d4a513f160",
+        "checkedFields": [
+          "status",
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "price",
+          "amount",
+          "notes",
+          "research.findings",
+          "research.remaining",
+          "days",
+          "age",
+          "min",
+          "max",
+          "address",
+          "contacts",
+          "practical.commitment",
+          "practical.costNote",
+          "practical.duration"
+        ],
+        "approvedBindings": [
+          "status",
+          "schedule",
+          "scheduleValidThrough",
+          "events",
+          "price",
+          "amount",
+          "notes",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "073cf0224571bca48c774dca8f9d883d7aaaa27250d501d61c01235786bacb08",
+      "baseRecord": {
+        "id": "verslimorgen-duedingen",
+        "name": "Verslimorgen · library Düdingen",
+        "category": "books",
+        "town": "Düdingen",
+        "route": "fribourg",
+        "format": "group",
+        "status": "check",
+        "min": null,
+        "max": 3,
+        "age": "Children up to 3 years old (bis 3 Jahren), accompanied by an adult (mit Begleitperson). No lower age is published.",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Thursdays 10:00–10:30 on the published 2026 dates: 15 Jan, 12 Feb, 5 Mar, 2 Apr, 7 May, 11 Jun, 3 Sep, 1 Oct, 5 Nov and 3 Dec 2026. No 2027 dates are published in the sources checked.",
+        "days": [
+          4
+        ],
+        "events": [
+          {
+            "date": "2026-01-15",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-02-12",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-03-05",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-04-02",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-05-07",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-06-11",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-09-03",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-10-01",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-11-05",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          },
+          {
+            "date": "2026-12-03",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16 3186 Düdingen"
+          }
+        ],
+        "address": "Brunnenweg 16 3186 Düdingen",
+        "price": "Free admission (Eintritt frei); no currency amount or unit published.",
+        "priceKind": "free",
+        "amount": null,
+        "contacts": [
+          {
+            "name": "Schul- und Gemeindebibliothek Düdingen",
+            "phone": "026 493 18 48",
+            "email": "bibliothek-duedingen@sensemail.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.nepourlire.ch/de/agenda?page=25",
+            "label": "Buchstart register: Düdingen"
+          },
+          {
+            "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "label": "Library listing: times and dates"
+          }
+        ],
+        "notes": [
+          "The poster lists dates in 2026 only. The last listed date, 3 December 2026, has passed, and no 2027 dates were found.",
+          "The session language and any registration requirement are not stated for this card."
+        ],
+        "checked": "2026-12-10",
+        "reviewAfter": "2026-09-30",
+        "scheduleValidThrough": "2026-12-03",
+        "research": {
+          "date": "2026-12-10",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Participation",
+              "kind": "official",
+              "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+              "url": "https://www.nepourlire.ch/de/agenda?page=25"
+            },
+            {
+              "field": "Address",
+              "kind": "official",
+              "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+              "url": "https://www.nepourlire.ch/de/agenda?page=25"
+            },
+            {
+              "field": "Dates and times",
+              "kind": "official",
+              "text": "The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. No 2027 dates were found. Admission is free.",
+              "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png"
+            },
+            {
+              "field": "Dates and times",
+              "kind": "official",
+              "text": "The library poster lists ten Thursday sessions from 10:00 to 10:30 in 2026, the last on 3 December 2026. Admission is free.",
+              "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png"
+            }
+          ],
+          "remaining": [
+            "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+            "In what language is the session held?",
+            "Does the adult need to take part in the session?",
+            "From what age can children attend?",
+            "Is advance registration needed?",
+            "Is it possible to observe from the side first, without taking part?",
+            "Ask the library whether advance registration is needed.",
+            "Will the library publish Verslimorgen dates for 2027?"
+          ]
+        },
+        "practical": {
+          "scenario": "event",
+          "commitment": {
+            "value": false,
+            "text": "No course or subscription purchase; admission is free.",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          },
+          "costNote": {
+            "value": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+            "text": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          },
+          "duration": {
+            "value": 30,
+            "text": "About 30 minutes per session (10:00–10:30).",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          }
+        },
+        "region": "sense",
+        "parentDetails": "An accompanying adult is part of the published format (mit Begleitperson). The published text does not say whether the adult actively takes part or only watches.",
+        "addressPrecision": "exact",
+        "intro": "A Bookstart session for children up to 3 years with an accompanying adult, with rhymes, songs, stories and finger plays."
+      },
+      "appliedRecordRevision": "56f81b99ddb528c4ed5f1b755f6107b943509f6771df4435a62b7efda751ab79",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+          }
+        ],
+        "remaining": [
+          "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "From what age can children attend?",
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "Ask the library whether advance registration is needed.",
+          "Will the library publish Verslimorgen dates for 2027?",
+          "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+        ]
+      },
+      "draft": {
+        "cardId": "verslimorgen-duedingen",
+        "patch": {
+          "status": "active",
+          "schedule": "One confirmed session: 7 January 2027, 10:00–10:30, at the Düdingen library. The 2026 dates have passed and no further 2027 dates are published in the sources checked.",
+          "scheduleValidThrough": "2027-01-07",
+          "events": [
+            {
+              "date": "2027-01-07",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            }
+          ],
+          "price": "Free (Eintritt frei)",
+          "amount": 0,
+          "notes": [
+            "The 2026 poster listed sessions on 2026 dates only, and all of them have passed.",
+            "The only 2027 session confirmed so far is on 7 January 2027, 10:00–10:30."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+          }
+        ],
+        "remaining": [
+          "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+        ],
+        "bindings": [
+          {
+            "field": "status",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "status-68621e4e4a0b",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "schedule-d87561f89b5a",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "scheduleValidThrough-883f114a91e2",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "events-3901e3f2e270",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "price",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "Eintritt frei",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "price-181d5c3f2275",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "amount",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "Eintritt frei",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "amount-dc46b4bec419",
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "quote": "An folgenden Daten im 2026",
+            "kind": "historical",
+            "scope": "exact-card",
+            "claimKey": "notes-3ce61f60e860",
+            "snapshotId": "9fe901b17d6de666e6e0b01e9f2d0fa2b158da2419837146ef1fba1087eaab59"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "Eine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "Eintritt frei",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8"
+          }
+        ],
+        "supersededFindings": [
+          "ab0d8b7ab20a5de024879415d6c8cb1d8e9d974aa0c08828c5e83b628bfb54f5",
+          "52f168a7f885769eba3eeb92fc37861d84cc21ec48ac362fc66c3eff6c817d19"
+        ],
+        "reviewLimitations": [
+          "The commune events calendar capture shows an empty table, probably loaded dynamically. Only the linked 7 January 2027 entry page could be verified. Other 2027 Verslimorgen entries named in the report were not supplied and remain unverified, so this is a partial review."
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "cd44f9e923852cfcd9b9a20bb9d99ddb476905368993f74a1f4c0bdb42f029c8",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "fetchedAt": "2026-12-28T23:53:33.487Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "b5e3c5ba121ebe210d08f6ba527fc84cebdc1aa002f3c3670b8f941d246d7e3f",
+            "rawHash": "8e62bc525e6f4071e5506f33bd9c88d1e3c1ef0ffc320cf477dbdc1b591f63b2",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n7. Jan. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "9fe901b17d6de666e6e0b01e9f2d0fa2b158da2419837146ef1fba1087eaab59",
+            "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "finalUrl": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "fetchedAt": "2026-12-28T23:53:34.483Z",
+            "contentType": "image/png",
+            "parser": "tesseract-eng-poster-v1",
+            "textHash": "8b43c46e4be1cdf3850b4e66e630de39354c56b8a97fbe12f0477f770105586a",
+            "rawHash": "787c1186ac4581d2eb53723870771ad6578526266011f5a6dd4d1e8a7b5c6e79",
+            "text": "Bibliothek\nDiidingen\n\nIn der Bibliothek Dudingen\n\nVerslimorgen\n\nEine Buchstartveranstaltung\nfur Kinder bis 3 Jahren mit\nBegleitperson\n\nAm Donnerstag von 10 Uhr - 10.30 Uhr\n\nAn folgenden Daten im 2026\n\n15.01./12.02./05.03./02.04./07.05./\n11.06./03.09./01.10./05.11./03.12.\n\nBuchstart ist ein gesamtschweizerisches Projekt\nzur fruhen Sprachbildung. Erdffnen Sie Ihrem Kind\nspielerisch die Welt der Sprache mit Versli, Liedern,\nGeschichten und Fingerspiele.\n\nEintritt frei",
+            "image": {
+              "hash": "787c1186ac4581d2eb53723870771ad6578526266011f5a6dd4d1e8a7b5c6e79",
+              "extension": "png",
+              "width": 1414,
+              "height": 2000,
+              "languages": "eng",
+              "visualReviewRequired": true
+            },
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "15a4a1d3-7aeb-46b4-8f64-139a6e5cae2d",
+      "editorJobId": "5f483c87-e254-4e3c-8615-961967c05375",
+      "approvalArtifact": "dc7d1705742666018d6f11258e829c109f9a612d4f86528c01c55502a6340462",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "f8dd47e51399dfb5981eb2571f6489098507842752dfcd7de23029c2b8b2942d",
+        "checkedFields": [
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "63ca89043f666001fd23c7862f0b8aae83a21c53f820826e8c992666bd973007",
+      "baseRecord": {
+        "id": "danse-turin",
+        "name": "Danse parent-enfant · FDance Fitness",
+        "category": "movement",
+        "town": "Marly",
+        "route": "fribourg",
+        "format": "group",
+        "status": "active",
+        "min": 2,
+        "max": 4,
+        "age": "2–4 years",
+        "parent": "yes",
+        "languages": [
+          "FR"
+        ],
+        "schedule": "Tuesday 09:15–10:15",
+        "days": [
+          2
+        ],
+        "events": [],
+        "address": "FDance Fitness, Route de Chésalles 7, Marly",
+        "price": "CHF 540 / September–June / adult–child pair",
+        "priceKind": "year",
+        "amount": 540,
+        "contacts": [
+          {
+            "name": "",
+            "phone": "",
+            "email": "contact@cristinadanse.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://cristinadanse.ch/danse-parent-enfant/",
+            "label": "Official source"
+          },
+          {
+            "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/",
+            "label": "Instructor"
+          }
+        ],
+        "notes": [
+          "With a second child, the total cost for September–June is CHF 720.",
+          "Ask about places and a trial session."
+        ],
+        "checked": "2026-09-27",
+        "research": {
+          "date": "2026-09-27",
+          "outcome": "enriched",
+          "findings": [
+            {
+              "field": "Instructor",
+              "kind": "official",
+              "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+              "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+            },
+            {
+              "field": "Participation and clothing",
+              "kind": "official",
+              "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+              "url": "https://cristinadanse.ch/danse-parent-enfant/"
+            }
+          ],
+          "remaining": [
+            "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session."
+          ]
+        },
+        "region": "sarine",
+        "reviewAfter": "2026-12-26",
+        "geo": {
+          "label": "Route de Chésalles 7 1723 Marly",
+          "lat": 46.771568298339844,
+          "lon": 7.159298896789551,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=FDance+Fitness+Route+de+Ch%C3%A9salles+7+Marly&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-27",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "1468e676ab110f0ef7484ef975dc91e2222cbb840e6ffa95327b213e3f8dc896",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Instructor",
+            "kind": "official",
+            "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+            "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+          },
+          {
+            "field": "Participation and clothing",
+            "kind": "official",
+            "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          }
+        ],
+        "remaining": [
+          "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.",
+          "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+        ]
+      },
+      "draft": {
+        "cardId": "danse-turin",
+        "patch": {},
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          }
+        ],
+        "remaining": [
+          "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+        ],
+        "bindings": [
+          {
+            "field": "research.findings.0",
+            "source": "https://cristinadanse.ch/danse-parent-enfant/",
+            "quote": "À Farvagny – Cours à la carte (pour les enfants de 2 à 5 ans)",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://cristinadanse.ch/danse-parent-enfant/",
+            "quote": "Inscription obligatoire en ligne ou par WhatsApp jusqu’au samedi à 18h pour le cours du dimanche suivant.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://cristinadanse.ch/danse-parent-enfant/",
+            "quote": "À Marly – Cours à l’année",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://cristinadanse.ch/danse-parent-enfant/",
+            "quote": "Dimanche 10h00-11h00 Farvagny",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://cristinadanse.ch/danse-parent-enfant/",
+            "quote": "Mardi 9h15-10h15 Marly",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "a0302728fb1c70e1ed4a3b18023c3995d2f78cf3191fbbd673a8bf3516c8afe1",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/",
+            "finalUrl": "https://cristinadanse.ch/danse-parent-enfant/",
+            "fetchedAt": "2026-12-29T00:00:36.727Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "26720f584ddcbec0270a70f8d03e920bf2cf24d4e61aa597aebe29411aa74b36",
+            "rawHash": "e0b4d877696f98dee4d70010dc9dd640a8ab0cc179e4d56f25bf38bac5271f64",
+            "text": "Danse Parent-Enfant\n2 à 5 ans\n60Minutes\nBasé sur le plaisir de partager un moment de danse entre l’adulte (parent, grand-parent, parrain, marraine ou toute autre personne proche de l’enfant) et l’enfant, ce cours développe le rythme, la perception de l’espace, l’équilibre et la coordination des mouvements à travers des jeux corporels, des comptines, des chansons mimées et de petites explorations dansées. Les enfants découvrent également de petites chorégraphies simples et des pas de deux avec l’adulte plus élaborées, sur des musiques variées (classiques, modernes, folkloriques et chansons pour enfants), dans une ambiance ludique, chaleureuse et bienveillante.\nChaque année, les enfants et leurs accompagnants partagent également de beaux moments collectifs avec un spectacle de Noël dans la salle de danse et un cours ouvert à tous en fin d’année, qui mettent en valeur leur complicité, leur progression et le plaisir de danser ensemble.\nTenue habits confortables à choix, avec ballerines ou chaussettes antidérapantes. Cheveux attachés.\nTarifs\nÀ Marly – Cours à l’année\nCHF 540.– par année scolaire (de septembre à juin), pour un adulte et un enfant.\nPour l’inscription d’un deuxième enfant de la même famille, le tarif est de CHF 720.– au total.\nÀ Farvagny – Cours à la carte (pour les enfants de 2 à 5 ans)\nLes séances sont proposées sans inscription annuelle. Vous choisissez librement les dimanches auxquels vous souhaitez participer, selon vos disponibilités.\nTarifs par séance :\nCHF 15.– pour un duo (un adulte et un enfant)\nCHF 25.– pour un adulte et deux enfants\nInscription obligatoire en ligne ou par WhatsApp jusqu’au samedi à 18h pour le cours du dimanche suivant.\nLire le blog ici sur la danse parent-enfant pourrait vous intéresser !!\nInscriptions en ligne\nHoraire\nDimanche\n10h00-11h00\nFarvagny\nMardi\n9h15-10h15\nMarly\nDécouvrir le lieu\nPrécédentSuivant\n123456789\nLier vers : Éveil à la danse\nDanse parent-enfant\n2 à 4 ans\nLier vers : Éveil à la danse\nEveil à la danse\n3 à 5 ans\nLier vers : Danse enfants\nDanse enfants\n4 à 6 ans\nLier vers : Danse moderne\nDanse moderne\n6 à 8 ans\nRecevez toutes les infos\n4 mails par année\nContact\n+41 79 269 63 32\ncontact@cristinadanse.ch\nFribourg, Suisse\nPartenaire CarteCulture\n(Rabais 70 %)\nSite réalisé par pik-nik à Fribourg\nFaire défiler vers le haut\nGérer le consentement\nPour offrir les meilleures expériences, nous utilisons des technologies telles que les cookies pour stocker et/ou accéder aux informations des appareils. Le fait de consentir à ces technologies nous permettra de traiter des données telles que le comportement de navigation ou les ID uniques sur ce site. Le fait de ne pas consentir ou de retirer son consentement peut avoir un effet négatif sur certaines caractéristiques et fonctions.\nFonctionnel\nFonctionnel\nToujours activé\nL’accès ou le stockage technique est strictement nécessaire dans la finalité d’intérêt légitime de permettre l’utilisation d’un service spécifique explicitement demandé par l’abonné ou l’utilisateur, ou dans le seul but d’effectuer la transmission d’une communication sur un réseau de communications électroniques.\nPréférences\nPréférences\nL’accès ou le stockage technique est nécessaire dans la finalité d’intérêt légitime de stocker des préférences qui ne sont pas demandées par l’abonné ou l’internaute.\nStatistiques\nStatistiques\nLe stockage ou l’accès technique qui est utilisé exclusivement à des fins statistiques.\nLe stockage ou l’accès technique qui est utilisé exclusivement dans des finalités statistiques anonymes. En l’absence d’une assignation à comparaître, d’une conformité volontaire de la part de votre fournisseur d’accès à internet ou d’enregistrements supplémentaires provenant d’une tierce partie, les informations stockées ou extraites à cette seule fin ne peuvent généralement pas être utilisées pour vous identifier.\nMarketing\nMarketing\nL’accès ou le stockage technique est nécessaire pour créer des profils d’internautes afin d’envoyer des publicités, ou pour suivre l’utilisateur sur un site web ou sur plusieurs sites web ayant des finalités marketing similaires.\nGérer les options\nGérer les services\nGérer {vendor_count} fournisseurs\nEn savoir plus sur ces finalités\nAccepter\nRefuser\nVoir les préférences\nEnregistrer les préférences\nVoir les préférences\n{title}\n{title}\n{title}\nGérer le consentement",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "c4cc1b07-da10-43be-bbea-67500624db78",
+      "editorJobId": "2392607b-9f72-4c76-9b41-9f7beb16421a",
+      "approvalArtifact": "0c59a8ba2e757e763f3243da6f62f00b80347ebf818f515e7e0e648fdfcd5e14",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "0debf042cf5ebb7f0da319195b9f5c58e5175eea32e989f79b1ade358382750f",
+        "checkedFields": [
+          "notes",
+          "practical.commitment",
+          "practical.warnings",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "notes",
+          "practical.commitment",
+          "practical.warnings",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "4ecca47aad38c26908a2d6957060c760c37e9a4b37c72a439b883c3b1de89a96",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "active",
+        "min": 1,
+        "max": null,
+        "age": "Motricité group, 12 months to 3 or 4 years",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Weekly, outside school holidays; the specific day and time to be confirmed.",
+        "days": [],
+        "events": [],
+        "address": "Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens",
+        "price": "CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.",
+        "priceKind": "course",
+        "amount": 23,
+        "contacts": [
+          {
+            "name": "Kids Natation",
+            "phone": "",
+            "email": "info@kidsnatation.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "label": "Operator: age, parent, price and trial block"
+          },
+          {
+            "url": "https://www.kidsnatation.ch/contact/",
+            "label": "Operator: pool address and contact"
+          }
+        ],
+        "notes": [
+          "The website mentions a paediatrician's certificate at registration and automatic renewal for each period: arrange any cancellation with the operator in advance.",
+          "This is a separate provider from Aquaçasert at the same pool. The rates are not interchangeable."
+        ],
+        "checked": "2026-11-07",
+        "reviewAfter": "2026-12-07",
+        "id": "billens-kids-natation",
+        "region": "glane",
+        "name": "Kids Natation · in the water with a parent",
+        "category": "water",
+        "town": "Billens-Hennens",
+        "parentDetails": "An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.",
+        "intro": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+        "research": {
+          "date": "2026-12-29",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Availability and format",
+              "kind": "official",
+              "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Enrolment and fee",
+              "kind": "official",
+              "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Registration",
+              "kind": "official",
+              "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            }
+          ],
+          "remaining": [
+            "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+            "Which weekday and time does the Motricité group meet?",
+            "In which language are the sessions given?",
+            "Is the pool area for this course indoors?",
+            "How many children are in a group?",
+            "Is a place free in the Motricité group when registering?"
+          ]
+        },
+        "practical": {
+          "scenario": "course",
+          "indoor": {
+            "value": null,
+            "text": "To be confirmed",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "warnings": [
+            "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed."
+          ],
+          "trial": {
+            "value": true,
+            "text": "Three trial courses are offered for CHF 50, payable in advance.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "commitment": {
+            "value": true,
+            "text": "Courses are billed per period, payable in advance and non-refundable.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "booking": {
+            "value": true,
+            "text": "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          },
+          "duration": {
+            "value": 15,
+            "text": "Motricité session: 15 minutes.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          }
+        },
+        "ageUpperUncertainFrom": 3,
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Route de l'Hôpital 1 1681 Billens",
+          "lat": 46.69464111328125,
+          "lon": 6.90288782119751,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "f3ce5be33dba347584903b13ca45ed426a9a84b7a0f818ec7f6912148641dcb7",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Enrolment and fee",
+            "kind": "official",
+            "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Conditions of enrolment",
+            "kind": "official",
+            "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+          "Which weekday and time does the Motricité group meet?",
+          "In which language are the sessions given?",
+          "Is the pool area for this course indoors?",
+          "How many children are in a group?",
+          "Is a place free in the Motricité group when registering?",
+          "Are there exceptions to the medical certificate requirement?"
+        ]
+      },
+      "draft": {
+        "cardId": "billens-kids-natation",
+        "patch": {
+          "notes": [
+            "Courses are billed per period and are payable in advance and non-refundable.",
+            "Enrolment renews automatically from period to period unless the operator is told otherwise.",
+            "Cancellation must be made at least 4 lessons before the next billing.",
+            "A medical certificate from the child's paediatrician must be presented at registration."
+          ]
+        },
+        "practicalPatch": {
+          "commitment": {
+            "value": true,
+            "text": "Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          }
+        },
+        "warnings": [
+          "A medical certificate from the child's paediatrician must be presented at registration.",
+          "Enrolment renews automatically from period to period unless the operator is told otherwise; cancel at least 4 lessons before the next billing."
+        ],
+        "findings": [
+          {
+            "field": "Conditions of enrolment",
+            "kind": "official",
+            "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Are there exceptions to the medical certificate requirement?"
+        ],
+        "bindings": [
+          {
+            "field": "notes",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Les cours (facturés par période) sont payables d’avance et ne sont pas remboursables.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-6d57351336f0",
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "La résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-5d19c61d6cff",
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Un certificat médical de votre pédiatre doit être présenté au moment de l’inscription.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "notes-6280b88b3e79",
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.commitment",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Les cours (facturés par période) sont payables d’avance et ne sont pas remboursables.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.commitment-a1c11e4552e1",
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.commitment",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.commitment",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "La résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Un certificat médical de votre pédiatre doit être présenté au moment de l’inscription.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "practical.warnings",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "La résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Les cours (facturés par période) sont payables d’avance et ne sont pas remboursables.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Sauf information contraire, l’inscription est reconduite automatiquement de période en période.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "La résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Un certificat médical de votre pédiatre doit être présenté au moment de l’inscription.",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "a17502a86cc7974383dbd9b4433cc1553f814edbbf643d90fadf53e3678355fa",
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "finalUrl": "https://www.kidsnatation.ch/accueil-2/",
+            "fetchedAt": "2026-12-29T00:09:19.686Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "506f88410fc501457c82b9f75d3ad6e7d20d60fd0a24b68a896e52c2c8dd82df",
+            "rawHash": "4ce4a745f6513df838aa0fe70990608888e44c0ed4b74620de6b2fac0d1fc81e",
+            "text": "Aller au contenu\nTarifs et conditions\nFlottabilité\n(10-15 min. selon les enfants)\n​\nde 3 à 12 mois\n​21.- le cours*\nMotricité\nMotricité (15 min.)\nde 12 mois à 3-4 ans\n​23.- le cours*\nCoordination\n(15 min.)\n​\n​​dès 3 ans\n23.- le cours *\n* prix sous réserve de modification\nJe vous propose 3 cours d’essai au prix de 50.- (payables d’avance).\nLes cours ont lieu chaque semaine, hors vacances scolaires.\nPrenez contact avec votre assurance. Certaines remboursent une partie\ndes cours de natation comme prévention des accidents…\nFacturation par mi-semestre :\nseptembre-octobre\nnovembre-décembre\njanvier-février-mars\navril-mai-juin\nVous désirez en savoir plus ?\nContact\nConditions générales\nIl est possible de commencer les cours à tout moment de l’année.\nUn certificat médical de votre pédiatre doit être présenté au moment de l’inscription.\nLe tarif comprend le cours et l’entrée à la piscine d’un enfant et d’un adulte.\nLes cours (facturés par période) sont payables d’avance et ne sont pas remboursables. Sauf information contraire, l’inscription est reconduite automatiquement de période en période.\n​\nLa résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.\nUn adulte participe au cours dans l’eau avec l’enfant et assume la responsabilité de l’enfant dans l’eau et hors de l’eau.\nKids natation\nCéline Marro\nTéléphone : 079/617.44.14​\nMail : info@kidsnatation.ch\nLieu du cours\nPiscine de l’HFR Billens\nRte de l’Hôpital 1\n​1681 Billens-Hennens\nAgence Web Lausanne\nGérer le consentement\nPour offrir les meilleures expériences, nous utilisons des technologies telles que les cookies pour stocker et/ou accéder aux informations des appareils. Le fait de consentir à ces technologies nous permettra de traiter des données telles que le comportement de navigation ou les ID uniques sur ce site. Le fait de ne pas consentir ou de retirer son consentement peut avoir un effet négatif sur certaines caractéristiques et fonctions.\nFonctionnel Fonctionnel Toujours activé\nLe stockage ou l’accès technique est strictement nécessaire dans la finalité d’intérêt légitime de permettre l’utilisation d’un service spécifique explicitement demandé par l’abonné ou l’utilisateur, ou dans le seul but d’effectuer la transmission d’une communication sur un réseau de communications électroniques.\nPréférences Préférences\nLe stockage ou l’accès technique est nécessaire dans la finalité d’intérêt légitime de stocker des préférences qui ne sont pas demandées par l’abonné ou l’utilisateur.\nStatistiques Statistiques\nLe stockage ou l’accès technique qui est utilisé exclusivement à des fins statistiques. Le stockage ou l’accès technique qui est utilisé exclusivement dans des finalités statistiques anonymes. En l’absence d’une assignation à comparaître, d’une conformité volontaire de la part de votre fournisseur d’accès à internet ou d’enregistrements supplémentaires provenant d’une tierce partie, les informations stockées ou extraites à cette seule fin ne peuvent généralement pas être utilisées pour vous identifier.\nMarketing Marketing\nLe stockage ou l’accès technique est nécessaire pour créer des profils d’utilisateurs afin d’envoyer des publicités, ou pour suivre l’utilisateur sur un site web ou sur plusieurs sites web ayant des finalités marketing similaires.\nGérer les options\nGérer les services\nGérer {vendor_count} fournisseurs\nEn savoir plus sur ces finalités\nAccepter Refuser Voir les préférences Enregistrer les préférences Voir les préférences\n{title}\n{title}\n{title}\nGérer le consentement",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "cbe944a7-f984-481a-81c4-900ac664af9e",
+      "editorJobId": "5fadd240-9c34-40ee-89c8-97a63f53f3ff",
+      "approvalArtifact": "d963be3aebccf25e86a300d3b03deb98dd91f0ca9e48e709bc996a6c1fbdcbdf",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "bdcc443fa8e32ca91ba7d572dc73e8fc38128f8e683f2f3b93458ea4e6bc6075",
+        "checkedFields": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "notes",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "events",
+          "schedule",
+          "scheduleValidThrough",
+          "notes",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "56f81b99ddb528c4ed5f1b755f6107b943509f6771df4435a62b7efda751ab79",
+      "baseRecord": {
+        "id": "verslimorgen-duedingen",
+        "name": "Verslimorgen · library Düdingen",
+        "category": "books",
+        "town": "Düdingen",
+        "route": "fribourg",
+        "format": "group",
+        "status": "active",
+        "min": null,
+        "max": 3,
+        "age": "Children up to 3 years old (bis 3 Jahren), accompanied by an adult (mit Begleitperson). No lower age is published.",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "One confirmed session: 7 January 2027, 10:00–10:30, at the Düdingen library. The 2026 dates have passed and no further 2027 dates are published in the sources checked.",
+        "days": [
+          4
+        ],
+        "events": [
+          {
+            "date": "2027-01-07",
+            "start": "10:00",
+            "end": "10:30",
+            "title": "Verslimorgen",
+            "address": "Brunnenweg 16, 3186 Düdingen"
+          }
+        ],
+        "address": "Brunnenweg 16 3186 Düdingen",
+        "price": "Free (Eintritt frei)",
+        "priceKind": "free",
+        "amount": 0,
+        "contacts": [
+          {
+            "name": "Schul- und Gemeindebibliothek Düdingen",
+            "phone": "026 493 18 48",
+            "email": "bibliothek-duedingen@sensemail.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.nepourlire.ch/de/agenda?page=25",
+            "label": "Buchstart register: Düdingen"
+          },
+          {
+            "url": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "label": "Library listing: times and dates"
+          },
+          {
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "label": "Additional check: Dates and times"
+          }
+        ],
+        "notes": [
+          "The 2026 poster listed sessions on 2026 dates only, and all of them have passed.",
+          "The only 2027 session confirmed so far is on 7 January 2027, 10:00–10:30."
+        ],
+        "checked": "2026-12-10",
+        "reviewAfter": "2026-09-30",
+        "scheduleValidThrough": "2027-01-07",
+        "research": {
+          "date": "2026-12-29",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Participation",
+              "kind": "official",
+              "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+              "url": "https://www.nepourlire.ch/de/agenda?page=25"
+            },
+            {
+              "field": "Address",
+              "kind": "official",
+              "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+              "url": "https://www.nepourlire.ch/de/agenda?page=25"
+            },
+            {
+              "field": "Dates and times",
+              "kind": "official",
+              "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+              "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+            }
+          ],
+          "remaining": [
+            "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+            "In what language is the session held?",
+            "Does the adult need to take part in the session?",
+            "From what age can children attend?",
+            "Is advance registration needed?",
+            "Is it possible to observe from the side first, without taking part?",
+            "Ask the library whether advance registration is needed.",
+            "Will the library publish Verslimorgen dates for 2027?",
+            "Will the library hold further Verslimorgen sessions in 2027 after 7 January?"
+          ]
+        },
+        "practical": {
+          "scenario": "event",
+          "commitment": {
+            "value": false,
+            "text": "No course or subscription purchase; admission is free.",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          },
+          "costNote": {
+            "value": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+            "text": "Free admission (Eintritt frei) per the poster. No additional costs, materials or family totals are published.",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          },
+          "duration": {
+            "value": 30,
+            "text": "About 30 minutes per session (10:00–10:30).",
+            "source": "https://www.nepourlire.ch/storage/febMduAgmdmDoChbdKQcBPUEGEjlZSRnnDVZNUFw.png",
+            "checked": "2026-12-10"
+          }
+        },
+        "region": "sense",
+        "parentDetails": "An accompanying adult is part of the published format (mit Begleitperson). The published text does not say whether the adult actively takes part or only watches.",
+        "addressPrecision": "exact",
+        "intro": "A Bookstart session for children up to 3 years with an accompanying adult, with rhymes, songs, stories and finger plays."
+      },
+      "appliedRecordRevision": "90c682d4cf711e5e7d1f0939e7b11f5d76ad5a206e02abaa669807d7bf866b8c",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "The session is free, for children up to 3 years with an accompanying person. It is not stated whether the adult must take part in the session.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The sessions take place at the Schul- und Gemeindebibliothek, Brunnenweg 16, 3186 Düdingen.",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune events page lists a Verslimorgen Buchstart session at the library on 7 January 2027, 10:00–10:30, for children up to 3 years with an accompanying adult. Admission is free.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633"
+          },
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune calendar has a separate page for each of ten Verslimorgen Bookstart sessions in 2027 (7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov, 2 Dec), each 10:00–10:30 at the library, for children up to 3 years with an accompanying adult, free admission.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927660"
+          }
+        ],
+        "remaining": [
+          "Ask the library whether advance registration is needed and whether it is possible to observe quietly from the side.",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "From what age can children attend?",
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "Ask the library whether advance registration is needed.",
+          "Will the library publish Verslimorgen dates after 2 December 2027?"
+        ]
+      },
+      "draft": {
+        "cardId": "verslimorgen-duedingen",
+        "patch": {
+          "events": [
+            {
+              "date": "2027-01-07",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-02-04",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-03-04",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-04-15",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-05-13",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-06-10",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-09-02",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-10-07",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-11-04",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            },
+            {
+              "date": "2027-12-02",
+              "start": "10:00",
+              "end": "10:30",
+              "title": "Verslimorgen",
+              "address": "Brunnenweg 16, 3186 Düdingen"
+            }
+          ],
+          "schedule": "Ten Thursday sessions in 2027, each 10:00–10:30 at the Düdingen library: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec 2027. No dates after 2 December 2027 are published yet.",
+          "scheduleValidThrough": "2027-12-02",
+          "notes": [
+            "The Düdingen commune calendar lists ten Verslimorgen sessions in 2027, all on Thursdays, 10:00–10:30: 7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov and 2 Dec.",
+            "There are no sessions listed between 10 June and 2 September 2027, and none after 2 December 2027.",
+            "The commune listing shows no registration line; families can ask the library whether registration is needed."
+          ]
+        },
+        "practicalPatch": {},
+        "findings": [
+          {
+            "field": "Dates and times",
+            "kind": "official",
+            "text": "The Düdingen commune calendar has a separate page for each of ten Verslimorgen Bookstart sessions in 2027 (7 Jan, 4 Feb, 4 Mar, 15 Apr, 13 May, 10 Jun, 2 Sep, 7 Oct, 4 Nov, 2 Dec), each 10:00–10:30 at the library, for children up to 3 years with an accompanying adult, free admission.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927660"
+          }
+        ],
+        "remaining": [
+          "Is advance registration needed?",
+          "Is it possible to observe from the side first, without taking part?",
+          "In what language is the session held?",
+          "Does the adult need to take part in the session?",
+          "Will the library publish Verslimorgen dates after 2 December 2027?"
+        ],
+        "resolvedQuestions": [
+          {
+            "question": "Will the library publish Verslimorgen dates for 2027?",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "reason": "Ten 2027 session pages are published on the commune calendar."
+          },
+          {
+            "question": "Will the library hold further Verslimorgen sessions in 2027 after 7 January?",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "reason": "Nine further 2027 sessions (4 Feb to 2 Dec) are published."
+          }
+        ],
+        "bindings": [
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "dce85386b2dd5070b49a6b67046e6997566f290aa1f3e875f54987d6a88f985a"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "quote": "4. Feb. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ee82ac24bf5cfcf77f6c309f8f6c3588fa6856d1bb259398f95496ad65a5a8fb"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "quote": "4. März 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8708907420995e3bfe36764d10832bb3c04acf18681fb8da096cda7b0033b006"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "quote": "15. Apr. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cdefa0c6da285bb5f6ae44696ba809f94c408d03eb89265154429b8645bdd6ec"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "quote": "13. Mai 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d8454eb45e98f387959b7b5d9423106e968dc3aa805fdfff18d409254d424363"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "quote": "10. Juni 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d4bac39cbcc629d097a29e6c3c1dd532f2498d8b5870a2a8c2caddf8a65058c8"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "quote": "2. Sept. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "68607685c6daf0f2f9fc30ab33c6f791e33f6f5cc368c156bb177eab36482912"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "quote": "7. Okt. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d810f2c41e4499eb11887ce3bb54c6925c167925d26fce34ceb646903a2fe0ee"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "quote": "4. Nov. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b9d14db45bb7ca31ef82d21e81ad9259d8d047dade2b50c77ee5caf6a7576c40"
+          },
+          {
+            "field": "events",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "2. Dez. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "events",
+            "source": "https://www.nepourlire.ch/de/agenda?page=25",
+            "quote": "Brunnenweg 16 3186 Düdingen",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d3cd7f7ca1bcc9ac985b8762d68dcf1ec1cd200373fbc876ff2e0832e1ceef94"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "dce85386b2dd5070b49a6b67046e6997566f290aa1f3e875f54987d6a88f985a"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "quote": "4. Feb. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ee82ac24bf5cfcf77f6c309f8f6c3588fa6856d1bb259398f95496ad65a5a8fb"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "quote": "4. März 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8708907420995e3bfe36764d10832bb3c04acf18681fb8da096cda7b0033b006"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "quote": "15. Apr. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cdefa0c6da285bb5f6ae44696ba809f94c408d03eb89265154429b8645bdd6ec"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "quote": "13. Mai 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d8454eb45e98f387959b7b5d9423106e968dc3aa805fdfff18d409254d424363"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "quote": "10. Juni 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d4bac39cbcc629d097a29e6c3c1dd532f2498d8b5870a2a8c2caddf8a65058c8"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "quote": "2. Sept. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "68607685c6daf0f2f9fc30ab33c6f791e33f6f5cc368c156bb177eab36482912"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "quote": "7. Okt. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d810f2c41e4499eb11887ce3bb54c6925c167925d26fce34ceb646903a2fe0ee"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "quote": "4. Nov. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b9d14db45bb7ca31ef82d21e81ad9259d8d047dade2b50c77ee5caf6a7576c40"
+          },
+          {
+            "field": "schedule",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "2. Dez. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "scheduleValidThrough",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "2. Dez. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "dce85386b2dd5070b49a6b67046e6997566f290aa1f3e875f54987d6a88f985a"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "quote": "4. Feb. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ee82ac24bf5cfcf77f6c309f8f6c3588fa6856d1bb259398f95496ad65a5a8fb"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "quote": "4. März 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8708907420995e3bfe36764d10832bb3c04acf18681fb8da096cda7b0033b006"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "quote": "15. Apr. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cdefa0c6da285bb5f6ae44696ba809f94c408d03eb89265154429b8645bdd6ec"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "quote": "13. Mai 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d8454eb45e98f387959b7b5d9423106e968dc3aa805fdfff18d409254d424363"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "quote": "10. Juni 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d4bac39cbcc629d097a29e6c3c1dd532f2498d8b5870a2a8c2caddf8a65058c8"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "quote": "2. Sept. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "68607685c6daf0f2f9fc30ab33c6f791e33f6f5cc368c156bb177eab36482912"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "quote": "7. Okt. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d810f2c41e4499eb11887ce3bb54c6925c167925d26fce34ceb646903a2fe0ee"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "quote": "4. Nov. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b9d14db45bb7ca31ef82d21e81ad9259d8d047dade2b50c77ee5caf6a7576c40"
+          },
+          {
+            "field": "notes",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "2. Dez. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "2. Dez. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "Eine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "quote": "Eintritt frei",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "quote": "7. Jan. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "dce85386b2dd5070b49a6b67046e6997566f290aa1f3e875f54987d6a88f985a"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "quote": "4. Feb. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "ee82ac24bf5cfcf77f6c309f8f6c3588fa6856d1bb259398f95496ad65a5a8fb"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "quote": "4. März 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "8708907420995e3bfe36764d10832bb3c04acf18681fb8da096cda7b0033b006"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "quote": "15. Apr. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "cdefa0c6da285bb5f6ae44696ba809f94c408d03eb89265154429b8645bdd6ec"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "quote": "13. Mai 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d8454eb45e98f387959b7b5d9423106e968dc3aa805fdfff18d409254d424363"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "quote": "10. Juni 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d4bac39cbcc629d097a29e6c3c1dd532f2498d8b5870a2a8c2caddf8a65058c8"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "quote": "2. Sept. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "68607685c6daf0f2f9fc30ab33c6f791e33f6f5cc368c156bb177eab36482912"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "quote": "7. Okt. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "d810f2c41e4499eb11887ce3bb54c6925c167925d26fce34ceb646903a2fe0ee"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "quote": "4. Nov. 2027, 10.00 Uhr - 10.30 Uhr",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": null,
+            "snapshotId": "b9d14db45bb7ca31ef82d21e81ad9259d8d047dade2b50c77ee5caf6a7576c40"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "dce85386b2dd5070b49a6b67046e6997566f290aa1f3e875f54987d6a88f985a",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927633",
+            "fetchedAt": "2026-12-29T00:21:37.822Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "b5e3c5ba121ebe210d08f6ba527fc84cebdc1aa002f3c3670b8f941d246d7e3f",
+            "rawHash": "c85200d003d394e2e746a4012158d6fee504b7b344fe9dcf7e5738da73028996",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n7. Jan. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "ee82ac24bf5cfcf77f6c309f8f6c3588fa6856d1bb259398f95496ad65a5a8fb",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927636",
+            "fetchedAt": "2026-12-29T00:22:45.748Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "610200581f470d0247004abb35ba3266918be9b55d2619afd540aa2cd317b6d9",
+            "rawHash": "4075eadd02cd53a1df83eca4612f59f4e8cfec94ad9e5ced288e33089759da16",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n4. Feb. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "8708907420995e3bfe36764d10832bb3c04acf18681fb8da096cda7b0033b006",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927639",
+            "fetchedAt": "2026-12-29T00:22:46.406Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "19b42909bd8621260608615dbff6e830fbbdc2c6e6e6a9d423929cb59351d9bd",
+            "rawHash": "47ad0280803191a0fc4bf23dd9faa9e55e6a1e9f1ad17b8006d509cce21a7a80",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n4. März 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "cdefa0c6da285bb5f6ae44696ba809f94c408d03eb89265154429b8645bdd6ec",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927642",
+            "fetchedAt": "2026-12-29T00:22:47.274Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "4ebf91e3885955884922cd6181f654214d1345ee87b7715e82cf5cd54499b646",
+            "rawHash": "1caf959c22dd8e1a8427e666369d7779a83b62c61d11147ffab8930e1cfc6c24",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n15. Apr. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "d8454eb45e98f387959b7b5d9423106e968dc3aa805fdfff18d409254d424363",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927645",
+            "fetchedAt": "2026-12-29T00:22:48.040Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "a15ca64cfe4195a24aea06658c5ac428e5d158c1901d31588e4574d6d9f61f9e",
+            "rawHash": "e69248bc42a7190b0aade8a4310e3bd301039465e51aa83f0061b3971653400c",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n13. Mai 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "d4bac39cbcc629d097a29e6c3c1dd532f2498d8b5870a2a8c2caddf8a65058c8",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927648",
+            "fetchedAt": "2026-12-29T00:22:48.678Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "2d47e772321921545e3cba033409775cd121832568cc94d3fa71ef6c4b74b95f",
+            "rawHash": "410bd75b0914b6aafbdc6882286e71941c4760ac5449036062c3e2777b340de1",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n10. Juni 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "68607685c6daf0f2f9fc30ab33c6f791e33f6f5cc368c156bb177eab36482912",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927651",
+            "fetchedAt": "2026-12-29T00:22:49.525Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "9295faed299f366e19d5e9df8fa92e61684265a70a314be882ded983cd869183",
+            "rawHash": "24ff57106a92d1a06510d33d9b92a6da992fde0d57ed97b510348c6e0d8c33f8",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n2. Sept. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "d810f2c41e4499eb11887ce3bb54c6925c167925d26fce34ceb646903a2fe0ee",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927654",
+            "fetchedAt": "2026-12-29T00:22:50.096Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "29515401b9cb8042426bb3e9b80ef7883e6357ba5a247683d72e231f435ae9ef",
+            "rawHash": "f46b9c281ffdd63549a962b61c99ec0058f71fc1720993f87394ea39029ee873",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n7. Okt. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "b9d14db45bb7ca31ef82d21e81ad9259d8d047dade2b50c77ee5caf6a7576c40",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927657",
+            "fetchedAt": "2026-12-29T00:22:50.976Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "c43561794d7994bfdcd3f6817dd4b95c9531f65348fd881af1cf5022c72964a4",
+            "rawHash": "4d55b8939f67714d3d818e8f02cd48c10baa069ef343620eaf30ac5c6fc40941",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n4. Nov. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "a516e1b2deb2d0532e3c797c25684d90526b204a94f690157560f85ff06f5625",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "finalUrl": "https://www.duedingen.ch/anlaesseaktuelles/7927660",
+            "fetchedAt": "2026-12-29T00:21:37.036Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "e27625904fae246a9863cb9b97d8735154b296d7d306e0cb2e405e22921f2cd3",
+            "rawHash": "9a2bb383d98364d40d06d0793b82f9790db7f09444dbd80ca8557f1e393a26b2",
+            "text": "zur Startseite\nDirekt zur Hauptnavigation\nDirekt zum Inhalt\nDirekt zur Suche\nDirekt zum Stichwortverzeichnis\nKopfzeile\nDüdingen\nSuche\nLogin\nMenu\nSuche\nSuche\n{title}\nAlle Ergebnisse anzeigen...\nKeine Ergebnisse in der Schnellsuche.\nWeiter zur Volltextsuche.\nICH MÖCHTE\nden Newsletter abonnieren\nAbfall entsorgen\nBaupublikationen einsehen\ndas Mitteilungsblatt lesen\nGemeinderatsbeschlüsse einsehen\nGeneralratsbeschlüsse einsehen\neine Identitätskarte beantragen/erneuern\neine Wohnsitzbestätigung beantragen\nBaustelleninformationen einsehen\neine Abo-Parkkarte beantragen\nHauptinhalt\nVerslimorgen\nMenü anzeigen\nBibliothek Düdingen\n3186 Düdingen\n2. Dez. 2027, 10.00 Uhr - 10.30 Uhr\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nBuchstart ist ein gesamtschweizerisches Projekt zur frühen Sprachbildung. Eröffnen Sie Ihrem Kind spielerisch die Welt der Sprache mit Versli, Liedern, Geschichten und Fingerspiele.\nEintritt frei\nKontakt\nBibliothek Düdingen\nbibliothek-duedingen@sensemail.ch\nWebsiteExterner Link wird in einem neuen Fenster geöffnet.\nHaben Sie diesen Eintrag erstellt und möchten ihn bearbeiten oder Anlässe erfassen? Dafür brauchen Sie ein persönliches Benutzerkonto für Ihre Administrations-E-Mail-Adresse. Erstellen Sie ein solches Konto und melden Sie sich im Konto an.\nFussbereich\nKontakt\nKontakt\nTreten Sie mit uns in Kontakt\nGemeinde Düdingen\nHauptstrasse 27,\nPostfach 85,\n3186 Düdingen\nTelefon\n026 492 74 74\nE-Mail\ngemeinde@duedingen.ch\nÖffnungszeiten\nGerne sind wir vor Ort für Sie da\nMontag - Mittwoch\n08.30 bis 11.45 Uhr | 13.30 bis 17.00 Uhr\nDonnerstag\n08.30 bis 11.45 Uhr | 13.30 bis 18.00 Uhr *\n* 17.00 - 18.00 Uhr\nnur noch Dienstleistungen der Einwohnerkontrolle\nFreitag\n08.30 bis 11.45 Uhr | 13.30 bis 16.00 Uhr\nVor Feiertagen schliesst die Verwaltung um 16.00 Uhr\n© 2026 Düdingen\nToolbar\nIndex\nImpressum\nDatenschutz\nSitemap\nAchtung: Bitte wechseln Sie den Browser\nSie besuchen unser Webangebot mit einer veralteten Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nVerstanden\nAchtung: Bitte wechseln Sie den Browser\nDas von Ihnen aufgerufene Formular lässt sich leider nicht darstellen. Sie verwenden eine veraltete Browserversion (z.B. Internet Explorer, veraltete Safari-Version oder andere). Diese Browserversion wird von den Herstellern nicht mehr unterstützt und verursacht Darstellungs- und Sicherheitsprobleme. Bitte wechseln Sie auf einen aktuellen Browser.\nWebstatistik\nWir verwenden eine Webstatistik, um herauszufinden, wie wir unser Webangebot für Sie verbessern können. Alle Daten werden anonymisiert und in Rechenzentren in der Schweiz verarbeitet. Mehr Informationen finden Sie unter “Datenschutz“.\nDürfen wir Ihre anonymisierten Daten verwenden?\nJa\nNein\n×",
+            "captureMethod": "node-pinned-https"
+          },
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "d3cd7f7ca1bcc9ac985b8762d68dcf1ec1cd200373fbc876ff2e0832e1ceef94",
+            "url": "https://www.nepourlire.ch/de/agenda?page=25",
+            "finalUrl": "https://www.nepourlire.ch/de/agenda?page=25",
+            "fetchedAt": "2026-12-29T00:21:38.562Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "abfb59a86dba2132dc95531a87865a800c179bd40872d619697c5cac59f69edd",
+            "rawHash": "b3164ff740d080b3bec9f64a76d82468277d2bbd69238646067310fe832cb141",
+            "text": "Wir benutzen Cookies\nWir nutzen Cookies auf unserer Website. Einige von ihnen sind essenziell für den Betrieb der Seite, während andere uns helfen, diese Website und die Nutzererfahrung zu verbessern.\nDatenschutzerklärung\nEssenziell\nNotwendig für den Betrieb der Website. Diese Cookies können nicht deaktiviert werden.\nStatistik\nHelfen uns zu verstehen, wie die Website genutzt wird (Matomo).\nExterne Medien\nErmöglichen die Anzeige von Videos, die bei Dritten gehostet werden (Embedly, Vimeo, YouTube).\nAlle akzeptieren\nAlle ablehnen\nCookie-Einstellungen\nAuswahl speichern\nDE\nFR\nIT\nAgenda\nFreiburg\nBibliothèque publique\nRoute de la Chapelle 33\n1470 Estavayer-le-Lac\nHoraires : de 9 h 30 à 11 h 00\nÂge : enfants de 0 à 5 ans accompagnés d'un adulte\nParticipation : sur inscription\nKontakt\nbibliothecaires@estabiblio.ch\nwww.estabiblio.ch\n026 663 95 08\nWeitere Informationen\nBibliothèque régionale de Marly\nRoute de Fribourg 15\nBâtiment Coop\n1723 Marly\nChaque 2ème vendredi du mois, de 09h30 à10h30, la bibliothèque de Marly donne rendez-vous aux tout-petits avec leurs parents, grands-parents, maman de jour etc. . Elle est ouverte à tous, lecteurs ou non de la bibliothèque.\nNächstes Datum\nFreitag 8 Januar 2027\nAlle Daten\nFreitag 8 Januar 2027\nFreitag 12 März 2027\nFreitag 14 Mai 2027\nFreitag 11 Juni 2027\nKontakt\nbiblio@marly.ch\n026 435 50 95\nWeitere Informationen\nBibliothèque Terre-Lune\nRoute de Romont 6\nNeyruz\n1740 Neyruz\nHistoires, comptines, chansons...\nUne bulle de douceur pour faire découvrir le monde des histoires et des livres à votre tout-petit!\nDe 9h30 à 10h30\nInscriptions: bibliotheque.terrelune@neyruz.ch\nKontakt\nbibliotheque.terrelune@neyruz.ch\nwww.neyruz.ch\n+41269161565\nProgramm als PDF\nNé pour lire 2024-2025 (3).pdf\nWeitere Informationen\nSchul- und Gemeindebibliothek\nBrunnenweg 16\n3186 Düdingen\nVerslimorgen\nEine Buchstartveranstaltung für Kinder bis 3 Jahren mit Begleitperson.\nEintritt frei\nKontakt\nbibliothek-duedingen@sensemail.ch\nhttps://www.winmedio.net/duedingen/#Start1\n026 493 18 48\nProgramm als PDF\nBuchstart 2026.png\nWeitere Informationen\nBibliothèque régionale de Belfaux\nChemin des Ecoliers 25\n1782 Belfaux\nPour les enfants de 0 à 4 ans, accompagnés de leurs parents, grands-parents, etc.\nVous et nous lirons, raconterons, chanterons pour partager un moment privilégié autour du livre.\nParce que raconter des histoires, c'est donner à son enfant l'envie de parler, de découvrir, d'aller vers les autres.\nLes animations ont lieu, en général, le samedi matin, de 9h30 à 10h15.\nManifestation gratuite et sans inscription !\nNächstes Datum\nSamstag 30 Januar 2027\nAlle Daten\nSamstag 30 Januar 2027\nSamstag 20 März 2027\nSamstag 22 Mai 2027\nSamstag 25 September 2027\nSamstag 27 November 2027\nKontakt\nbiblio@belfaux.ch\nwww.biblio-belfaux.info/NetBiblio/\n026 475 39 01\nProgramm als PDF\nAffiche A3.pdf\nWeitere Informationen\nMEMO - biblio&ludo+\nRue de l'Hôpital 2\n1700 Fribourg\nEn collaboration avec l’ Association pour l'Education Familiale Fribourg (www.educationfamiliale.ch) .\nRencontre autour des livres pour les parents et leurs enfants de 0 à 3 ans.\nVenez en famille vous amuser et découvrir les plus belles histoires.\nBienvenue à toutes et tous !\nLes animations ont lieu les mardis de 9h30 à 11h00.\nNächstes Datum\nDienstag 26 Januar 2027\nAlle Daten\nDienstag 26 Januar 2027\nDienstag 23 Februar 2027\nDienstag 23 März 2027\nKontakt\nmemo@ville-fr.ch\nhttp://www.ville-fribourg.ch/memo\n026 351 71 44\nProgramm als PDF\ncover - né pour lire - ok.png\nWeitere Informationen\nBibliothèque régionale du Gibloux\nSite de Rossens\nRoute d'Illens 3\n1728 Rossens\nLes animations Né pour lire ont lieu le troisième mercredi du mois, de 10h à 1\nNächstes Datum\nDienstag 19 Januar 2027\nAlle Daten\nDienstag 19 Januar 2027\nDienstag 16 Februar 2027\nDienstag 16 März 2027\nDienstag 20 April 2027\nDienstag 18 Mai 2027\nDienstag 15 Juni 2027\nKontakt\nbiblio@commune-gibloux.ch\nwww.biblio-gibloux.ch\n026 411 33 13\nProgramm als PDF\naffiche_2026-2027_1feuille.pdf\nWeitere Informationen\nBibliothèque de Bulle\nRue de la Condémine 25\n1630 Bulle\nUn samedi par mois, ainsi que le jeudi lors des vacances scolaires de 9h à 10h, aux dates suivantes à la bibliothèque:\nKontakt\nbibliotheque@bulle.ch\nhttp://www.musee-gruerien.ch\n026 916 10 10\nWeitere Informationen\nBibliothèque Biremont\nCousset-Centre 4\n1774 Cousset\nNächstes Datum\nDienstag 19 Januar 2027\nAlle Daten\nDienstag 19 Januar 2027\nDienstag 16 Februar 2027\nDienstag 23 März 2027\nDienstag 27 April 2027\nDienstag 25 Mai 2027\nDienstag 29 Juni 2027\nKontakt\ninfo@biremont.ch\nwww.biremont.ch\n026 660 13 16\nProgramm als PDF\nFlyer Né pour lire 2027 1.png\nWeitere Informationen\nBibliothèque\nLe Château, Case postale 163\nSt-Aubin\n1566 St-Aubin\nWeitere Informationen\nVorherige\nNächste\n×",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "425bfb20-cf86-40f4-9fd6-9678d8085b27",
+      "editorJobId": "9633ca6f-9842-4265-abb4-98934696e5d4",
+      "approvalArtifact": "6b8a301bec8f848c7f0b53fdba6f1f350928afdcede5569aaea1d7589af847d6",
+      "approval": {
+        "role": "verify",
+        "verdict": "approve",
+        "draftHash": "f33aeeaafe9d581d3687b3546f6cbe86751238a862d0838a4ec9d456c20582f2",
+        "checkedFields": [
+          "practical.trial",
+          "research.findings",
+          "research.remaining"
+        ],
+        "approvedBindings": [
+          "practical.trial",
+          "research.findings.0"
+        ],
+        "checkedCoverage": []
+      },
+      "approvedOn": "2026-12-29",
+      "cardRevision": "f3ce5be33dba347584903b13ca45ed426a9a84b7a0f818ec7f6912148641dcb7",
+      "baseRecord": {
+        "route": "outside",
+        "format": "group",
+        "status": "active",
+        "min": 1,
+        "max": null,
+        "age": "Motricité group, 12 months to 3 or 4 years",
+        "parent": "yes",
+        "languages": [],
+        "schedule": "Weekly, outside school holidays; the specific day and time to be confirmed.",
+        "days": [],
+        "events": [],
+        "address": "Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens",
+        "price": "CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.",
+        "priceKind": "course",
+        "amount": 23,
+        "contacts": [
+          {
+            "name": "Kids Natation",
+            "phone": "",
+            "email": "info@kidsnatation.ch"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "label": "Operator: age, parent, price and trial block"
+          },
+          {
+            "url": "https://www.kidsnatation.ch/contact/",
+            "label": "Operator: pool address and contact"
+          }
+        ],
+        "notes": [
+          "Courses are billed per period and are payable in advance and non-refundable.",
+          "Enrolment renews automatically from period to period unless the operator is told otherwise.",
+          "Cancellation must be made at least 4 lessons before the next billing.",
+          "A medical certificate from the child's paediatrician must be presented at registration."
+        ],
+        "checked": "2026-11-07",
+        "reviewAfter": "2026-12-07",
+        "id": "billens-kids-natation",
+        "region": "glane",
+        "name": "Kids Natation · in the water with a parent",
+        "category": "water",
+        "town": "Billens-Hennens",
+        "parentDetails": "An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.",
+        "intro": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+        "research": {
+          "date": "2026-12-29",
+          "outcome": "rechecked",
+          "findings": [
+            {
+              "field": "Availability and format",
+              "kind": "official",
+              "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Enrolment and fee",
+              "kind": "official",
+              "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Registration",
+              "kind": "official",
+              "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            },
+            {
+              "field": "Conditions of enrolment",
+              "kind": "official",
+              "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+              "url": "https://www.kidsnatation.ch/accueil-2/"
+            }
+          ],
+          "remaining": [
+            "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+            "Which weekday and time does the Motricité group meet?",
+            "In which language are the sessions given?",
+            "Is the pool area for this course indoors?",
+            "How many children are in a group?",
+            "Is a place free in the Motricité group when registering?",
+            "Are there exceptions to the medical certificate requirement?"
+          ]
+        },
+        "practical": {
+          "scenario": "course",
+          "indoor": {
+            "value": null,
+            "text": "To be confirmed",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "warnings": [
+            "A medical certificate from the child's paediatrician must be presented at registration.",
+            "Enrolment renews automatically from period to period unless the operator is told otherwise; cancel at least 4 lessons before the next billing."
+          ],
+          "trial": {
+            "value": true,
+            "text": "Three trial courses are offered for CHF 50, payable in advance.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-11-07"
+          },
+          "commitment": {
+            "value": true,
+            "text": "Courses are billed per period, payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise; cancellation at least 4 lessons before the next billing.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          },
+          "booking": {
+            "value": true,
+            "text": "Enrolment is required: a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          },
+          "duration": {
+            "value": 15,
+            "text": "Motricité session: 15 minutes.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          }
+        },
+        "ageUpperUncertainFrom": 3,
+        "addressPrecision": "exact",
+        "geo": {
+          "label": "Route de l'Hôpital 1 1681 Billens",
+          "lat": 46.69464111328125,
+          "lon": 6.90288782119751,
+          "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Piscine+HFR+Billens+Route+de+l%E2%80%99H%C3%B4pital+1+1681+Billens-Hennens&type=locations&origins=address&limit=5&sr=4326",
+          "checked": "2026-09-28",
+          "precision": "address"
+        }
+      },
+      "appliedRecordRevision": "5582415112f97ddf5d509ce31dbc775e456155ace05754410438ddb63f3fe59b",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The operator confirms parent-and-child Motricité sessions for ages about 1 to 3 or 4 years, CHF 23 for 15 minutes and a trial block of three sessions for CHF 50.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Enrolment and fee",
+            "kind": "official",
+            "text": "Courses can be started at any time of the year. The tariff covers the course and pool entry for one child and one adult.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Conditions of enrolment",
+            "kind": "official",
+            "text": "Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          },
+          {
+            "field": "Trial offer",
+            "kind": "official",
+            "text": "The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.",
+          "Which weekday and time does the Motricité group meet?",
+          "In which language are the sessions given?",
+          "Is the pool area for this course indoors?",
+          "How many children are in a group?",
+          "Is a place free in the Motricité group when registering?",
+          "Are there exceptions to the medical certificate requirement?",
+          "Is the CHF 50 for the three trial lessons credited against later enrolment?"
+        ]
+      },
+      "draft": {
+        "cardId": "billens-kids-natation",
+        "patch": {},
+        "practicalPatch": {
+          "trial": {
+            "value": true,
+            "text": "Three trial lessons are offered for CHF 50 in total, paid in advance. This is a paid trial, not a free one.",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "checked": "2026-12-29"
+          }
+        },
+        "findings": [
+          {
+            "field": "Trial offer",
+            "kind": "official",
+            "text": "The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment.",
+            "url": "https://www.kidsnatation.ch/accueil-2/"
+          }
+        ],
+        "remaining": [
+          "Is the CHF 50 for the three trial lessons credited against later enrolment?"
+        ],
+        "bindings": [
+          {
+            "field": "practical.trial",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Je vous propose 3 cours d’essai au prix de 50.- (payables d’avance).",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.trial-86e77a3b0f0a",
+            "snapshotId": "e793033cb52a576a7a9a455419a871b361a6708f40041e8343dfe2e97a1a7124"
+          },
+          {
+            "field": "research.findings.0",
+            "source": "https://www.kidsnatation.ch/accueil-2/",
+            "quote": "Je vous propose 3 cours d’essai au prix de 50.- (payables d’avance).",
+            "kind": "official",
+            "scope": "exact-card",
+            "claimKey": "practical.trial-86e77a3b0f0a",
+            "snapshotId": "e793033cb52a576a7a9a455419a871b361a6708f40041e8343dfe2e97a1a7124"
+          }
+        ],
+        "snapshots": [
+          {
+            "schema": 1,
+            "project": "vmeste",
+            "id": "e793033cb52a576a7a9a455419a871b361a6708f40041e8343dfe2e97a1a7124",
+            "url": "https://www.kidsnatation.ch/accueil-2/",
+            "finalUrl": "https://www.kidsnatation.ch/accueil-2/",
+            "fetchedAt": "2026-12-29T00:45:19.710Z",
+            "contentType": "text/html; charset=UTF-8",
+            "parser": "cheerio-visible-body-v1",
+            "textHash": "506f88410fc501457c82b9f75d3ad6e7d20d60fd0a24b68a896e52c2c8dd82df",
+            "rawHash": "4ce4a745f6513df838aa0fe70990608888e44c0ed4b74620de6b2fac0d1fc81e",
+            "text": "Aller au contenu\nTarifs et conditions\nFlottabilité\n(10-15 min. selon les enfants)\n​\nde 3 à 12 mois\n​21.- le cours*\nMotricité\nMotricité (15 min.)\nde 12 mois à 3-4 ans\n​23.- le cours*\nCoordination\n(15 min.)\n​\n​​dès 3 ans\n23.- le cours *\n* prix sous réserve de modification\nJe vous propose 3 cours d’essai au prix de 50.- (payables d’avance).\nLes cours ont lieu chaque semaine, hors vacances scolaires.\nPrenez contact avec votre assurance. Certaines remboursent une partie\ndes cours de natation comme prévention des accidents…\nFacturation par mi-semestre :\nseptembre-octobre\nnovembre-décembre\njanvier-février-mars\navril-mai-juin\nVous désirez en savoir plus ?\nContact\nConditions générales\nIl est possible de commencer les cours à tout moment de l’année.\nUn certificat médical de votre pédiatre doit être présenté au moment de l’inscription.\nLe tarif comprend le cours et l’entrée à la piscine d’un enfant et d’un adulte.\nLes cours (facturés par période) sont payables d’avance et ne sont pas remboursables. Sauf information contraire, l’inscription est reconduite automatiquement de période en période.\n​\nLa résiliation des cours se fait au minimum 4 leçons avant la nouvelle facturation.\nUn adulte participe au cours dans l’eau avec l’enfant et assume la responsabilité de l’enfant dans l’eau et hors de l’eau.\nKids natation\nCéline Marro\nTéléphone : 079/617.44.14​\nMail : info@kidsnatation.ch\nLieu du cours\nPiscine de l’HFR Billens\nRte de l’Hôpital 1\n​1681 Billens-Hennens\nAgence Web Lausanne\nGérer le consentement\nPour offrir les meilleures expériences, nous utilisons des technologies telles que les cookies pour stocker et/ou accéder aux informations des appareils. Le fait de consentir à ces technologies nous permettra de traiter des données telles que le comportement de navigation ou les ID uniques sur ce site. Le fait de ne pas consentir ou de retirer son consentement peut avoir un effet négatif sur certaines caractéristiques et fonctions.\nFonctionnel Fonctionnel Toujours activé\nLe stockage ou l’accès technique est strictement nécessaire dans la finalité d’intérêt légitime de permettre l’utilisation d’un service spécifique explicitement demandé par l’abonné ou l’utilisateur, ou dans le seul but d’effectuer la transmission d’une communication sur un réseau de communications électroniques.\nPréférences Préférences\nLe stockage ou l’accès technique est nécessaire dans la finalité d’intérêt légitime de stocker des préférences qui ne sont pas demandées par l’abonné ou l’utilisateur.\nStatistiques Statistiques\nLe stockage ou l’accès technique qui est utilisé exclusivement à des fins statistiques. Le stockage ou l’accès technique qui est utilisé exclusivement dans des finalités statistiques anonymes. En l’absence d’une assignation à comparaître, d’une conformité volontaire de la part de votre fournisseur d’accès à internet ou d’enregistrements supplémentaires provenant d’une tierce partie, les informations stockées ou extraites à cette seule fin ne peuvent généralement pas être utilisées pour vous identifier.\nMarketing Marketing\nLe stockage ou l’accès technique est nécessaire pour créer des profils d’utilisateurs afin d’envoyer des publicités, ou pour suivre l’utilisateur sur un site web ou sur plusieurs sites web ayant des finalités marketing similaires.\nGérer les options\nGérer les services\nGérer {vendor_count} fournisseurs\nEn savoir plus sur ces finalités\nAccepter Refuser Voir les préférences Enregistrer les préférences Voir les préférences\n{title}\n{title}\n{title}\nGérer le consentement",
+            "captureMethod": "node-pinned-https"
+          }
+        ]
+      }
     }
   ]
 }
