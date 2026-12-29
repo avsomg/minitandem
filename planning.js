@@ -404,27 +404,72 @@
   const COUNT_WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
   const countOf=text=>/^\d+$/.test(text)?Number(text):Math.max(0,COUNT_WORDS.indexOf(String(text).toLowerCase()));
   const listParts=text=>text.replace(/[.\s]+$/,'').split(/\s*,\s*|\s+(?:and|und|et)\s+/).filter(Boolean);
-  // "Six age groups: 4–12 months, … and 4–5 years." with "starting at 09:50, … and 12:45": one start for each group, in the same order.
-  // [{label, english, time}], [] when a number does not agree; the labels are the shown card's own words. time '' without such a list.
+  // "Six age groups: 4–12 months, … and 4–5 years.": the groups with their times of the schedule, "09:50" or "09:50–10:20".
+  // [{label, english, time}], [] when a number does not agree; the labels are the shown card's own words. time '' unless every group has one.
   function ageGroups(a) {
     const english=(a.english||a),head=String(english.age??'').match(/^(\w+) age groups:\s*(.+)$/i);
     if(!head)return [];
     const names=listParts(head[2]),own=listParts(String(a.age??'').replace(/^[^:]*:\s*/,''));
     if(names.length<2||countOf(head[1])!==names.length||own.length!==names.length)return [];
-    const starts=String(english.schedule??'').match(/\bstarting at ((?:\d{1,2}:\d\d(?:, | and )?)+)/i)?.[1].match(/\d{1,2}:\d\d/g)||[];
-    return names.map((name,i)=>({label:own[i],english:name,time:starts.length===names.length?starts[i]:''}));
+    const times=groupTimes(String(english.schedule??''),names);
+    return names.map((name,i)=>({label:own[i],english:name,time:times[i]||''}));
   }
-  // One of several groups had no place when the page was read ("On 2026-12-29 the course page showed the 4–12 months group as full and the
-  // other five groups with free places"): {date, group, text}. It is never said of the whole course. How many places the others had is not
-  // repeated: such a number is out of date within hours. date '' and group '' when the note does not name them; text is the note.
-  const PART_FULL=/\b(?:was|were|is|as) (?:now |currently )?full\b/i;
+  const SPAN=String.raw`(\d{1,2}:\d\d)(?:\s*(?:[–-]|to|until)\s*(\d{1,2}:\d\d))?(?!\d)`,SPANS=SPAN.replaceAll('(\\d','(?:\\d');
+  const spanOf=(start,end='')=>{const [from,to]=[start,end].map(text=>text&&text.padStart(5,'0'));return validTime(from)&&(!to||validTime(to)&&to>from)?from+(to?'–'+to:''):null;};
+  // The time of each group, in the order of the names: written next to the group's name ("4–12 months 09:50–10:20", "09:50–10:20 (4–12 months)")
+  // or as one list for all groups in the same order ("starting at 09:50, … and 12:45", also with "ending at …"). [] when a group has none, a
+  // group has two, a time is impossible or two ways of reading disagree: a wrong hour is worse than none.
+  function groupTimes(text,names) {
+    const list=word=>{const m=text.match(new RegExp(String.raw`\b${word} (${SPANS}(?:(?:, and |, | and )${SPANS})+)`,'i'));return m?[...m[1].matchAll(new RegExp(SPAN,'g'))].map(x=>[x[1],x[2]||'']):null;};
+    const beside=names.map(name=>{
+      const [,from,to,unit]=name.match(/^(\d+)\s*[–-]\s*(\d+) (month|year)s$/)||[];
+      if(!unit)return {after:[],before:[]};
+      const own=String.raw`(?<![\d:–-])${from}\s*(?:[–-]|to)\s*${to}[\s-]${unit}s?(?: old)?`,read=source=>[...text.matchAll(new RegExp(source,'gi'))].map(x=>[x[1],x[2]||'']);
+      return {after:read(String.raw`${own}(?: group)?\)?\s*(?::|\(|–|\bat\b|\bfrom\b)?\s*${SPAN}`),before:read(String.raw`(?<![\d:–-])${SPAN}\s*(?::|\(|\bfor\b(?: the)?)?\s*${own}`)};
+    });
+    const starts=list('(?:starting|age groups) at')||list('age groups from'),ends=list('ending at'),ways=[];
+    if(starts?.length===names.length){
+      if(ends&&(ends.length!==names.length||[...starts,...ends].some(x=>x[1])))return [];
+      ways.push(starts.map((x,i)=>ends?[x[0],ends[i][0]]:x));
+    }
+    for(const side of ['after','before']){
+      const found=beside.map(group=>group[side]);
+      if(found.every(times=>times.length))ways.push(found.map(times=>times.length===1?times[0]:['']));
+    }
+    const read=ways.map(way=>way.map(([start,end])=>spanOf(start,end)));
+    return read.length&&read.every(way=>way.every((time,i)=>time&&time===read[0][i]))?read[0]:[];
+  }
+  // Some of several groups had no place when the page was read ("On 2026-12-29 the course page showed the 4–12 months and 12–18 months groups
+  // as full and the other four groups with free places"): {date, groups, total, text}. It is never said of the whole course, and how many
+  // places the others had is not repeated: such a number is out of date within hours. groups: those the notes call full, as ageGroups names
+  // them; [] when the date, a name or a count does not agree, so that no group is marked on a guess. date '' without one date; text is the note.
+  const IS_FULL='(?:was|were|is|are|as) (?:now |currently )?(?:full|fully booked|sold out)\\b',PART_FULL=new RegExp('\\b'+IS_FULL,'i');
+  const NO_GROUP_FULL=new RegExp('\\b(?:no|none of the|neither of the) (?:\\w+ ){0,3}'+IS_FULL,'i'),IF_FULL=/\b(?:if|when|once|unless) (?:the|a|this) (?:group|session)\b/i;
+  const GROUP_NAME=String.raw`\d+\s*(?:[–-]|to)\s*\d+(?: (?:months|years))?`,GROUP_NAMES=`${GROUP_NAME}(?:(?:, and |, | and )${GROUP_NAME})*`;
+  const NAMED_FULL=new RegExp(`\\b(?:the (${GROUP_NAMES})(?: age)? groups?|groups? (${GROUP_NAMES})) ${IS_FULL}`,'gi'),ALL_FULL=new RegExp(`(?<!\\b(?:not|almost|nearly) )\\ball (?:(?:the|of the) )?(?:(\\w+) )?(?:age )?groups ${IS_FULL}`,'gi');
+  function fullGroups(text,groups) {
+    const plain=name=>name.replace(/\s*(?:[–-]|to)\s*/,'–'),out=new Set(),named=[...text.matchAll(NAMED_FULL)],all=[...text.matchAll(ALL_FULL)];
+    if(!groups.length||named.length+all.length!==(text.match(new RegExp(PART_FULL,'gi'))||[]).length)return [];
+    for(const m of all){if(m[1]&&countOf(m[1])!==groups.length)return [];groups.forEach(g=>out.add(g));}
+    for(const m of named){
+      let unit=''; // "the 4–12 and 12–18 months groups": the unit stands with the last name
+      for(const name of listParts(m[1]||m[2]).reverse()){
+        unit=name.match(/ (?:months|years)$/i)?.[0]||unit;
+        const found=groups.filter(g=>unit&&plain(g.english)===plain(name.replace(/ (?:months|years)$/i,'')+unit.toLowerCase()));
+        if(found.length!==1)return [];
+        out.add(found[0]);
+      }
+    }
+    const others=text.match(/\bother (\w+) (?:age )?groups\b/i);
+    return others&&countOf(others[1])+out.size!==groups.length?[]:groups.filter(g=>out.has(g));
+  }
   function groupFull(a) {
     if(a.format==='self'||full(a))return null;
-    const english=(a.english||a).notes||[],i=english.findIndex(text=>PART_FULL.test(text)&&!/\b(?:if|when|once|unless) (?:the|a|this) group\b/i.test(text));
-    if(i<0)return null;
-    const date=english[i].match(/\bon (20\d\d-\d\d-\d\d)\b/i)?.[1]||'',name=english[i].match(/\bthe (\d+\s*[–-]\s*\d+ (?:months|years)) group as full\b/i)?.[1]||'';
-    const group=ageGroups(a).find(g=>name&&g.english.replace(/\s|-/g,'')===name.replace(/\s|-/g,''));
-    return {date:validDate(date)?date:'',group:group?.label||'',english:group?.english||'',text:a.notes?.length===english.length?a.notes[i]:''};
+    const english=(a.english||a).notes||[],hits=english.map((text,i)=>i).filter(i=>PART_FULL.test(english[i])&&!IF_FULL.test(english[i])&&!NO_GROUP_FULL.test(english[i]));
+    if(!hits.length)return null;
+    const days=hits.map(i=>[...new Set([...english[i].matchAll(/\bon (20\d\d-\d\d-\d\d)\b/gi)].map(m=>m[1]))]),date=days.every(list=>list.length===1&&list[0]===days[0][0])&&validDate(days[0][0])?days[0][0]:'';
+    const groups=ageGroups(a),found=hits.map(i=>fullGroups(english[i],groups)),sure=date&&found.every(list=>list.length);
+    return {date,groups:sure?groups.filter(g=>found.some(list=>list.includes(g))):[],total:groups.length,text:a.notes?.length===english.length?a.notes[hits[0]]:''};
   }
   // After this many days what was seen of the free places is said as past.
   const PLACES_DAYS=14;

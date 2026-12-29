@@ -746,6 +746,7 @@
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code)), ranOut = hoursRanOut(card), live = !over || ranOut;
       const own = a.practical?.warnings || [], english = (a.english || a).practical?.warnings || [], aligned = own.length === english.length;
       const upcoming = C.upcoming(a), part = live && P.groupFull(a), noticed = new Set();
+      const groups = P.ageGroups(a), timed = groups.length && groups.every(g => g.time);
       const note = notice();
       // The one notice {title, text, card (the text is the card's own), settles (it is about booking or places)}, the most serious first.
       function notice() {
@@ -763,14 +764,23 @@
         if (access === 'full') { own.forEach((text, i) => { if (aligned && P.noPlaces(english[i])) noticed.add(text); }); return settle(); }
         if (part) {
           own.forEach((text, i) => { if (aligned && P.repeatsPlaces(english[i])) noticed.add(text); });
-          const age = part.date ? Math.round((Date.parse(C.today()) - Date.parse(part.date)) / 86400000) : 0, named = part.date && part.group;
-          return plain(t('first.places'), named ? t(age > P.PLACES_DAYS ? 'first.groupFullOld' : 'first.groupFull', {group: part.group, date: F.shortDate(part.date)}) : part.text, {settles: true, card: !named});
+          return plain(t('first.places'), ...placesText());
         }
         const rules = P.entryRules(a);
         if (settle) { const out = settle(); if (rules.length) { out.text = [out.text, ...rules.map(F.ruleText)].join(' '); out.rules = true; } else if (place && a.format !== 'self') out.text += ' ' + t('first.placeMore'); return out; }
         if (place) return plain(t('first.place'), advice || t('first.placeMore'));
         if (rules.length) return plain(t('first.hours'), rules.map(F.ruleText).join(' '), {rules: true});
         return advice ? plain(t('first.ask'), advice, {settles: true}) : null;
+      }
+      // Which groups were full on which day. Up to three are named, more are counted where the times by age mark each of them. Groups that could
+      // not be told apart are not named; a long note then stays below, a short one is shown as the card says it.
+      function placesText() {
+        const old = part.date && Math.round((Date.parse(C.today()) - Date.parse(part.date)) / 86400000) > P.PLACES_DAYS ? 'Old' : '', date = part.date && F.shortDate(part.date), names = part.groups.map(g => g.label), n = names.length;
+        const say = (key, params) => [t(key + old, {...params, date}), {settles: true}];
+        if (!n) return part.total || part.text.length > 160 ? [t(date ? 'first.groupsSome' : 'first.groupsSomeUndated', {date}), {settles: true}] : [part.text, {settles: true, card: true}];
+        if (n === 1) return say('first.groupFull', {group: names[0]});
+        if (n === part.total && n > 3) return say('first.groupsAll', {n});
+        return n > 3 && timed ? say('first.groupsMany', {n, total: part.total}) : say('first.groupsFull', {groups: `${names.slice(0, -1).join(', ')} ${t('common.and')} ${names.at(-1)}`});
       }
       const noteHtml = note ? `<div class="d-note" role="note">${ICON.notice(26)}<p><strong>${esc(note.title)}</strong>${note.text ? ` <span${note.card ? en : ''}>${esc(note.text)}</span>` : ''}</p></div>` : '';
       // ----- the rows: an icon, the name of the fact, its value and one more line -----
@@ -782,7 +792,7 @@
       const HUSH = /^(?:the )?(?:public |daily )?(?:opening |access )?hours(?: of (?:free access to )?the playground)? (?:is |are )?not (?:published|stated|confirmed)\.?$/i;
       const silentHours = text => SILENT.test(text) || a.format === 'self' && HUSH.test(text);
       const quiet = text => quietWord(/to be confirmed|not confirmed|^check /i.test(text) ? 'first.open' : 'tile.unknown');
-      const groups = P.ageGroups(a), timed = groups.length && groups.every(g => g.time), left = []; // left: rows with a text the first screen shortened
+      const left = []; // left: rows with a text the first screen shortened
       const ageRow = (() => {
         const known = F.bounds(a), short = F.ageShort(a), silent = SILENT.test(String((a.english || a).age).trim()), said = known ? {value: short, sub: a.age} : F.lead(a.age, {second: 60});
         if (S) return row('people', t('fact.age'), S.age ? strong(S.age) : quietWord('tile.unknown'), ageFitNote(a));
@@ -808,8 +818,9 @@
           // A walk or a park without any hour has no hours that could fail to hold today.
           today = a.format === 'self' && !timedText ? '' : {usual: 'first.todayUsual', unsure: 'first.todayUnsure'}[state], more = today && !C.closedToday?.(card) ? sub(t(today)) : '';
         if (upcoming.length) {
-          const e = upcoming[0], rest = upcoming.length - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
-          return row('calendar', t(label), strong(F.capital(F.dayLong(e.date))), sub([F.clockLabel(e), rest ? t(rest > 1 ? 'first.moreDates' : 'first.moreDate', {n: rest}) : ''].filter(Boolean).join(' · ')) + (rest && P.variedAddress(a) ? sub(t('first.placesByDate')) : ''));
+          // With a time for each age one session would stand for all of them, and several sessions of one day are one date.
+          const e = upcoming[0], rest = (timed ? new Set(upcoming.map(x => x.date)).size : upcoming.length) - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
+          return row('calendar', t(label), strong(F.capital(F.dayLong(e.date))), sub([timed ? t('first.timesByAge') : F.clockLabel(e), rest ? t(rest > 1 ? 'first.moreDates' : 'first.moreDate', {n: rest}) : ''].filter(Boolean).join(' · ')) + (rest && P.variedAddress(a) ? sub(t('first.placesByDate')) : ''));
         }
         if (S) return row('calendar', t('tile.when'), S.when ? strong(F.capital(S.when)) : quietWord('tile.unknown'), more);
         const day = P.undatedStart(a);
@@ -819,11 +830,13 @@
         // "Monday closed; Tuesday to Friday 11:00–21:30": the row starts with the first statement that opens.
         const all = F.statements(a.schedule), source = F.statements((a.english || a).schedule), shut = text => /\bclosed\b/i.test(text) && !/\d{1,2}[:.]\d{2}/.test(text);
         const from = all.length === source.length && shut(source[0]) ? Math.max(0, source.findIndex(text => !shut(text) && /\d{1,2}[:.]\d{2}/.test(text))) : 0;
-        const season = seasonLine(a), first = from ? {value: all[from], sub: '', whole: false} : F.lead(a.schedule), head = season || F.capital(first.value.split(' · ')[0]);
+        // "Saturdays 9 January to 20 March 2027: 4–12 months 09:50–10:20, …": the times by age stand below, the row says the days.
+        const days = timed ? a.schedule.slice(0, Math.max(0, a.schedule.search(/\d{1,2}[:.h]\d{2}/))) : '', ahead = days.slice(0, Math.max(0, days.lastIndexOf(':'))).trim();
+        const season = seasonLine(a), first = ahead ? {value: ahead, sub: '', whole: false} : from ? {value: all[from], sub: '', whole: false} : F.lead(a.schedule), head = season || F.capital(first.value.split(' · ')[0]);
         hoursShown = !season && first.whole && head === F.capital(first.value);
         // What holds in the holidays must not go missing with the rest of a long text.
         const shownText = head + (hoursShown ? first.sub : ''), off = !hoursShown && !more && /\bholidays?\b/i.test((a.english || a).schedule) && !/holiday|ferien|feiertag|vacances|férié/i.test(shownText) ? sub(t('first.holidays')) : '';
-        return row('calendar', t('tile.when'), strong(head, season ? '' : en), hoursShown ? sub(first.sub, en) + more : (!season && (from || moreHours(a)) ? sub(t('time.more')) : '') + off + more);
+        return row('calendar', t('tile.when'), strong(head, season ? '' : en), hoursShown ? sub(first.sub, en) + more : (ahead ? sub(t('first.timesByAge')) : !season && (from || moreHours(a)) ? sub(t('time.more')) : '') + off + more);
       })();
       const trial = P.trialPrice(a), count = P.trialCount(a), settled = note?.settles && !(over && ranOut);
       const bookingRow = !live ? '' : access === 'free' ? row('booked', t('practical.booking'), strong(t('row.noBooking')))
@@ -835,7 +848,7 @@
       const langRow = langs ? row('bubble', t('first.language'), strong(langs), a.languages.includes('DE') ? sub(t('fact.germanNote')) : '') : a.format !== 'self' ? row('bubble', t('first.language'), strong(t('first.open'))) : '';
       // The whole schedule, folded: by age group where the page lists one start for each, otherwise statement by statement.
       const pieces = F.statements(a.schedule).flatMap(text => text.split(' · '));
-      const byAge = timed ? `<ul class="fold-l">${groups.map(g => `<li><span${en}>${esc(g.label)}</span><strong>${esc(g.time)}</strong>${part && part.english === g.english && part.date ? `<small>${esc(t('first.fullOn', {date: F.shortDate(part.date)}))}</small>` : ''}</li>`).join('')}</ul>${part ? `<p class="hint">${esc(t('first.placesMove'))}</p>` : ''}<p class="hint"${en}>${esc(a.schedule)}</p>` : '';
+      const byAge = timed ? `<ul class="fold-l">${groups.map(g => `<li><span${en}>${esc(g.label)}</span><strong>${esc(g.time)}</strong>${part && part.groups.some(x => x.english === g.english) ? `<small>${esc(t('first.fullOn', {date: F.shortDate(part.date)}))}</small>` : ''}</li>`).join('')}</ul>${part ? `<p class="hint">${esc(t('first.placesMove'))}</p>` : ''}<p class="hint"${en}>${esc(a.schedule)}</p>` : '';
       const fold = !byAge && (S || hoursShown) ? '' : `<details class="fold"><summary><span>${esc(t(byAge ? 'first.byAge' : 'first.allHours'))}</span>${ICON.chev(22)}</summary>${byAge || `<ul class="plain"${en}>${pieces.map(text => `<li>${esc(text)}</li>`).join('')}</ul>`}</details>`;
       // Under the rows: who comes along, the texts the rows shortened, the place, the animals and the kind of outing.
       const adult = ['yes', 'no'].includes(a.parent) ? strong(t('tile.adult.' + a.parent)) : a.format === 'self' ? quietWord('tile.unknown') : strong(t('first.open'));

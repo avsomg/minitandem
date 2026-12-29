@@ -47,7 +47,7 @@ test('a notice keeps its order: over, then a risk, then closed, then full, then 
 
 test('the baby course of Murten: one dated full group, a block price, a start without a year and the times by age',()=>{
   const S=stacks.fr,html=S.html('baby-bade-murten');
-  assert.equal(note(html),bare(S.t('first.places')+' '+S.t('first.groupFull',{group:S.P.groupFull(S.text.shown(S.byId.get('baby-bade-murten'))).group,date:S.F.shortDate('2026-12-29')})));
+  assert.equal(note(html),bare(S.t('first.places')+' '+S.t('first.groupFull',{group:S.P.groupFull(S.text.shown(S.byId.get('baby-bade-murten'))).groups[0].label,date:S.F.shortDate('2026-12-29')})));
   assert.match(note(html),/4–12\smois/);assert.ok(!/12–18/.test(note(html)),'only the group the card calls full');
   assert.equal(value(S,html,'fact.age').replace(/\s/g,' '),'4 mois–5 ans 6 groupes');
   assert.match(value(S,html,'first.price').replace(/\s/g,' '),/^198 CHF pour 11 séances/);
@@ -55,7 +55,94 @@ test('the baby course of Murten: one dated full group, a block price, a start wi
   assert.equal(value(S,html,'first.language'),bare(S.t('first.open')));
   assert.equal((fold(html).match(/<li>/g)||[]).length,6);for(const time of ['09:50','10:25','11:00','11:35','12:10','12:45'])assert.ok(fold(html).includes(time),time);
   // Places move: after two weeks the same line says that it may have changed.
-  const later=stack('fr','2027-01-20');assert.ok(bare(later.html('baby-bade-murten')).includes(bare(later.t('first.groupFullOld',{group:later.P.groupFull(later.text.shown(later.byId.get('baby-bade-murten'))).group,date:later.F.shortDate('2026-12-29')}))));
+  const later=stack('fr','2027-01-20');assert.ok(bare(later.html('baby-bade-murten')).includes(bare(later.t('first.groupFullOld',{group:later.P.groupFull(later.text.shown(later.byId.get('baby-bade-murten'))).groups[0].label,date:later.F.shortDate('2026-12-29')}))));
+});
+
+// The baby course with other words on its page: the full groups, the schedule and the dates are made up here, the catalogue is not touched.
+const PROGRAMME={en:'Saturdays 9 January to 20 March 2027, 11 lessons of 30 minutes: 4–12 months 09:50–10:20, 12–18 months 10:25–10:55, 18–24 months 11:00–11:30, 2–3 years 11:35–12:05, 3–4 years 12:10–12:40 and 4–5 years 12:45–13:15.',
+  de:'Samstags 9. Januar bis 20. März 2027, 11 Lektionen zu 30 Minuten: 4–12 Monate 09:50–10:20, 12–18 Monate 10:25–10:55, 18–24 Monate 11:00–11:30, 2–3 Jahre 11:35–12:05, 3–4 Jahre 12:10–12:40 und 4–5 Jahre 12:45–13:15.',
+  fr:'Les samedis du 9 janvier au 20 mars 2027, 11 séances de 30 minutes : 4–12 mois 09:50–10:20, 12–18 mois 10:25–10:55, 18–24 mois 11:00–11:30, 2–3 ans 11:35–12:05, 3–4 ans 12:10–12:40 et 4–5 ans 12:45–13:15.'};
+function course(S,lang,first,{schedule=null,events=[]}={}){
+  const english=S.byId.get('baby-bade-murten'),shown=S.text.shown(english),with_=(a,l)=>({...a,events,notes:[...[first].flat(),...a.notes.slice(1)],...(schedule&&{schedule:schedule[l]})}),card=with_(shown,lang);
+  if(lang!=='en')Object.defineProperty(card,'english',{value:with_(english,'en')});
+  return card;
+}
+const seen=(text,day='2026-12-29')=>`On ${day} the course page showed ${text}.`,FULL=n=>seen(['4–12 months','12–18 months','18–24 months','2–3 years','3–4 years','4–5 years'].slice(0,n).join(', ').replace(/, ([^,]*)$/,' and $1').replace(/^/,'the ')+` group${n>1?'s':''} as full and the other ${6-n} groups with free places (4–5 years: 1)`);
+const marks=html=>[...fold(html).matchAll(/<li>(.*?)<\/li>/gs)].map(m=>/<small>/.test(m[1]));
+
+test('none, one, two, many or all groups full: a short dated notice, every age with its hours and only the full groups marked',()=>{
+  for(const lang of LANGS){
+    const S=stacks[lang],T=(key,p)=>bare(S.t(key,p)),date=S.F.shortDate('2026-12-29'),labels=S.P.ageGroups(S.text.shown(S.byId.get('baby-bade-murten'))).map(g=>g.label),and=S.t('common.and');
+    const cases=[[seen('all six groups with free places'),0,null],['On 2026-12-29 none of the groups was full.',0,null],[FULL(1),1,T('first.groupFull',{group:labels[0],date})],[FULL(2),2,T('first.groupsFull',{groups:`${labels[0]} ${and} ${labels[1]}`,date})],
+      [FULL(3),3,T('first.groupsFull',{groups:`${labels[0]}, ${labels[1]} ${and} ${labels[2]}`,date})],[FULL(5).replace('other 1 groups','other one group'),5,T('first.groupsMany',{n:5,total:6,date})],[seen('all six groups as full'),6,T('first.groupsAll',{n:6,date})],[seen('all groups as fully booked'),6,T('first.groupsAll',{n:6,date})]];
+    for(const schedule of [null,PROGRAMME])for(const [text,n,said] of cases){
+      const html=S.V.detail(course(S,lang,text,{schedule})),where=`${lang} ${n} ${text}`;
+      assert.equal(note(html),said===null?note(html):T('first.places')+' '+said,where);
+      if(said===null)assert.ok(note(html).startsWith(T('first.course'))&&!note(html).includes(T('first.places')),where);
+      assert.deepEqual(marks(html),Array.from(labels,(_,i)=>i<n),where);
+      assert.ok(note(html).length<160,where+': short');
+      // Neither the notice nor the list of ages says how many places are left, and the course itself is not called full.
+      assert.doesNotMatch(note(html)+bare(fold(html).split('</ul>')[0]),/free|frei|libre/i,where);assert.ok(!note(html).startsWith(T('first.full')+' '),where);
+      for(const label of labels)assert.ok(fold(html).includes(label),`${where}: ${label}`);
+      for(const time of schedule?['09:50–10:20','10:25–10:55','11:00–11:30','11:35–12:05','12:10–12:40','12:45–13:15']:['09:50','12:45'])assert.ok(fold(html).includes(`<strong>${time}</strong>`),`${where}: ${time}`);
+    }
+  }
+});
+
+test('a course of two groups, both full: they are named, not counted',()=>{
+  const S=stacks.en,a={...course(S,'en',seen('the 4–12 months and 12–18 months groups as full')),age:'Two age groups: 4–12 months and 12–18 months.',schedule:'Saturdays: 4–12 months 09:50–10:20 and 12–18 months 10:25–10:55.'};
+  assert.equal(note(S.V.detail(a)),bare(S.t('first.places')+' '+S.t('first.groupsFull',{groups:'4–12 months and 12–18 months',date:S.F.shortDate('2026-12-29')})));
+});
+
+test('after two weeks full groups are said as past, for one, several, many and all of them',()=>{
+  for(const lang of LANGS)for(const [today,old] of [['2027-01-12',''],['2027-01-13','Old']]){
+    const S=stack(lang,today),date=S.F.shortDate('2026-12-29'),labels=S.P.ageGroups(S.text.shown(S.byId.get('baby-bade-murten'))).map(g=>g.label);
+    for(const [text,key,params] of [[FULL(1),'first.groupFull',{group:labels[0]}],[FULL(2),'first.groupsFull',{groups:`${labels[0]} ${S.t('common.and')} ${labels[1]}`}],[FULL(4),'first.groupsMany',{n:4,total:6}],[seen('all six groups as full'),'first.groupsAll',{n:6}]])
+      assert.equal(note(S.V.detail(course(S,lang,text))),bare(S.t('first.places')+' '+S.t(key+old,{...params,date})),`${lang} ${today} ${key}`);
+  }
+});
+
+test('full groups that cannot be matched for certain are neither named nor marked',()=>{
+  const full=S=>text=>Array.from(S.P.groupFull(course(S,'en',text)).groups,g=>g.english);
+  assert.deepEqual(full(stacks.en)('On 2026-12-29 the 4–12 and 12–18 months groups were full.'),['4–12 months','12–18 months'],'one unit for both');
+  assert.deepEqual(full(stacks.en)([seen('the 4–12 months group as full'),seen('the 2–3 years group as full')]),['4–12 months','2–3 years'],'two notes of one day');
+  for(const text of [seen('the 4–12 months and 12–20 months groups as full'),seen('the 4–12 months and 12–18 months groups as full and the other five groups with free places'),seen('the 2–3 years group with free places and the other five groups as full'),seen('all five groups as full'),
+    seen('almost all groups as full'),seen('all groups except 2–3 years as full'),seen('the 4–12 months group as full, and that the Saturday group was full'),'The 4–12 months and 12–18 months groups were full when the page was read.','On 2026-02-30 the 4–12 months group was full.',
+    [seen('the 4–12 months group as full'),seen('the 12–18 months group as full','2026-12-20')]])
+    for(const lang of LANGS){
+      const S=stacks[lang],card=course(S,lang,text),part=S.P.groupFull(card),html=S.V.detail(card),where=`${lang} ${text}`;
+      assert.equal(part.groups.length,0,where);assert.ok(!marks(html).includes(true),where);assert.equal(marks(html).length,6,where+': the times stay');
+      assert.equal(note(html),bare(S.t('first.places')+' '+S.t(part.date?'first.groupsSome':'first.groupsSomeUndated',{date:part.date&&S.F.shortDate(part.date)})),where);
+      assert.ok(bare(html).includes([text].flat()[0]),where+': the note itself stays below');
+    }
+});
+
+test('the time of an age group is read only when it is certain',()=>{
+  const S=stacks.en,times=schedule=>Array.from(S.P.ageGroups(course(S,'en',FULL(1),{schedule:{en:schedule}})),g=>g.time),ages=['4–12 months','12–18 months','18–24 months','2–3 years','3–4 years','4–5 years'];
+  const from=['09:50','10:25','11:00','11:35','12:10','12:45'],to=['10:20','10:55','11:30','12:05','12:40','13:15'],spans=from.map((x,i)=>`${x}–${to[i]}`),none=Array(6).fill(''),list=a=>a.join(', ').replace(/, ([^,]*)$/,' and $1');
+  assert.deepEqual(times(PROGRAMME.en),spans);
+  assert.deepEqual(times(`Saturdays: ${spans.map((x,i)=>`${x} (${ages[i]})`).join(', ')}.`),spans,'the time before the age');
+  assert.deepEqual(times(`Saturdays: ${ages.map((x,i)=>`${x} (${spans[i]})`).join('; ')}.`),spans,'the time in brackets');
+  assert.deepEqual(times(`Six age groups starting at ${list(from)}.`),from);assert.deepEqual(times(`Six age groups starting at ${list(spans)}.`),spans);
+  assert.deepEqual(times(`Six age groups starting at ${list(from)} and ending at ${list(to)}.`),spans,'starts and ends in two lists');
+  // One group without a time, two times for one group, an end before its start, an impossible hour, five times for six groups, two answers.
+  for(const text of [PROGRAMME.en.replace('2–3 years 11:35–12:05, ',''),PROGRAMME.en+' From March 4–12 months 10:00–10:30.',PROGRAMME.en.replace('10:20','09:20'),PROGRAMME.en.replace('12:45–13:15','25:45–26:15'),`Six age groups starting at ${list(from.slice(1))}.`,
+    `Six age groups starting at ${list(from)} and ending at ${list(to.slice(1))}.`,PROGRAMME.en+` Six age groups starting at ${list([...from].reverse())}.`])assert.deepEqual(times(text),none,text);
+});
+
+test('the programme with its dates: the row says the first day and counts days, the times stand by age',()=>{
+  const DAYS=['2027-01-09','2027-01-16','2027-01-23'],each=DAYS.flatMap(date=>[['09:50','10:20'],['10:25','10:55'],['11:00','11:30']].map(([start,end])=>({date,start,end}))),whole=DAYS.map(date=>({date,start:'09:50',end:'13:15'}));
+  for(const lang of LANGS){
+    const S=stacks[lang],T=(key,p)=>bare(S.t(key,p));
+    for(const events of [each,whole]){
+      const html=S.V.detail(course(S,lang,FULL(2),{schedule:PROGRAMME,events})),start=value(S,html,'first.start');
+      assert.ok(start.includes(T('first.timesByAge'))&&start.includes(T('first.moreDates',{n:2}))&&!/\d\d:\d\d/.test(start),`${lang}: ${start}`);assert.deepEqual(marks(html),[true,true,false,false,false,false]);
+    }
+    const plainHtml=S.V.detail(course(S,lang,FULL(2),{schedule:PROGRAMME})),when=value(S,plainHtml,'tile.when');
+    assert.ok(when.includes('2027')&&when.includes(T('first.timesByAge'))&&!/\d\d:\d\d/.test(when),`${lang}: ${when}`);
+    // When the last lesson is over nothing is said about places any more.
+    const past=stack(lang,'2027-03-01');assert.ok(!note(past.V.detail(course(past,lang,FULL(2),{schedule:PROGRAMME,events:each}))).includes(T('first.places')));
+  }
 });
 
 test('Billens, Châtel and Domdidier keep their own terms on the first screen',()=>{
