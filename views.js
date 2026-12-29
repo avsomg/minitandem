@@ -697,7 +697,7 @@
       const head = coming.slice(0, 8), rest = coming.slice(8);
       return `<p class="admission ${P.admission(a)}">${esc(F.accessText(a))}</p>` +
         (head.length ? `<ul class="dlist">${head.map(line).join('')}</ul>` : '') +
-        (rest.length ? `<details class="more"><summary>${esc(t('dates.showAll', {n: coming.length}))}</summary><ul class="dlist">${rest.map(line).join('')}</ul></details>` : '') +
+        (rest.length ? `<details class="more"><summary>${esc(t('dates.showAll', {n: P.countDays(coming)}))}</summary><ul class="dlist">${rest.map(line).join('')}</ul></details>` : '') +
         (coming.length && feedOn() && !C.isArchive(a) ? `<p class="dfeed"><button type="button" class="linkbtn" data-action="calendar-card">${ICON.calPlus(18)}${esc(t('feed.card'))}</button></p>` : '') +
         (gone.length ? (head.length ? `<details class="more"><summary>${esc(t('dates.past', {n: gone.length}))}</summary><ul class="dlist">${gone.map(line).join('')}</ul></details>` : `<ul class="dlist">${gone.map(line).join('')}</ul>`) : '');
     }
@@ -745,7 +745,7 @@
       const S = !why && summaryFor(a), all = P.warnings(a, C.today(), C.isOver(card)), access = P.access(a);
       const over = C.isOver(card) && all.find(w => ['scheduleExpired', 'datesPassed'].includes(w.code)), ranOut = hoursRanOut(card), live = !over || ranOut;
       const own = a.practical?.warnings || [], english = (a.english || a).practical?.warnings || [], aligned = own.length === english.length;
-      const upcoming = C.upcoming(a), part = live && P.groupFull(a), noticed = new Set();
+      const upcoming = C.upcoming(a), part = live && P.groupFull(a, C.today()), noticed = new Set();
       const groups = P.ageGroups(a), timed = groups.length && groups.every(g => g.time);
       const note = notice();
       // The one notice {title, text, card (the text is the card's own), settles (it is about booking or places)}, the most serious first.
@@ -818,8 +818,8 @@
           // A walk or a park without any hour has no hours that could fail to hold today.
           today = a.format === 'self' && !timedText ? '' : {usual: 'first.todayUsual', unsure: 'first.todayUnsure'}[state], more = today && !C.closedToday?.(card) ? sub(t(today)) : '';
         if (upcoming.length) {
-          // With a time for each age one session would stand for all of them, and several sessions of one day are one date.
-          const e = upcoming[0], rest = (timed ? new Set(upcoming.map(x => x.date)).size : upcoming.length) - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
+          // With a time for each age one session would stand for all of them.
+          const e = upcoming[0], rest = P.countDays(upcoming) - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
           return row('calendar', t(label), strong(F.capital(F.dayLong(e.date))), sub([timed ? t('first.timesByAge') : F.clockLabel(e), rest ? t(rest > 1 ? 'first.moreDates' : 'first.moreDate', {n: rest}) : ''].filter(Boolean).join(' · ')) + (rest && P.variedAddress(a) ? sub(t('first.placesByDate')) : ''));
         }
         if (S) return row('calendar', t('tile.when'), S.when ? strong(F.capital(S.when)) : quietWord('tile.unknown'), more);

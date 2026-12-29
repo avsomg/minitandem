@@ -117,6 +117,33 @@ test('full groups that cannot be matched for certain are neither named nor marke
     }
 });
 
+test('the page in its own words: slots marked fully booked, the day of reading written out, a day of the course is no day of reading',()=>{
+  const S=stacks.en,read=(text,today='2026-12-29')=>{const part=S.P.groupFull(course(S,'en',text),today);return part&&[part.date,Array.from(part.groups,g=>g.english)];},two=['4–12 months','12–18 months'];
+  assert.deepEqual(read('On 29 December 2026 the booking page for 9 January 2027 marked the slots: the 4–12 months and 12–18 months slots are marked fully booked; the other four slots had places.'),['2026-12-29',two]);
+  assert.deepEqual(read('On 2026-12-29 the 4–12 months and 12–18 months age-group slots were shown as fully booked.'),['2026-12-29',two]);
+  assert.deepEqual(read('On 2026-12-29 all six slots were marked as fully booked.')[1].length,6);
+  // Only the day of the course is given, or the only day lies ahead: nothing is dated or named.
+  for(const text of ["On the operator's booking page for 9 January 2027, the 4–12 months and 12–18 months slots are marked fully booked; the other slots showed remaining places when checked.",'On 9 January 2027 the 4–12 months and 12–18 months groups are full.','On 2027-01-09 the 4–12 months group is full.']){
+    assert.deepEqual(read(text),['',[]],text);
+    assert.equal(note(S.V.detail(course(S,'en',text))),bare(S.t('first.places')+' '+S.t('first.groupsSomeUndated')),text);
+  }
+});
+
+test('six sessions of one Saturday are one date in the list, on the card and in its list of dates',()=>{
+  const DAYS=['2027-01-09','2027-01-16','2027-01-23'],events=DAYS.flatMap(date=>['09:50','10:25','11:00','11:35','12:10','12:45'].map(start=>({date,start,end:''})));
+  for(const lang of LANGS){
+    const S=stacks[lang],card=course(S,lang,FULL(2),{schedule:PROGRAMME,events}),html=S.V.detail(card);
+    assert.ok(bare(S.V.row(card)).includes(bare(S.t('date.more',{n:2})))&&!bare(S.V.row(card)).includes('+17'),lang);
+    assert.ok(bare(html).includes(bare(S.t('dates.showAll',{n:3})))&&!bare(html).includes(bare(S.t('dates.showAll',{n:18}))),lang);
+  }
+});
+
+test('the ages worded with their range first give the same groups',()=>{
+  const S=stacks.en,groups=age=>Array.from(S.P.ageGroups({...course(S,'en',FULL(2),{schedule:PROGRAMME}),age}),g=>g.english+' '+g.time),list='4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.';
+  assert.deepEqual(groups('4 months to 5 years, in six age-group slots: '+list),groups('Six age groups: '+list));assert.equal(groups('Six age groups: '+list).length,6);
+  assert.deepEqual(groups('4 months to 5 years, in five age-group slots: '+list),[],'a count that does not agree');
+});
+
 test('the time of an age group is read only when it is certain',()=>{
   const S=stacks.en,times=schedule=>Array.from(S.P.ageGroups(course(S,'en',FULL(1),{schedule:{en:schedule}})),g=>g.time),ages=['4–12 months','12–18 months','18–24 months','2–3 years','3–4 years','4–5 years'];
   const from=['09:50','10:25','11:00','11:35','12:10','12:45'],to=['10:20','10:55','11:30','12:05','12:40','13:15'],spans=from.map((x,i)=>`${x}–${to[i]}`),none=Array(6).fill(''),list=a=>a.join(', ').replace(/, ([^,]*)$/,' and $1');

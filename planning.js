@@ -404,10 +404,10 @@
   const COUNT_WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
   const countOf=text=>/^\d+$/.test(text)?Number(text):Math.max(0,COUNT_WORDS.indexOf(String(text).toLowerCase()));
   const listParts=text=>text.replace(/[.\s]+$/,'').split(/\s*,\s*|\s+(?:and|und|et)\s+/).filter(Boolean);
-  // "Six age groups: 4–12 months, … and 4–5 years.": the groups with their times of the schedule, "09:50" or "09:50–10:20".
+  // "Six age groups: 4–12 months, … and 4–5 years.", also "4 months to 5 years, in six age-group slots: …": the groups with their times of the schedule, "09:50" or "09:50–10:20".
   // [{label, english, time}], [] when a number does not agree; the labels are the shown card's own words. time '' unless every group has one.
   function ageGroups(a) {
-    const english=(a.english||a),head=String(english.age??'').match(/^(\w+) age groups:\s*(.+)$/i);
+    const english=(a.english||a),head=String(english.age??'').match(/^(?:[^:]*\bin )?(\w+) age(?:-group slots| groups):\s*(.+)$/i);
     if(!head)return [];
     const names=listParts(head[2]),own=listParts(String(a.age??'').replace(/^[^:]*:\s*/,''));
     if(names.length<2||countOf(head[1])!==names.length||own.length!==names.length)return [];
@@ -443,10 +443,10 @@
   // as full and the other four groups with free places"): {date, groups, total, text}. It is never said of the whole course, and how many
   // places the others had is not repeated: such a number is out of date within hours. groups: those the notes call full, as ageGroups names
   // them; [] when the date, a name or a count does not agree, so that no group is marked on a guess. date '' without one date; text is the note.
-  const IS_FULL='(?:was|were|is|are|as) (?:now |currently )?(?:full|fully booked|sold out)\\b',PART_FULL=new RegExp('\\b'+IS_FULL,'i');
+  const IS_FULL='(?:was|were|is|are|as)(?: (?:marked|shown|listed)(?: as)?)? (?:now |currently )?(?:full|fully booked|sold out)\\b',PART_FULL=new RegExp('\\b'+IS_FULL,'i');
   const NO_GROUP_FULL=new RegExp('\\b(?:no|none of the|neither of the) (?:\\w+ ){0,3}'+IS_FULL,'i'),IF_FULL=/\b(?:if|when|once|unless) (?:the|a|this) (?:group|session)\b/i;
   const GROUP_NAME=String.raw`\d+\s*(?:[–-]|to)\s*\d+(?: (?:months|years))?`,GROUP_NAMES=`${GROUP_NAME}(?:(?:, and |, | and )${GROUP_NAME})*`;
-  const NAMED_FULL=new RegExp(`\\b(?:the (${GROUP_NAMES})(?: age)? groups?|groups? (${GROUP_NAMES})) ${IS_FULL}`,'gi'),ALL_FULL=new RegExp(`(?<!\\b(?:not|almost|nearly) )\\ball (?:(?:the|of the) )?(?:(\\w+) )?(?:age )?groups ${IS_FULL}`,'gi');
+  const NAMED_FULL=new RegExp(`\\b(?:the (${GROUP_NAMES})(?: age(?:-group)?)?(?: groups?| slots?| group slots?)|(?:groups?|slots?) (${GROUP_NAMES})) ${IS_FULL}`,'gi'),ALL_FULL=new RegExp(`(?<!\\b(?:not|almost|nearly) )\\ball (?:(?:the|of the) )?(?:(\\w+) )?(?:age(?:-group)? )?(?:groups|slots|group slots) ${IS_FULL}`,'gi');
   function fullGroups(text,groups) {
     const plain=name=>name.replace(/\s*(?:[–-]|to)\s*/,'–'),out=new Set(),named=[...text.matchAll(NAMED_FULL)],all=[...text.matchAll(ALL_FULL)];
     if(!groups.length||named.length+all.length!==(text.match(new RegExp(PART_FULL,'gi'))||[]).length)return [];
@@ -460,17 +460,22 @@
         out.add(found[0]);
       }
     }
-    const others=text.match(/\bother (\w+) (?:age )?groups\b/i);
+    const others=text.match(/\bother (\w+) (?:age(?:-group)? )?(?:groups|slots|group slots)\b/i);
     return others&&countOf(others[1])+out.size!==groups.length?[]:groups.filter(g=>out.has(g));
   }
-  function groupFull(a) {
+  // The day the page was read: "on 2026-12-29" or a sentence that opens with "On 29 December 2026". Any other day of the text ("the page for
+  // 9 January 2027") may be a day of the course.
+  const readDays=text=>[...text.matchAll(/\bon (20\d\d-\d\d-\d\d)\b/gi)].map(m=>m[1]).concat([...text.matchAll(/(?:^|[.;]\s+)On (\d{1,2}) ([A-Z][a-z]+) (20\d\d)\b/g)].map(m=>`${m[3]}-${String(MONTHS[m[2].toLowerCase()]||0).padStart(2,'0')}-${m[1].padStart(2,'0')}`));
+  function groupFull(a,today='') {
     if(a.format==='self'||full(a))return null;
     const english=(a.english||a).notes||[],hits=english.map((text,i)=>i).filter(i=>PART_FULL.test(english[i])&&!IF_FULL.test(english[i])&&!NO_GROUP_FULL.test(english[i]));
     if(!hits.length)return null;
-    const days=hits.map(i=>[...new Set([...english[i].matchAll(/\bon (20\d\d-\d\d-\d\d)\b/gi)].map(m=>m[1]))]),date=days.every(list=>list.length===1&&list[0]===days[0][0])&&validDate(days[0][0])?days[0][0]:'';
+    const days=hits.map(i=>[...new Set(readDays(english[i]))]),one=days.every(list=>list.length===1&&list[0]===days[0][0])&&validDate(days[0][0])?days[0][0]:'',date=today&&one>today?'':one; // a day to come is no day of reading
     const groups=ageGroups(a),found=hits.map(i=>fullGroups(english[i],groups)),sure=date&&found.every(list=>list.length);
     return {date,groups:sure?groups.filter(g=>found.some(list=>list.includes(g))):[],total:groups.length,text:a.notes?.length===english.length?a.notes[hits[0]]:''};
   }
+  // Several sessions of one day are one date.
+  const countDays=events=>new Set(events.map(e=>e.date)).size;
   // After this many days what was seen of the free places is said as past.
   const PLACES_DAYS=14;
   // "Saturday 9 January (year not printed): …": a start with a weekday and a day but no year. {weekday 1-7, day, month}.
@@ -567,5 +572,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={ageGroups,groupFull,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

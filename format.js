@@ -65,12 +65,12 @@
     const parentShort = a => t('parent.' + (['yes', 'no'].includes(a.parent) ? a.parent : 'unknown') + '.short');
     const langText = a => a.languages.length ? a.languages.map(l => l === 'none' ? t('lang.none') : l === 'DE/FR' ? t('lang.bilingual') : l === 'DE' ? t('lang.de') : l === 'FR' ? t('lang.fr') : l).join(' · ') : null;
     const nextText = (a, upcoming, past) => {
-      if (upcoming.length) { const e = upcoming[0]; return t('date.next', {date: dayDate(e.date), time: e.start ? clockLabel(e) : t('time.tbc')}) + (upcoming.length > 1 ? ' ' + t('date.more', {n: upcoming.length - 1}) : ''); }
+      if (upcoming.length) { const e = upcoming[0]; return t('date.next', {date: dayDate(e.date), time: e.start ? clockLabel(e) : t('time.tbc')}) + (P().countDays(upcoming) > 1 ? ' ' + t('date.more', {n: P().countDays(upcoming) - 1}) : ''); }
       if (past.length) return t('date.passed', {date: dayDate(past[past.length - 1].date)});
       return null;
     };
     // The next date without "Next:", for the table column that is already headed "Next date".
-    const nextShort = upcoming => { const e = upcoming[0]; return `${dayDate(e.date)}, ${e.start ? clockLabel(e) : t('time.tbc')}` + (upcoming.length > 1 ? ' ' + t('date.more', {n: upcoming.length - 1}) : ''); };
+    const nextShort = upcoming => { const e = upcoming[0]; return `${dayDate(e.date)}, ${e.start ? clockLabel(e) : t('time.tbc')}` + (P().countDays(upcoming) > 1 ? ' ' + t('date.more', {n: P().countDays(upcoming) - 1}) : ''); };
     // ---- The rows of a card's first screen: a short value, a second line, and whether the two say all of the card's own text (whole). ----
     // The first statement of a text, and the others: "Adult CHF 8; child CHF 3 …" and "Free entry. The book can be bought."
     // A separator inside brackets separates nothing: "(announcement of the commune; no date on the page)" stays whole.
