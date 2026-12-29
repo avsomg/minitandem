@@ -153,7 +153,7 @@ test('one full age group does not make the course full, and the button leads to 
 
 test('the unit of a course price and the duty to buy more than one lesson are two facts', () => {
   const UNITS = {
-    lesson: ['CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.', 'CHF 50 / 50 minutes', 'CHF 20 per lesson'],
+    lesson: ['CHF 23 per 15-minute Motricité lesson, billed per mid-semester period and payable in advance; pool entry included. Trial: 3 lessons for CHF 50, payable in advance.', 'CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.', 'CHF 50 / 50 minutes', 'CHF 20 per lesson'],
     course: ['CHF 560 / 14 lessons', 'CHF 375 / 15 sessions of 30 minutes', "CHF 30 per course (includes a small z'Vieri)", 'CHF 324.00 for a 12-lesson course (Flottabilité & motricité); free trial lesson', 'CHF 90.- for the one-day course (2 lessons in a row, 100 min)', 'CHF 198.00 per course (11 sessions) on the current listing.', 'CHF 273 for 7 sessions; pool entry included'],
     period: ['CHF 220 / semester', 'CHF 280 per person per semester for 12 lessons of 45 minutes', 'CHF 120 per month for one 3h30 morning workshop a week', 'CHF 147 per billing cycle (billed every two months) for the 45-minute weekly parent–child class', "CHF 245.00 per child per quarter, including z'Nüni and one lunch a month (CHF 980.00 per year)"],
     '': ['Price not published', 'CHF 100'],

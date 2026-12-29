@@ -643,7 +643,7 @@ test('canton follow-up preserves uncertainty and filters across every district',
 });
 
 test('See follow-up cards use normal filters and do not revive obsolete schedules',()=>{
-  const {C,P,list,state,store,byId}=load();
+  const {C,P,V,t,list,state,store,byId}=load();
   const added=['familybloom-yoga','familybloom-mini-move','stimm-family','suniai-family-yoga','kibim-murten','baby-bade-murten','schlittschuh-gurmels','gym-parents-misery','jeux-apav-vully-2026'];
   assert.equal(new Set(added).size,added.length);
   for(const id of added){
@@ -680,11 +680,24 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.equal(byId.get('suniai-family-yoga').events.length,3);
   assert.equal(byId.get('jeux-apav-vully-2026').events[0].start,'');
   assert.equal(byId.get('familybloom-yoga').amount,null);
-  for(const id of ['stimm-family','baby-bade-murten'])assert.equal(byId.get(id).min,null,`${id}: historical age must remain unconfirmed`);
+  assert.equal(byId.get('stimm-family').min,null,'stimm-family: historical age must remain unconfirmed');
+  // A fitting age is no free place: the full group and "choose your group" stay on the card.
+  const page=V.detail(baby);assert.match(page,/4–12 months group as full/);assert.match(page,/Places are shown per age group/);assert.ok(!page.includes(t('admission.dropin')));
   const gym=byId.get('gym-parents-misery');
   assert.equal(gym.status,'check','gym-parents-misery: the undated brochure keeps the card on check');
   // Since the review of 10 December 2026 the note reads "... and it does not give the current season."
   assert.ok(gym.notes.some(note=>/does not give the current season/.test(note)),'gym-parents-misery: the card says the source does not confirm the season');
+});
+
+// The pool's page names the youngest group "4-12 Mt" (read on 29 December 2026). The controller did not accept the lower age: its number check reads
+// "Monate" but not "Mt". Until an approved update brings it, the filter treats the course as an unknown age, also for a baby of 3 months.
+// Remove the todo with that update.
+test('the Murten baby course is found from 4 months, by the ordinary age filter',{todo:'the lower age has not passed the editorial check'},()=>{
+  const {C,list,state,store,byId}=load(),baby=byId.get('baby-bade-murten');
+  for(const [months,fits] of [[3,false],[4,true],[12,true],[59,true],[72,false]])for(const unknown of [true,false]){
+    store.personal.age=months/12;state.f.includeUnknownAge=unknown;
+    assert.equal(C.ageFit(baby,months/12),fits,months+' months');assert.equal(ids(list()).includes(baby.id),fits,`${months} months, unknown ages ${unknown}`);
+  }
 });
 
 test('uncertain sources do not become current eligibility or invented calendar dates',()=>{

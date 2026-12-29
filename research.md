@@ -11312,13 +11312,13 @@ To confirm before visiting:
 - Status: Current information available
 - Place: Billens-Hennens
 - District: Glâne
-- Checked: 2026-11-07
+- Checked: 2026-12-29
 - Address: Piscine HFR Billens, Route de l’Hôpital 1, 1681 Billens-Hennens
 - Age: Motricité group, 12 months to 3 or 4 years
 - Adult: An adult takes part in the course in the water with the child and is responsible for the child both in and out of the water.
 - Language: To be confirmed
 - Schedule: Weekly, outside school holidays; the specific day and time to be confirmed.
-- Price: CHF 23 per Motricité session (15 minutes), entry for the adult and child included; 3 trial sessions CHF 50.
+- Price: CHF 23 per 15-minute Motricité lesson, billed per mid-semester period and payable in advance; pool entry for one child and one adult is included. Prices are subject to change. Trial: 3 lessons for CHF 50, payable in advance.
 - Contact: Kids Natation; info@kidsnatation.ch
 - Courses are billed per period and are payable in advance and non-refundable.
 - Enrolment renews automatically from period to period unless the operator is told otherwise.
@@ -11332,9 +11332,11 @@ To confirm before visiting:
 - **Registration** (Organiser source): Enrolment is needed: the operator says a medical certificate from the child's paediatrician must be shown when registering. Enrolment renews automatically from period to period unless stated otherwise, and cancelling must be done at least 4 lessons before the next billing. Whether a place is free in the Motricité group is not stated. [Source](https://www.kidsnatation.ch/accueil-2/)
 - **Conditions of enrolment** (Organiser source): Courses are billed per period and are payable in advance and non-refundable. Enrolment renews automatically from period to period unless the operator is told otherwise. Cancellation must be made at least 4 lessons before the next billing. A medical certificate from the child's paediatrician must be presented at registration. [Source](https://www.kidsnatation.ch/accueil-2/)
 - **Trial offer** (Organiser source): The operator offers three trial lessons for CHF 50 in total, payable in advance. The page does not say whether the CHF 50 is credited against later enrolment. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Motricité group and tariff** (Organiser source): The operator's tariff page lists the Motricité group (15 minutes, 12 months to 3-4 years) at CHF 23 per lesson of 15 minutes. Lessons are held weekly outside school holidays and billed per mid-semester period, payable in advance. The tariff includes pool entry for one child and one adult, and prices are subject to change. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Medical certificate** (Organiser source): The operator's general conditions say a medical certificate from the child's paediatrician must be presented at enrolment. The page states this as a general condition and does not mention exceptions. [Source](https://www.kidsnatation.ch/accueil-2/)
+- **Course location** (Organiser source): The operator's contact page lists the course location as the HFR Billens pool, Rte de l’Hôpital 1, 1681 Billens-Hennens. [Source](https://www.kidsnatation.ch/contact/)
 
 To confirm before visiting:
-- Free places, the 2026/27 timetable, the instructor's language and whether a medical certificate is required in a specific case are to be confirmed.
 - Which weekday and time does the Motricité group meet?
 - In which language are the sessions given?
 - Is the pool area for this course indoors?
@@ -11342,6 +11344,7 @@ To confirm before visiting:
 - Is a place free in the Motricité group when registering?
 - Are there exceptions to the medical certificate requirement?
 - Is the CHF 50 for the three trial lessons credited against later enrolment?
+- What is the 2026/27 timetable (weekday and time) of the Motricité group?
 
 - [Operator: age, parent, price and trial block](https://www.kidsnatation.ch/accueil-2/)
 - [Operator: pool address and contact](https://www.kidsnatation.ch/contact/)

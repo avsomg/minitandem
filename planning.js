@@ -187,7 +187,7 @@
   // What the first amount of the price pays for, as the English price says it: one lesson, a period (month, semester, billing cycle), a whole
   // course; '' when it does not say. Whether a family has to buy more than that is another fact (practical.commitment).
   const PERIOD=/^\D*[\d.,–-]+[^;,(]*?(?:\bper|\/|\bfor the)\s+(?:billing cycle|semester|trimester|quarter|month|term|year|season)\b/i;
-  const LESSON=/^\D*[\d.,–-]+[^;,(]*?(?:\bper\s+(?:[^\s;,(]+\s+)?(?:session|lesson|class)\b|\/\s*(?:session|lesson|class|\d+\s*min\w*)\b)/i;
+  const LESSON=/^\D*[\d.,–-]+[^;,(]*?(?:\bper\s+(?:[^\s;,(]+\s+){0,3}(?:session|lesson|class)\b|\/\s*(?:session|lesson|class|\d+\s*min\w*)\b)/i;
   const BLOCK=/\bper course\b|\bfor (?:the|an?)\b[^;,(]*\bcourse\b|(?:\/|\bfor)\s*\d+\s+(?:sessions|lessons|classes)\b/i;
   const priceUnit=a=>{const text=String((a.english||a).price??'').split(';')[0];return PERIOD.test(text)?'period':LESSON.test(text)?'lesson':BLOCK.test(text)?'course':'';};
   // Hours at which not everyone is let in ("entry between 06:00 and 08:00 only with a subscription"): the parts of the schedule that say so,
