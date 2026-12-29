@@ -192030,6 +192030,596 @@
         "How many children are in a group?"
       ]
     }
+  },
+  {
+    "jobId": "20db503a-64b7-400b-9886-74cdb15e8c9f",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": 5,
+      "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.",
+      "days": [
+        6
+      ],
+      "events": [],
+      "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+      "price": "CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.",
+      "priceKind": "course",
+      "amount": 198,
+      "contacts": [
+        {
+          "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+          "phone": "026 672 36 36",
+          "email": "info@schwimmbad-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+          "label": "Poster of the completed course: age, format and rate"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/imprint",
+          "label": "Pool operator: address and contacts"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "label": "Additional check: status"
+        }
+      ],
+      "notes": [
+        "On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.",
+        "The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.",
+        "The page does not state whether pool entry is included in the course price or how registration works."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-20",
+      "id": "baby-bade-murten",
+      "name": "Baby Bade-Plausch · Murten",
+      "category": "water",
+      "town": "Murten",
+      "parentDetails": "Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "How long will each session last, and does it take place in the indoor pool?",
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": null,
+          "text": "The course page does not describe how registration works.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Whether the course takes place indoors is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": null,
+          "text": "Session length for the new course is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "costNote": {
+          "value": null,
+          "text": "CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "commitment": {
+          "value": true,
+          "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        }
+      },
+      "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+      "geo": {
+        "label": "Lausannestrasse 2 3280 Murten",
+        "lat": 46.926544189453125,
+        "lon": 7.110995769500732,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Previous course",
+          "kind": "historical",
+          "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+        },
+        {
+          "field": "Pool",
+          "kind": "official",
+          "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+          "url": "https://www.schwimmbad-murten.ch/de/imprint"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "age",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page labels the youngest group of the current course as 4–12 months (written as 'Mt' for months), with the oldest group at 4–5 years. The lower age is published in months only, so the card's lower age in years stays unset.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "How long will each session last, and does it take place in the indoor pool?",
+        "Which year is the Saturday 9 January start, and what are the later dates?",
+        "How long is each session, and in which language is it taught?",
+        "Is pool entry included in the course price?",
+        "How do families register for a group?",
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "baby-bade-murten",
+      "findings": [
+        {
+          "field": "age",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page labels the youngest group of the current course as 4–12 months (written as 'Mt' for months), with the oldest group at 4–5 years. The lower age is published in months only, so the card's lower age in years stays unset.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+      ]
+    }
+  },
+  {
+    "jobId": "efc50c1b-6b95-4036-9fb4-3bd0e17ae14f",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": 5,
+      "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.",
+      "days": [
+        6
+      ],
+      "events": [],
+      "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+      "price": "CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.",
+      "priceKind": "course",
+      "amount": 198,
+      "contacts": [
+        {
+          "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+          "phone": "026 672 36 36",
+          "email": "info@schwimmbad-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+          "label": "Poster of the completed course: age, format and rate"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/imprint",
+          "label": "Pool operator: address and contacts"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "label": "Additional check: status"
+        }
+      ],
+      "notes": [
+        "On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.",
+        "The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.",
+        "The page does not state whether pool entry is included in the course price or how registration works."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-20",
+      "id": "baby-bade-murten",
+      "name": "Baby Bade-Plausch · Murten",
+      "category": "water",
+      "town": "Murten",
+      "parentDetails": "Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          },
+          {
+            "field": "age",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page labels the youngest group of the current course as 4–12 months (written as 'Mt' for months), with the oldest group at 4–5 years. The lower age is published in months only, so the card's lower age in years stays unset.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "How long will each session last, and does it take place in the indoor pool?",
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?",
+          "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": null,
+          "text": "The course page does not describe how registration works.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Whether the course takes place indoors is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": null,
+          "text": "Session length for the new course is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "costNote": {
+          "value": null,
+          "text": "CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "commitment": {
+          "value": true,
+          "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        }
+      },
+      "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+      "geo": {
+        "label": "Lausannestrasse 2 3280 Murten",
+        "lat": 46.926544189453125,
+        "lon": 7.110995769500732,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Previous course",
+          "kind": "historical",
+          "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+        },
+        {
+          "field": "Pool",
+          "kind": "official",
+          "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+          "url": "https://www.schwimmbad-murten.ch/de/imprint"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "age",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page labels the youngest group of the current course as 4–12 months (written as 'Mt' for months), with the oldest group at 4–5 years. The lower age is published in months only, so the card's lower age in years stays unset.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The page gives no lower age in whole years for any group, so the lower age in years stays unset.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "How long will each session last, and does it take place in the indoor pool?",
+        "Which year is the Saturday 9 January start, and what are the later dates?",
+        "How long is each session, and in which language is it taught?",
+        "Is pool entry included in the course price?",
+        "How do families register for a group?",
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {},
+      "cardId": "baby-bade-murten",
+      "findings": [
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The page gives no lower age in whole years for any group, so the lower age in years stays unset.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "ec92272c-16d5-4554-a2fa-086dc9efa144",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": 5,
+      "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.",
+      "days": [
+        6
+      ],
+      "events": [],
+      "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+      "price": "CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.",
+      "priceKind": "course",
+      "amount": 198,
+      "contacts": [
+        {
+          "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+          "phone": "026 672 36 36",
+          "email": "info@schwimmbad-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+          "label": "Poster of the completed course: age, format and rate"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/imprint",
+          "label": "Pool operator: address and contacts"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "label": "Additional check: status"
+        }
+      ],
+      "notes": [
+        "On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.",
+        "The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.",
+        "The page does not state whether pool entry is included in the course price or how registration works."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-20",
+      "id": "baby-bade-murten",
+      "name": "Baby Bade-Plausch · Murten",
+      "category": "water",
+      "town": "Murten",
+      "parentDetails": "Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          },
+          {
+            "field": "age",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page labels the youngest group of the current course as 4–12 months (written as 'Mt' for months), with the oldest group at 4–5 years. The lower age is published in months only, so the card's lower age in years stays unset.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          },
+          {
+            "field": "min",
+            "kind": "official",
+            "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The page gives no lower age in whole years for any group, so the lower age in years stays unset.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "How long will each session last, and does it take place in the indoor pool?",
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?",
+          "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": null,
+          "text": "The course page does not describe how registration works.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Whether the course takes place indoors is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": null,
+          "text": "Session length for the new course is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "costNote": {
+          "value": null,
+          "text": "CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "commitment": {
+          "value": true,
+          "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        }
+      },
+      "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+      "geo": {
+        "label": "Lausannestrasse 2 3280 Murten",
+        "lat": 46.926544189453125,
+        "lon": 7.110995769500732,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Previous course",
+          "kind": "historical",
+          "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+        },
+        {
+          "field": "Pool",
+          "kind": "official",
+          "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+          "url": "https://www.schwimmbad-murten.ch/de/imprint"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "How long will each session last, and does it take place in the indoor pool?",
+        "Which year is the Saturday 9 January start, and what are the later dates?",
+        "How long is each session, and in which language is it taught?",
+        "Is pool entry included in the course price?",
+        "How do families register for a group?",
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "min": 0.33
+      },
+      "practicalPatch": {},
+      "cardId": "baby-bade-murten",
+      "findings": [
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+      ]
+    }
   }
 ];
 })();

@@ -689,10 +689,9 @@ test('See follow-up cards use normal filters and do not revive obsolete schedule
   assert.ok(gym.notes.some(note=>/does not give the current season/.test(note)),'gym-parents-misery: the card says the source does not confirm the season');
 });
 
-// The pool's page names the youngest group "4-12 Mt" (read on 29 December 2026). The controller did not accept the lower age: its number check reads
-// "Monate" but not "Mt". Until an approved update brings it, the filter treats the course as an unknown age, also for a baby of 3 months.
-// Remove the todo with that update.
-test('the Murten baby course is found from 4 months, by the ordinary age filter',{todo:'the lower age has not passed the editorial check'},()=>{
+// The pool's page names the youngest group "4-12 Mt" and the oldest "4 - 5 jährige" (read on 29 December 2026). A baby of 3 months is too young for
+// every group; the age fits from 4 months, whether or not places with an unknown age are shown.
+test('the Murten baby course is found from 4 months, by the ordinary age filter',()=>{
   const {C,list,state,store,byId}=load(),baby=byId.get('baby-bade-murten');
   for(const [months,fits] of [[3,false],[4,true],[12,true],[59,true],[72,false]])for(const unknown of [true,false]){
     store.personal.age=months/12;state.f.includeUnknownAge=unknown;

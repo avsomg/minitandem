@@ -6072,6 +6072,7 @@ To confirm before visiting:
 - **Previous course** (Historical information): Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - **Pool** (Organiser source): Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36. [Source](https://www.schwimmbad-murten.ch/de/imprint)
 - **Schedule** (Organiser source): On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- **min** (Organiser source): Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 
 To confirm before visiting:
 - How long will each session last, and does it take place in the indoor pool?
@@ -6080,6 +6081,7 @@ To confirm before visiting:
 - Is pool entry included in the course price?
 - How do families register for a group?
 - Does the parent join in the water or watch from the side?
+- Does the pool apply a firm minimum age of 4 months for the youngest group?
 
 - [Poster of the completed course: age, format and rate](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - [Pool operator: address and contacts](https://www.schwimmbad-murten.ch/de/imprint)
