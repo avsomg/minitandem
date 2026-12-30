@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {JobQueue,digest} from './jobs.mjs';
+import {JobQueue,digest,openChains} from './jobs.mjs';
 
 function fixture(t){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-queue-test-'));let now='2026-10-02T08:00:00.000Z';
@@ -48,6 +48,78 @@ test('a queued new reason does not keep a completed previous chain open forever'
   const review=queue.claim('verify','reviewer');queue.finish(review.id,review.token,'verify',{verdict:'approve'});
   queue.enqueue(spec('facts','card','new-version'));
   assert.equal(queue.openChains().length,0);assert.ok(queue.claim('search','reader',{maxOpenChains:1}));
+});
+// Synthetic history: rows in insertion order, each forced into the given state.
+function history(queue,rows,{card='card',chained=true}={}){
+  let root;
+  return rows.map(([kind,state],index)=>{
+    const job=queue.enqueue({...spec(kind,card,'h'+index),payload:chained&&root?{chainId:root}:{}});
+    if(!root){root=job.id;if(chained)queue.db.prepare('UPDATE jobs SET payload=? WHERE id=?').run(JSON.stringify({chainId:root}),root);}
+    queue.db.prepare('UPDATE jobs SET state=? WHERE id=?').run(state,job.id);
+    return job.id;
+  });
+}
+test('a summary that inherits the chain id does not reopen a finished chain',t=>{
+  for(const state of ['attention','done']){
+    const {queue}=fixture(t);
+    history(queue,[['facts','done'],['verify-facts','done'],['integrate','done'],['review-patch',state],['summarize','done'],['review-summary','done']]);
+    const before=queue.db.prepare('SELECT * FROM jobs ORDER BY rowid').all();
+    assert.deepEqual(queue.openChains(),[],state);
+    assert.deepEqual(queue.db.prepare('SELECT * FROM jobs ORDER BY rowid').all(),before,'no row or status changes');
+    queue.enqueue(spec('facts','next'));assert.equal(queue.claim('search','reader',{maxOpenChains:1}).card_id,'next',state);
+  }
+});
+test('unfinished rework stays open whatever a summary with the same chain id does',t=>{
+  for(const chained of [true,false])for(const [kind,state] of [['facts','ready'],['verify-facts','retry'],['adjudicate-facts','ready'],['integrate','leased'],['review-patch','ready'],['qa','ready']]){
+    const {queue}=fixture(t);
+    history(queue,[['facts','done'],[kind,state]],{chained});
+    // A historical chain has no ids; a later summary may still carry the root's id.
+    const root=queue.list().find(job=>job.input_revision==='h0').id;
+    queue.enqueue({...spec('review-summary','card','summary'),payload:{chainId:root}});
+    queue.db.prepare("UPDATE jobs SET state='done' WHERE kind='review-summary'").run();
+    const chains=queue.openChains();
+    // qa closes a chain. An unstarted facts row without a chain id is not a member, so the historical root stays last.
+    const last=kind==='facts'&&!chained?['facts','done']:[kind,state];
+    assert.deepEqual(chains.map(chain=>[chain.chainId,chain.kind,chain.state]),kind==='qa'?[]:[[root,...last]],kind);
+  }
+});
+test('openChains reads only the chain id and agrees with fully decoded rows, also read-only',t=>{
+  const {queue,file}=fixture(t);
+  history(queue,[['facts','done'],['verify-facts','ready']],{card:'open'});
+  history(queue,[['facts','done'],['verify-facts','done'],['integrate','ready']],{card:'historical',chained:false});
+  history(queue,[['facts','done'],['verify-facts','await-source']],{card:'waiting'});
+  history(queue,[['facts','superseded']],{card:'abandoned'});
+  queue.db.prepare("UPDATE jobs SET payload=json_set(payload,'$.bulk',?) WHERE card_id='open'").run('x'.repeat(100000));
+  const rows=queue.db.prepare('SELECT * FROM jobs ORDER BY rowid').all().map(row=>({...row,payload:JSON.parse(row.payload)}));
+  const expected=openChains(rows,queue.now());
+  assert.deepEqual(expected.map(chain=>chain.card),['open','historical']);
+  assert.deepEqual(queue.openChains(),expected);
+  const reader=new JobQueue(file,{readOnly:true,now:queue.now});
+  try{assert.deepEqual(reader.openChains(),expected);}finally{reader.close();}
+});
+test('summary counts each approved job and card once and honours rejected flags, also read-only',t=>{
+  const {queue,file}=fixture(t);
+  const add=(kind,card,revision,state,artifacts)=>{
+    const job=queue.enqueue(spec(kind,card,revision));
+    queue.db.prepare('UPDATE jobs SET state=? WHERE id=?').run(state,job.id);
+    artifacts.forEach((value,index)=>queue.db.prepare('INSERT INTO artifacts VALUES (?,?,?,?,?)')
+      .run(`${job.id}-${index}`,job.id,'verify',JSON.stringify(value),queue.now()));
+  };
+  const approve=(checkedCoverage,extra={})=>({result:{verdict:'approve',...(checkedCoverage&&{checkedCoverage})},...extra});
+  add('review-patch','a','1','done',[approve(['age']),approve(),approve(['age'])]);
+  add('review-patch','a','2','done',[approve()]);
+  add('review-patch','b','1','done',[approve([],{rejected:null})]);
+  add('review-patch','c','1','done',[approve(['age'],{rejected:true}),approve(['age'],{rejected:false})]);
+  add('review-patch','d','1','done',[{result:{verdict:'reject',checkedCoverage:['age']}}]);
+  add('review-patch','e','1','done',[approve(['age'],{rejected:true}),approve()]);
+  add('review-patch','f','1','attention',[approve(['age'])]);
+  add('verify','g','1','done',[approve(['age'])]);
+  add('review-patch','h','1','done',[]);
+  const summary=queue.summary();
+  assert.equal(summary.appliedUpdates,4);assert.equal(summary.updatedCards,3);assert.equal(summary.fullyReviewedCards,1);
+  assert.equal(summary.artifacts,12);assert.equal(summary.completedJobs,8);
+  const reader=new JobQueue(file,{readOnly:true,now:queue.now});
+  try{assert.deepEqual(reader.summary(),summary);}finally{reader.close();}
 });
 test('investigated circuit reset starts a new failure window without erasing history',t=>{
   const {queue}=fixture(t);

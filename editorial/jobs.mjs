@@ -33,7 +33,9 @@ export function openChains(rows,now=new Date().toISOString()){
     const jobs=rows.filter(job=>job.card_id===card),root=jobs.findLast(job=>job.kind==='facts'&&job.state!=='superseded'&&(job.payload.chainId||['done','leased'].includes(job.state)));
     if(!root)continue;
     const start=jobs.indexOf(root),chainId=root.payload.chainId||root.id;
-    const members=jobs.filter((job,index)=>job.id===chainId||(job.payload.chainId?job.payload.chainId===chainId:index>=start&&DOWNSTREAM.includes(job.kind)));
+    // Only fact work belongs to a chain. A card summary can inherit the chain id and must neither reopen nor close the chain.
+    const members=jobs.filter((job,index)=>(job.kind==='facts'||DOWNSTREAM.includes(job.kind))&&
+      (job.id===chainId||(job.payload.chainId?job.payload.chainId===chainId:index>=start&&DOWNSTREAM.includes(job.kind))));
     const last=members.at(-1);
     if(!last||['attention','await-source','superseded'].includes(last.state)||last.kind==='qa'||last.kind==='review-patch'&&last.state==='done')continue;
     const startedAt=members[0].created_at;
@@ -154,7 +156,12 @@ export class JobQueue{
       });
     });
   }
-  openChains(){return openChains(this.db.prepare('SELECT * FROM jobs ORDER BY rowid').all().map(decode),this.now());}
+  openChains(){
+    // chainId is the only payload field openChains reads; do not bring every payload of a large queue into JavaScript.
+    const rows=this.db.prepare("SELECT id,kind,card_id,state,created_at,json_extract(payload,'$.chainId') AS chain_id FROM jobs ORDER BY rowid").all()
+      .map(({chain_id,...job})=>({...job,payload:{chainId:chain_id}}));
+    return openChains(rows,this.now());
+  }
   dispositions(){return this.db.prepare('SELECT * FROM source_dispositions').all();}
   recordDisposition(job,state){
     for(const source of job.payload.sourceTasks||[])this.db.prepare('INSERT OR REPLACE INTO source_dispositions VALUES (?,?,?,?,?,?,?,?)')
@@ -278,19 +285,19 @@ export class JobQueue{
   }
   summary(){
     const counts=this.db.prepare('SELECT kind,state,count(*) AS count FROM jobs GROUP BY kind,state').all();
+    // One pass over artifacts, one row per approved job. artifacts has no job_id index, so a subquery per job rescans the table.
+    const approved=this.db.prepare(`WITH approved AS MATERIALIZED (
+        SELECT job_id,max(json_array_length(data,'$.result.checkedCoverage')>0) AS covered FROM artifacts
+        WHERE job_id IN (SELECT id FROM jobs WHERE kind='review-patch' AND state='done')
+        AND json_extract(data,'$.result.verdict')='approve' AND json_extract(data,'$.rejected') IS NULL
+        GROUP BY job_id)
+      SELECT count(*) AS updates,count(DISTINCT card_id) AS cards,count(DISTINCT CASE WHEN approved.covered THEN card_id END) AS fullCards
+      FROM approved CROSS JOIN jobs ON jobs.id=approved.job_id`).get();
     return {project:PROJECT_ID,generatedAt:this.now(),counts,circuit:this.circuit(),
       oldestReady:this.db.prepare("SELECT min(created_at) AS date FROM jobs WHERE state='ready'").get().date,
       artifacts:this.db.prepare('SELECT count(*) AS count FROM artifacts').get().count,
       completedJobs:this.db.prepare("SELECT count(*) AS count FROM jobs WHERE state='done'").get().count,
-      appliedUpdates:this.db.prepare(`SELECT count(*) AS count FROM jobs WHERE kind='review-patch' AND state='done' AND EXISTS(
-        SELECT 1 FROM artifacts WHERE artifacts.job_id=jobs.id AND json_extract(data,'$.result.verdict')='approve'
-        AND json_extract(data,'$.rejected') IS NULL)`).get().count,
-      updatedCards:this.db.prepare(`SELECT count(DISTINCT card_id) AS count FROM jobs WHERE kind='review-patch' AND state='done' AND EXISTS(
-        SELECT 1 FROM artifacts WHERE artifacts.job_id=jobs.id AND json_extract(data,'$.result.verdict')='approve'
-        AND json_extract(data,'$.rejected') IS NULL)`).get().count,
-      fullyReviewedCards:this.db.prepare(`SELECT count(DISTINCT card_id) AS count FROM jobs WHERE kind='review-patch' AND state='done' AND EXISTS(
-        SELECT 1 FROM artifacts WHERE artifacts.job_id=jobs.id AND json_extract(data,'$.result.verdict')='approve'
-        AND json_array_length(data,'$.result.checkedCoverage')>0 AND json_extract(data,'$.rejected') IS NULL)`).get().count,
+      appliedUpdates:approved.updates,updatedCards:approved.cards,fullyReviewedCards:approved.fullCards,
       publishedReleases:this.db.prepare("SELECT count(*) AS count FROM releases WHERE state='published'").get().count,
       pendingWrites:this.db.prepare('SELECT count(*) AS count FROM outbox WHERE delivered=0').get().count};
   }
