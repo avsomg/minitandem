@@ -45,25 +45,30 @@ test('a notice keeps its order: over, then a risk, then closed, then full, then 
   }
 });
 
-test('the baby course of Murten: one dated full group, a block price, a start without a year and the times by age',()=>{
+test('Murten programme: two dated full groups, eleven Saturdays, both languages and a course fee',()=>{
   const S=stacks.fr,html=S.html('baby-bade-murten');
-  assert.equal(note(html),bare(S.t('first.places')+' '+S.t('first.groupFull',{group:S.P.groupFull(S.text.shown(S.byId.get('baby-bade-murten'))).groups[0].label,date:S.F.shortDate('2026-12-29')})));
-  assert.match(note(html),/4–12\smois/);assert.ok(!/12–18/.test(note(html)),'only the group the card calls full');
+  assert.match(note(html),/4–12 mois et 12–18 mois complets au 29 déc/);
+  assert.deepEqual(marks(html),[true,true,false,false,false,false]);
   assert.equal(value(S,html,'fact.age').replace(/\s/g,' '),'4 mois–5 ans 6 groupes');
-  assert.match(value(S,html,'first.price').replace(/\s/g,' '),/^198 CHF pour 11 séances/);
-  const start=value(S,html,'first.start').replace(/\s/g,' ');assert.match(start,/^Samedi 9 janvier/);assert.ok(start.includes(bare(S.t('first.yearOpen'))));assert.ok(!/202\d/.test(start));
-  assert.equal(value(S,html,'first.language'),bare(S.t('first.open')));
-  assert.equal((fold(html).match(/<li>/g)||[]).length,6);for(const time of ['09:50','10:25','11:00','11:35','12:10','12:45'])assert.ok(fold(html).includes(time),time);
-  // Places move: after two weeks the same line says that it may have changed.
-  const later=stack('fr','2027-01-20');assert.ok(bare(later.html('baby-bade-murten')).includes(bare(later.t('first.groupFullOld',{group:later.P.groupFull(later.text.shown(later.byId.get('baby-bade-murten'))).groups[0].label,date:later.F.shortDate('2026-12-29')}))));
+  assert.match(value(S,html,'first.price'),/^198 CHF pour 11 séances/);
+  assert.match(value(S,html,'first.start'),/^Samedi 9 janvier.*\+10/);
+  assert.equal(value(S,html,'first.language'),'Allemand et français');
+  assert.equal((fold(html).match(/<li>/g)||[]).length,6);
+  for(const time of ['09:50','10:25','11:00','11:35','12:10','12:45'])assert.ok(fold(html).includes(time),time);
+});
+test('a course start without a year must stay uncertain',()=>{
+  const S=stacks.fr,html=S.V.detail(course(S,'fr',FULL(1)));
+  const start=value(S,html,'first.start');
+  assert.match(start,/^Samedi 9 janvier/);assert.ok(start.includes(bare(S.t('first.yearOpen'))));assert.ok(!/202\d/.test(start));
 });
 
 // The baby course with other words on its page: the full groups, the schedule and the dates are made up here, the catalogue is not touched.
 const PROGRAMME={en:'Saturdays 9 January to 20 March 2027, 11 lessons of 30 minutes: 4–12 months 09:50–10:20, 12–18 months 10:25–10:55, 18–24 months 11:00–11:30, 2–3 years 11:35–12:05, 3–4 years 12:10–12:40 and 4–5 years 12:45–13:15.',
   de:'Samstags 9. Januar bis 20. März 2027, 11 Lektionen zu 30 Minuten: 4–12 Monate 09:50–10:20, 12–18 Monate 10:25–10:55, 18–24 Monate 11:00–11:30, 2–3 Jahre 11:35–12:05, 3–4 Jahre 12:10–12:40 und 4–5 Jahre 12:45–13:15.',
   fr:'Les samedis du 9 janvier au 20 mars 2027, 11 séances de 30 minutes : 4–12 mois 09:50–10:20, 12–18 mois 10:25–10:55, 18–24 mois 11:00–11:30, 2–3 ans 11:35–12:05, 3–4 ans 12:10–12:40 et 4–5 ans 12:45–13:15.'};
+const UNDATED={en:'Saturday 9 January (year not printed): six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45.',fr:'Samedi 9 janvier (année non imprimée) : 09:50, 10:25, 11:00, 11:35, 12:10 et 12:45.',de:'Samstag, 9. Januar (Jahr nicht angegeben): 09:50, 10:25, 11:00, 11:35, 12:10 und 12:45.'};
 function course(S,lang,first,{schedule=null,events=[]}={}){
-  const english=S.byId.get('baby-bade-murten'),shown=S.text.shown(english),with_=(a,l)=>({...a,events,notes:[...[first].flat(),...a.notes.slice(1)],...(schedule&&{schedule:schedule[l]})}),card=with_(shown,lang);
+  const english=S.byId.get('baby-bade-murten'),shown=S.text.shown(english),with_=(a,l)=>({...a,events,notes:[first].flat(),schedule:(schedule||UNDATED)[l],scheduleValidThrough:null}),card=with_(shown,lang);
   if(lang!=='en')Object.defineProperty(card,'english',{value:with_(english,'en')});
   return card;
 }
