@@ -100,3 +100,21 @@ test('a playground needs current, public and unrestricted evidence even when the
   const C = at([...cards, far, near, unknown, {...domino, id: 'no-trait'}], '12:00', {playground});
   assert.deepEqual(ids(C.walkUpPlaces(date, {age: P.ageOfMonths(30), near: C.townCentre('Fribourg')})), ['near', 'unknown', 'far']);
 });
+
+test('a weekly pattern alone cannot establish individual dates or an alternating venue', () => {
+  for (const [id, day] of [['bulles-familles-murten', '2027-01-04'], ['family-cafe-murten', '2027-01-13']]) {
+    const card = byId.get(id);
+    const a = {...card, id:'group', events:[], days:[K.weekdayOf(day)], schedule:id.startsWith('bulles')
+      ? 'Mondays 09:00–11:00. No season end date, holiday pauses or individual session dates are published.'
+      : 'Wednesdays 09:00–11:00', notes:id.startsWith('bulles') ? [] : ['Meetings alternate between two venues.']};
+    const make = item => K.create({activities:[item], regions:W.CATALOG_REGIONS, towns:W.CATALOG_TOWNS, planning:P,
+      holidays:W.MINITANDEM_HOLIDAYS, traits:W.MINITANDEM_TRAITS, clock:{today:()=>day,nowHm:()=>'08:00'}});
+    const C = make(a);
+    assert.equal(C.dayPicks(day).count,0,id);
+    assert.equal(C.whenInfo(a,today),null);
+    assert.equal(C.week([a],today)[0].regular.length,0);
+    assert.equal(C.closedToday(a),false);
+    assert.ok(C.filter(K.defaultFilters()).includes(a));
+    assert.equal(make({...a, events:[{date:day,start:'09:00',end:'11:00',address:'Venue A'}]}).dayPicks(day).count,1);
+  }
+});

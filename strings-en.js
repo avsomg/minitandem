@@ -44,7 +44,7 @@
   'day.radius': "Change distance",
   'day.exact': "Only confirmed ages",
   'day.first': "Your first visit",
-  'day.conditions': "About these results",
+  'day.verifyDate': "Check the date and venue with the organiser",
   'day.cafe': "Venue hours · check play area access",
   'visit.saveDate': "Save this date",
   'visit.otherDates': "Other dates",

@@ -604,7 +604,23 @@
     // listed or unconfirmed dates). Such a card stays findable through the weekday filter but is not claimed for a particular day.
     // The week view and the day filters use the same two tests.
     const sessionsOn = (a, date) => a.events.filter(e => e.date === date && inFuture(e));
-    const repeatsOn = (a, date) => !isArchive(a) && !a.events.length && a.days.includes(weekdayOf(date)) && (!a.scheduleValidThrough || a.scheduleValidThrough >= date)
+    // A weekday does not identify an occurrence if the source explicitly
+    // lacks session dates or the series rotates venues. Keep the general
+    // listing. Published occurrences enter through sessionsOn instead.
+    const needsDates = new WeakMap();
+    function requiresSessionDate(a) {
+      const source = a.english || a;
+      if (source.events.length) return false;
+      if (!needsDates.has(source)) {
+        const schedule = source.schedule || '';
+        const missing = /\bno\b[^.!?]{0,90}\bindividual (?:session )?dates\b(?: are)? (?:published|listed|available|provided)\b/i.test(schedule)
+          || /\bindividual (?:session )?dates (?:are )?not (?:yet )?(?:published|listed|available|provided)\b/i.test(schedule);
+        const rotates = [schedule, ...(source.notes || [])].some(text => /\b(?:meetings?|sessions?|locations?|venues?) (?:alternate|alternates|alternating) between\b/i.test(text));
+        needsDates.set(source, missing || rotates);
+      }
+      return needsDates.get(source);
+    }
+    const repeatsOn = (a, date) => !isArchive(a) && !a.events.length && a.days.includes(weekdayOf(date)) && !requiresSessionDate(a) && (!a.scheduleValidThrough || a.scheduleValidThrough >= date)
       && !restrictedOn((a.english || a).schedule, weekdayOf(date)) && hoursOn(a, date).state !== 'closed';
     const OWN = new WeakMap();
     // The weekly hours of a card on a date (dayHours): {state, slot}, with the holidays of its own town and the notices printed on it.
@@ -982,7 +998,7 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,

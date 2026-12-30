@@ -89,3 +89,12 @@ test('only the local record has a session baseline, the shared file has the exis
   assert.equal(clean.eventEnd, '');
   assert.doesNotMatch(s.V.saved().html + s.V.visitForm(s.byId.get(id), clean, true).body, /<img src=x>/);
 });
+
+test('the detail opened from a visit leads with the chosen date, even if earlier dates are available', () => {
+  for (const lang of ['fr','de','en']) {
+    const s = stack({lang}), card=s.byId.get('minimove-schonberg');
+    const day='2027-01-24', html=s.V.detail(card,{date:day});
+    assert.ok(html.includes('<strong>'+s.V.esc(s.F.capital(s.F.dayLong(day)))+'</strong>'));
+    assert.ok(s.C.upcoming(card)[0].date < day);
+  }
+});

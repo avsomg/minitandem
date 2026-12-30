@@ -176,7 +176,7 @@
       return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
     }
     // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
-    const scheduleMark = (a, status, when) => when === null && status === 'check' && C.meets(a) && !C.isOver(a) ? `<span class="r-mark ask">${esc(t('row.checkSchedule'))}</span>` : '';
+    const scheduleMark = (a, status, when) => when === null && (C.requiresSessionDate(a) || status === 'check' && C.meets(a)) && !C.isOver(a) ? `<span class="r-mark ask">${esc(t('row.checkSchedule'))}</span>` : '';
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
@@ -474,11 +474,11 @@
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', rel = relative(p), dist = distanceText(a);
       const title = p.kind === 'session' && a.events[p.eventIndex]?.title && !a.name.includes(a.events[p.eventIndex].title) ? a.events[p.eventIndex].title : '';
       return `<li><a class="pick c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}" data-date="${esc(date)}">` +
-        `<span class="p-time"><b>${key.startsWith('next:') ? esc(F.dayDate(date)) + ' · ' : ''}${esc(pickTime(p))}</b>${key.startsWith('next:') && !p.event && !p.usual ? `<span class="p-rel p-check">${esc(t('day.regular'))}</span>` : ''}${p.usual ? ` <span class="p-rel p-check" aria-hidden="true">${esc(rel)}</span><span class="sr">${esc(t('today.usualFull'))}</span>` : rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}${ICON.chev(16)}</span>` +
+        `<span class="p-time"><b>${key.startsWith('next:') ? esc(F.dayDate(date)) + ' · ' : ''}${esc(pickTime(p))}</b>${(key.startsWith('next:') || p.kind === 'regular' && date > C.today()) && !p.event && !p.usual ? `<span class="p-rel p-check">${esc(t('day.regular'))}</span>` : ''}${p.usual ? ` <span class="p-rel p-check" aria-hidden="true">${esc(rel)}</span><span class="sr">${esc(t('today.usualFull'))}</span>` : rel ? ` <span class="p-rel">${esc(rel)}</span>` : ''}${ICON.chev(16)}</span>` +
         // The icon stands beside the name and the place, whatever comes above or below them.
         categoryIcon(a.category, 88) + `<span class="r-main"><span class="p-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span>${title ? `<span class="p-sub"${en}>${esc(title)}</span>` : ''}` +
         `<span class="p-where"><span>${esc(whereText(a))}</span>${dist ? ` <span class="p-dist">· ${esc(dist)}</span>` : ''}</span>${pickWeather(p, date, weather)}${extra ? `<span class="p-dry">${esc(extra)}</span>` : ''}</span>` +
-        `<span class="r-marks">${pickMarks(p)}</span></a>${p.kind === 'session' ? planEventButton(p.card, p.eventIndex) : key.startsWith('next:') ? weeklyPlanButton(p.card, date, p.start) : ''}</li>`;
+        `<span class="r-marks">${pickMarks(p)}</span></a>${p.kind === 'session' ? planEventButton(p.card, p.eventIndex) : p.kind === 'regular' && date > C.today() ? weeklyPlanButton(p.card, date, p.start) : ''}</li>`;
     }
     function shortRow(p, key, date, prefix = '') {
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', time = p.kind === 'session' ? (p.event.start || t('time.tbc')) : p.kind === 'open' ? (p.access.start === null || p.access.state === 'free' ? '' : `${hm(p.access.start)}–${hm(p.access.end)}`) : p.ranges[0]?.start || '';
@@ -880,9 +880,10 @@
         const timedText = /\d{1,2}(?:[:.h]\d{2}|\s?[–-]\s?\d{1,2}\b)/.test((a.english || a).schedule),
           // A walk or a park without any hour has no hours that could fail to hold today.
           today = a.format === 'self' && !timedText ? '' : {usual: 'first.todayUsual', unsure: 'first.todayUnsure'}[state], more = today && !C.closedToday?.(card) ? sub(t(today)) : '';
+        if (C.requiresSessionDate(card)) return row('calendar', t('tile.when'), strong(t('day.verifyDate')));
         if (upcoming.length) {
           // With a time for each age one session would stand for all of them.
-          const e = upcoming[0], rest = P.countDays(upcoming) - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
+          const e = upcoming.find(item => item.date === date) || upcoming[0], rest = P.countDays(upcoming) - 1, label = P.admission(a) === 'course' && !C.past(a).length ? 'first.start' : 'tile.when';
           return row('calendar', t(label), strong(F.capital(F.dayLong(e.date))), sub([timed ? t('first.timesByAge') : F.clockLabel(e), rest ? t(rest > 1 ? 'first.moreDates' : 'first.moreDate', {n: rest}) : ''].filter(Boolean).join(' · ')) + (rest && P.variedAddress(a) ? sub(t('first.placesByDate')) : ''));
         }
         if (S) return row('calendar', t('tile.when'), S.when ? strong(F.capital(S.when)) : quietWord('tile.unknown'), more);
@@ -915,7 +916,8 @@
       const fold = !byAge && (S || hoursShown) ? '' : `<details class="fold"><summary><span>${esc(t(byAge ? 'first.byAge' : 'first.allHours'))}</span>${ICON.chev(22)}</summary>${byAge || `<ul class="plain"${en}>${pieces.map(text => `<li>${esc(text)}</li>`).join('')}</ul>`}</details>`;
       // Under the rows: who comes along, the texts the rows shortened, the place, the animals and the kind of outing.
       const adult = ['yes', 'no'].includes(a.parent) ? strong(t('tile.adult.' + a.parent)) : a.format === 'self' ? quietWord('tile.unknown') : strong(t('first.open'));
-      const one = upcoming.length === 1 && P.addressByDate(a) ? P.eventAddress(a, upcoming[0]) : '';
+      const selected = upcoming.filter(e => e.date === date);
+      const one = P.addressByDate(a) && (selected.length === 1 || upcoming.length === 1) ? P.eventAddress(a, selected[0] || upcoming[0]) : '';
       const address = one ? `<span class="long"${en}>${esc(one)}</span>` : P.addressByDate(a) ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : `<span class="long"${en}>${esc(a.address)}</span>` + (a.addressPrecision === 'area' ? sub(t('fact.areaOnly')) : '');
       // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.
       const animals = C.is(a, 'see') ? [t('animals.see'), t(C.is(a, 'contact') ? 'animals.contact' : 'animals.contactAsk'), C.is(a, 'ride') ? t('animals.ride') : C.is(a, 'rideMaybe') ? t('animals.rideMaybe') : ''].filter(Boolean).join(' · ') : '';
@@ -1061,6 +1063,7 @@
     // Beside a planned visit: what still has to be settled, until the family has noted an answer; and a rule for that day's hours.
     const beforeYouGo = (a, v) => v.booking === 'cancelled' ? '' : [
       visitChanged(v) && t('visit.changed'),
+      v.date && C.requiresSessionDate(a) && t('day.verifyDate'),
       typeof v.eventVenue === 'string' && ['unconfirmed', 'requested'].includes(v.booking) && visitQuestions(v),
       ...['book', 'trial', 'course', 'full', 'ask'].includes(P.access(a)) && ['unconfirmed', 'requested'].includes(v.booking) ? [sentence(F.accessText(a)), ...P.terms(a)] : [],
       ...P.entryRules(a, v.date).map(rule => F.ruleText(rule))].filter(Boolean).map(text => `<p class="verdict ask before-go">${esc(text)}</p>`).join('');
