@@ -194661,6 +194661,131 @@
     }
   },
   {
+    "jobId": "e2e3d396-894a-4c98-bf61-f3276ff3295b",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Published groups: approximately 4–6 months, 8–10 months and 1 year 7 months – 2 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Course 26.10–07.12.2026: Mon 17:30, 18:15 or 19:00; group by age",
+      "days": [
+        1
+      ],
+      "events": [],
+      "address": "HFR Meyriez-Murten, Chemin du Village 24, 3280 Meyriez",
+      "price": "CHF 273 for 7 sessions; pool entry included",
+      "priceKind": "course",
+      "amount": 273,
+      "contacts": [
+        {
+          "name": "First Flow",
+          "phone": "0848 577 977",
+          "email": "info@wassererleben.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/",
+          "label": "MINIS 2: age, date, times and price"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58921/",
+          "label": "MINIS 4: age, date, times and price"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58535/",
+          "label": "MAXIS 3: age, date, times and adult participation"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/",
+          "label": "Age and format"
+        }
+      ],
+      "notes": [
+        "MINIS 2: Mon 17:30–18:00, approximately 4–6 months; MINIS 4: Mon 19:00–19:30, approximately 8–10 months; MAXIS 3: Mon 18:15–18:45, approximately from 1 year 7 months to 2 years. All three groups run from 26 October to 7 December.",
+        "At the time of checking, MINIS 2 was full; the other two groups still had places. Availability changes and should be checked on the booking page.",
+        "MASTERS levels are not part of this activity: in them the adult's participation in the water is gradually phased out. The language of the individual group is not stated. The days of the next course are not confirmed."
+      ],
+      "checked": "2026-09-27",
+      "reviewAfter": "2026-10-20",
+      "id": "firstflow-meyriez-2026",
+      "name": "First Flow · swimming with a parent",
+      "category": "water",
+      "town": "Meyriez",
+      "parentDetails": "In the MINIS and MAXIS groups, one adult is in the water with the child at every session.",
+      "scheduleValidThrough": "2026-12-07",
+      "research": {
+        "date": "2026-09-27",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Age and format",
+            "kind": "official",
+            "text": "Besides the groups for children up to 2 on Mondays, the venue's page lists MASTERS 3 from 2 years 10 months: Tuesday 18:20–19:05, 27 October–1 December, CHF 249 for 6 sessions. Its aim is for the child to gradually swim without a parent in the water, with the parent joining in when needed. This is not regular joint swimming for young children.",
+            "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/"
+          }
+        ],
+        "remaining": [
+          "A suitable group for young children with constant adult participation was not found in Meyriez; the language of the individual instructor needs to be checked."
+        ]
+      },
+      "geo": {
+        "label": "Chemin du Village 24 3280 Meyriez",
+        "lat": 46.92229080200195,
+        "lon": 7.10813045501709,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=HFR+Meyriez-Murten+Chemin+du+Village+24+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Age and format",
+          "kind": "official",
+          "text": "Besides the groups for children up to 2 on Mondays, the venue's page lists MASTERS 3 from 2 years 10 months: Tuesday 18:20–19:05, 27 October–1 December, CHF 249 for 6 sessions. Its aim is for the child to gradually swim without a parent in the water, with the parent joining in when needed. This is not regular joint swimming for young children.",
+          "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The organiser's registration page for this course currently shows only a course-selection error and no course details, so the listed autumn 2026 MINIS and MAXIS groups cannot be confirmed as a current offer.",
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/"
+        }
+      ],
+      "remaining": [
+        "A suitable group for young children with constant adult participation was not found in Meyriez; the language of the individual instructor needs to be checked.",
+        "Are there new Meyriez groups for babies and toddlers with a parent in the water, and what are their ages, days, times and prices? Please check the organiser's booking page or ask the organiser."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "check"
+      },
+      "practicalPatch": {},
+      "cardId": "firstflow-meyriez-2026",
+      "findings": [
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The organiser's registration page for this course currently shows only a course-selection error and no course details, so the listed autumn 2026 MINIS and MAXIS groups cannot be confirmed as a current offer.",
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/"
+        }
+      ],
+      "remaining": [
+        "Are there new Meyriez groups for babies and toddlers with a parent in the water, and what are their ages, days, times and prices? Please check the organiser's booking page or ask the organiser."
+      ]
+    }
+  },
+  {
     "jobId": "dc51dcf0-2326-4090-bae0-fdef417c350c",
     "approvedOn": "2026-12-30",
     "baseRecord": {
@@ -195179,6 +195304,173 @@
       ],
       "remaining": [
         "Is the 20 January 2027 singing session in Murten held 09:00 to 10:00 as its event listing says, or 10:00 to 10:45 as the programme page says?"
+      ]
+    }
+  },
+  {
+    "jobId": "e59849c0-6641-4ba2-8874-d786f0fee467",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Published groups: approximately 4–6 months, 8–10 months and 1 year 7 months – 2 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Course 26.10–07.12.2026: Mon 17:30, 18:15 or 19:00; group by age",
+      "days": [
+        1
+      ],
+      "events": [],
+      "address": "HFR Meyriez-Murten, Chemin du Village 24, 3280 Meyriez",
+      "price": "CHF 273 for 7 sessions; pool entry included",
+      "priceKind": "course",
+      "amount": 273,
+      "contacts": [
+        {
+          "name": "First Flow",
+          "phone": "0848 577 977",
+          "email": "info@wassererleben.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/",
+          "label": "MINIS 2: age, date, times and price"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58921/",
+          "label": "MINIS 4: age, date, times and price"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58535/",
+          "label": "MAXIS 3: age, date, times and adult participation"
+        },
+        {
+          "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/",
+          "label": "Age and format"
+        }
+      ],
+      "notes": [
+        "MINIS 2: Mon 17:30–18:00, approximately 4–6 months; MINIS 4: Mon 19:00–19:30, approximately 8–10 months; MAXIS 3: Mon 18:15–18:45, approximately from 1 year 7 months to 2 years. All three groups run from 26 October to 7 December.",
+        "At the time of checking, MINIS 2 was full; the other two groups still had places. Availability changes and should be checked on the booking page.",
+        "MASTERS levels are not part of this activity: in them the adult's participation in the water is gradually phased out. The language of the individual group is not stated. The days of the next course are not confirmed."
+      ],
+      "checked": "2026-09-27",
+      "reviewAfter": "2026-10-20",
+      "id": "firstflow-meyriez-2026",
+      "name": "First Flow · swimming with a parent",
+      "category": "water",
+      "town": "Meyriez",
+      "parentDetails": "In the MINIS and MAXIS groups, one adult is in the water with the child at every session.",
+      "scheduleValidThrough": "2026-12-07",
+      "research": {
+        "date": "2026-12-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Age and format",
+            "kind": "official",
+            "text": "Besides the groups for children up to 2 on Mondays, the venue's page lists MASTERS 3 from 2 years 10 months: Tuesday 18:20–19:05, 27 October–1 December, CHF 249 for 6 sessions. Its aim is for the child to gradually swim without a parent in the water, with the parent joining in when needed. This is not regular joint swimming for young children.",
+            "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/"
+          },
+          {
+            "field": "status",
+            "kind": "official",
+            "text": "The organiser's registration page for this course currently shows only a course-selection error and no course details, so the listed autumn 2026 MINIS and MAXIS groups cannot be confirmed as a current offer.",
+            "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/"
+          }
+        ],
+        "remaining": [
+          "A suitable group for young children with constant adult participation was not found in Meyriez; the language of the individual instructor needs to be checked.",
+          "Are there new Meyriez groups for babies and toddlers with a parent in the water, and what are their ages, days, times and prices? Please check the organiser's booking page or ask the organiser."
+        ]
+      },
+      "practical": {},
+      "geo": {
+        "label": "Chemin du Village 24 3280 Meyriez",
+        "lat": 46.92229080200195,
+        "lon": 7.10813045501709,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=HFR+Meyriez-Murten+Chemin+du+Village+24+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The venue overview lists a 2027 edition of the parent-and-child levels MINIS 3 and MAXIS 4 at HFR Meyriez-Murten, running 04.01.2027 to 22.02.2027, with a parent always in the water with the child.",
+          "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/"
+        }
+      ],
+      "remaining": [
+        "Which language is used in the sessions?",
+        "How many places does the MAXIS 4 group have?",
+        "Is there a trial lesson, or may a parent watch a first lesson?",
+        "Are a changing table, toilet, parking and stroller access available at the pool?",
+        "Are further courses planned after 22.02.2027?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "active",
+        "age": "MINIS 3: recommended from about 6 months to max. 8 months. MAXIS 4: recommended from about 2 years to max. 2 years 2 months. These are recommendations, not hard limits.",
+        "parentDetails": "Required: a parent is always in the water with the child in MINIS 3 and MAXIS 4. The pages do not state how actively the parent takes part in the exercises.",
+        "schedule": "Mondays, 8 lessons, 04.01.2027 to 22.02.2027: MINIS 3 17:30 to 18:00; MAXIS 4 18:15 to 18:45.",
+        "scheduleValidThrough": "2027-02-22",
+        "address": "HFR Meyriez-Murten (FF), Chemin du Village 24, 3280 Meyriez",
+        "addressPrecision": "exact",
+        "price": "CHF 312 per course",
+        "amount": 312,
+        "intro": "Parent-and-child swimming courses at HFR Meyriez-Murten in Meyriez, starting 04.01.2027: MINIS 3 (recommended from about 6 months to max. 8 months) and MAXIS 4 (recommended from about 2 years to max. 2 years 2 months). A parent is always in the water with the child.",
+        "notes": [
+          "MINIS 3 was shown as fully booked with a waitlist option when last checked. Availability changes, so please check the registration page for current places in both levels.",
+          "The published ages are recommendations, not hard admission limits.",
+          "MASTERS levels are not part of this card: in them the parent's time in the water becomes less and less."
+        ]
+      },
+      "practicalPatch": {
+        "commitment": {
+          "value": true,
+          "text": "Only a full course block can be bought; no single-visit purchase is published.",
+          "source": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/59593/",
+          "checked": "2026-12-30"
+        },
+        "booking": {
+          "value": true,
+          "text": "Registration for the course requires a login.",
+          "source": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/59593/",
+          "checked": "2026-12-30"
+        },
+        "duration": {
+          "value": 30,
+          "text": "One lesson lasts 30 minutes (MINIS 3 17:30–18:00, MAXIS 4 18:15–18:45).",
+          "source": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/",
+          "checked": "2026-12-30"
+        }
+      },
+      "cardId": "firstflow-meyriez-2026",
+      "findings": [
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "The venue overview lists a 2027 edition of the parent-and-child levels MINIS 3 and MAXIS 4 at HFR Meyriez-Murten, running 04.01.2027 to 22.02.2027, with a parent always in the water with the child.",
+          "url": "https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/"
+        }
+      ],
+      "remaining": [
+        "Which language is used in the sessions?",
+        "How many places does the MAXIS 4 group have?",
+        "Is there a trial lesson, or may a parent watch a first lesson?",
+        "Are a changing table, toilet, parking and stroller access available at the pool?",
+        "Are further courses planned after 22.02.2027?"
       ]
     }
   }

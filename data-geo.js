@@ -819,13 +819,13 @@
   },
   {
     "id": "firstflow-meyriez-2026",
-    "address": "HFR Meyriez-Murten, Chemin du Village 24, 3280 Meyriez",
+    "address": "HFR Meyriez-Murten (FF), Chemin du Village 24, 3280 Meyriez",
     "geo": {
       "label": "Chemin du Village 24 3280 Meyriez",
       "lat": 46.92229080200195,
       "lon": 7.10813045501709,
-      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=HFR+Meyriez-Murten+Chemin+du+Village+24+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+du+Village+24+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
+      "checked": "2026-12-30",
       "precision": "address"
     }
   },

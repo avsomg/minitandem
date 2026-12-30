@@ -69,7 +69,10 @@ test('every active card says the same in the list, the card, the calendar file a
       const first = plain(V.detail(a).split('<dl class="kv kv-more">')[0]), groupsFull = Boolean(P.groupFull(a)), byTrial = P.trialCount(a);
       const says = {free: ['row.noBooking'], trial: [byTrial ? 'first.trials' : 'first.trialsSome'], book: ['first.book', 'row.book'], course: ['first.course', 'row.course'], full: ['first.full', 'row.full'], ask: ['first.ask', 'first.open']}[access];
       if (!(access === 'course' && groupsFull)) assert.ok(says.some(key => first.includes(esc(t(key, {n: byTrial})))), `${label}: ${access} on the first screen`);
-      else assert.ok(first.includes(esc(t('first.places'))), label + ': which places to check');
+      else if (stacks[lang].C.closedToday(english)) {
+        assert.ok(first.includes(esc(t('card.todayClosed'))), label + ': closure takes precedence');
+        assert.ok(first.includes(esc(t('row.course'))), label + ': still says to ask for a course place');
+      } else assert.ok(first.includes(esc(t('first.places'))), label + ': which places to check');
       if (access !== 'free') assert.ok(!first.includes(esc(t('row.noBooking'))), label + ': no invented "no booking"');
       for (const rule of P.entryRules(a)) assert.ok(detail.includes(esc(F.ruleText(rule))), label + ': the special hours in the card');
     }
@@ -185,4 +188,27 @@ test('terms said once: a warning or a note that repeats them is not shown again,
   // Another number or a "not" is another condition.
   assert.ok(!P.repeatsTerms(a, 'Cancellation must be made at least 6 lessons before the next billing.')); assert.ok(!P.repeatsTerms(a, 'Enrolment does not renew automatically from period to period.'));
   for (const lang of LANGS) for (const english of active.filter(a => P.terms(a).length > 1)) { const shown = stacks[lang].text.shown(english); assert.equal(P.terms(shown).length, P.terms(english).length, `${lang} ${english.id}`); }
+});
+
+test('First Flow in Meyriez distinguishes the course dates, commitment and a waitlist for one group', () => {
+  const id = 'firstflow-meyriez-2026';
+  for (const lang of LANGS) {
+    const S = loadStack({today:'2027-01-04', nowHm:'08:00', lang, summaries:true});
+    const course = S.byId.get(id), shown = languageLayer(lang).cards(S.records).shown(course);
+    const first = plain(S.V.detail(shown).split('<dl class="kv kv-more">')[0]);
+    assert.equal(course.contacts[0].name, 'First Flow');
+    assert.equal(course.practical.booking.value, true);
+    assert.equal(course.practical.commitment.value, true);
+    assert.equal(S.P.access(course), 'course');
+    assert.ok(first.includes(esc(S.t('first.places'))), lang);
+    assert.match(first, /312/);
+    assert.match(plain(S.V.detail(shown)), /waitlist|waiting list|Warteliste|liste d.attente/i);
+    assert.equal(S.C.repeatsOn(course, '2026-12-28'), false);
+    for (let i=0; i<8; i++) {
+      const day = new Date(Date.UTC(2027, 0, 4 + 7*i)).toISOString().slice(0,10);
+      assert.equal(S.C.repeatsOn(course, day), true, day);
+    }
+    assert.equal(S.C.repeatsOn(course, '2027-01-05'), false);
+    assert.equal(S.C.repeatsOn(course, '2027-03-01'), false);
+  }
 });

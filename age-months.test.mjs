@@ -130,8 +130,9 @@ test('a minimum of 0 that nobody published is not a match, and an ended schedule
     const assumed=L.byId.get('plage-portalban');
     assert.ok(L.list().includes(assumed),lang);
     assert.ok(!L.V.detail(assumed).includes(yes)&&!L.V.row(assumed).includes(yes),lang+': no match is claimed');
-    // First Flow has only an end date of its schedule: the phone row has a mark, the desktop table says it before the times.
-    const row=L.V.row(L.byId.get('firstflow-meyriez-2026')),ended=L.V.esc(L.t('row.ended',{date:L.F.shortDate('2026-12-07')}));
+    // Keep an expired weekly course independent of the current edition in the catalogue.
+    const past={...L.byId.get('firstflow-meyriez-2026'),id:'past-course',days:[1],events:[],schedule:'Mondays 17:30–18:00',scheduleValidThrough:'2026-12-07'};
+    const row=L.V.row(past),ended=L.V.esc(L.t('row.ended',{date:L.F.shortDate('2026-12-07')}));
     assert.ok(row.includes(`<span class="r-mark ask">${ended}</span>`)&&row.includes(`<span class="r-ended">${ended}. </span>`),lang);
   }
 });

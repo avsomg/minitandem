@@ -7756,5 +7756,27 @@
         "lon": 7.1185126304626465
       }
     ]
+  },
+  "HFR Meyriez-Murten (FF), Chemin du Village 24, 3280 Meyriez": {
+    "query": "Chemin du Village 24 3280 Meyriez",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+du+Village+24+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-30",
+    "results": [
+      {
+        "label": "Chemin du Village 24 3280 Meyriez",
+        "lat": 46.92229080200195,
+        "lon": 7.10813045501709
+      },
+      {
+        "label": "Chemin du Village 24f 3280 Meyriez",
+        "lat": 46.92267608642578,
+        "lon": 7.107841491699219
+      },
+      {
+        "label": "Chemin du Village 24e 3280 Meyriez",
+        "lat": 46.921722412109375,
+        "lon": 7.107773303985596
+      }
+    ]
   }
 }
