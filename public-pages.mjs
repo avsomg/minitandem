@@ -135,7 +135,7 @@ export function catalogueData(records,regions,{date,revision,summaries={}}){
       sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.derivedEnd?undefined:e.end,title:text(e.title),address:e.address?text(planning.eventAddress(a,e)):undefined})),
       price:text(a.price),priceKind:a.priceKind,amount:Number.isFinite(a.amount)?a.amount:null,languages:a.languages,organiser:text(a.contacts?.[0]?.name),
       checked:a.checked,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
-      sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:s.replaced?languageLayer('en').t('card.source'):text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
+      sources:a.sources.filter(s=>!s.repeated&&/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:s.replaced?languageLayer('en').t('card.source'):text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
   });
   return {about:{site:site+'/',generated:date,revision,language:'en',cards:cards.length,
     note:'Facts on each card were checked against the organiser\'s own public pages on the date in "checked" and may have changed since. '+

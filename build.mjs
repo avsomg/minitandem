@@ -72,7 +72,7 @@ for (const a of records) {
     for(const f of a.research.findings) lines.push(`- **${findingHeading(f.field)}** (${kinds[f.kind]}): ${f.text}${cite('Source',f.url)}`);
     if(a.research.remaining.length) lines.push('','To confirm before visiting:',...a.research.remaining.map(q=>`- ${q}`),'');
   }
-  for (const s of parents.sources) lines.push(`- [${s.replaced?'Organiser source':s.label}](${s.url})`);
+  for (const s of parents.sources.filter(s=>!s.repeated)) lines.push(`- [${s.replaced?'Organiser source':s.label}](${s.url})`);
   if(a.practical){
     lines.push('','### Visit conditions','');
     const labels={booking:'Booking',observe:'Observation',trial:'Trial',leave:'Leaving early',commitment:'Course payment',groupSize:'Group size',leader:'Leader',standardGerman:'Hochdeutsch',duration:'Duration',indoor:'Indoors',parking:'Parking',access:'Pushchair access',changing:'Changing table',toilet:'Toilet',feeding:'Feeding',playArea:'Play area',costNote:'Cost calculation'};

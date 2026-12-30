@@ -26,6 +26,8 @@
 
     // The card as it reads today (planning.js current): a closure or a "next meeting" that is over does not travel into a file.
     const current = a => P.forParents(P.current(a, today()));
+    // The card's source addresses, without one that repeats another (planning.js forParents).
+    const sourceURLs = a => a.sources.filter(s => !s.repeated).map(s => s.url);
     // The check date inside a sentence, written as the interface writes dates ('28 Sept 2026'); a card without a valid date keeps what it has.
     const checkedLabel = a => P.validDate(a.checked) ? format.dateLabel(a.checked) : a.checked;
 
@@ -41,7 +43,7 @@
       const course = P.admission(a) === 'course';
       const participation = (course ? t('admission.course') : format.accessText(a)) + (course ? format.semicolon() + ' ' + t('ics.courseJoin') : '');
       lines.push(`SUMMARY:${icsEscape((course ? t('ics.coursePrefix') + ' · ' : '') + (e.title ? e.title + ' · ' : '') + a.name + (e.start ? '' : ' ' + t('ics.timeTbc')))}`,
-        ...place(P.destination(a, e)), `DESCRIPTION:${icsEscape([e.title || a.name, P.eventAddress(a, e) ? '' : t('ics.addressTbc', {town: a.town}), participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url)].filter(Boolean).join('\n'))}`, 'END:VEVENT');
+        ...place(P.destination(a, e)), `DESCRIPTION:${icsEscape([e.title || a.name, P.eventAddress(a, e) ? '' : t('ics.addressTbc', {town: a.town}), participation, t('ics.notBooking'), a.schedule, a.price, ...a.notes, t('ics.checked', {date: checkedLabel(a)}), ...sourceURLs(a)].filter(Boolean).join('\n'))}`, 'END:VEVENT');
       return lines;
     }
     function eventFile(id, index) {
@@ -90,13 +92,13 @@
       const headers = ['name', 'category', 'town', 'district', 'address', 'age', 'adult', 'language', 'schedule', 'price', 'status', 'contacts', 'sources', 'checked'].map(k => t('csv.' + k));
       const cell = s => { let text = String(s ?? ''); if (/^\s*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
       const rows = items.map(current).map(a => [a.name, t('category.' + a.category), a.town, regions[a.region], P.address(a) || t('common.addressTbc'), a.age, format.parentLong(a), format.langText(a) || t('lang.unknown'), a.schedule, a.price,
-        t('status.' + statusOfCard(a) + '.long'), a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' ')).join('; '), a.sources.map(s => s.url).join(' '), a.checked]);
+        t('status.' + statusOfCard(a) + '.long'), a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' ')).join('; '), sourceURLs(a).join(' '), a.checked]);
       return {name: `minitandem-catalogue-${today()}.csv`, text: '\uFEFF' + [headers, ...rows].map(r => r.map(cell).join(';')).join('\r\n'), type: 'text/csv;charset=utf-8'};
     }
     function addressesFile(items) {
       const text = [t('addresses.title'), t('addresses.saved', {date: format.dateLabel(today())}), t('addresses.noPrivate'), '',
         ...items.map(current).flatMap(a => [a.name, P.address(a) || t('common.addressTbc'), a.schedule, a.price, t('addresses.participation', {value: format.accessText(a)}), t('addresses.age', {value: a.age}), t('addresses.adult', {value: format.parentLong(a)}),
-          ...a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' · ')), t('addresses.checked', {date: checkedLabel(a)}), ...a.sources.map(s => s.url), ''])].join('\n');
+          ...a.contacts.map(c => [c.name, c.phone, c.email].filter(Boolean).join(' · ')), t('addresses.checked', {date: checkedLabel(a)}), ...sourceURLs(a), ''])].join('\n');
       return {name: `minitandem-addresses-${today()}.txt`, text, type: 'text/plain;charset=utf-8'};
     }
     return {eventFile, feedFile, planFile, planJson, backupFile, pilotFile, correctionFile, csvFile, addressesFile};

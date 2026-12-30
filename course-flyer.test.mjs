@@ -74,6 +74,62 @@ test('the title of the replaced flyer is not shown, and the card stays translate
   assert.equal(raw.sources[0].label, titles.en);
 });
 
+// The sources as an approved check leaves them: the flyer it read is appended after the card's own (editorial/workflow.mjs).
+const ADDED = 'Additional check: Winter 2027 calendar, price and registration';
+const appended = S => ({...winterCourse(S), checked: '2026-09-27', sources: [{label: 'Autumn 2026 cycle', url: OLD}, {label: ADDED, url: NEW}]});
+
+test('a flyer appended by an approved check replaces the old one and is listed once, under its translated label', () => {
+  const first = {en: 'Autumn 2026 cycle', de: 'Zyklus Herbst 2026', fr: 'Cycle d’automne 2026'};
+  const second = {en: ADDED, de: 'Zusätzliche Prüfung: Kalender, Preis und Anmeldung Winter 2027', fr: 'Vérification complémentaire : calendrier, prix et inscription hiver 2027'};
+  const count = (text, part) => text.split(part).length - 1;
+  const clean = (text, name) => { for (const gone of [OLD, ...Object.values(first)]) assert.ok(!text.includes(gone), name + ' ' + gone); };
+  for (const lang of ['en', 'de', 'fr']) {
+    const S = stack({lang}), raw = appended(S), before = JSON.stringify(raw), C = catalogueOf(S, raw), card = C.byId.get(raw.id);
+    const CI = S.window.MinitandemCatalogueI18n, order = S.window.MinitandemViews.PRACTICAL_ORDER;
+    const data = lang === 'en' ? {} : {[raw.id]: {rev: CI.revision(raw, order), strings: {'sources[0].label': first[lang], 'sources[1].label': second[lang]}}};
+    const overlay = CI.overlay(C.activities, data, order);
+    assert.equal(overlay.translated(raw), lang !== 'en', lang);
+    assert.deepEqual([...overlay.stale], [], lang);
+    const V = S.window.MinitandemViews.create({t: S.t, C, P: S.P, X: S.X, F: S.F, store: S.store, state: () => S.state, lang: S.I.lang, shown: overlay.card});
+    assert.equal(V.organiserURL(card), NEW);
+    const detail = V.detail(card), list = detail.match(/<ul class="srcs"[^>]*>.*?<\/ul>/s)[0];
+    clean(detail, lang);
+    assert.equal(count(list, `href="${NEW}"`), 1, lang);
+    assert.ok(list.includes(second[lang]), lang);
+    assert.match(detail, /14:00–14:30/);
+
+    // The plain page lays the translation over the raw card, then applies the flyer.
+    const page = placePage(raw, S.regions, '2027-01-04', lang, {shown: CI.overlay([raw], data, order).card, fallback: () => false}, {});
+    const sources = page.slice(page.lastIndexOf(`<h2>${S.t('card.sources')}</h2>`));
+    clean(page, lang);
+    assert.equal(count(sources, `href="${NEW}"`), 1, lang);
+    assert.ok(sources.includes(second[lang]), lang);
+    assert.match(page, /14:00–14:30/);
+
+    const EX = S.window.MinitandemExports.create({t: S.t, lang: S.I.lang, P: S.P, byId: C.byId, regions: S.regions, today: C.today, format: S.F});
+    for (const file of [EX.eventFile(raw.id, 0), EX.csvFile([card], () => 'active'), EX.addressesFile([card])]) {
+      const text = file.text.replace(/\r\n /g, '');
+      clean(text, lang + ' ' + file.name);
+      const part = file.name.endsWith('.ics') ? text.match(/^DESCRIPTION:.*$/m)[0] : text;
+      assert.equal(count(part, NEW), 1, lang + ' ' + file.name);
+    }
+    assert.equal(JSON.stringify(raw), before, 'the record and its evidence are untouched');
+  }
+  const S = stack(), published = catalogueData([appended(S)], S.regions, {date: '2027-01-04', revision: 'test'}).cards[0];
+  assert.deepEqual(published.sources, [{url: NEW, label: ADDED}]);
+});
+
+test('an appended flyer beside anything ambiguous leaves the card as it is', () => {
+  const S = stack(), spring = 'https://pool.example.org/flyer-spring.pdf';
+  const unchanged = (name, edit) => { const card = appended(S); edit(card); assert.equal(S.P.forParents(card, {}), card, name); };
+  unchanged('a third PDF', c => c.sources.push({label: 'Additional check: Spring', url: spring}));
+  unchanged('the flyer listed twice', c => c.sources.push({...c.sources[1]}));
+  unchanged('another PDF appended', c => { c.sources[1].url = spring; });
+  unchanged('not appended by a check', c => { c.sources[1].label = 'Winter 2027 flyer'; });
+  unchanged('the flyer first, another PDF after it', c => c.sources.reverse());
+  unchanged('a finding from a third PDF', c => c.research.findings.push({...c.research.findings[0], url: spring}));
+});
+
 test('a lesson is over at its derived end', () => {
   const S = stack(), raw = winterCourse(S);
   for (const [time, n] of [['14:29', 1], ['14:30', 0]]) {

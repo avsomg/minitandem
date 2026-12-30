@@ -595,10 +595,10 @@
   }
   // The sources a list shows (views.js, public-pages.mjs): those that still lead to a page, one for each page reached; a card's own
   // address goes before one that only stands in for it. With no page left, all of them, so that the list can say so. liveURL gives where
-  // an address leads now, '' for a page that is gone. The card's data keeps every source.
+  // an address leads now, '' for a page that is gone. The card's data keeps every source. A repeated one (forParents) is never listed.
   function listedSources(sources,liveURL) {
-    const live=sources.filter(s=>liveURL(s.url)),pages=new Map();
-    for(const s of live.length?live:sources) {
+    const once=sources.filter(s=>!s.repeated),live=once.filter(s=>liveURL(s.url)),pages=new Map();
+    for(const s of live.length?live:once) {
       const page=liveURL(s.url)||s.url,kept=pages.get(page);
       if(!kept||(kept.url!==page&&s.url===page))pages.set(page,s);
     }
@@ -611,20 +611,24 @@
     const m=String(url??'').match(/^https:\/\/([a-z0-9.-]+(?::\d+)?)\/[^\s?#\\]*\.pdf(?:[?#]\S*)?$/i);
     return m?{origin:m[1].toLowerCase()}:null;
   };
-  // The one dated course flyer that both the booking rule and the course payment rest on, and the card's single PDF source (`old`, its
-  // first source; the same address once the flyer is listed itself). null whenever anything is missing, broken or could be read two ways.
+  // The one dated course flyer that both the booking rule and the course payment rest on, and the card's earlier PDF source (`old`, its
+  // first source; the same address once the flyer is listed itself). The only other PDF source allowed is the flyer itself, as an
+  // approved check appends it to the sources (`added`; editorial/workflow.mjs applyDraftRecord). null whenever anything is missing,
+  // broken or could be read two ways.
   function courseFlyer(a,links) {
     const p=a.practical||{},booking=p.booking,commitment=p.commitment,url=booking?.source,checked=booking?.checked;
     if(a.priceKind!=='course'||booking?.value!==true||commitment?.value!==true||commitment.source!==url||commitment.checked!==checked)return null;
     const flyer=pdfAddress(url),pdfs=(a.sources||[]).filter(s=>/\.pdf(?:[?#]|$)/i.test(s.url)),old=pdfs[0]?.url;
-    if(!flyer||links[url]||pdfs.length!==1||a.sources[0]!==pdfs[0]||pdfAddress(old)?.origin!==flyer.origin)return null;
+    // The label is read on the English card: the shown one may be translated.
+    const added=pdfs.length===2&&old!==url&&pdfs[1].url===url&&String((a.english||a).sources[a.sources.indexOf(pdfs[1])]?.label).startsWith('Additional check: ');
+    if(!flyer||links[url]||!(pdfs.length===1||added)||a.sources[0]!==pdfs[0]||pdfAddress(old)?.origin!==flyer.origin)return null;
     // A recent edition: not checked long before the card was, and its dates reach to the day it was checked or beyond.
     if(!validDate(checked)||!validDate(a.checked)||checked<addDays(a.checked,-STALE_CHECK_DAYS))return null;
     if(!(a.scheduleValidThrough>=checked||a.events.some(e=>e.date>=checked)))return null;
     const official=(a.research?.findings||[]).filter(f=>f.kind==='official').map(f=>f.url);
     if(!official.includes(url)||official.some(other=>other!==url&&other!==old&&pdfAddress(other)?.origin===flyer.origin))return null;
     if(Object.values(p).some(f=>old!==url&&f?.source===old&&f.checked>checked))return null;
-    return {url,old,checked};
+    return {url,old,checked,added};
   }
   // The end of each lesson, only when the flyer itself states the exact length of one lesson and nothing on the card says otherwise.
   // null: no end is derived, for any session.
@@ -646,14 +650,16 @@
   }
   // The card as a parent gets it: the newer flyer in the place of the old one (supersededFlyer names the old address, so that no link
   // leads there), and derived lesson ends (marked derivedEnd). The replaced source is marked replaced: its label names the old flyer, so
-  // lists show a generic one instead (the label itself stays, as it is part of what a translation is matched against).
+  // lists show a generic one instead (the label itself stays, as it is part of what a translation is matched against). Where the flyer
+  // is also listed further down, the replaced source is marked repeated and lists leave it out, so the flyer stands once, under its own
+  // label. It keeps its place: translations name sources by position.
   // The same card when neither applies. links: data-links.js.
   function forParents(a,links=window.MINITANDEM_LINKS||{}) {
     const flyer=a&&courseFlyer(a,links);
     if(!flyer)return a;
     const newer=flyer.old!==flyer.url,events=lessonEnds(a,flyer);
     if(!newer&&!events)return a;
-    const copy={...a,...(events?{events}:{}),...(newer?{supersededFlyer:flyer.old,sources:a.sources.map((s,i)=>i?s:{...s,url:flyer.url,replaced:true})}:{})};
+    const copy={...a,...(events?{events}:{}),...(newer?{supersededFlyer:flyer.old,sources:a.sources.map((s,i)=>i?s:{...s,url:flyer.url,replaced:true,...(flyer.added?{repeated:true}:{})})}:{})};
     if(a.english)Object.defineProperty(copy,'english',{value:a.english});
     return copy;
   }
