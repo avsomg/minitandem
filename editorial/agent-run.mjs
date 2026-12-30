@@ -418,7 +418,7 @@ export function recordRejectedOutput(queue,job,role,workerOutput,error,outputRoo
   return hash;
 }
 export async function runJobs({role=null,limit=4,chain=false,holdQa=false,queue=null,worker=runModel,cardId=null,pilot=false,fullReview=false,sources=[],preflight,preflightRetryMs=60000,sleep,
-  monotonic=()=>performance.now(),syncImpl=syncQueue,prepareImpl=prepareEvidence,commitImpl=commitResult,qaImpl=qaRun,reportFile=path.join(here,'workflow-report.json'),leaseOptions={}}={}){
+  monotonic=()=>performance.now(),syncImpl=syncQueue,prepareImpl=prepareEvidence,commitImpl=commitResult,qaImpl=qaRun,rejectedRoot=root,reportFile=path.join(here,'workflow-report.json'),leaseOptions={}}={}){
   assertRuntimeCurrent(loadedRuntimeRevision);
   sources=normalizePilotSources(sources,{pilot});
   const policy=JSON.parse(fs.readFileSync(path.join(here,'agent-policy.json'),'utf8'));
@@ -506,7 +506,7 @@ export async function runJobs({role=null,limit=4,chain=false,holdQa=false,queue=
         const cleanupErrors=[];
         try{
           if(!workerOutput&&error.usage)queue.event(job.id,'usage',{...error.usage,failed:true});
-          if(workerOutput&&error.code!=='LEASE_LOST')recordRejectedOutput(queue,job,assignedRole,workerOutput,error);
+          if(workerOutput&&error.code!=='LEASE_LOST')recordRejectedOutput(queue,job,assignedRole,workerOutput,error,rejectedRoot);
         }catch(cleanup){cleanupErrors.push(cleanup.message);}
         try{
           if(error.code==='INPUT_BUDGET'&&!workerOutput){queue.requireLease(job.id,job.token,assignedRole);blockWorkerInput(queue,job,error.inputSize);}

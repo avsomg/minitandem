@@ -174,7 +174,7 @@ test('the controller commits nothing when a session was cancelled between two ro
   const run=async(name,events)=>{
     const queue=new JobQueue(path.join(directory,name+'.sqlite'));let commits=0;
     queue.enqueue({kind:'verify-facts',cardId:linkedCard.id,inputRevision:'one',payload:{card:linkedCard,bundle,date:`${year}-01-01`}});
-    const {results}=await runJobs({queue,role:'verify',limit:1,syncImpl:()=>{},reportFile:path.join(directory,name+'.json'),
+    const {results}=await runJobs({queue,rejectedRoot:directory,role:'verify',limit:1,syncImpl:()=>{},reportFile:path.join(directory,name+'.json'),
       prepareImpl:(job,options)=>prepareEvidence(job,{...options,queue:null,saveImpl,sources,captureImpl:capture(events)}),
       worker:async()=>({result:{verdicts:[{key:bundle.claims[0].key,verdict:'approve',reason:'x'}]},usage:{}}),commitImpl:()=>{commits++;return {};}});
     const state=queue.list()[0].state;queue.close();return {commits,state,error:results[0]?.error};
@@ -182,6 +182,7 @@ test('the controller commits nothing when a session was cancelled between two ro
   assert.equal((await run('same',both)).commits,1);
   const stopped=await run('cancelled',cancelledSecond);
   assert.equal(stopped.commits,0);assert.match(stopped.error,/Calendar changed/);assert.equal(stopped.state,'retry');
+  assert.equal(fs.readdirSync(path.join(directory,'editorial','agent-artifacts')).length,1,'the rejected fixture stays in its own temporary project');
 });
 test('the quote and every start time are compared on their own',async()=>{
   const [evidence]=(await prepare({},session('01-06',{from:'T083000Z'})+session('01-13'))).payload.preparedEvidence,quote=`"date": "${year}-01-13"`;
