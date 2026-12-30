@@ -90,11 +90,12 @@
     // page is gone. A dead page is named without a link, never hidden: the fact came from there.
     const goneSince = url => (window.MINITANDEM_LINKS || {})[url]?.gone || '';
     const liveURL = url => { const known = (window.MINITANDEM_LINKS || {})[url]; return known?.instead || (known?.gone ? '' : url); };
-    const link = (address, label, cls = '') => {
+    // noteLang: the language of the "page is gone" note where it stands inside text of another language.
+    const link = (address, label, cls = '', noteLang = '') => {
       if (!/^https:\/\//i.test(address)) return '';
       const url = liveURL(address);
       return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-        : `<span class="gone">${label.replace(/<svg[\s\S]*?<\/svg>/g, '')} <span class="np">(${esc(t('link.gone', {date: F.dateLabel(goneSince(address))}))})</span></span>`;
+        : `<span class="gone">${label.replace(/<svg[\s\S]*?<\/svg>/g, '')} <span class="np"${noteLang ? ` lang="${esc(noteLang)}"` : ''}>(${esc(t('link.gone', {date: F.dateLabel(goneSince(address))}))})</span></span>`;
     };
     // '+41 (0)26 …' and '(+41) 026 …' keep the trunk zero in print; the dialled number drops it.
     const phoneHref = phone => 'tel:' + phone.replace(/[^+\d]/g, '').replace(/^0(?=\d{9}$)/, '+41').replace(/^\+410(?=\d{9}$)/, '+41');
@@ -1005,7 +1006,8 @@
       out += section(t('card.contacts'), contacts + (a.contacts.some(c => c.phone || c.email) ? '' : `<p class="np">${esc(t('card.noContact'))}</p>`));
       const photo = a.practical?.photo;
       if (photo || a.practical?.gallery) out += section(t('card.photos'), (photo ? `<figure class="place-photo"><img src="${esc(photo.path)}" alt="${esc(photo.alt)}" loading="lazy" width="960" height="443"><figcaption>${esc(photo.caption)} ${link(photo.source, esc(photo.credit), 'inline-link')}</figcaption></figure>` : '') + (a.practical.gallery ? link(a.practical.gallery, esc(t('card.gallery')) + ICON.out(14), 'inline-link') : '') + `<p class="hint">${esc(t('card.photoNote'))}</p>`);
-      const sourcesHtml = section(t('card.sources'), a.sources.filter(s => /^https:\/\//i.test(s.url)).length ? `<ul class="srcs"${en}>${a.sources.filter(s => /^https:\/\//i.test(s.url)).map(s => `<li>${link(s.url, `<span>${esc(s.label)}</span>${ICON.out(16)}`)}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
+      const listed = P.listedSources(a.sources.filter(s => /^https:\/\//i.test(s.url)), liveURL);
+      const sourcesHtml = section(t('card.sources'), listed.length ? `<ul class="srcs"${en}>${listed.map(s => `<li>${link(s.url, `<span>${esc(s.label)}</span>${ICON.out(16)}`, '', en ? uiLang : '')}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
       // The check and its sources are about trust in the card, not about the outing: one closed block at the end, its date in the heading.
       out += `<details class="more how"><summary>${esc(t('card.how'))}${P.checkAge(a, C.today()) === null ? '' : ' · ' + esc(F.dateLabel(a.checked))}</summary><p class="d-status" id="detail-data-status"><i class="dot ${statusClass[status]}" aria-hidden="true"></i>${esc(t('status.' + status + '.long'))}</p>${checkedLine(a)}${checkedHtml}${sourcesHtml}</details>`;
       // The correction form reaches the editors only through the family service; without it, the e-mail under the facts is the way.

@@ -21,8 +21,8 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 // Read at the first use, not at import: the build writes the file after it has loaded this module.
 let links=null;
 const LINKS=()=>links??=(()=>{const file=new URL('./data-links.js',import.meta.url),context={window:{}};vm.runInNewContext(fs.readFileSync(file,'utf8'),context);return context.window.MINITANDEM_LINKS;})();
-const liveURL=url=>LINKS()[url]?.instead||(LINKS()[url]?.gone?'':url);
-const link=(address,text)=>{const url=liveURL(address);return url&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);};
+const liveURL=(url,links=LINKS())=>links[url]?.instead||(links[url]?.gone?'':url);
+const linker=links=>(address,text)=>{const url=liveURL(address,links);return url&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);};
 const active=a=>!['closed','excluded'].includes(a.status);
 const NBSP=String.fromCharCode(160);
 // The colon after a label: French sets a no-break space before it.
@@ -181,16 +181,17 @@ function documentPage({lang,title,description,urls,body,data=''}){
 }
 
 // text: the cards of a language as languageLayer(lang).cards(all English cards) gives them. The build makes it once per language; alone,
-// a card is matched against its own translation.
-export function placePage(card,regions,date,lang='en',text=languageLayer(lang).cards([card])){
+// a card is matched against its own translation. links: what the link check found (data-links.js).
+export function placePage(card,regions,date,lang='en',text=languageLayer(lang).cards([card]),links=LINKS()){
   const layer=languageLayer(lang),{t,F}=layer,words=PAGE_TEXT[lang],P=planning;
+  const leadsTo=url=>liveURL(url,links),link=linker(links);
   const fallback=text.fallback(card),en=fallback?' lang="en"':'';
   // The card as the app shows it: translated first, then without the notices that are over.
   const a=P.current(text.shown(card),date);
   // Card text that is English although the page is not carries lang="en" (the app marks it the same way).
   const own=value=>fallback?`<span lang="en">${esc(value)}</span>`:esc(value);
   const tbc=t('common.addressTbc');
-  const varyingAddress=P.variedAddress(a),addressByDate=P.addressByDate(a),target=P.placeTarget(card),organiser=a.sources.find(s=>/^https:\/\//i.test(s.url)&&liveURL(s.url));
+  const varyingAddress=P.variedAddress(a),addressByDate=P.addressByDate(a),target=P.placeTarget(card),organiser=a.sources.find(s=>/^https:\/\//i.test(s.url)&&leadsTo(s.url));
   const addressHtml=addressByDate?a.events.map(e=>{const where=P.eventAddress(a,e);return `${esc(F.dateLabel(e.date))}${colon(lang)} ${where?own(where):esc(tbc)}`;}).join('<br>'):P.hasAddress(a)?own(a.address):esc(tbc)+(organiser?'<br>'+link(organiser.url,t('fact.addressSource')):'');
   const bounded=F.bounds(a),limits=bounded?F.ageShort(a):'';
   const sameAge=limits.normalize('NFC').toLowerCase()===String(a.age).normalize('NFC').toLowerCase();
@@ -207,7 +208,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}${varyingAddress&&where&&P.placeTarget(a,e)?` · ${link(googleSearch(P.placeTarget(a,e).query),`${t('card.map')}${colon(lang)} ${F.dateLabel(e.date)}`)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
   const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
-  const sources=[...new Map([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))].map(s=>[s.url,s])).values()];
+  const sources=P.listedSources([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))],leadsTo);
   const dated=P.validDate(a.checked);
   const timeTag=`<time datetime="${esc(a.checked)}">${esc(F.dateLabel(a.checked))}</time>`,token='{{checked}}';
   const checked=dated?esc(t('card.checked',{date:token})).replace(token,timeTag):'';
@@ -226,7 +227,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
     +(future.length?`<section><h2>${esc(t('dates.title'))}</h2><p class="field-note">${esc(F.accessText(a))}</p><ul class="public-dates">${datesMarkup}</ul></section>`:'')
     +(a.research?.remaining.length?`<section><h2>${esc(t('card.toConfirm'))}</h2><ul${en}>${a.research.remaining.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`:'')
     +`<section><h2>${esc(t('card.contacts'))}</h2>${a.contacts.length?a.contacts.map(c=>`<p>${c.name?own(c.name):''}${c.phone?`${c.name?'<br>':''}<a href="tel:${esc(c.phone.replace(/[^+\d]/g,'').replace(/^0(?=\d{9}$)/,'+41').replace(/^\+410(?=\d{9}$)/,'+41'))}">${esc(c.phone)}</a>`:''}${c.email?`<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`).join(''):`<p>${esc(t('card.noContact'))}</p>`}</section>`
-    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${liveURL(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(LINKS()[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
+    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${leadsTo(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(links[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
   const title=`${a.name} · ${a.town} | Minitandem`;
   return documentPage({lang,title,description,urls:versions(a.id),body,data:ldScript(structuredData({card,a,lang,url:site+placeURL(a.id,lang),title,future}))});
 }

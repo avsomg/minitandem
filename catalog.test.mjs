@@ -922,7 +922,7 @@ test('detail presentation preserves every note, finding, question, price and sou
       const split=rule&&terms.length>1&&!html.includes(V.esc(rule));
       if(split)for(const part of rule.split(/(?<=[.!?])\s+/))assert.ok(html.includes(V.esc(part))||P.repeatsTerms(a,part),a.id+': '+part);
       const texts=[...a.notes.filter(note=>!repeated.includes(note)&&!again.includes(note)),a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
-        ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...a.sources.map(s=>s.label)];
+        ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...P.listedSources(a.sources,V.liveURL).map(s=>s.label)];
       // The schedule stands statement by statement (format.js statements), the price and the age as written or in the short form of the rows.
       const said=html.replace(/<[^>]+>/g,' ').toLowerCase();
       const silent=/^(?:the )?(?:schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i.test(String(a.schedule).trim())
@@ -938,8 +938,10 @@ test('detail presentation preserves every note, finding, question, price and sou
       // A question is on the page itself or as a text with the same key (another question, a note, a finding) that is on the page.
       const shownKeys=new Set([...texts,...questions].filter(x=>kept(x)&&html.includes(V.esc(kept(x)))).map(x=>key(kept(x))));
       for(const q of questions)assert.ok(!kept(q)||shownKeys.has(key(kept(q))),a.id+': '+q);
-      // A source whose page is gone is named without a link, or leads to the page that took its place (data-links.js).
-      for(const source of a.sources)assert.ok(html.includes(V.esc(V.liveURL(source.url)||source.label)),a.id+': '+source.url);
+      // A source leads to its page or to the one that took its place (data-links.js). A gone one is listed, without a link, only where
+      // no source of the card leads anywhere (planning.js listedSources).
+      const reachable=a.sources.filter(source=>V.liveURL(source.url));
+      for(const source of reachable.length?reachable:a.sources)assert.ok(html.includes(V.esc(V.liveURL(source.url)||source.label)),a.id+': '+source.url);
       assert.match(html,/class="d-actions"/);
       assert.match(html,/data-close/);
       assert.ok(html.includes(V.esc(t('card.back'))),a.id);

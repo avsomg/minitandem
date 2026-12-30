@@ -135,10 +135,14 @@
     $('meta[name="description"]')?.setAttribute('content', t('meta.description'));
     for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', String(b.dataset.lang === I.lang()));
   }
+  // Markup that holds a select is parsed in an inert template and its nodes are moved in: under style-src 'self' WebKit reports a
+  // refused style attribute for every select it creates through innerHTML or outerHTML on an element of the page.
+  function parsed(html) { const template = document.createElement('template'); template.innerHTML = html; return template.content; }
+  const setHtml = (target, html) => target.replaceChildren(parsed(html));
   // The filter panel of the view: the activities' or the Daycare tab's (the same age and distance controls in both).
   function buildPanel() {
     const kind = state.view === 'childcare' ? 'childcare' : 'activities';
-    els.panel.innerHTML = kind === 'childcare' ? CV.panel() : V.panel();
+    setHtml(els.panel, kind === 'childcare' ? CV.panel() : V.panel());
     els.panel.dataset.kind = kind;
     els.panel.hidden = false;
     placePanel();
@@ -152,8 +156,8 @@
   // Everything that shows card text, again: after a language switch and when a language's card texts arrive.
   function refreshCards() {
     render();
-    if (state.openId && els.detail.open) { const body = $('.d-body', els.detail), top = body?.scrollTop || 0; els.detail.innerHTML = detailHtml(C.byId.get(state.openId)); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
-    if (state.placeId && els.detail.open && CH.byId.has(state.placeId)) { const top = $('.d-body', els.detail)?.scrollTop || 0; els.detail.innerHTML = CV.detail(CH.byId.get(state.placeId)); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
+    if (state.openId && els.detail.open) { const body = $('.d-body', els.detail), top = body?.scrollTop || 0; setHtml(els.detail, detailHtml(C.byId.get(state.openId))); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
+    if (state.placeId && els.detail.open && CH.byId.has(state.placeId)) { const top = $('.d-body', els.detail)?.scrollTop || 0; setHtml(els.detail, CV.detail(CH.byId.get(state.placeId))); const next = $('.d-body', els.detail); if (next) next.scrollTop = top; }
     if (els.utility.open && utilityRebuild) utilityRebuild();
   }
 
@@ -293,7 +297,7 @@
     // The line under the list counts what this view lists (a search, Saved, the archive), never the whole catalogue.
     els.endNote.textContent = af ? t('end.filtered', {shown: shown.length, total: n, n: af}) : t('end.all', {shown: shown.length, n}); els.endNote.hidden = isWeek;
     // saved overview, tools, updates banner
-    els.viewTools.innerHTML = V.viewTools(view, store.personal.favorites.length > 0, n); els.viewTools.hidden = !els.viewTools.innerHTML;
+    setHtml(els.viewTools, V.viewTools(view, store.personal.favorites.length > 0, n)); els.viewTools.hidden = !els.viewTools.innerHTML;
     const overview = view === 'saved' ? V.saved() : null;
     els.savedBox.innerHTML = overview ? overview.html : ''; els.savedBox.hidden = !overview;
     const changed = pendingChangeCount();
@@ -525,7 +529,7 @@
     for (const el of [els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
     for (const el of [els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates]) el.innerHTML = '';
     els.endnav.hidden = view !== 'list' || !n || Boolean(status); els.endNote.hidden = false; els.endNote.textContent = t('childcare.end', {shown: Math.min(state.cLimit, n), n});
-    els.childcareBox.hidden = false; els.childcareBox.innerHTML = CV.box(list, {view, limit: state.cLimit, status});
+    els.childcareBox.hidden = false; setHtml(els.childcareBox, CV.box(list, {view, limit: state.cLimit, status}));
     syncPanel();
     if (view === 'map' && n && !status) mountChildcareMap(list);
   }
@@ -541,7 +545,7 @@
     if (!els.detail.open) { state.opener = document.activeElement; state.returnPlace = id; state.returnId = null; }
     if (push) setHash(id, !state.placeId && !state.openId);
     state.placeId = id; state.openId = null;
-    els.detail.innerHTML = CV.detail(p);
+    setHtml(els.detail, CV.detail(p));
     if (!els.detail.open) els.detail.showModal();
     $('.d-body', els.detail).scrollTop = 0;
   }
@@ -816,7 +820,7 @@
     if (state.openId !== id) state.travel = null;
     state.openId = id; state.placeId = null; state.openDate = date;
     askWeather();
-    els.detail.innerHTML = detailHtml(a);
+    setHtml(els.detail, detailHtml(a));
     askWeather(els.detail);
     if (!els.detail.open) els.detail.showModal();
     $('.d-body', els.detail).scrollTop = 0;
@@ -848,7 +852,7 @@
   let utilityRebuild = null;
   function utility(dialog, rebuild = null) {
     utilityRebuild = rebuild;
-    els.utilityTitle.textContent = dialog.title; els.utilityBody.innerHTML = dialog.body;
+    els.utilityTitle.textContent = dialog.title; setHtml(els.utilityBody, dialog.body);
     if (!els.utility.open) els.utility.showModal();
     $('.sheet-body', els.utility).scrollTop = 0;
   }
@@ -959,7 +963,7 @@
   let syncLast = '';
   sync = W.MinitandemSync.create({store, onStatus: code => { syncLast = code; syncLabel(code); },
     onConflict: remote => utility(V.conflict(remote), () => utility(V.conflict(remote))),
-    onApplied: () => { render(); if (state.openId) els.detail.innerHTML = detailHtml(C.byId.get(state.openId)); },
+    onApplied: () => { render(); if (state.openId) setHtml(els.detail, detailHtml(C.byId.get(state.openId))); },
     onCorrectionsSent: n => toast(t('sync.correctionsSent', {n}))});
   function submitReport(form) {
     const a = C.byId.get(form.dataset.id), message = $('#report-text').value.trim();
@@ -1253,7 +1257,7 @@
       try { store.reloadChildcare(); } catch { toast(t('storage.otherTab')); return; }
       render();
       const box = $('#cc-mine');
-      if (box && state.placeId && CH.byId.has(state.placeId) && !box.contains(document.activeElement)) box.outerHTML = CV.applicationBox(CH.byId.get(state.placeId));
+      if (box && state.placeId && CH.byId.has(state.placeId) && !box.contains(document.activeElement)) box.replaceWith(parsed(CV.applicationBox(CH.byId.get(state.placeId))));
       const rules = $('#cc-rules'), select = $('#cc-commune');
       if (rules && select && document.activeElement !== select) { select.value = store.childcare.commune; rules.innerHTML = CV.rules(); }
       return;
