@@ -34,6 +34,50 @@ test('hours of their own in the school holidays and on public holidays take the 
   assert.equal(hours(sunday,'2026-12-25',PUBLIC),'usual 10:00–17:00');
 });
 
+test('holiday hours said to differ but not given: nobody can tell in the school holidays; other days and given holiday hours stay',()=>{
+  const holidays={public:false,school:'christmas'};
+  for(const note of ['Different hours during Fribourg school holidays (not published).','School-holiday hours differ: see the annual calendar.','Holiday hours differ and are listed separately on the page.','School holidays separately'])
+  {
+    const text='Thu 14:00–17:30. '+note;
+    assert.equal(hours(text,'2026-12-31',holidays),'unsure',note);
+    assert.equal(hours(text,'2027-01-07'),'stated 14:00–17:30',note);
+    assert.equal(hours(text,'2027-05-06',{public:true,school:''}),'usual 14:00–17:30',note+' public holiday in term time');
+    assert.equal(hours(text,'2028-01-06',{unknown:true}),'usual 14:00–17:30',note);
+  }
+  for(const text of ['Thu 14:00–17:30. Different hours on public holidays.','Thu 14:00–17:30. The page lists no school-holiday or seasonal variations.'])
+    assert.equal(hours(text,'2026-12-31',holidays),'usual 14:00–17:30',text);
+  assert.equal(hours('Thu 14:00–17:30. School-holiday hours differ. During school holidays: Thu 10:00–12:00','2026-12-31',holidays),'usual 10:00–12:00');
+  assert.equal(hours('Thu 14:00–17:30. Closed on public holidays. School-holiday hours differ.','2026-12-25',PUBLIC),'closed');
+});
+
+test('"evenings only" in the school holidays keeps the one evening range already given, and guesses nothing',()=>{
+  const holidays={public:false,school:'christmas'},only=' During school holidays, open on Monday and Thursday evenings only.';
+  const text='Mon 15:15–17:00 and 19:00–20:30; Wed 15:15–17:00; Thu 15:15–17:00 and 19:00–20:30.'+only;
+  for(const date of ['2026-12-28','2026-12-31'])assert.equal(hours(text,date,holidays),'usual 19:00–20:30',date);
+  assert.equal(hours(text,'2026-12-30',holidays),'closed','Wednesday');
+  assert.equal(hours(text,'2027-01-07'),'stated 15:15–17:00, 19:00–20:30','outside the holidays');
+  assert.equal(hours(text+' Closed on public holidays.','2026-12-31',{public:true,school:'christmas'}),'closed');
+  for(const times of ['Thu 15:00–17:00','Thu 17:00–18:30 and 19:00–20:30','Thu 16:00–20:00 and 20:15–21:00'])
+    assert.equal(hours(times+'.'+only,'2026-12-31',holidays),'unsure',times);
+});
+
+test('New Year\'s Eve on the real cards, three languages: no afternoon that does not take place',()=>{
+  for(const lang of LANGS){
+    const {V,C,t,byId}=loadStack({today:'2026-12-31',nowHm:'13:00',lang}),picks=Array.from(C.dayPicks('2026-12-31',{limit:400,only:()=>true}).picks);
+    const espace=byId.get('espace-famille-bulle'),library=byId.get('library-domdidier');
+    assert.ok(!picks.some(p=>p.card.id===espace.id),lang);
+    assert.ok(picks.every(p=>p.card.id!==library.id||p.slot==='19:00–20:30'),lang);
+    assert.deepEqual({...C.hoursOn(espace,'2026-12-31')},{state:'unsure',slot:''},lang);
+    assert.deepEqual({...C.hoursOn(library,'2026-12-31')},{state:'usual',slot:'19:00–20:30'},lang);
+    const page=V.detail(espace);
+    assert.ok(page.includes('14:00')&&page.includes(V.esc(t('first.todayUnsure'))),lang);
+    assert.ok(V.detail(library).includes(V.esc(t('first.todayUsual'))),lang);
+    // Thursday a week later is in term time again.
+    assert.equal(C.hoursOn(espace,'2027-01-07').slot,'14:00–17:30',lang);
+    assert.equal(C.hoursOn(library,'2027-01-07').slot,'15:15–17:00, 19:00–20:30',lang);
+  }
+});
+
 test('a season, a month and a dated closure rule a date out, over New Year too; a closed weekday does not',()=>{
   const cases=[['March–December: Tue–Sun 13–18; closed January–February','2027-01-15','2027-03-12'],['Open 1 May to 31 October, daily 8:00–23:00','2027-01-15','2027-05-01'],
     ['Winter opening hours from 4 October to March: Saturday 14:00–16:00','2027-05-15','2027-01-16'],['14.05–01.11.2026 · Mon–Fri 08:30–17:00','2026-11-02','2026-06-01'],
@@ -63,10 +107,13 @@ test('Christmas morning, the real catalogue, three languages: nothing by weekly 
     const picks=Array.from(C.dayPicks('2026-12-25',{limit:400}).picks);
     assert.ok(picks.length>5&&picks.every(p=>p.kind==='session'||p.usual&&p.timing.state===''),lang);
     assert.ok(!picks.some(p=>p.card.id==='jouons'),'jouons closes on public holidays');
-    const espace=pickHtml(html,'espace-famille-bulle');
-    assert.ok(espace.includes('09:00–11:30')&&espace.includes(V.esc(t('today.usual'))),lang);
-    // The card page says the same as the list, and the closed one says it is closed.
-    assert.ok(V.detail(byId.get('espace-famille-bulle')).includes(V.esc(t('first.todayUsual'))),lang);
+    // Espace Famille has other, unpublished hours in the school holidays: no suggestion; the card keeps the general timetable and says to check.
+    assert.deepEqual({...C.hoursOn(byId.get('espace-famille-bulle'),'2026-12-25')},{state:'unsure',slot:''},lang);
+    assert.ok(!picks.some(p=>p.card.id==='espace-famille-bulle')&&pickHtml(html,'espace-famille-bulle')==='',lang);
+    const espace=V.detail(byId.get('espace-famille-bulle'));
+    assert.ok(espace.includes('09:00')&&espace.includes(V.esc(t('first.todayUnsure'))),lang);
+    assert.ok(!espace.includes(V.esc(t('first.todayUsual')))&&!espace.includes(V.esc(t('card.todayClosed'))),lang);
+    // The closed one says it is closed.
     assert.ok(V.detail(byId.get('jouons')).includes(V.esc(t('card.todayClosed'))),lang);
     assert.ok(!C.week(C.activities,K.defaultFilters())[0].regular.some(a=>a.id==='jouons'),'the week view');
     assert.equal(C.whenInfo(byId.get('jouons'),{when:'today',days:new Set()}),null,'the day filter');

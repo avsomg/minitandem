@@ -301,7 +301,9 @@
   const OFF_SCHOOL = new RegExp(String.raw`\b${NOT_HELD}\b(?!.*\bweeks?\b).*\bschool holidays?\b|\bfollows the (?:cantonal )?school holidays\b|\bduring the school year\b`, 'i');
   const OFF_PERIOD = {christmas: /christmas/i, summer: /summer/i, autumn: /autumn/i, easter: /easter|spring/i, carnival: /carnival|sports week|winter/i};
   const IN_SCHOOL = /\b(?:in|during)(?: the)? school holidays?\b/i, UNPUBLISHED = /\bdiffer|\bnot published|\bseparate|\blisted\b|\bif the\b/i;
-  // The weekdays named right before "closed" ("Mon–Wed closed"), read after the last time: in "Fri 14:00–18:00, closed 24 Dec" there are none.
+  // "Different hours during Fribourg school holidays", "School-holiday hours differ", "Holiday hours differ", "school holidays separately".
+  const HOLIDAYS_DIFFER = /\b(?:different|changed|other|separate|special) (?:opening )?(?:hours|times) (?:during|in|for) (?:the )?(?:[a-z]+ )?school holidays\b|(?<!\bpublic )\b(?:school[- ])?holiday (?:opening )?(?:hours|times) (?:differ\b|are (?:different|listed separately)\b)|\bschool holidays separately\b/i;
+  // The weekdays named right before "closed"("Mon–Wed closed"), read after the last time: in "Fri 14:00–18:00, closed 24 Dec" there are none.
   function weekdaysClosed(statement, at) {
     const head = statement.slice(0, at), last = [...head.matchAll(TIMES)].pop();
     return daysBefore(last ? head.slice(last.index + last[0].length) : head);
@@ -513,13 +515,24 @@
       const own = parts.map(s => { const m = s.match(IN_SCHOOL); return m && !UNPUBLISHED.test(s) ? s.slice(m.index + m[0].length) : ''; }).filter(rest => clauseDays(rest).size);
       if (own.length) {
         if (!own.some(rest => clauseDays(rest).has(weekday))) return shut;
-        slot = own.map(rest => scheduleSlot(rest.replace(/^[\s:,]+/, ''), weekday, date)).find(Boolean) || usual;
+        const timed = own.map(rest => scheduleSlot(rest.replace(/^[\s:,]+/, ''), weekday, date)).find(Boolean);
+        slot = timed || usual;
+        // "Open on Monday and Thursday evenings only": of the weekday's ranges, only the one evening range can be meant.
+        if (!timed && own.some(rest => /\bevenings?\b/i.test(rest))) {
+          const ranges = usual.split(', ').filter(Boolean), starts = range => slotRanges(range)[0]?.start;
+          const evening = ranges.filter(range => starts(range) >= '17:00');
+          if (own.some(rest => /\b(?:mornings?|afternoons?)\b/i.test(rest)) || evening.length !== 1
+              || ranges.some(range => starts(range) < '17:00' && slotRanges(range)[0].end > '18:00')) return {state: 'unsure', slot: ''};
+          slot = evening[0];
+        }
       } else {
         // The same printed among the notes: "During school holidays the library is open only Wed 18:00–20:00 and Sat 10:00–12:00". Without
         // "only" a weekday it leaves out is not said to be closed: nobody can tell from here.
         const noted = notices.flatMap(statements).filter(s => IN_SCHOOL.test(s) && !UNPUBLISHED.test(s) && !HEDGED.test(s) && !CLOSING.test(s)).map(s => s.slice(s.match(IN_SCHOOL).index).replace(IN_SCHOOL, '')).filter(rest => clauseDays(rest).size && rest.match(TIMES));
         if (noted.length && !noted.some(rest => clauseDays(rest).has(weekday))) return noted.some(rest => /\bonly\b/i.test(rest)) ? shut : {state: 'unsure', slot: ''};
         if (noted.length) slot = noted.map(rest => scheduleSlot(rest.replace(/^.*?(?=\b(?:mon|tue|wed|thu|fri|sat|sun))/i, ''), weekday, date)).find(Boolean) || '';
+        // Said to differ, with the holiday hours nowhere on the card: the general timetable is no statement about this date.
+        else if (parts.some(s => HOLIDAYS_DIFFER.test(s) && !s.match(TIMES))) return {state: 'unsure', slot: ''};
       }
     }
     // An hour printed for public holidays takes the place of the weekday's.
