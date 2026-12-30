@@ -37,6 +37,8 @@ fs.writeFileSync(path.join(root,'data-summaries.js'),summariesScript(JSON.parse(
 const linkStatus=JSON.parse(fs.readFileSync(path.join(root,'editorial','link-status.json'),'utf8'));
 fs.writeFileSync(path.join(root,'data-links.js'),linksScript(linkStatus,records));
 if(context.window.STALE_UPDATES?.length)throw Error('Approved updates need reapproval against changed base: '+context.window.STALE_UPDATES.map(s=>s.id).join(', '));
+// research.md links a newer course flyer as the pages do (planning.js forParents); the findings' texts stay.
+for(const file of ['planning.js','data-links.js']) vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'), context);
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
 // The publication gates read private evidence (external review receipts, the visitor check) that is not in the public repository.
 // Without it the gates cannot be evaluated. That is allowed only when asked for with --public, and the summary below says so.
@@ -58,6 +60,8 @@ for(const file of ['strings-en.js','views.js'])vm.runInNewContext(fs.readFileSyn
 const findingHeading=field=>{const key=ui.window.MinitandemViews.fieldLabel(field);return key?ui.window.MINITANDEM_STRINGS.en[key]:field;};
 const lines = ['# Minitandem: catalogue with sources', '', `Catalogue updated ${latestReview}. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.`, ''];
 for (const a of records) {
+  const parents=context.window.MinitandemPlanning.forParents(a,context.window.MINITANDEM_LINKS);
+  const cite=(label,url)=>url===parents.supersededFlyer?'':` [${label}](${url})`;
   lines.push(`## ${a.name}`, '', `- Status: ${statuses[a.status]}`, `- Place: ${a.town}`, `- District: ${context.window.CATALOG_REGIONS[a.region]}`, `- Checked: ${a.checked}`, `- Address: ${a.address || 'To be confirmed'}${a.addressPrecision==='area'?' (descriptive area, exact entrances not established)':''}`, `- Age: ${a.age}`, `- Adult: ${a.parentDetails || parent[a.parent]}`, `- Language: ${a.languages.join(', ') || 'To be confirmed'}`, `- Schedule: ${a.schedule}`, `- Price: ${a.price}`);
   for (const c of a.contacts) lines.push(`- Contact: ${[c.name,c.phone,c.email].filter(Boolean).join('; ')}`);
   for (const e of a.events) lines.push(`- Date: ${e.date} ${e.start || 'time to be confirmed'}${e.end ? '–'+e.end : ''}${e.title?' · '+e.title:''}${e.address?' · '+e.address:''}`);
@@ -65,16 +69,16 @@ for (const a of records) {
   if(a.research){
     lines.push('',`### Additional check: ${a.research.date}`,'');
     const kinds={official:'Organiser source',visitor:'Visitor experience',historical:'Historical information',inference:'Assessment from a source'};
-    for(const f of a.research.findings) lines.push(`- **${findingHeading(f.field)}** (${kinds[f.kind]}): ${f.text} [Source](${f.url})`);
+    for(const f of a.research.findings) lines.push(`- **${findingHeading(f.field)}** (${kinds[f.kind]}): ${f.text}${cite('Source',f.url)}`);
     if(a.research.remaining.length) lines.push('','To confirm before visiting:',...a.research.remaining.map(q=>`- ${q}`),'');
   }
-  for (const s of a.sources) lines.push(`- [${s.label}](${s.url})`);
+  for (const s of parents.sources) lines.push(`- [${s.replaced?'Organiser source':s.label}](${s.url})`);
   if(a.practical){
     lines.push('','### Visit conditions','');
     const labels={booking:'Booking',observe:'Observation',trial:'Trial',leave:'Leaving early',commitment:'Course payment',groupSize:'Group size',leader:'Leader',standardGerman:'Hochdeutsch',duration:'Duration',indoor:'Indoors',parking:'Parking',access:'Pushchair access',changing:'Changing table',toilet:'Toilet',feeding:'Feeding',playArea:'Play area',costNote:'Cost calculation'};
-    for(const [key,label] of Object.entries(labels)){const f=a.practical[key];if(f)lines.push(`- ${label}: ${f.text} [Source](${f.source})`);}
+    for(const [key,label] of Object.entries(labels)){const f=a.practical[key];if(f)lines.push(`- ${label}: ${f.text}${cite('Source',f.source)}`);}
     for(const warning of a.practical.warnings||[])lines.push(`- Important: ${warning}`);
-    if(a.practical.tariff)lines.push(`- Family calculation: ${a.practical.tariff.note} [Tariff](${a.practical.tariff.source})`);
+    if(a.practical.tariff)lines.push(`- Family calculation: ${a.practical.tariff.note}${cite('Tariff',a.practical.tariff.source)}`);
     if(a.practical.photo)lines.push(`- Photo: ${a.practical.photo.caption} [${a.practical.photo.credit}](${a.practical.photo.source})`);
     if(a.practical.gallery)lines.push(`- [Organiser's photographs](${a.practical.gallery})`);
   }

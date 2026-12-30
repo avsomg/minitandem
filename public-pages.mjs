@@ -101,7 +101,7 @@ export function structuredData({card,a,lang,url,title,future}){
   const items=future.length?future.slice(0,10).map(e=>{
     const english=card.events[a.events.indexOf(e)]||card.events.find(x=>x.date===e.date&&(x.start||'')===(e.start||'')),own=Boolean(english&&!planning.samePlace(card,english));
     return defined({'@type':'Event','@id':`${url}#event-${e.date}${e.start?'T'+e.start.replace(':',''):''}`,name:sessionName(a.name,e.title),
-      startDate:zurichDateTime(e.date,e.start),endDate:VALID_TIME.test(e.start||'')&&VALID_TIME.test(e.end||'')?zurichDateTime(e.date,e.end):undefined,
+      startDate:zurichDateTime(e.date,e.start),endDate:!e.derivedEnd&&VALID_TIME.test(e.start||'')&&VALID_TIME.test(e.end||'')?zurichDateTime(e.date,e.end):undefined,
       eventAttendanceMode:SCHEMA+'OfflineEventAttendanceMode',eventStatus:a.status==='active'?SCHEMA+'EventScheduled':undefined,
       location:defined({'@type':'Place',name:a.town,address:own?addressOf(e.address,english?.address,a.town):addressOf(a.address,card.address,a.town),geo:own?undefined:exactPoint(card)}),
       organizer,description,url,inLanguage:spoken.length>1?spoken:spoken[0],isAccessibleForFree:free,offers:offerOf(a,url),typicalAgeRange:ageRange(a)});
@@ -125,17 +125,17 @@ const NAMES_DAY=/\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)
 export function catalogueData(records,regions,{date,revision,summaries={}}){
   const text=value=>contactFree(value)&&value.trim()?value:undefined;
   const cards=records.filter(active).map(record=>{
-    const a=planning.current(record,date),s=summaries[a.id];
+    const a=planning.forParents(planning.current(record,date),LINKS()),s=summaries[a.id];
     const lasting=value=>s?.until&&typeof value==='string'&&NAMES_DAY.test(value)?undefined:text(value),points=list=>(list||[]).filter(value=>lasting(value));
     const summary=s?defined({kind:lasting(s.kind),when:lasting(s.when),price:lasting(s.price),priceNote:lasting(s.priceNote),age:lasting(s.age),
       ...(s.until?{}:{verdict:text(s.verdict),action:s.action}),good:points(s.good),ask:points(s.ask)}):undefined;
     return defined({id:a.id,name:text(a.name),category:a.category,status:a.status,town:text(a.town),region:a.region,district:regions[a.region],
       address:text(planning.address(a)),addressPrecision:a.addressPrecision,
       age:text(a.age),min:Number.isFinite(a.min)?a.min:null,max:Number.isFinite(a.max)?a.max:null,schedule:text(a.schedule),
-      sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.end,title:text(e.title),address:e.address?text(planning.eventAddress(a,e)):undefined})),
+      sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.derivedEnd?undefined:e.end,title:text(e.title),address:e.address?text(planning.eventAddress(a,e)):undefined})),
       price:text(a.price),priceKind:a.priceKind,amount:Number.isFinite(a.amount)?a.amount:null,languages:a.languages,organiser:text(a.contacts?.[0]?.name),
       checked:a.checked,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
-      sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
+      sources:a.sources.filter(s=>/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:s.replaced?languageLayer('en').t('card.source'):text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
   });
   return {about:{site:site+'/',generated:date,revision,language:'en',cards:cards.length,
     note:'Facts on each card were checked against the organiser\'s own public pages on the date in "checked" and may have changed since. '+
@@ -187,7 +187,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const leadsTo=url=>liveURL(url,links),link=linker(links);
   const fallback=text.fallback(card),en=fallback?' lang="en"':'';
   // The card as the app shows it: translated first, then without the notices that are over.
-  const a=P.current(text.shown(card),date);
+  const a=P.forParents(P.current(text.shown(card),date),links);
   // Card text that is English although the page is not carries lang="en" (the app marks it the same way).
   const own=value=>fallback?`<span lang="en">${esc(value)}</span>`:esc(value);
   const tbc=t('common.addressTbc');
@@ -200,7 +200,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
     [t('fact.parent'),a.parentDetails?own(a.parentDetails):esc(F.parentLong(a))],
     [t('fact.languages'),langs?esc(langs):esc(t('common.notStated'))],
     ...(P.access(a)?[[t('filter.booking'),esc(F.accessText(a))]]:[]),[t('fact.schedule'),own(a.schedule)],[t('fact.price'),own(a.price)],[t('fact.address'),addressHtml]];
-  const conditions=layer.practicalOrder.filter(key=>a.practical?.[key]?.text).map(key=>{const f=a.practical[key];return `<div><dt>${esc(t('practical.'+key))}</dt><dd>${own(f.text)}${/^https:\/\//i.test(f.source||'')?' '+link(f.source,t('card.source')):''}</dd></div>`;}).join('')
+  const conditions=layer.practicalOrder.filter(key=>a.practical?.[key]?.text).map(key=>{const f=a.practical[key];return `<div><dt>${esc(t('practical.'+key))}</dt><dd>${own(f.text)}${/^https:\/\//i.test(f.source||'')&&f.source!==a.supersededFlyer?' '+link(f.source,t('card.source')):''}</dd></div>`;}).join('')
     +(a.notes.length?`<div><dt>${esc(t('card.goodToKnow'))}</dt><dd><ul${en}>${a.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></dd></div>`:'');
   // The warnings the page has always shown: the card's own and the two about dates that are over or details that are due for a new check.
   const warnings=P.warnings(a,date).filter(w=>w.text||['scheduleExpired','datesPassed','reviewDue'].includes(w.code)).map(w=>w.text?`<li${en}>${esc(w.text)}</li>`:`<li>${esc(t('warning.'+w.code,w.date?{date:F.dateLabel(w.date)}:{}))}</li>`);
@@ -208,7 +208,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const datesMarkup=future.map(e=>{const where=P.eventAddress(a,e);return `<li><time datetime="${esc(e.date)}">${esc(F.dateLabel(e.date))}</time> · ${esc(F.clockLabel(e))}${e.title?` · <span${en}>${esc(e.title)}</span>`:''}${addressByDate?`<br>${where?own(where):esc(tbc)}`:''}${varyingAddress&&where&&P.placeTarget(a,e)?` · ${link(googleSearch(P.placeTarget(a,e).query),`${t('card.map')}${colon(lang)} ${F.dateLabel(e.date)}`)}`:''}</li>`;}).join('');
   // Map searches use the English address, as the app's do: a translation may be worded for reading.
   const mapLink=a.addressPrecision==='area'?(a.areas||[]).map(area=>link(googleSearch(area.query),`${t('card.map')}${colon(lang)} ${area.name}`)).join(' · '):!varyingAddress&&target?link(googleSearch(target.query),t('card.map')):'';
-  const sources=P.listedSources([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source).map(f=>({url:f.source,label:t('card.practical')}))],leadsTo);
+  const sources=P.listedSources([...a.sources.map(s=>({...s,card:true})),...Object.values(a.practical||{}).filter(f=>f?.source&&f.source!==a.supersededFlyer).map(f=>({url:f.source,label:t('card.practical')}))],leadsTo);
   const dated=P.validDate(a.checked);
   const timeTag=`<time datetime="${esc(a.checked)}">${esc(F.dateLabel(a.checked))}</time>`,token='{{checked}}';
   const checked=dated?esc(t('card.checked',{date:token})).replace(token,timeTag):'';
@@ -227,7 +227,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
     +(future.length?`<section><h2>${esc(t('dates.title'))}</h2><p class="field-note">${esc(F.accessText(a))}</p><ul class="public-dates">${datesMarkup}</ul></section>`:'')
     +(a.research?.remaining.length?`<section><h2>${esc(t('card.toConfirm'))}</h2><ul${en}>${a.research.remaining.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`:'')
     +`<section><h2>${esc(t('card.contacts'))}</h2>${a.contacts.length?a.contacts.map(c=>`<p>${c.name?own(c.name):''}${c.phone?`${c.name?'<br>':''}<a href="tel:${esc(c.phone.replace(/[^+\d]/g,'').replace(/^0(?=\d{9}$)/,'+41').replace(/^\+410(?=\d{9}$)/,'+41'))}">${esc(c.phone)}</a>`:''}${c.email?`<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}</p>`).join(''):`<p>${esc(t('card.noContact'))}</p>`}</section>`
-    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${leadsTo(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(links[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
+    +`<section><h2>${esc(t('card.sources'))}</h2>${sources.length?`<ul>${sources.map(s=>`<li>${s.replaced?link(s.url,t('card.source')):s.card&&fallback?`<span lang="en">${link(s.url,s.label)}</span>`:link(s.url,s.label)}${leadsTo(s.url)?'':` (${esc(t('link.gone',{date:F.dateLabel(links[s.url].gone)}))})`}</li>`).join('')}</ul><p class="field-note">${esc(sourceNote)}</p>`:`<p>${esc(t('card.noSources'))}</p>`}</section></article>`;
   const title=`${a.name} · ${a.town} | Minitandem`;
   return documentPage({lang,title,description,urls:versions(a.id),body,data:ldScript(structuredData({card,a,lang,url:site+placeURL(a.id,lang),title,future}))});
 }

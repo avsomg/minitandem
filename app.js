@@ -32,7 +32,7 @@
     cardText.overlay = null;
     if (cardText.lang === 'en') return;
     const data = W.MINITANDEM_CARDS?.[lang];
-    if (data) { overlays[lang] ||= CI.overlay(ALL, data, W.MinitandemViews.PRACTICAL_ORDER); cardText.overlay = overlays[lang]; return; }
+    if (data) { overlays[lang] ||= CI.overlay(C.activities, data, W.MinitandemViews.PRACTICAL_ORDER); cardText.overlay = overlays[lang]; return; }
     if (cardText.loading === lang || cardText.failed.has(lang)) return;
     cardText.loading = lang; cardText.triedAt = Date.now();
     const script = document.createElement('script');

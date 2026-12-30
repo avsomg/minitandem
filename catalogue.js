@@ -597,6 +597,8 @@
 
   function create({activities, venues = [], regions, towns = {}, coverage = {}, planning: P, clock = defaultClock(), t = key => key, holidays = null, traits = {}}) {
     const O = window.MinitandemOutdoor;
+    // The newer course flyer and derived lesson ends (planning.js forParents), once for lists, details, plans and expiry alike.
+    activities = activities.map(a => P.forParents(a));
     const byId = new Map(activities.map(a => [a.id, a]));
     const localities = [...new Map(activities.flatMap(a => placeNames(a).map(name => {
       const key = placeKey(a.region, name);

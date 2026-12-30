@@ -541,7 +541,7 @@
   }
   function sessionChanged(card,v) {
     return typeof v.eventVenue==='string' && (['closed','excluded'].includes(card.status) ||
-      !card.events.some(e=>e.date===v.date&&(e.start||'')===v.time&&(e.end||'')===v.eventEnd&&eventAddress(card,e)===v.eventVenue));
+      !card.events.some(e=>e.date===v.date&&(e.start||'')===v.time&&((e.end||'')===v.eventEnd||e.derivedEnd&&v.eventEnd==='')&&eventAddress(card,e)===v.eventVenue));
   }
   function plannedVisitId(visits,{activity,date,time},except=null) {
     if (!date) return null;
@@ -578,7 +578,7 @@
   const SNAPSHOT_REV=2;
   function snapshot(a,date) {
     return {date,rev:SNAPSHOT_REV,fields:{price:a.price,schedule:a.schedule,address:address(a),age:a.age,parent:a.parentDetails||a.parent,languages:a.languages.slice().sort().join(', '),status:a.status,
-      events:a.events.map(e=>[e.date,e.start||'',e.end||'',e.title||'',eventAddress(a,e)].join(' ')).sort().join('\n'),
+      events:a.events.map(e=>[e.date,e.start||'',e.derivedEnd?'':e.end||'',e.title||'',eventAddress(a,e)].join(' ')).sort().join('\n'),
       conditions:visit(a).filter(c=>c.key!=='parent').map(c=>c.key+': '+c.text).join('\n')
     }};
   }
@@ -604,5 +604,58 @@
     }
     return [...pages.values()];
   }
-  window.MinitandemPlanning={listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  // ---- A newer course flyer, and lesson ends that follow from it ----
+  // Both are for what a parent is shown. The record itself, its evidence and its hashes stay as they are.
+  // Read by pattern, not with URL: the build and the plain pages run this file without it. A login in the address is not accepted.
+  const pdfAddress=url=>{
+    const m=String(url??'').match(/^https:\/\/([a-z0-9.-]+(?::\d+)?)\/[^\s?#\\]*\.pdf(?:[?#]\S*)?$/i);
+    return m?{origin:m[1].toLowerCase()}:null;
+  };
+  // The one dated course flyer that both the booking rule and the course payment rest on, and the card's single PDF source (`old`, its
+  // first source; the same address once the flyer is listed itself). null whenever anything is missing, broken or could be read two ways.
+  function courseFlyer(a,links) {
+    const p=a.practical||{},booking=p.booking,commitment=p.commitment,url=booking?.source,checked=booking?.checked;
+    if(a.priceKind!=='course'||booking?.value!==true||commitment?.value!==true||commitment.source!==url||commitment.checked!==checked)return null;
+    const flyer=pdfAddress(url),pdfs=(a.sources||[]).filter(s=>/\.pdf(?:[?#]|$)/i.test(s.url)),old=pdfs[0]?.url;
+    if(!flyer||links[url]||pdfs.length!==1||a.sources[0]!==pdfs[0]||pdfAddress(old)?.origin!==flyer.origin)return null;
+    // A recent edition: not checked long before the card was, and its dates reach to the day it was checked or beyond.
+    if(!validDate(checked)||!validDate(a.checked)||checked<addDays(a.checked,-STALE_CHECK_DAYS))return null;
+    if(!(a.scheduleValidThrough>=checked||a.events.some(e=>e.date>=checked)))return null;
+    const official=(a.research?.findings||[]).filter(f=>f.kind==='official').map(f=>f.url);
+    if(!official.includes(url)||official.some(other=>other!==url&&other!==old&&pdfAddress(other)?.origin===flyer.origin))return null;
+    if(Object.values(p).some(f=>old!==url&&f?.source===old&&f.checked>checked))return null;
+    return {url,old,checked};
+  }
+  // The end of each lesson, only when the flyer itself states the exact length of one lesson and nothing on the card says otherwise.
+  // null: no end is derived, for any session.
+  function lessonEnds(a,flyer) {
+    const english=a.english||a,duration=english.practical?.duration,minutes=duration?.value,events=a.events;
+    if(!flyer||!['group','individual'].includes(a.format)||!Number.isInteger(minutes)||minutes<1||minutes>240)return null;
+    if(duration.text!==`Each lesson lasts ${minutes} minutes.`||duration.source!==flyer.url||duration.checked!==flyer.checked)return null;
+    // One lesson a day, each with a start and none with an end, all of one kind (a lesson number in the title aside).
+    if(!events.length||events.some(e=>!validDate(e.date)||!validTime(e.start)||e.end))return null;
+    if(new Set(events.map(e=>e.date)).size!==events.length||new Set(events.map(e=>String(e.title||'').replace(/\d+/g,''))).size!==1)return null;
+    const texts=[english.schedule,english.price,...english.notes||[],...(english.research?.findings||[]).map(f=>f.text),...(english.events||events).map(e=>e.title)].join('\n');
+    const LENGTH=/(\d+)(?:\s*(?:[–-]|to|or)\s*(\d+))?[\s-]*min(?:ute)?s?[\s-]+(?:swimming )?(?:lessons?|sessions?|class(?:es)?)\b|\b(?:lessons?|sessions?|class(?:es)?) (?:lasts?|is|are|of|takes?) (?:about |around |approximately )?(\d+)(?:\s*(?:[–-]|to|or)\s*(\d+))?\s*min/gi;
+    if([...texts.matchAll(LENGTH)].some(m=>m.slice(1).some(n=>n!==undefined&&Number(n)!==minutes)))return null;
+    const spans=[...String(english.schedule??'').matchAll(/(\d{1,2}:\d\d)\s*(?:[–-]|to|until)\s*(\d{1,2}:\d\d)/g)];
+    if(spans.some(m=>clockMinutes(m[2])-clockMinutes(m[1])!==minutes))return null;
+    const ends=events.map(e=>clockMinutes(e.start)+minutes);
+    if(ends.some(end=>end>=24*60))return null;
+    return events.map((e,i)=>({...e,end:[Math.floor(ends[i]/60),ends[i]%60].map(n=>String(n).padStart(2,'0')).join(':'),derivedEnd:true}));
+  }
+  // The card as a parent gets it: the newer flyer in the place of the old one (supersededFlyer names the old address, so that no link
+  // leads there), and derived lesson ends (marked derivedEnd). The replaced source is marked replaced: its label names the old flyer, so
+  // lists show a generic one instead (the label itself stays, as it is part of what a translation is matched against).
+  // The same card when neither applies. links: data-links.js.
+  function forParents(a,links=window.MINITANDEM_LINKS||{}) {
+    const flyer=a&&courseFlyer(a,links);
+    if(!flyer)return a;
+    const newer=flyer.old!==flyer.url,events=lessonEnds(a,flyer);
+    if(!newer&&!events)return a;
+    const copy={...a,...(events?{events}:{}),...(newer?{supersededFlyer:flyer.old,sources:a.sources.map((s,i)=>i?s:{...s,url:flyer.url,replaced:true})}:{})};
+    if(a.english)Object.defineProperty(copy,'english',{value:a.english});
+    return copy;
+  }
+  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

@@ -772,7 +772,7 @@
         `<div id="family-children"><label class="costl">${esc(t('cost.childAge'))}<input class="field short family-child-age" type="number" min="0" max="15" step="0.5" value="${esc(halfYears(age()) ?? '')}"></label></div>` +
         `<button type="button" class="linkbtn" data-action="add-child">${esc(t('cost.addChild'))}</button>` +
         `<p id="family-total" class="family-total" role="status" aria-live="polite">${result ? 'CHF ' + F.amount(result.total) : esc(t('cost.unknownAge'))}</p><p id="family-breakdown" class="hint">${result ? esc(t('cost.breakdown', {adults: F.amount(result.adultTotal), children: result.childTotals.map(F.amount).join(' + ')})) : ''}</p>` +
-        `<p class="hint">${esc(tariff.note)}</p>${link(tariff.source, esc(t('cost.tariffSource')) + ICON.out(14), 'inline-link')}</div>`, 'cost-section');
+        `<p class="hint">${esc(tariff.note)}</p>${tariff.source === a.supersededFlyer ? '' : link(tariff.source, esc(t('cost.tariffSource')) + ICON.out(14), 'inline-link')}</div>`, 'cost-section');
     }
     function visitRows(entries) {
       return entries.map(([id, v]) => {
@@ -939,7 +939,7 @@
       const line = key => { const what = silence.filter(x => x.word === key).map(x => t('silent.' + x.k)); return what.length ? t(key === 'first.open' ? 'silent.open' : 'silent.unknown', {what: what.join(', ')}) : ''; };
       const silentHtml = sparse ? `<p class="d-silent">${esc([line('tile.unknown'), line('first.open')].filter(Boolean).join(' '))}</p>` : '';
       // What the page does say of the way in and of the play area moves up with its source, and is not said again below.
-      const knownRow = (k, icon) => { const f = a.practical?.[k]; return sparse && f?.text && f.value !== null && f.value !== undefined && take(f.text) ? row(icon, t('practical.' + k), `<span class="long"${en}>${esc(f.text)}</span>`, f.source ? `<span class="sub">${link(f.source, esc(t('card.source')), 'inline-link')}</span>` : '') : ''; };
+      const knownRow = (k, icon) => { const f = a.practical?.[k]; return sparse && f?.text && f.value !== null && f.value !== undefined && take(f.text) ? row(icon, t('practical.' + k), `<span class="long"${en}>${esc(f.text)}</span>`, f.source && f.source !== a.supersededFlyer ? `<span class="sub">${link(f.source,esc(t('card.source')), 'inline-link')}</span>` : '') : ''; };
       const firstRows = [ageRow, priceRow, whenRow].map(spoken).join('') + bookingRow + trialRow + termsRow + langRow;
       const laterRows = sparse ? addressRow + formatRow + knownRow('access', 'pushchair') + knownRow('playArea', 'tryout') + spoken(adultRow) + left.join('') + animalsRow : adultRow + left.join('') + addressRow + animalsRow + formatRow;
       const rows = firstRows ? `<dl class="kv">${firstRows}</dl>` : '', moreRows = `<dl class="kv${rows ? ' kv-more' : ''}">${laterRows}</dl>${silentHtml}`;
@@ -983,7 +983,7 @@
         if (f?.text && take(f.text)) practical.push([k, f]);
       }
       const warn = (a.practical?.warnings || []).filter(text => !againWarning(text) && take(text));
-      if (practical.length || warn.length) out += section(t('card.practical'), `<dl class="pr">${practical.map(([k, f]) => `<div class="fr"><dt>${esc(t('practical.' + k))}</dt><dd>${cardText(f.text)}${f.source ? ' ' + link(f.source, esc(t('card.source')), 'inline-link') : ''}</dd></div>`).join('')}${warn.length ? `<div class="fr"><dt>${esc(t('practical.warnings'))}</dt><dd${en}>${warn.length > 1 ? `<ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : esc(warn[0])}</dd></div>` : ''}</dl>`);
+      if (practical.length || warn.length) out += section(t('card.practical'), `<dl class="pr">${practical.map(([k, f]) => `<div class="fr"><dt>${esc(t('practical.' + k))}</dt><dd>${cardText(f.text)}${f.source && f.source !== a.supersededFlyer ? ' ' + link(f.source, esc(t('card.source')), 'inline-link') : ''}</dd></div>`).join('')}${warn.length ? `<div class="fr"><dt>${esc(t('practical.warnings'))}</dt><dd${en}>${warn.length > 1 ? `<ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : esc(warn[0])}</dd></div>` : ''}</dl>`);
       out += cost(a);
       // A heading that is a field name shows the interface's label for the field (fieldLabel). The English heading decides, since a
       // translation may have rendered the name word by word ("Angaben zum Elternteil"); when a finding was dropped as over (planning.js
@@ -1009,7 +1009,7 @@
       const photo = a.practical?.photo;
       if (photo || a.practical?.gallery) out += section(t('card.photos'), (photo ? `<figure class="place-photo"><img src="${esc(photo.path)}" alt="${esc(photo.alt)}" loading="lazy" width="960" height="443"><figcaption>${esc(photo.caption)} ${link(photo.source, esc(photo.credit), 'inline-link')}</figcaption></figure>` : '') + (a.practical.gallery ? link(a.practical.gallery, esc(t('card.gallery')) + ICON.out(14), 'inline-link') : '') + `<p class="hint">${esc(t('card.photoNote'))}</p>`);
       const listed = P.listedSources(a.sources.filter(s => /^https:\/\//i.test(s.url)), liveURL);
-      const sourcesHtml = section(t('card.sources'), listed.length ? `<ul class="srcs"${en}>${listed.map(s => `<li>${link(s.url, `<span>${esc(s.label)}</span>${ICON.out(16)}`, '', en ? uiLang : '')}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
+      const sourcesHtml = section(t('card.sources'), listed.length ? `<ul class="srcs"${en}>${listed.map(s => `<li>${link(s.url, `${s.replaced ? `<span${en ? ` lang="${esc(uiLang)}"` : ''}>${esc(t('card.source'))}` : `<span>${esc(s.label)}`}</span>${ICON.out(16)}`, '', en ? uiLang : '')}</li>`).join('')}</ul><p class="hint">${esc(P.checkAge(a, C.today()) === null ? t('card.sourceNoteUndated') : t('card.sourceNote', {date: F.dateLabel(a.checked)}))}${C.needsReview(a) ? ' ' + esc(t('card.reviewDue')) : ''}</p>` : `<p class="np">${esc(t('card.noSources'))}</p>`);
       // The check and its sources are about trust in the card, not about the outing: one closed block at the end, its date in the heading.
       out += `<details class="more how"><summary>${esc(t('card.how'))}${P.checkAge(a, C.today()) === null ? '' : ' · ' + esc(F.dateLabel(a.checked))}</summary><p class="d-status" id="detail-data-status"><i class="dot ${statusClass[status]}" aria-hidden="true"></i>${esc(t('status.' + status + '.long'))}</p>${checkedLine(a)}${checkedHtml}${sourcesHtml}</details>`;
       // The correction form reaches the editors only through the family service; without it, the e-mail under the facts is the way.

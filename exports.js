@@ -25,7 +25,7 @@
     const calendar = (product, body, head = []) => ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Minitandem//${product}//${ctx.lang().toUpperCase()}`, 'CALSCALE:GREGORIAN', ...head, ...ZURICH, ...body, 'END:VCALENDAR'].map(foldLine).join('\r\n') + '\r\n';
 
     // The card as it reads today (planning.js current): a closure or a "next meeting" that is over does not travel into a file.
-    const current = a => P.current(a, today());
+    const current = a => P.forParents(P.current(a, today()));
     // The check date inside a sentence, written as the interface writes dates ('28 Sept 2026'); a card without a valid date keeps what it has.
     const checkedLabel = a => P.validDate(a.checked) ? format.dateLabel(a.checked) : a.checked;
 
@@ -71,7 +71,9 @@
         lines.push('BEGIN:VEVENT', `UID:${id}@${UID_DOMAIN}`, `DTSTAMP:${stamp()}`);
         if (v.time) lines.push(`DTSTART;TZID=Europe/Zurich:${date}T${v.time.replace(':', '')}00`);
         else lines.push(`DTSTART;VALUE=DATE:${date}`, `DTEND;VALUE=DATE:${dayAfter(v.date)}`);
-        const where = P.visitPlace(a, v.date), open = !where.open ? '' : t(where.open === 'byDate' ? 'ics.addressByDate' : 'ics.addressTbc', {town: a.town});
+        // An end is written only for a derived lesson end that the plan was made with.
+        if (a.events.some(e => e.derivedEnd && e.date === v.date && e.start === v.time && e.end === v.eventEnd)) lines.push(`DTEND;TZID=Europe/Zurich:${date}T${v.eventEnd.replace(':', '')}00`);
+        const where = P.visitPlace(a, v.date),open = !where.open ? '' : t(where.open === 'byDate' ? 'ics.addressByDate' : 'ics.addressTbc', {town: a.town});
         lines.push(`SUMMARY:${icsEscape(a.name + (v.time ? '' : ' ' + t('ics.noTime')))}`,
           ...place(where.destination), `DESCRIPTION:${icsEscape([open, t('ics.planNote', {state: t('booking.' + v.booking)})].filter(Boolean).join('\n'))}`, `STATUS:${v.booking === 'cancelled' ? 'CANCELLED' : 'TENTATIVE'}`, 'END:VEVENT');
       }
