@@ -71,7 +71,10 @@ for(const lang of ['en','de','fr'])test(`${lang}: after the last date no card in
     assert.ok(over.length>10);
     for(const a of over){
       const notices=noticeOf(s.V.detail(a));
-      assert.equal(notices.length,1,a.id);assert.ok(endLines(s,a).some(text=>notices[0].startsWith(s.V.esc(text))),`${a.id}: ${JSON.stringify(notices)}`);
+      assert.equal(notices.length,1,a.id);
+      // Run-out weekly hours give way to a closure the catalogue confirms for this day (expired-closure.test.mjs: only one printed with its year).
+      if(!a.events.length&&a.scheduleValidThrough&&s.C.closedToday(a))assert.equal(notices[0],s.V.esc(s.t('card.todayClosed'))+' '+s.V.esc(s.t('first.hoursMore',{date:s.F.dateLabel(a.scheduleValidThrough)})),a.id);
+      else assert.ok(endLines(s,a).some(text=>notices[0].startsWith(s.V.esc(text))),`${a.id}: ${JSON.stringify(notices)}`);
       assert.ok(!s.V.rows([a]).includes(s.t('row.noBooking')),a.id);
     }
   }
