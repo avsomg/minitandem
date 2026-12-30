@@ -27,6 +27,41 @@ test('courses with enrolment, archived cards and cards for older children are ne
   assert.deepEqual(ids(C.dayPicks(WED)),['open']);
 });
 
+test('a weekly group priced by the year is suggested only with explicit permission to come once; counts follow',()=>{
+  const yes={value:true},no={value:false};
+  const year=(id,practical={},extra={})=>card(id,{format:'group',priceKind:'year',schedule:'Wed 15:00–16:00',practical,...extra});
+  const suppressed=[year('school-year'),year('registration',{booking:yes}),year('unknown-permission',{booking:{value:null},trial:{value:null}})];
+  const kept=[year('no-booking',{booking:no}),year('trial',{booking:yes,trial:yes}),year('single-visit',{booking:yes,commitment:no}),
+    year('library',{},{format:'self'}),year('toy-library',{booking:yes},{format:'self'}),
+    year('open-day',{booking:yes},{days:[],events:[{date:WED,start:'14:00',end:'15:00'}]}),
+    card('free-trial',{format:'group',schedule:'Wed 15:00–16:00',practical:{trial:yes}})];
+  const C=catalogue([...suppressed,...kept]),expected=kept.map(a=>a.id).sort();
+  const all=C.dayPicks(WED,{limit:Infinity,only:()=>true});
+  assert.deepEqual(ids(all).sort(),expected);
+  assert.equal(all.count,expected.length);
+  assert.equal(all.more,0,'suppressed groups are not promised as further offers');
+  assert.equal(all.places,0);
+  const one=C.dayPicks(WED,{limit:1});
+  assert.equal(one.count,expected.length);
+  assert.equal(one.more+one.places,expected.length-1);
+  assert.deepEqual(ids(C.dayPicks(WED,{only:a=>suppressed.some(s=>s.id===a.id)})),[],'nor as an alternative');
+  // The list itself keeps them.
+  assert.equal(C.filter(K.defaultFilters()).length,suppressed.length+kept.length);
+});
+
+test('the annual groups of January 2027 are not suggested but stay in the catalogue and the week',()=>{
+  for(const [id,date] of [['bewegungsinsel','2027-01-11'],['danse-turin','2027-01-12'],['elki-giffers','2027-01-13']]){
+    const {C,byId,state}=loadStack({today:date,nowHm:'07:00'});
+    const r=C.dayPicks(date,{limit:Infinity,only:()=>true});
+    assert.ok(!ids(r).includes(id),id);
+    assert.equal(r.count,r.picks.length,id);
+    const items=C.filter(state.f);
+    assert.ok(items.some(a=>a.id===id),id+' stays in the list');
+    assert.ok(C.week(items,state.f)[0].regular.some(a=>a.id===id),id+' stays in the week');
+    assert.ok(byId.get(id),id);
+  }
+});
+
 test('on the current day what is over is left out, what runs says until when, what starts within two hours says when',()=>{
   const cards=[card('morning',{schedule:'Wed 08:00–09:30'}),card('running',{schedule:'Wed 09:00–17:00',category:'water'}),card('soon',{schedule:'Wed 10:40–12:00',category:'books'}),card('later',{schedule:'Wed 11:30–13:00',category:'nature'}),
     card('afternoon',{schedule:'Wed 14:00–18:00',category:'music'}),

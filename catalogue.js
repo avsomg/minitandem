@@ -915,6 +915,10 @@
     // Returns {date, picks, count, more, places}: count is every candidate (one per card), more and places what the day lists beyond the
     // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
     // weekCounts: false skips the week totals (more and places) when looking ahead for the next visit.
+    // A group's weekly schedule priced by the year is no single visit to suggest, unless the card explicitly says one may come without
+    // booking, on trial or without committing. It is left out of the picks and of `more`; the week view and the card keep it.
+    const yearGroupOnly = a => a.format === 'group' && a.priceKind === 'year' && a.days.length > 0 && !a.events.length
+      && a.practical?.booking?.value !== false && a.practical?.trial?.value !== true && a.practical?.commitment?.value !== false;
     function dayPicks(date, {age = null, near = null, limit = 5, only = null, weekCounts = true} = {}) {
       const now = date === today() ? clock.nowHm() : '', byAge = Number.isFinite(age), candidates = [];
       const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : kind === 'open' ? 1 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
@@ -930,6 +934,7 @@
           candidates.push({card: a, kind, ranges, start: ranges[0]?.start || '', end: ranges[ranges.length - 1]?.end || '', timing: when, usual, ...extra,
             key: [rank(a, kind, ranges.length > 0), usual ? 1 : 0, band(d), a.status === 'active' ? 0 : 1, byAge ? ageRank(a, age) : 0, d ? (d.km < 1 ? 0 : Math.round(d.km)) : Infinity, ranges[0]?.start || '99:99']});
         };
+        if (yearGroupOnly(a)) continue;
         const access = accessOn(a, date);
         for (const e of sessionsOn(a, date)) add('session', e.start ? [{start: e.start, end: e.end || ''}] : [], {event: e, eventIndex: a.events.indexOf(e), slot: ''});
         // A confirmed closure or season counts for places with weekly hours as well.
@@ -960,7 +965,7 @@
       if (!weekCounts) return {date, picks, count: unique.length};
       // What the week view lists for this date with no filter but the age: dated sessions (each), regular offers, places.
       const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
-      const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => listedOn(a, date));
+      const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => listedOn(a, date) && !yearGroupOnly(a));
       const places = repeating.filter(a => a.format === 'self').length, others = sessions + repeating.length - places;
       const shownPlaces = picks.filter(p => p.kind === 'place').length, shownOthers = picks.filter(p => ['session', 'regular'].includes(p.kind)).length;
       return {date, picks, count: unique.length, more: Math.max(0, others - shownOthers), places: Math.max(0, places - shownPlaces)};
