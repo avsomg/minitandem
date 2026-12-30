@@ -39,7 +39,7 @@ test('a full group is not offered for today; a course with one full group is not
   const offered = record => { const S = loadStack({today: MONDAY, nowHm: '08:00'}), i = S.records.findIndex(a => a.id === record.id);
     const C = S.K.create({activities: S.records.map((a, n) => n === i ? record : a), venues: [], regions: S.regions, towns: S.window.CATALOG_TOWNS, coverage: S.window.CATALOG_COVERAGE, planning: S.P, clock: {today: () => MONDAY, nowHm: () => '08:00'}, t: S.t, holidays: S.window.MINITANDEM_HOLIDAYS, traits: S.window.MINITANDEM_TRAITS});
     return [...C.dayPicks(MONDAY, {limit: 400, only: () => true}).picks].some(p => p.card.id === record.id); };
-  const base = {...stacks.en.byId.get('fsg-domdidier-parent'), status: 'active', days: [1], schedule: 'Mondays, 17:00 to 18:00.', scheduleValidThrough: '2027-06-30', notes: [], practical: {booking: {value: true}}};
+  const base = {...stacks.en.byId.get('fsg-domdidier-parent'), status: 'active', days: [1], schedule: 'Mondays, 17:00 to 18:00.', scheduleValidThrough: '2027-06-30', price: 'CHF 10 per visit', priceKind: 'visit', amount: 10, notes: [], practical: {booking: {value: true}}};
   assert.equal(P.access({...base, practical: {booking: {value: true}, warnings: ['No places available for the current season']}}), 'full', 'said in the warnings only');
   assert.equal(offered(base), true, 'the same group with places is offered'); assert.equal(offered({...base, ...full}), false, 'full: not today');
   for (const text of ['At the time of checking, MINIS 2 was full; the other two groups still had places.', 'The MINIS 2 group is full.', 'If the group is full, ask for a waiting list.'])
