@@ -181,3 +181,25 @@ test('the full downstream review also fits, and both adapters accept the large i
     assert.equal(output.result.verdict,'await-source');assert.ok(seen.length>60000);assert.ok(seen.length<90000);
   }
 });
+
+test('review shares only an exact source and quote, retaining conflicting or supplementary evidence',()=>{
+  const original=budgetFixture(),{rejectedDraft,...context}=original.payload;
+  const source='https://example.org/events',quote='Repeated session evidence '.repeat(6);
+  const binding={claimKey:'a',field:'events',snapshotId:'source-1',source,quote};
+  const bindings=[binding,binding,binding,{...binding,source:source+'/other'},{...binding,quote:'Different'},
+    {...binding,claimKey:null},{...binding,claimKey:'missing'}];
+  const draft={...rejectedDraft,bindings},copy=structuredClone(draft);
+  const approved=[{key:'a',source,quote,field:'events'}];
+  const data=claims=>JSON.parse(promptFor({...original,kind:'review-patch',payload:{...context,approved:claims,draft}}).split('TASK DATA:\n')[1]);
+  const shown=data(approved);
+  assert.match(shown.bindingEvidence,/claimKey/);
+  assert.equal(shown.draftHash,digest(copy));
+  assert.deepEqual(draft,copy);
+  assert.deepEqual(shown.draft.bindings.slice(3),bindings.slice(3));
+  assert.deepEqual(shown.draft.bindings.map(b=>{
+    if('quote' in b)return b;
+    const c=shown.approved.find(v=>v.key===b.claimKey);
+    return {...b,source:c.source,quote:c.quote};
+  }),bindings);
+  assert.deepEqual(data([...approved,...approved]).draft.bindings,bindings);
+});

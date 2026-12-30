@@ -163,6 +163,22 @@ export function promptFor(job,evidence){
   if(payload.draft){
     payload.draftHash=digest(payload.draft);
     payload.draft={...payload.draft,snapshots:evidence.refs(payload.draft.snapshots)};
+    // Long series repeat the exact claim source and quote in every draft binding.
+    // Only the read-only presentation may share them. Preserve conflicting evidence verbatim.
+    if(job.kind==='review-patch'&&Array.isArray(payload.draft.bindings)&&Array.isArray(payload.approved)){
+      const claims=new Map(payload.approved.map(c=>[c.key,c]));
+      if(claims.size===payload.approved.length){
+        const bindings=payload.draft.bindings.map(binding=>{
+          const {claimKey,source,quote,...rest}=binding,claim=claimKey&&claims.get(claimKey);
+          return claim&&typeof source==='string'&&typeof quote==='string'&&claim.source===source&&claim.quote===quote
+            ?{...rest,claimKey}:binding;
+        });
+        if(JSON.stringify(bindings).length+300<JSON.stringify(payload.draft.bindings).length){
+          payload.draft.bindings=bindings;
+          payload.bindingEvidence='In draft.bindings, omitted source and quote are exactly the source and quote in approved with key equal to claimKey. Compare every binding with the snapshot as usual. The draftHash covers the unabridged draft.';
+        }
+      }
+    }
   }
   if(payload.rejectedDraft){
     payload.rejectedDraftHash=digest(payload.rejectedDraft);
