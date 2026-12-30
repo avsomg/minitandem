@@ -44,6 +44,7 @@
   'day.radius': "Modifier le rayon",
   'day.exact': "Âge confirmé uniquement",
   'day.first': "Première visite",
+  'day.conditions': "À propos des résultats",
   'day.verifyDate': "Vérifiez la date et le lieu auprès de l’organisateur",
   'day.cafe': "Horaires du lieu · accès aux jeux à vérifier",
   'visit.saveDate': "Garder cette date",

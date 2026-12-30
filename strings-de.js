@@ -44,6 +44,7 @@
   'day.radius': "Umkreis ändern",
   'day.exact': "Nur bestätigtes Alter",
   'day.first': "Beim ersten Besuch",
+  'day.conditions': "Hinweise zur Auswahl",
   'day.verifyDate': "Datum und Ort beim Veranstalter prüfen",
   'day.cafe': "Öffnungszeiten des Lokals · Spielbereich prüfen",
   'visit.saveDate': "Termin merken",
