@@ -192620,6 +192620,1802 @@
         "Does the pool apply a firm minimum age of 4 months for the youngest group?"
       ]
     }
+  },
+  {
+    "jobId": "04ffa332-3871-4970-9430-6b78ed5d5fc2",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": 0.33,
+      "max": 5,
+      "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.",
+      "days": [
+        6
+      ],
+      "events": [],
+      "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+      "price": "CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.",
+      "priceKind": "course",
+      "amount": 198,
+      "contacts": [
+        {
+          "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+          "phone": "026 672 36 36",
+          "email": "info@schwimmbad-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+          "label": "Poster of the completed course: age, format and rate"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/imprint",
+          "label": "Pool operator: address and contacts"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "label": "Additional check: status"
+        }
+      ],
+      "notes": [
+        "On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.",
+        "The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.",
+        "The page does not state whether pool entry is included in the course price or how registration works."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-20",
+      "id": "baby-bade-murten",
+      "name": "Baby Bade-Plausch · Murten",
+      "category": "water",
+      "town": "Murten",
+      "parentDetails": "Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          },
+          {
+            "field": "min",
+            "kind": "official",
+            "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "How long will each session last, and does it take place in the indoor pool?",
+          "Which year is the Saturday 9 January start, and what are the later dates?",
+          "How long is each session, and in which language is it taught?",
+          "Is pool entry included in the course price?",
+          "How do families register for a group?",
+          "Does the parent join in the water or watch from the side?",
+          "Does the pool apply a firm minimum age of 4 months for the youngest group?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": null,
+          "text": "The course page does not describe how registration works.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Whether the course takes place indoors is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": null,
+          "text": "Session length for the new course is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "costNote": {
+          "value": null,
+          "text": "CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "commitment": {
+          "value": true,
+          "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        }
+      },
+      "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+      "geo": {
+        "label": "Lausannestrasse 2 3280 Murten",
+        "lat": 46.926544189453125,
+        "lon": 7.110995769500732,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Previous course",
+          "kind": "historical",
+          "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+        },
+        {
+          "field": "Pool",
+          "kind": "official",
+          "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+          "url": "https://www.schwimmbad-murten.ch/de/imprint"
+        },
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The 2027 programme lists 11 Saturday course dates from 9 January to 20 March 2027, with online registration from 21 December 2026.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "On 29 December 2026 the operator's booking page shows the 4–12 months and 12–18 months groups for 9 January as fully booked; the 18–24 months group shows free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?",
+        "Does the course take place in the indoor pool?",
+        "Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "active",
+        "languages": [
+          "DE/FR"
+        ],
+        "schedule": "Saturdays from 9 January to 20 March 2027 (11 course dates). Six age-group slots of 30 minutes each: 09:50–10:20 (4–12 months), 10:25–10:55 (12–18 months), 11:00–11:30 (18–24 months), 11:35–12:05 (2–3 years), 12:10–12:40 (3–4 years), 12:45–13:15 (4–5 years).",
+        "scheduleValidThrough": "2027-03-20",
+        "price": "CHF 198 per course of 11 lessons; pool admission (Eintritt) is not included.",
+        "parentDetails": "The course is titled as swimming with parents. The sources do not say whether the adult must join in the water or may watch, so active participation is not established.",
+        "notes": [
+          "The operator's programme for January to March 2027 lists 11 Saturday course dates, from 9 January to 20 March 2027.",
+          "Online registration opened on 21 December 2026 according to the programme.",
+          "The CHF 198 course fee does not include pool admission (Eintritt)."
+        ],
+        "events": [
+          {
+            "date": "2027-01-09",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-09",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-09",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-09",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-09",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-09",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-16",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-23",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-01-30",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-06",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-13",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-20",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-02-27",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-06",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-13",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "09:50",
+            "end": "10:20",
+            "title": "Baby pool play with parent, 4–12 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "10:25",
+            "end": "10:55",
+            "title": "Baby pool play with parent, 12–18 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "11:00",
+            "end": "11:30",
+            "title": "Baby pool play with parent, 18–24 months",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "11:35",
+            "end": "12:05",
+            "title": "Baby pool play with parent, 2–3 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "12:10",
+            "end": "12:40",
+            "title": "Baby pool play with parent, 3–4 years",
+            "address": ""
+          },
+          {
+            "date": "2027-03-20",
+            "start": "12:45",
+            "end": "13:15",
+            "title": "Baby pool play with parent, 4–5 years",
+            "address": ""
+          }
+        ]
+      },
+      "practicalPatch": {
+        "booking": {
+          "value": true,
+          "text": "Registration is online and opened on 21 December 2026.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        },
+        "duration": {
+          "value": 30,
+          "text": "Each age-group slot runs 30 minutes.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        },
+        "costNote": {
+          "value": "Pool admission (Eintritt) is charged separately and is not included in the CHF 198 course fee. The operator's booking page shows 'Preis wird berechnet' next to the course listing.",
+          "text": "Pool admission is charged separately and is not included in the CHF 198 course fee.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        }
+      },
+      "cardId": "baby-bade-murten",
+      "findings": [
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The 2027 programme lists 11 Saturday course dates from 9 January to 20 March 2027, with online registration from 21 December 2026.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "On 29 December 2026 the operator's booking page shows the 4–12 months and 12–18 months groups for 9 January as fully booked; the 18–24 months group shows free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the course take place in the indoor pool?",
+        "Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?",
+        "Does the parent join in the water or watch from the side?"
+      ]
+    }
+  },
+  {
+    "jobId": "edad83c9-045d-4978-b848-9c99c8ff7153",
+    "approvedOn": "2026-12-29",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 0.33,
+      "max": 5,
+      "age": "Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.",
+      "parent": "yes",
+      "languages": [
+        "DE/FR"
+      ],
+      "schedule": "Saturdays from 9 January to 20 March 2027 (11 course dates). Six age-group slots of 30 minutes each: 09:50–10:20 (4–12 months), 10:25–10:55 (12–18 months), 11:00–11:30 (18–24 months), 11:35–12:05 (2–3 years), 12:10–12:40 (3–4 years), 12:45–13:15 (4–5 years).",
+      "days": [
+        6
+      ],
+      "events": [
+        {
+          "date": "2027-01-09",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-09",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-09",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-09",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-09",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-09",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-16",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-23",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-01-30",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-06",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-13",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-20",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-02-27",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-06",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-13",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "09:50",
+          "end": "10:20",
+          "title": "Baby pool play with parent, 4–12 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "10:25",
+          "end": "10:55",
+          "title": "Baby pool play with parent, 12–18 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "Baby pool play with parent, 18–24 months",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "11:35",
+          "end": "12:05",
+          "title": "Baby pool play with parent, 2–3 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "12:10",
+          "end": "12:40",
+          "title": "Baby pool play with parent, 3–4 years",
+          "address": ""
+        },
+        {
+          "date": "2027-03-20",
+          "start": "12:45",
+          "end": "13:15",
+          "title": "Baby pool play with parent, 4–5 years",
+          "address": ""
+        }
+      ],
+      "address": "Hallenbad Murten, Lausannestrasse 2, 3280 Murten",
+      "price": "CHF 198 per course of 11 lessons; pool admission (Eintritt) is not included.",
+      "priceKind": "course",
+      "amount": 198,
+      "contacts": [
+        {
+          "name": "Hallen, Schwimm- und Strandbad der Region Murten",
+          "phone": "026 672 36 36",
+          "email": "info@schwimmbad-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf",
+          "label": "Poster of the completed course: age, format and rate"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/imprint",
+          "label": "Pool operator: address and contacts"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "label": "Additional check: status"
+        },
+        {
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "label": "Additional check: schedule"
+        }
+      ],
+      "notes": [
+        "The operator's programme for January to March 2027 lists 11 Saturday course dates, from 9 January to 20 March 2027.",
+        "Online registration opened on 21 December 2026 according to the programme.",
+        "The CHF 198 course fee does not include pool admission (Eintritt)."
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-20",
+      "id": "baby-bade-murten",
+      "name": "Baby Bade-Plausch · Murten",
+      "category": "water",
+      "town": "Murten",
+      "parentDetails": "The course is titled as swimming with parents. The sources do not say whether the adult must join in the water or may watch, so active participation is not established.",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Previous course",
+            "kind": "historical",
+            "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+          },
+          {
+            "field": "Pool",
+            "kind": "official",
+            "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+            "url": "https://www.schwimmbad-murten.ch/de/imprint"
+          },
+          {
+            "field": "min",
+            "kind": "official",
+            "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The 2027 programme lists 11 Saturday course dates from 9 January to 20 March 2027, with online registration from 21 December 2026.",
+            "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf"
+          },
+          {
+            "field": "status",
+            "kind": "official",
+            "text": "On 29 December 2026 the operator's booking page shows the 4–12 months and 12–18 months groups for 9 January as fully booked; the 18–24 months group shows free places.",
+            "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+          }
+        ],
+        "remaining": [
+          "Does the parent join in the water or watch from the side?",
+          "Does the pool apply a firm minimum age of 4 months for the youngest group?",
+          "Does the course take place in the indoor pool?",
+          "Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Registration is online and opened on 21 December 2026.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        },
+        "indoor": {
+          "value": null,
+          "text": "Whether the course takes place indoors is not published",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": 30,
+          "text": "Each age-group slot runs 30 minutes.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        },
+        "costNote": {
+          "value": "Pool admission (Eintritt) is charged separately and is not included in the CHF 198 course fee. The operator's booking page shows 'Preis wird berechnet' next to the course listing.",
+          "text": "Pool admission is charged separately and is not included in the CHF 198 course fee.",
+          "source": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+          "checked": "2026-12-29"
+        },
+        "warnings": [
+          "Places are shown per age group on the pool's course page; check the page for the group you want."
+        ],
+        "commitment": {
+          "value": true,
+          "text": "The course is sold as an 11-lesson course with one course price, not per visit.",
+          "source": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+          "checked": "2026-12-29"
+        }
+      },
+      "intro": "Parent-and-child swimming course at the Murten pool, with age bands from 4 months to 5 years, sold as an 11-lesson course.",
+      "scheduleValidThrough": "2027-03-20",
+      "geo": {
+        "label": "Lausannestrasse 2 3280 Murten",
+        "lat": 46.926544189453125,
+        "lon": 7.110995769500732,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-29",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Previous course",
+          "kind": "historical",
+          "text": "Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf"
+        },
+        {
+          "field": "Pool",
+          "kind": "official",
+          "text": "Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36.",
+          "url": "https://www.schwimmbad-murten.ch/de/imprint"
+        },
+        {
+          "field": "min",
+          "kind": "official",
+          "text": "Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The 2027 programme lists 11 Saturday course dates from 9 January to 20 March 2027, with online registration from 21 December 2026.",
+          "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf"
+        },
+        {
+          "field": "status",
+          "kind": "official",
+          "text": "On 29 December 2026 the operator's booking page shows the 4–12 months and 12–18 months groups for 9 January as fully booked; the 18–24 months group shows free places.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        },
+        {
+          "field": "notes",
+          "kind": "official",
+          "text": "Read on 29 December 2026: the booking page marks the 4–12 months group (Saturday 9 January, 09:50) and the 12–18 months group (Saturday 9 January, 10:25) as fully booked.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?",
+        "Does the course take place in the indoor pool?",
+        "Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "notes": [
+          "The operator's programme for January to March 2027 lists 11 Saturday course dates, from 9 January to 20 March 2027.",
+          "Online registration opened on 21 December 2026 according to the programme.",
+          "The CHF 198 course fee does not include pool admission (Eintritt).",
+          "On 29 December 2026 the booking page showed two age groups as fully booked: 4–12 months (Saturday 9 January, 09:50) and 12–18 months (Saturday 9 January, 10:25). Availability is shown per age group and can change, so check the page for the group you want."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "baby-bade-murten",
+      "findings": [
+        {
+          "field": "notes",
+          "kind": "official",
+          "text": "Read on 29 December 2026: the booking page marks the 4–12 months group (Saturday 9 January, 09:50) and the 12–18 months group (Saturday 9 January, 10:25) as fully booked.",
+          "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern"
+        }
+      ],
+      "remaining": [
+        "Does the parent join in the water or watch from the side?",
+        "Does the pool apply a firm minimum age of 4 months for the youngest group?",
+        "Does the course take place in the indoor pool?",
+        "Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?"
+      ]
+    }
+  },
+  {
+    "jobId": "bb096dd5-178c-4c07-9837-ed844320cf90",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 0,
+      "max": 5,
+      "age": "Children aged 0 to 5 years, with their parents, grandparents or other reference persons",
+      "parent": "yes",
+      "languages": [
+        "DE/FR"
+      ],
+      "schedule": "Mondays 9:00 to 11:00 at the Bibliothèque municipale de Morat. No season end date, holiday pauses or individual session dates are published on the captured pages.",
+      "days": [
+        1
+      ],
+      "events": [],
+      "address": "Bibliothèque municipale de Morat, Schaalgasse 6, 3280 Morat",
+      "price": "Free. The meetings are described as free of charge; no tariff, per-visit fee or extra cost is published.",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Portail Jeunes – Service de promotion de l’enfance et de la jeunesse de la région Morat Vully",
+          "phone": "",
+          "email": "info@portail-jeunes.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://portail-jeunes.ch/bulles-familles/",
+          "label": "Organisers: age, languages, venue and hours"
+        },
+        {
+          "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf",
+          "label": "Meeting programme"
+        },
+        {
+          "url": "https://portail-jeunes.ch/bulles%C2%B7familles/",
+          "label": "Start of the 2026/27 programme"
+        }
+      ],
+      "notes": [
+        "Meetings are organised in turn by the Bibliothèque municipale de Morat, the Centre de puériculture du district du Lac, Education familiale, the Morat toy library and Portail Jeunes.",
+        "No season end date, holiday schedule or individual session dates are published on the captured pages."
+      ],
+      "checked": "2026-12-16",
+      "reviewAfter": "2027-03-16",
+      "id": "bulles-familles-murten",
+      "name": "Bulles·Familles · meetings at the library",
+      "category": "play",
+      "town": "Murten",
+      "parentDetails": "Parents, grandparents and other reference persons attend the meeting with the children. The page does not state whether an adult must stay with the child at all times, and no rule on leaving early is published.",
+      "research": {
+        "date": "2026-12-16",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "notes",
+            "kind": "official",
+            "text": "Free meetings for ages 0–5 with a close adult, with reading and games in French and German. The partners take turns organising: the municipal library, the district parenting centre, Éducation familiale, the toy library and Portail Jeunes.",
+            "url": "https://portail-jeunes.ch/bulles-familles/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "On 7 November 2026 the organiser page still lists the meetings as Mondays from 9:00 to 11:00 at the Morat municipal library, Schaalgasse 6, 3280 Morat.",
+            "url": "https://portail-jeunes.ch/bulles-familles/"
+          },
+          {
+            "field": "age",
+            "kind": "official",
+            "text": "The organiser publishes the meetings for children aged 0 to 5 years, together with their parents, grandparents and other reference adults. It does not say whether the adults must stay throughout or take an active part.",
+            "url": "https://portail-jeunes.ch/bulles-familles/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The organiser page lists free meetings on Mondays from 9:00 to 11:00 at the Morat municipal library, Schaalgasse 6, 3280 Morat.",
+            "url": "https://portail-jeunes.ch/bulles-familles/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The programme flyer also lists the meetings on Mondays from 9 to 11 and gives no individual dates.",
+            "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The programme flyer, read in full text on 16 December 2026, lists the meetings on Mondays from 9 to 11.",
+            "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf"
+          },
+          {
+            "field": "intro",
+            "kind": "official",
+            "text": "The organiser describes the meetings as free. Around a coffee, participants talk, read and play, in French and German.",
+            "url": "https://portail-jeunes.ch/bulles-familles/"
+          }
+        ],
+        "remaining": [
+          "The description is addressed to families of the Morat–Vully region. Admission of families from Plaffeien and holiday exceptions are best confirmed.",
+          "Are families from outside the Morat–Vully region, for example from Plaffeien, welcome, and are there holiday closures? Families may wish to ask the organisers.",
+          "Do families need to register in advance, or can they simply drop in? Families may wish to ask the organisers.",
+          "Are a toilet, changing table, stroller access or parking available at the library for these meetings? Families may wish to ask the organisers.",
+          "Which Mondays have meetings, and are there holiday breaks? The programme flyer text lists only the weekly Monday pattern, so families may wish to ask the organisers."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "commitment": {
+          "value": false,
+          "text": "The meetings are free, so no course or block has to be purchased.",
+          "source": "https://portail-jeunes.ch/bulles-familles/",
+          "checked": "2026-12-15"
+        },
+        "duration": {
+          "value": 120,
+          "text": "Each Monday meeting runs from 9:00 to 11:00.",
+          "source": "https://portail-jeunes.ch/bulles%C2%B7familles/",
+          "checked": "2026-12-15"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "Free weekly meetings for children aged 0 to 5 and their parents, grandparents or other reference persons, held at the Morat municipal library. Over coffee, families talk, read and play together in French and German.",
+      "geo": {
+        "label": "Schaalgasse 6 3280 Murten",
+        "lat": 46.927528381347656,
+        "lon": 7.116694927215576,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Schaalgasse+6+3280+Morat&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-12-25",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "notes",
+          "kind": "official",
+          "text": "Free meetings for ages 0–5 with a close adult, with reading and games in French and German. The partners take turns organising: the municipal library, the district parenting centre, Éducation familiale, the toy library and Portail Jeunes.",
+          "url": "https://portail-jeunes.ch/bulles-familles/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "On 7 November 2026 the organiser page still lists the meetings as Mondays from 9:00 to 11:00 at the Morat municipal library, Schaalgasse 6, 3280 Morat.",
+          "url": "https://portail-jeunes.ch/bulles-familles/"
+        },
+        {
+          "field": "age",
+          "kind": "official",
+          "text": "The organiser publishes the meetings for children aged 0 to 5 years, together with their parents, grandparents and other reference adults. It does not say whether the adults must stay throughout or take an active part.",
+          "url": "https://portail-jeunes.ch/bulles-familles/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The organiser page lists free meetings on Mondays from 9:00 to 11:00 at the Morat municipal library, Schaalgasse 6, 3280 Morat.",
+          "url": "https://portail-jeunes.ch/bulles-familles/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The programme flyer also lists the meetings on Mondays from 9 to 11 and gives no individual dates.",
+          "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The programme flyer, read in full text on 16 December 2026, lists the meetings on Mondays from 9 to 11.",
+          "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf"
+        },
+        {
+          "field": "intro",
+          "kind": "official",
+          "text": "The organiser describes the meetings as free. Around a coffee, participants talk, read and play, in French and German.",
+          "url": "https://portail-jeunes.ch/bulles-familles/"
+        },
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "The 2026–2027 programme lists Monday meetings from 11 January to 12 July 2027, 9:00 to 11:00 at the Morat municipal library. 4 January, 29 March and 17 May 2027 are marked as no meeting.",
+          "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf"
+        }
+      ],
+      "remaining": [
+        "The description is addressed to families of the Morat–Vully region. Admission of families from Plaffeien and holiday exceptions are best confirmed.",
+        "Are families from outside the Morat–Vully region, for example from Plaffeien, welcome, and are there holiday closures? Families may wish to ask the organisers.",
+        "Do families need to register in advance, or can they simply drop in? Families may wish to ask the organisers.",
+        "Are a toilet, changing table, stroller access or parking available at the library for these meetings? Families may wish to ask the organisers.",
+        "Do meetings continue after 12 July 2027? Families may wish to ask the organisers."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "schedule": "Mondays 09:00 to 11:00 at the Morat municipal library (Schaalgasse 6), per the 2026-2027 programme. Meetings are held on the dates listed in the programme; some Mondays are marked 'Pas de rencontre' (no meeting).",
+        "scheduleValidThrough": "2027-07-12",
+        "notes": [
+          "Meetings are organised in rotation by the municipal library, the child health centre, family education, the toy library and Portail Jeunes.",
+          "The programme marks 4 January, 29 March and 17 May 2027 as Mondays without a meeting."
+        ],
+        "events": [
+          {
+            "date": "2027-01-11",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-01-18",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-01-25",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-02-01",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Bibliothèque municipale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-02-08",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-02-15",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-02-22",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-03-01",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Ludothèque",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-03-08",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-03-15",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-03-22",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-04-05",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Bibliothèque municipale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-04-12",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-04-19",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-04-26",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-05-03",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Ludothèque",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-05-10",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-05-24",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-05-31",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-06-07",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Bibliothèque municipale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-06-14",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Education familiale",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-06-21",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Centre de puériculture",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-06-28",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-07-05",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Ludothèque",
+            "address": "Schaalgasse 6, 3280 Morat"
+          },
+          {
+            "date": "2027-07-12",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Bulles·Familles – organiser: Portail Jeunes",
+            "address": "Schaalgasse 6, 3280 Morat"
+          }
+        ]
+      },
+      "practicalPatch": {
+        "costNote": {
+          "value": "Described as free meetings; no separate tariff or family price is published.",
+          "text": "The meetings are described as free; no separate tariff or family price is published.",
+          "source": "https://portail-jeunes.ch/bulles-familles/",
+          "checked": "2026-12-30"
+        }
+      },
+      "cardId": "bulles-familles-murten",
+      "findings": [
+        {
+          "field": "events",
+          "kind": "official",
+          "text": "The 2026–2027 programme lists Monday meetings from 11 January to 12 July 2027, 9:00 to 11:00 at the Morat municipal library. 4 January, 29 March and 17 May 2027 are marked as no meeting.",
+          "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf"
+        }
+      ],
+      "remaining": [
+        "Do meetings continue after 12 July 2027? Families may wish to ask the organisers."
+      ]
+    }
   }
 ];
 })();

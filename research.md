@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-29. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-30. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -5238,13 +5238,38 @@ To confirm before visiting:
 - Age: Children aged 0 to 5 years, with their parents, grandparents or other reference persons
 - Adult: Parents, grandparents and other reference persons attend the meeting with the children. The page does not state whether an adult must stay with the child at all times, and no rule on leaving early is published.
 - Language: DE/FR
-- Schedule: Mondays 9:00 to 11:00 at the Bibliothèque municipale de Morat. No season end date, holiday pauses or individual session dates are published on the captured pages.
+- Schedule: Mondays 09:00 to 11:00 at the Morat municipal library (Schaalgasse 6), per the 2026-2027 programme. Meetings are held on the dates listed in the programme; some Mondays are marked 'Pas de rencontre' (no meeting).
 - Price: Free. The meetings are described as free of charge; no tariff, per-visit fee or extra cost is published.
 - Contact: Portail Jeunes – Service de promotion de l’enfance et de la jeunesse de la région Morat Vully; info@portail-jeunes.ch
-- Meetings are organised in turn by the Bibliothèque municipale de Morat, the Centre de puériculture du district du Lac, Education familiale, the Morat toy library and Portail Jeunes.
-- No season end date, holiday schedule or individual session dates are published on the captured pages.
+- Date: 2027-01-11 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-01-18 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-01-25 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-02-01 09:00–11:00 · Bulles·Familles – organiser: Bibliothèque municipale · Schaalgasse 6, 3280 Morat
+- Date: 2027-02-08 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-02-15 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-02-22 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-03-01 09:00–11:00 · Bulles·Familles – organiser: Ludothèque · Schaalgasse 6, 3280 Morat
+- Date: 2027-03-08 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-03-15 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-03-22 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-04-05 09:00–11:00 · Bulles·Familles – organiser: Bibliothèque municipale · Schaalgasse 6, 3280 Morat
+- Date: 2027-04-12 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-04-19 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-04-26 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-05-03 09:00–11:00 · Bulles·Familles – organiser: Ludothèque · Schaalgasse 6, 3280 Morat
+- Date: 2027-05-10 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-05-24 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-05-31 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-06-07 09:00–11:00 · Bulles·Familles – organiser: Bibliothèque municipale · Schaalgasse 6, 3280 Morat
+- Date: 2027-06-14 09:00–11:00 · Bulles·Familles – organiser: Education familiale · Schaalgasse 6, 3280 Morat
+- Date: 2027-06-21 09:00–11:00 · Bulles·Familles – organiser: Centre de puériculture · Schaalgasse 6, 3280 Morat
+- Date: 2027-06-28 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Date: 2027-07-05 09:00–11:00 · Bulles·Familles – organiser: Ludothèque · Schaalgasse 6, 3280 Morat
+- Date: 2027-07-12 09:00–11:00 · Bulles·Familles – organiser: Portail Jeunes · Schaalgasse 6, 3280 Morat
+- Meetings are organised in rotation by the municipal library, the child health centre, family education, the toy library and Portail Jeunes.
+- The programme marks 4 January, 29 March and 17 May 2027 as Mondays without a meeting.
 
-### Additional check: 2026-12-16
+### Additional check: 2026-12-30
 
 - **Good to know** (Organiser source): Free meetings for ages 0–5 with a close adult, with reading and games in French and German. The partners take turns organising: the municipal library, the district parenting centre, Éducation familiale, the toy library and Portail Jeunes. [Source](https://portail-jeunes.ch/bulles-familles/)
 - **Schedule** (Organiser source): On 7 November 2026 the organiser page still lists the meetings as Mondays from 9:00 to 11:00 at the Morat municipal library, Schaalgasse 6, 3280 Morat. [Source](https://portail-jeunes.ch/bulles-familles/)
@@ -5253,22 +5278,25 @@ To confirm before visiting:
 - **Schedule** (Organiser source): The programme flyer also lists the meetings on Mondays from 9 to 11 and gives no individual dates. [Source](https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf)
 - **Schedule** (Organiser source): The programme flyer, read in full text on 16 December 2026, lists the meetings on Mondays from 9 to 11. [Source](https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf)
 - **About** (Organiser source): The organiser describes the meetings as free. Around a coffee, participants talk, read and play, in French and German. [Source](https://portail-jeunes.ch/bulles-familles/)
+- **Published dates** (Organiser source): The 2026–2027 programme lists Monday meetings from 11 January to 12 July 2027, 9:00 to 11:00 at the Morat municipal library. 4 January, 29 March and 17 May 2027 are marked as no meeting. [Source](https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf)
 
 To confirm before visiting:
 - The description is addressed to families of the Morat–Vully region. Admission of families from Plaffeien and holiday exceptions are best confirmed.
 - Are families from outside the Morat–Vully region, for example from Plaffeien, welcome, and are there holiday closures? Families may wish to ask the organisers.
 - Do families need to register in advance, or can they simply drop in? Families may wish to ask the organisers.
 - Are a toilet, changing table, stroller access or parking available at the library for these meetings? Families may wish to ask the organisers.
-- Which Mondays have meetings, and are there holiday breaks? The programme flyer text lists only the weekly Monday pattern, so families may wish to ask the organisers.
+- Do meetings continue after 12 July 2027? Families may wish to ask the organisers.
 
 - [Organisers: age, languages, venue and hours](https://portail-jeunes.ch/bulles-familles/)
 - [Meeting programme](https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf)
 - [Start of the 2026/27 programme](https://portail-jeunes.ch/bulles%C2%B7familles/)
+- [Additional check: events](https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf)
 
 ### Visit conditions
 
 - Course payment: The meetings are free, so no course or block has to be purchased. [Source](https://portail-jeunes.ch/bulles-familles/)
 - Duration: Each Monday meeting runs from 9:00 to 11:00. [Source](https://portail-jeunes.ch/bulles%C2%B7familles/)
+- Cost calculation: The meetings are described as free; no separate tariff or family price is published. [Source](https://portail-jeunes.ch/bulles-familles/)
 - Coordinates of the address (not the entrance): 46.927528381347656, 7.116694927215576. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Schaalgasse+6+3280+Morat&type=locations&origins=address&limit=5&sr=4326)
 
 ## Le Cheval Savant · Cressier library
@@ -6052,48 +6080,115 @@ To confirm before visiting:
 
 ## Baby Bade-Plausch · Murten
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Murten
 - District: See / Lac
 - Checked: 2026-09-28
 - Address: Hallenbad Murten, Lausannestrasse 2, 3280 Murten
 - Age: Six age groups: 4–12 months, 12–18 months, 18–24 months, 2–3 years, 3–4 years and 4–5 years.
-- Adult: Course titled 'Baby Badeplausch mit Eltern' (baby swimming with parents). The live listing does not say whether the adult swims with the child or watches from the side, and the 2026 poster gives no further detail.
-- Language: To be confirmed
-- Schedule: Saturday 9 January (year not printed): the course page lists six age groups starting at 09:50, 10:25, 11:00, 11:35, 12:10 and 12:45. Later dates and session length are not published.
-- Price: CHF 198.00 per age group for the course 'Babyschwimmen (11x)' (11 lessons). The page does not say whether pool entry is included.
+- Adult: The course is titled as swimming with parents. The sources do not say whether the adult must join in the water or may watch, so active participation is not established.
+- Language: DE/FR
+- Schedule: Saturdays from 9 January to 20 March 2027 (11 course dates). Six age-group slots of 30 minutes each: 09:50–10:20 (4–12 months), 10:25–10:55 (12–18 months), 11:00–11:30 (18–24 months), 11:35–12:05 (2–3 years), 12:10–12:40 (3–4 years), 12:45–13:15 (4–5 years).
+- Price: CHF 198 per course of 11 lessons; pool admission (Eintritt) is not included.
 - Contact: Hallen, Schwimm- und Strandbad der Region Murten; 026 672 36 36; info@schwimmbad-murten.ch
-- On 2026-12-29 the course page showed the 4–12 months group as full and the other five groups with free places (12–18 months: 1, 18–24 months: 5, 2–3 years: 3, 3–4 years: 2, 4–5 years: 2). Availability belongs to each group and to that day, so families should check the page and choose their group there.
-- The page names Saturday 9 January without a year. Later dates of the course, session length and session language are not published.
-- The page does not state whether pool entry is included in the course price or how registration works.
+- Date: 2027-01-09 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-01-09 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-01-09 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-01-09 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-01-09 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-01-09 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-01-16 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-01-16 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-01-16 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-01-16 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-01-16 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-01-16 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-01-23 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-01-23 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-01-23 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-01-23 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-01-23 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-01-23 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-01-30 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-01-30 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-01-30 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-01-30 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-01-30 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-01-30 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-02-06 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-02-06 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-02-06 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-02-06 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-02-06 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-02-06 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-02-13 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-02-13 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-02-13 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-02-13 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-02-13 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-02-13 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-02-20 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-02-20 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-02-20 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-02-20 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-02-20 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-02-20 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-02-27 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-02-27 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-02-27 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-02-27 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-02-27 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-02-27 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-03-06 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-03-06 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-03-06 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-03-06 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-03-06 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-03-06 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-03-13 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-03-13 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-03-13 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-03-13 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-03-13 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-03-13 12:45–13:15 · Baby pool play with parent, 4–5 years
+- Date: 2027-03-20 09:50–10:20 · Baby pool play with parent, 4–12 months
+- Date: 2027-03-20 10:25–10:55 · Baby pool play with parent, 12–18 months
+- Date: 2027-03-20 11:00–11:30 · Baby pool play with parent, 18–24 months
+- Date: 2027-03-20 11:35–12:05 · Baby pool play with parent, 2–3 years
+- Date: 2027-03-20 12:10–12:40 · Baby pool play with parent, 3–4 years
+- Date: 2027-03-20 12:45–13:15 · Baby pool play with parent, 4–5 years
+- The operator's programme for January to March 2027 lists 11 Saturday course dates, from 9 January to 20 March 2027.
+- Online registration opened on 21 December 2026 according to the programme.
+- The CHF 198 course fee does not include pool admission (Eintritt).
+- On 29 December 2026 the booking page showed two age groups as fully booked: 4–12 months (Saturday 9 January, 09:50) and 12–18 months (Saturday 9 January, 10:25). Availability is shown per age group and can change, so check the page for the group you want.
 
 ### Additional check: 2026-12-29
 
 - **Previous course** (Historical information): Poster for January–March 2026: joint swimming for ages 4 months–5 years, CHF 216 for 12 sessions, entry not included, German and French. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - **Pool** (Organiser source): Operator's address Lausannestrasse 2, Murten, telephone 026 672 36 36. [Source](https://www.schwimmbad-murten.ch/de/imprint)
-- **Schedule** (Organiser source): On 2026-12-29 the pool's course page lists six groups on Saturday 9 January (year not printed) at CHF 198.00 each for the 11-lesson course. The 4–12 months group is shown as full; the other five groups show free places. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 - **min** (Organiser source): Re-read on 2026-12-29: the youngest group of the current course is labelled 'Babykurs 4-12 Mt' (4–12 months). The age is published in months, so the lower age is recorded as 4 months, about 0.33 years. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- **Schedule** (Organiser source): The 2027 programme lists 11 Saturday course dates from 9 January to 20 March 2027, with online registration from 21 December 2026. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
+- **status** (Organiser source): On 29 December 2026 the operator's booking page shows the 4–12 months and 12–18 months groups for 9 January as fully booked; the 18–24 months group shows free places. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- **Good to know** (Organiser source): Read on 29 December 2026: the booking page marks the 4–12 months group (Saturday 9 January, 09:50) and the 12–18 months group (Saturday 9 January, 10:25) as fully booked. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
 
 To confirm before visiting:
-- How long will each session last, and does it take place in the indoor pool?
-- Which year is the Saturday 9 January start, and what are the later dates?
-- How long is each session, and in which language is it taught?
-- Is pool entry included in the course price?
-- How do families register for a group?
 - Does the parent join in the water or watch from the side?
 - Does the pool apply a firm minimum age of 4 months for the youngest group?
+- Does the course take place in the indoor pool?
+- Which entrance should families use, and is there parking, a changing table, a toilet or stroller access?
 
 - [Poster of the completed course: age, format and rate](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - [Pool operator: address and contacts](https://www.schwimmbad-murten.ch/de/imprint)
 - [Additional check: status](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- [Additional check: schedule](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
 
 ### Visit conditions
 
-- Booking: The course page does not describe how registration works. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Booking: Registration is online and opened on 21 December 2026. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
 - Course payment: The course is sold as an 11-lesson course with one course price, not per visit. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- Duration: Session length for the new course is not published [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Duration: Each age-group slot runs 30 minutes. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
 - Indoors: Whether the course takes place indoors is not published [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- Cost calculation: CHF 198.00 per age group for the 11-lesson course; the page does not say whether pool entry is included. [Source](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
+- Cost calculation: Pool admission is charged separately and is not included in the CHF 198 course fee. [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
 - Important: Places are shown per age group on the pool's course page; check the page for the group you want.
 - Coordinates of the address (not the entrance): 46.926544189453125, 7.110995769500732. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=+Lausannestrasse+2+3280+Murten&type=locations&origins=address&limit=5&sr=4326)
 

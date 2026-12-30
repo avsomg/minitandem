@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:54:52.509Z",
+  "generatedAt": "2026-12-30T15:09:39.404Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -3334,6 +3334,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-ed7450e5e9e3",
+      "url": "https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf",
+      "recordIds": [
+        "bulles-familles-murten"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: events"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-af67b682c114",
       "url": "https://www.fr.ch/bcu/app/bibliotheques/35",
       "recordIds": [
@@ -3936,6 +3950,20 @@
       ],
       "labels": [
         "Additional check: status"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-d6aee252c9c1",
+      "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+      "recordIds": [
+        "baby-bade-murten"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: schedule"
       ],
       "monitoring": "not-configured"
     },
