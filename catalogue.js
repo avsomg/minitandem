@@ -255,7 +255,7 @@
   //   stated  nothing on the card speaks against the hours.
   // Only a dated session is a confirmed date. day: {public, school} for the card's place (holidayCalendar.forDay), school being the key of
   // the period; {unknown: true} outside the holiday data, which counts as "usual".
-  const MONTH_WORDS = MONTH_NAMES.map(name => name === 'may' ? 'may' : `${name}|${name.slice(0, name === 'september' ? 4 : 3)}`).join('|');
+  const MONTH_WORDS = MONTH_NAMES.map(name => name === 'may' ? 'may' : `${name}|${name === 'september' ? 'sept?' : name.slice(0, 3)}`).join('|');
   const monthOf = word => MONTH_NAMES.findIndex(name => name.startsWith(String(word).toLowerCase().slice(0, 3))) + 1;
   const POINT = String.raw`(?:(\d{1,2})\.(\d{1,2})\.?(\d{4})?|(?:(\d{1,2})\s+|early |mid-|late )?(${MONTH_WORDS})\b\.?(?:\s+(\d{4}))?)`;
   const DATE_RANGE = new RegExp(String.raw`(?<![\d.:])${POINT}\s*(?:–|-|to|until)\s*${POINT}(?!\d)`, 'gi');
@@ -680,14 +680,8 @@
       for (const date of dates) if (listedOn(a, date)) return {date, kind: a.format === 'self' ? 'place' : 'regular'};
       return null;
     }
-    // A weekly group (not a course) whose certain hours of today have all ended, by the clock of Zurich: the day filters and today's row
-    // of the week leave it out from the minute of the end, like dayPicks. No time, unsure hours or a range later today: it stays.
-    function listedOn(a, date) {
-      if (!repeatsOn(a, date)) return false;
-      if (a.format !== 'group' || date !== today() || P.admission(a) === 'course') return true;
-      const {state, slot} = hoursOn(a, date);
-      return state === 'unsure' || timing(slotRanges(slot), clock.nowHm()).state !== 'over';
-    }
+    // The end belongs to this visit, regardless of admission. The weekday and the general catalogue still show the offer.
+    const listedOn = (a, date) => repeatsOn(a, date) && (date !== today() || !doneToday(a));
     function distanceOf(a, from) {
       if (!from) return null;
       const exact = exactPoint(a);
@@ -715,7 +709,9 @@
     function doneToday(a) {
       const sessions = a.events.filter(e => e.date === today());
       if (a.events.length) return sessions.length > 0 && !sessions.some(inFuture);
-      return a.days.includes(weekdayOf(today())) && timing(slotRanges(hoursOn(a, today()).slot), clock.nowHm()).state === 'over';
+      if (!a.days.includes(weekdayOf(today()))) return false;
+      const {state, slot} = hoursOn(a, today());
+      return state !== 'unsure' && timing(slotRanges(slot), clock.nowHm()).state === 'over';
     }
     // Every published date is over, today's by the hour: the card stays as history, and nothing on it invites a visit until new dates are published.
     const isOver = a => Boolean((a.scheduleValidThrough && (a.scheduleValidThrough < today() || (a.scheduleValidThrough === today() && !a.events.some(inFuture) && doneToday(a)))) || (a.events.length && !a.events.some(inFuture)));
@@ -791,7 +787,10 @@
       const last = view === 'catalog' && f.formats.has('meet') && !f.when && !f.days.size ? new Set(items.filter(isOver)) : null, overLast = a => last?.has(a) ? 1 : 0;
       const cmp = (x, y) => x === y ? 0 : x < y ? -1 : 1;
       return items.sort((a, b) => {
-        if (keys) { const x = keys.get(a.id), y = keys.get(b.id); return cmp(x[0], y[0]) || cmp(x[1], y[1]) || cmp(x[2], y[2]) || byName(a, b); }
+        if (keys) {
+          const x = keys.get(a.id), y = keys.get(b.id);
+          return cmp(x[0], y[0]) || cmp(x[1], y[1]) || cmp(x[2], y[2]) || (view === 'today' ? ageRank(a, age) - ageRank(b, age) : 0) || byName(a, b);
+        }
         if (f.sort === 'name') return byName(a, b);
         if (f.sort === 'town') return a.town.localeCompare(b.town, 'de-CH') || byName(a, b);
         if (f.sort === 'date') {
@@ -846,6 +845,21 @@
       }
       return days;
     }
+    // Public playgrounds to look up, never evidence of opening hours or permission to enter now. The playground trait alone
+    // covers school sites and private venues too. Require a current, explicit public designation and a sourced play area.
+    function walkUpPlaces(date, {age = null, near = null} = {}) {
+      const places = activities.filter(a => {
+        if (a.status !== 'active' || a.format !== 'self' || a.events.length || a.days.length || !is(a, 'playground')) return false;
+        const source = a.english || a, p = source.practical || {};
+        if (!/^Public (?:outdoor )?playground\b/i.test(source.intro) || source.schedule !== 'Schedule not published'
+            || p.playArea?.value !== true || !p.playArea.source || !(p.playArea.checked <= date) || p.indoor?.value === true || p.openAccess) return false;
+        if (!(source.checked <= date && date <= source.reviewAfter) || source.scheduleValidThrough || ageFit(a, age) === false
+            || !['', 'free'].includes(P.access(source)) || P.obstacle(source) >= 0 || hoursOn(a, date).state === 'closed') return false;
+        const words = [source.name, source.intro, source.address, ...(source.notes || []), ...(p.warnings || []), ...Object.values(p).map(f => f?.text)].join(' ');
+        return !CLOSING.test(words) && !/\b(?:school|season(?:s|al)?|winter|summer|private|only|restricted|residents?|members?|construction|works|unavailable|renovation|access rules|not confirmed|not been checked)\b/i.test(words);
+      });
+      return sortItems(places, {...defaultFilters(), sort: 'near'}, {view: 'today', age, near});
+    }
     // Today: what a parent can simply come to on one date, at most `limit`, in the order the start screen shows them. The catalogue's
     // filters play no part; only the child's age and the point distances are measured from. Left out: archived cards, cards for older
     // children (status 'future'), courses with enrolment (admission 'course'), places without published hours for that day (they are only
@@ -865,7 +879,8 @@
     // A group its organiser calls full is no plan for the day either; the week and the list keep it, with that mark.
     // Returns {date, picks, count, more, places}: count is every candidate (one per card), more and places what the day lists beyond the
     // picks as the week view counts it (dated sessions and regular offers; places), with the same age rule.
-    function dayPicks(date, {age = null, near = null, limit = 5, only = null} = {}) {
+    // weekCounts: false skips the week totals (more and places) when looking ahead for the next visit.
+    function dayPicks(date, {age = null, near = null, limit = 5, only = null, weekCounts = true} = {}) {
       const now = date === today() ? clock.nowHm() : '', byAge = Number.isFinite(age), candidates = [];
       const rank = (a, kind, timed) => a.practical?.booking?.value === true ? 3 : kind === 'open' ? 1 : !timed ? 2 : P.admission(a) === 'dropin' || kind === 'session' ? 0 : 1;
       const band = d => !near ? 0 : !d ? 2 : d.km <= 10 ? 0 : d.km <= 25 ? 1 : 2;
@@ -892,7 +907,10 @@
         }
         const {state, slot} = hoursOn(a, date);
         if ((a.format === 'self' && !slot) || state === 'unsure') continue;
-        add(a.format === 'self' ? 'place' : 'regular', slotRanges(slot), {event: null, eventIndex: -1, slot, hours: state});
+        // Keep the schedule intact on the card but lead with the remaining visit after a morning close.
+        const remaining = now && slot.includes(',') ? slot.split(', ').filter(part => !P.ended(slotRanges(part)[0]?.end, now)).join(', ') : slot;
+        if (slot && !remaining) continue;
+        add(a.format === 'self' ? 'place' : 'regular', slotRanges(remaining), {event: null, eventIndex: -1, slot: remaining, hours: state});
       }
       const cmp = (x, y) => x === y ? 0 : x < y ? -1 : 1;
       candidates.sort((x, y) => x.key.reduce((r, v, i) => r || cmp(v, y.key[i]), 0) || x.card.name.localeCompare(y.card.name, 'en'));
@@ -904,6 +922,7 @@
         if (!only && n >= (c.card.category === 'dining' ? 1 : 2)) continue;
         perCategory.set(c.card.category, n + 1); picks.push(c);
       }
+      if (!weekCounts) return {date, picks, count: unique.length};
       // What the week view lists for this date with no filter but the age: dated sessions (each), regular offers, places.
       const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
       const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).length, 0), repeating = pool.filter(a => listedOn(a, date));
@@ -963,7 +982,7 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, doneToday, isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, sessionsOn, repeatsOn, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,

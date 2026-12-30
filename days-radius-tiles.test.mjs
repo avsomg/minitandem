@@ -32,7 +32,7 @@ test('today counts dated sessions not over yet and cards that repeat on this wee
   assert.deepEqual(filtered(C,'upcoming'),['dated on wed','later']);
 });
 
-test('a weekly group whose hours of today have ended leaves today from the minute of the end; its next days and the weekday stay',()=>{
+test('weekly groups, places and courses leave today from the minute of the end; next days and the weekday stay',()=>{
   const TUE='2026-10-13',FRI='2026-10-16',hours={days:[2,5],schedule:'Tue, Fri 09:00–11:00'};
   const cards=[card('group',hours),card('place',{...hours,format:'self'}),card('course',{...hours,priceKind:'course'}),card('no time',{days:[2,5]}),
     card('unsure',{...hours,schedule:'Tue, Fri 09:00–11:00, weather permitting'}),card('again later',{...hours,schedule:'Tue, Fri 09:00–11:00 and 14:00–16:00'}),
@@ -49,7 +49,7 @@ test('a weekly group whose hours of today have ended leaves today from the minut
     assert.equal(week[0].regular.includes(group),on,where+' today in the week');
     assert.ok(week.find(d=>d.date===FRI).regular.includes(group),where+' Friday stays');
     assert.ok(filtered(C,'').includes('group')&&filtered(C,'',{days:new Set([2])}).includes('group'),where+' list and weekday');
-    assert.deepEqual(filtered(C,'today'),on?['again later','course','dated','group','no time','place','unsure']:['again later','course','dated','no time','place','unsure'],where+' the others are unchanged');
+    assert.deepEqual(filtered(C,'today'),on?['again later','course','dated','group','no time','place','unsure']:['again later','dated','no time','unsure'],where+' unknown hours and later visits stay');
   }
 });
 

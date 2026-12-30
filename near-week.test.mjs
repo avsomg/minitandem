@@ -313,7 +313,7 @@ test('this week follows the weekday and "when" filters by leaving other days out
     // Their approved updates of December 2026 list the hours from November 2026 on only.
     'maison-cailler-broc','maison-gruyere-pringy'];
   // The Wednesday group ending at 10:00 stays in the list but has finished for today.
-  const ended=listed.filter(a=>a.format==='group'&&!a.events.length&&all.P.admission(a)!=='course'&&all.C.hoursOn(a,wednesday.date).state!=='unsure'&&all.C.doneToday(a));
+  const ended=listed.filter(a=>!a.events.length&&all.C.doneToday(a));
   assert.ok(ended.some(a=>a.id==='elki-rechthalten'));
   const expected=listed.filter(a=>!ended.includes(a)&&!a.events.length&&a.days.includes(3)&&(!a.scheduleValidThrough||a.scheduleValidThrough>=wednesday.date)&&!all.K.restrictedOn(a.schedule,3)&&!closedNow.includes(a.id));
   assert.deepEqual(ids([...wednesday.regular,...wednesday.places]).sort(),ids(expected).sort());
