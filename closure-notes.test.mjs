@@ -79,7 +79,8 @@ test('holidays named without dates close only when they are named without reserv
   assert.equal(at('mpe','2026-12-28'),'closed');assert.equal(at('mpe','2027-01-11').split(' ')[0],'stated');
   assert.equal(at('library-kerzers','2026-12-28'),'closed');assert.equal(at('library-kerzers','2026-12-30'),'usual 18:00–20:00');
   assert.equal(at('library-murten','2026-12-26'),'usual 09:00–12:00');assert.equal(at('library-murten','2026-12-30'),'unsure','a weekday the holiday hours leave out');
-  assert.equal(at('ludo-glane-romont','2026-12-30').split(' ')[0],'usual');
+  assert.equal(at('ludo-glane-romont','2026-12-30'),'unsure','school holidays are scheduled separately, with no seasonal slot on the card');
+  assert.equal(at('ludo-glane-romont','2027-01-13'),'stated 16:00–18:00','a usual school-term Wednesday');
 });
 
 test('hours printed for the very days speak against a note that closes them; a short period that leaves out its own first day does not close it',()=>{
