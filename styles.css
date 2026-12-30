@@ -194,7 +194,7 @@ fieldset.group, div.group { border: 0; padding: 0; margin: 0; min-width: 0; disp
 legend.glabel { margin-bottom: 10px; }
 .group { scroll-margin-top: 20px; }
 /* The four questions of the filter panel; a line above each, so that a long panel can be scanned. */
-.ask { margin: 10px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; color: var(--t); }
+.ask:not(.r-mark) { margin: 10px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; color: var(--t); }
 .hint { margin: 0; font-size: 13px; color: var(--d); line-height: 1.4; }
 .hint.err { color: #b91c1c; font-weight: 500; }
 .field { height: 52px; width: 100%; padding: 0 16px; border: 1px solid var(--field-edge); border-radius: 14px; background: var(--field); color: var(--t); appearance: none; -webkit-appearance: none; }
@@ -767,8 +767,7 @@ details.how > summary { font-weight: 600; text-decoration: none; min-height: 52p
 /* Today, the start screen (views.js today). The catalogue's search, filters and count are not part of it; its panel holds only the age and
    the point distances are measured from. */
 body[data-view="today"] .bar { display: none; }
-body[data-view="today"] .panel > :not(#g-near):not(#g-age), body[data-view="today"] #unkRow,
-body[data-view="today"] #g-near label[for="nearRadius"], body[data-view="today"] #g-near .select:has(#nearRadius) { display: none !important; }
+body[data-view="today"] .panel > :not(#g-near):not(#g-age) { display: none !important; }
 /* Colours of the days: the weekend in rust, the chosen day white on dark green, a public holiday as a red dot (light on the chosen day), school
    holidays as a green bar under the days. Rust on white 6.6:1, white on dark green 9.4:1; the dots 4.2:1 and 6.6:1. The bar is soft: the button's
    name and the note say it too. */
@@ -954,3 +953,58 @@ body[data-view="catalog"] #sheetDone { background: #356554; color: #fff; border-
   body[data-view="catalog"] .fbar .fp { gap: 5px; padding: 4px 8px; font-size: 14px; }
 }
 @media (max-width: 345px) { body[data-view="catalog"] .fbar #fpMore svg { display: none; } }
+
+/* A day has timed activities, places to visit independently and later dates. */
+.today { gap: 11px; }
+.day-title, .day-filters, .day-link, .day-filter, .day-more { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.day-title { justify-content: space-between; margin-top: 4px; border-bottom: 1px solid var(--line); padding: 0 0 6px; }
+.day-title h3, .visit-first { font-size: 19px; font-weight: 750; letter-spacing: -.018em; color: var(--brand); margin: 0; line-height: 1.3; overflow-wrap: anywhere; scroll-margin: 12px; }
+.day-section { min-width: 0; }
+.day-section + .day-section { margin-top: 5px; }
+.day-link, .day-filter, .day-more { min-height: 44px; background: transparent; color: var(--brand); border: none; padding: 6px 0; font: inherit; font-weight: 600; font-size: 15px; line-height: 1.25; cursor: pointer; }
+.day-filter { border: 1px solid #779587; border-radius: 24px; justify-content: center; padding-inline: 13px; font-size: 14px; }
+.day-filter[aria-pressed="true"] { border-color: var(--brand); background: var(--mint); }
+.day-more { justify-content: center; width: 100%; border-radius: 12px; background: #eef7f1; }
+.day-more svg { transform: rotate(90deg); }
+.day-more[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.day-link { text-decoration: underline; text-underline-offset: 3px; text-align: left; gap: 2px; }
+.day-filters + .day-link { margin-block: -7px; }
+.day-title:has(.day-link) { padding: 0; margin-top: -4px; }
+.day-title .day-link { font-size: 14px; }
+.day-section .pick { --icon-col: 72px; margin-left: -4px; padding-block: 13px; }
+.day-section .pick .cat-icon { width: 100%; height: auto; }
+.day-section .pick .p-name { font-size: 19px; }
+.day-section .pick .p-where { font-size: 16px; }
+.plan-event.ghost { color: var(--brand); font-size: 15px; min-height: 44px; margin: 0 0 12px 78px; max-width: calc(100% - 78px); white-space: normal; }
+.visit-first { margin: 20px 0 4px; }
+@media (max-width: 374px) {
+  .day-filter { font-size: 13px; padding-inline: 9px; }
+  .day-section .pick { --icon-col: 60px; }
+  .day-title h3 { font-size: 18px; }
+  .plan-event.ghost { margin-left: 66px; max-width: calc(100% - 66px); }
+}
+
+.day-missing { margin: 0; color: var(--d); }
+.day-section .p-rel.p-check { color: var(--cream-ink); }
+.day-section .pick .r-marks { gap: 2px 10px; }
+.day-section .r-mark.ok:has(svg) { font-size: 14px; }
+.day-section .r-mark.ok svg { flex-shrink: 0; }
+.day-section .day-title { margin-top: 0; }
+.day-section .day-title:has(.day-link) { margin-top: -5px; }
+.today .day-filters { gap: 6px; }
+.today .day-filter[aria-pressed="true"] { padding-inline: 10px; }
+body[data-view="catalog"] .fcount { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+body[data-view="catalog"] .fchips { gap: 2px 8px; margin-bottom: 2px; }
+body[data-view="catalog"] .note { margin-block: 3px; }
+.filter-notes summary { cursor:pointer; color:var(--brand); min-height:44px; padding-block:10px; font-size:14px; font-weight:600; }
+.filter-notes { margin-bottom:6px; }
+
+.day-missing .day-link, .day-source { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; }
+.day-missing .day-link { margin-block: -6px; }
+.day-missing + .day-link { margin-block: -5px; }
+
+.day-map summary { display:flex; gap:6px; align-items:center; min-height:44px; color:var(--brand); font-size:15px; font-weight:600; cursor:pointer; }
+.day-map summary::after { content:'+'; margin-left:auto; }
+.day-map[open] summary::after { content:'−'; }
+.day-map summary::-webkit-details-marker { display:none; }
+.outing .day-filters { margin-block: 8px; }

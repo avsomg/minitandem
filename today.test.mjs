@@ -157,7 +157,8 @@ test('the markup: day strip with a holiday named, heading, picks that open a car
   assert.match(html,/<a class="pick c-\w+" href="#view=catalog&amp;activity=[a-z0-9-]+" data-id="[a-z0-9-]+" data-pick="main:0" data-date="2026-12-03">/);
   assert.match(html,/id="tb-tomorrow"><button type="button" data-pick-day="2026-12-04">Tomorrow · Fri 4 Dec/);
   assert.match(html,/id="tb-weekend"><button type="button" data-pick-day="2026-12-05">This weekend/);
-  assert.match(html,/data-week-day="2026-12-03">\d+ more for today/);
+  assert.match(html,/data-day-more="places" aria-expanded="false" aria-controls="rows-places"/);
+  assert.match(html,/id="day-events"[^]*id="day-places"[^]*id="day-next"/);
   assert.match(html,/<div class="t-wx" data-wx="start"><\/div>/,'no weather without a forecast');assert.ok(!html.includes('open-meteo'));
   // Another day: its heading, its holiday note, and no tomorrow or weekend blocks.
   const holiday=st.V.today({date:'2026-12-08'});

@@ -73,6 +73,7 @@
     todayDate: '', openDate: '',
     // The suggestions from the forecast (views.js outings) in place of the picks: '', 'sunny', 'dry' or 'indoor'; adviceTop: where the page was
     // before. stay, travel: minutes chosen on the page of a card. All of it is in memory only and is never sent.
+    dayMeet: false, dayFree: false, dayRadius: 0, dayStrict: false, dayOpen: {},
     advice: '', adviceTop: 0, stay: null, travel: null, noticeOpen: '', returnPick: null,
     // The List's filters (filterScreen): the screen shown ('home' or one of SCREENS) and whether the choices that list nothing are unfolded.
     fscreen: 'home', fempty: false};
@@ -86,7 +87,8 @@
   { const name = store.loadNear(), centre = name && C.townCentre(name); if (centre) state.near = {kind: 'town', name, lat: centre.lat, lon: centre.lon}; }
   if (state.f.sort === 'near' && !state.near) state.f.sort = 'default';
   if (!state.near) state.f.radius = 0;
-  state.outingDate = Object.values(store.personal.visits).map(v => v.date).filter(date => date >= C.today()).sort()[0] || C.today();
+  const nextOuting = () => Object.values(store.personal.visits).filter(v => v.booking !== 'cancelled' && v.date >= C.today()).map(v => v.date).sort()[0] || C.today();
+  state.outingDate = nextOuting();
 
   const els = {};
   for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
@@ -195,6 +197,7 @@
   function items() { return C.filter(state.f, filterContext()); }
   const publicView = () => ['shared', 'venue'].includes(state.view);
   function render() {
+    $('#filterNotes').hidden = true;
     if (disposeMap) { disposeMap(); disposeMap = null; }
     renderToken++;
     try { session.setItem(SESSION_FILTERS, JSON.stringify(C.serializeFilters(state.f))); } catch {}
@@ -223,7 +226,8 @@
     // search, pills, count bar
     els.q.value !== state.f.query && (els.q.value = state.f.query);
     els.qClear.hidden = !state.f.query;
-    $('.search').hidden = publicView(); els.fbar.hidden = publicView();
+    const plansOnly = view === 'saved' && !store.personal.favorites.length && Object.keys(store.personal.visits).length > 0;
+    $('.search').hidden = publicView() || plansOnly; els.fbar.hidden = publicView() || plansOnly;
     els.fpAgeV.textContent = F.ageLabel(a0); els.fpPlaceV.textContent = placeName();
     els.fpAge.classList.toggle('on', Number.isFinite(a0)); els.fpPlace.classList.toggle('on', !!state.f.place); els.fpMore.classList.toggle('on', af > 0);
     els.fpMore.setAttribute('aria-label', af ? t('filters.buttonActive', {n: af}) : t('filters.button'));
@@ -233,8 +237,9 @@
     els.count.innerHTML = (n === total && !C.anyFilter(state.f, a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
     // The count bar holds the count and the way to distances (until a point is set). Below it, in the page flow: how many filters are on,
     // each of them as a chip that removes it, the rainy-day switch while it is off, and Reset.
-    els.barR.hidden = publicView(); els.nearOpen.hidden = !!state.near || isMap;
-    els.fchips.hidden = publicView(); els.resetTop.hidden = !C.anyFilter(state.f, a0);
+    if (plansOnly) els.count.textContent = '';
+    els.barR.hidden = publicView() || plansOnly; els.nearOpen.hidden = !!state.near || isMap;
+    els.fchips.hidden = publicView() || plansOnly; els.resetTop.hidden = !C.anyFilter(state.f, a0);
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = view === 'catalog' ? V.filterChips(activeFilters(), C.quickFilters(state.f)) : V.filterChips(activeFilters());
     // Nothing for today, this weekend or the next 7 days, but something without the day: the sheet's button takes off the day alone and says
@@ -268,6 +273,7 @@
     els.meetNote.hidden = !meet; els.meetNote.innerHTML = meet ? V.meetNote(state.f.preset === 'walkin' ? C.filter({...state.f, preset: 'bookask'}, filterContext()).length : 0) : '';
     els.whenNote.hidden = !K.DAY_WHEN.includes(state.f.when) || !n;
     els.whenNote.textContent = els.whenNote.hidden ? '' : t(C.holidaysKnown(C.whenDates(state.f.when) || []) ? 'note.whenRegularKnown' : 'note.whenRegular');
+    $('#filterNotes').hidden = els.countNote.hidden && els.whenNote.hidden;
     // body of the results
     const shown = list.slice(0, state.limit);
     els.listhead.hidden = isMap || isWeek || !n;
@@ -278,7 +284,8 @@
     els.weekBox.hidden = !isWeek || !n; els.weekBox.innerHTML = isWeek && n ? V.week(days) : '';
     const emptyKind = view === 'saved' && !store.personal.favorites.length ? 'saved' : view === 'catalog' && Number.isFinite(a0) && !state.f.includeUnknownAge ? 'unknown' : '';
     const ways = !n && ['catalog', 'map'].includes(view) ? waysOut() : [];
-    els.empty.hidden = !!n; els.empty.innerHTML = n ? '' : K.DAY_WHEN.includes(state.f.when) && view !== 'saved' ? V.empty('when', whenAlternative(), ways) : V.empty(emptyKind, null, ways);
+    els.empty.hidden = !!n || plansOnly;
+    els.empty.innerHTML = els.empty.hidden ? '' : K.DAY_WHEN.includes(state.f.when) && view !== 'saved' ? V.empty('when', whenAlternative(), ways) : V.empty(emptyKind, null, ways);
     if (isMap && !n) els.mapBox.hidden = true;
     const more = !isMap && !isWeek && shown.length < n;
     els.more.hidden = !more; els.moreBtn.textContent = more ? t('list.more', {shown: shown.length, total: n}) : '';
@@ -298,7 +305,8 @@
   function markTab(view) {
     const current = view === 'week' ? 'today' : view;
     for (const b of $$('[data-view].tab')) { const on = b.dataset.view === current; b.setAttribute('aria-pressed', String(on)); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-    const savedCount = store.personal.favorites.filter(id => C.byId.has(id)).length;
+    const planned = Object.values(store.personal.visits).filter(v => v.booking !== 'cancelled').map(v => v.activity);
+    const savedCount = new Set([...store.personal.favorites, ...planned].filter(id => C.byId.has(id))).size;
     els.tabSaved.querySelector('.tabn').textContent = String(savedCount);
     els.tabSaved.toggleAttribute('data-none', !savedCount);
   }
@@ -318,6 +326,7 @@
     if (!state.todayDate || state.todayDate < start || state.todayDate > K.addDays(start, 6)) state.todayDate = start;
     return state.todayDate;
   }
+  let dayPlaces = [];
   function renderToday() {
     if (els.panel.dataset.kind !== 'activities') buildPanel();
     document.body.dataset.view = 'today';
@@ -330,11 +339,13 @@
     els.count.textContent = '';
     els.sheetDone.textContent = t('today.sheetDone'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
     askWeather();
-    els.todayBox.innerHTML = todayHtml(); els.todayBox.hidden = false;
+    dayPlaces = [];
+    els.todayBox.innerHTML = todayHtml(places => { dayPlaces = places; }); els.todayBox.hidden = false;
+    if ($('#todayBox .day-map[open]')) mountMap(dayPlaces);
     askWeather(els.todayBox);
     syncPanel();
   }
-  const todayHtml = () => V.today({date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate(), advice: state.advice});
+  const todayHtml = onPlaces => V.today({onPlaces, date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate(), advice: state.advice});
   const detailHtml = a => V.detail(a, {date: state.openDate || V.visitDate(a), weather});
   // Asks for the days, and for the hours where something on the screen wants them (data-hours). Nothing says which place: both answers hold
   // all of them. Without the flag nothing is asked.
@@ -376,7 +387,7 @@
   }
   // A day of the strip, or a block's heading: the screen for that day. From the strip the focus stays on the day; from a block it goes to the heading.
   function chooseDay(date, fromStrip) {
-    state.todayDate = date; render();
+    state.todayDate = date; state.mapDate = ''; render();
     if (fromStrip) $(`#todayBox .t-days [data-pick-day="${CSS.escape(date)}"]`)?.focus();
     else { W.scrollTo(0, 0); $('#todayTitle')?.focus({preventScroll: true}); }
   }
@@ -572,7 +583,7 @@
     note.classList.toggle('err', state.nearStatus === 'failed');
     $('#nearGeo', panel).disabled = state.nearStatus === 'locating';
     $('#nearClear', panel).hidden = !state.near;
-    const radius = $('#nearRadius', panel); radius.disabled = !state.near; radius.value = String(state.near ? state.f.radius : 0);
+    const radius = $('#nearRadius', panel); radius.disabled = !state.near; radius.value = String(state.near ? (state.view === 'today' ? state.dayRadius : state.f.radius) : 0);
     if (panel.dataset.kind === 'childcare') {
       const cf = state.cf, sets = {type: cf.types, subsidy: cf.subsidy, lang: cf.languages, approach: cf.approaches};
       for (const b of $$('.chip[data-ckind]', panel)) b.setAttribute('aria-pressed', String(Boolean(sets[b.dataset.ckind]?.has(b.dataset.val))));
@@ -580,7 +591,7 @@
       return;
     }
     $('#unkRow', panel).hidden = !Number.isFinite(a0);
-    $('#unk', panel).setAttribute('aria-checked', String(f.includeUnknownAge));
+    $('#unk', panel).setAttribute('aria-checked', String(state.view === 'today' ? !state.dayStrict : f.includeUnknownAge));
     $('#place', panel).value = f.place;
     const sets = {cat: f.categories, fmt: f.formats, kind: f.kinds, animal: f.animals, lang: f.languages, day: f.days, need: f.needs};
     const counts = ['catalog', 'map'].includes(state.view) ? C.facetCounts(f, filterContext(), lastItems) : null;
@@ -722,7 +733,7 @@
       else if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(P.ageYear(age()) === n ? null : n); }
       else if (b.dataset.kind) togglePanelValue(b.dataset.kind, b.dataset.val);
       else if (b.dataset.ckind) { CH.toggle(state.cf, b.dataset.ckind, b.dataset.val); state.cLimit = PAGE; render(); }
-      else if (b.id === 'unk') { state.f.includeUnknownAge = !state.f.includeUnknownAge; render(); }
+      else if (b.id === 'unk') { if (state.view === 'today') state.dayStrict = !state.dayStrict; else state.f.includeUnknownAge = !state.f.includeUnknownAge; render(); }
       else if (b.id === 'adult') { state.f.parentMatch = !state.f.parentMatch; render(); }
       else if (b.id === 'nearGeo') locate();
       else if (b.id === 'nearClear') { store.saveNear(''); setNear(null); $('#nearGeo', panel).focus(); }
@@ -734,12 +745,13 @@
   // A distance limit and a district or town do not stack silently: setting a limit removes the district or town (and says so); choosing
   // a district or town removes the limit. The limit shows as a chip that removes it.
   function setRadius(km) {
+    if (state.view === 'today') { state.dayRadius = K.RADIUS_KEYS.includes(km) && state.near ? km : 0; render(); return; }
     state.f.radius = K.RADIUS_KEYS.includes(km) && state.near ? km : 0;
     if (state.f.radius && state.f.place) { state.f.place = ''; toast(t('near.placeCleared')); }
     state.limit = PAGE; render();
   }
   function setNear(near) {
-    state.near = near; state.nearStatus = '';
+    state.near = near; state.nearStatus = ''; if (!near) state.dayRadius = 0;
     if (near) state.f.sort = 'near'; else { if (state.f.sort === 'near') state.f.sort = 'default'; state.f.radius = 0; }
     state.limit = PAGE; render();
   }
@@ -870,14 +882,22 @@
     if (focused) (document.querySelector(`${state.openId ? '#detail-save' : '#list'} [data-save="${CSS.escape(id)}"]`) || els.results).focus({preventScroll: true});
   }
   let editingVisit = null;
-  function editVisit(activity, id = null, eventIndex = null) {
+  function editVisit(activity, id = null, eventIndex = null, quick = false, weekly = null) {
     const a = C.byId.get(activity); if (!a) return;
-    if (!id && Object.keys(store.personal.visits).length >= P.maxVisits) { toast(t('visit.limit')); return; }
     const event = Number.isInteger(eventIndex) ? a.events[eventIndex] : null;
+    if (eventIndex !== null && (!event || !C.inFuture(event) || C.isArchive(a))) { toast(t('visit.changed')); return; }
+    const plan = event ? P.sessionPlan(a, event) : weekly ? {activity, date: weekly.planDay, time: weekly.planTime} : {activity};
+    if ((event || weekly) && !id) id = P.plannedVisitId(store.personal.visits, plan);
+    if (!id && Object.keys(store.personal.visits).length >= P.maxVisits) { toast(t('visit.limit')); return; }
     const key = id || 'v-' + crypto.randomUUID();
-    const draft = store.personal.visits[key] || P.validateVisits({[key]: {activity, date: event?.date || '', time: event?.start || ''}}, C.byId)[key];
+    const draft = store.personal.visits[key] || P.validateVisits({[key]: plan}, C.byId)[key];
+    if (quick && !id && event && draft.time && draft.eventVenue && P.visitPlace(a, event.date).open !== 'byDate') {
+      store.personal.visits[key] = draft;
+      finishVisit(activity, draft);
+      return;
+    }
     editingVisit = {id: key, activity, baseline: structuredClone(draft), isNew: !store.personal.visits[key]};
-    utility(V.visitForm(a, draft, !!id), () => editVisit(activity, id, eventIndex));
+    utility(V.visitForm(a, draft, !!id), () => editVisit(activity, id, eventIndex, false, weekly));
   }
   function saveVisit(form) {
     if (!editingVisit) return;
@@ -885,11 +905,34 @@
     const values = Object.fromEntries(new FormData(form));
     if ((values.date && !P.validDate(values.date)) || (values.time && !P.validTime(values.time))) { toast(t('visit.invalid')); return; }
     for (let i = 0; i < 20; i++) values['pack' + i] = values.bring.split('\n')[i] === baseline.bring.split('\n')[i] && values['pack' + i] === 'on';
-    const draft = P.validateVisits({[id]: {...values, activity}}, C.byId);
+    const moved = values.date !== baseline.date || values.time !== baseline.time;
+    const draft = P.validateVisits({[id]: {...baseline, ...values, activity}}, C.byId);
+    // Choosing another date explicitly replaces the old session. Editing a note never does.
+    if (moved && typeof baseline.eventVenue === 'string') {
+      const card = C.byId.get(activity), matches = card.events.filter(e => e.date === values.date && (e.start || '') === values.time);
+      Object.assign(draft[id], matches.length === 1 ? P.sessionPlan(card, matches[0]) : {eventVenue: null, eventEnd: ''});
+    }
     const p = store.personal;
+    if (draft[id].booking !== 'cancelled' && P.plannedVisitId(p.visits, draft[id], id)) { toast(t('visit.duplicate')); return; }
     p.visits = P.mergeVisits(p.visits, draft, editingVisit.isNew ? {} : {[id]: baseline});
-    if (!p.favorites.includes(activity)) { p.favorites.push(activity); p.tracked[activity] = P.snapshot(C.byId.get(activity), C.today()); }
-    const saved = store.persist(); editingVisit = null; els.utility.close(); render();
+    if (editingVisit.isNew && !p.favorites.includes(activity)) { p.favorites.push(activity); p.tracked[activity] = P.snapshot(C.byId.get(activity), C.today()); }
+    finishVisit(activity, p.visits[id]);
+  }
+  function finishVisit(activity, visit) {
+    const saved = store.persist();
+    state.outingDate = visit.date && visit.booking !== 'cancelled' ? visit.date : nextOuting();
+    editingVisit = null;
+    if (els.utility.open) els.utility.close();
+    if (state.view === 'today') {
+      // Keep the expanded lists, scroll position and keyboard focus on the same session.
+      markTab('today');
+      for (const button of $$('.plan-event', els.todayBox)) {
+        if (button.dataset.plan !== activity) continue;
+        const item = button.parentElement, focused = button === document.activeElement;
+        button.outerHTML = button.dataset.planDay ? V.weeklyPlanButton(C.byId.get(activity), button.dataset.planDay, button.dataset.planTime) : V.planEventButton(C.byId.get(activity), Number(button.dataset.planEvent));
+        if (focused) item.querySelector('.plan-event')?.focus({preventScroll: true});
+      }
+    } else render();
     if (state.openId === activity) { const box = $('#detail .visit-plans'); if (box) box.outerHTML = V.visitPlans(C.byId.get(activity)); }
     toast(t(saved ? 'visit.saved' : 'visit.savedMemory'));
   }
@@ -1005,7 +1048,28 @@
     const d = el.dataset;
     if (d.lang) { switchLanguage(d.lang); return; }
     // The name at the top starts over: the start screen on the current day, no filters.
-    if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'today'; state.todayDate = ''; setHash(null, true); render(); W.scrollTo(0, 0); return; }
+    if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'today'; state.todayDate = ''; state.dayMeet = state.dayFree = state.dayStrict = false; state.dayRadius = 0; state.mapDate = ''; state.dayOpen = {}; setHash(null, true); render(); W.scrollTo(0, 0); return; }
+    if (P.validDate(d.visitDay)) {
+      state.outingDate = d.visitDay; render(); $(`[data-visit-day="${d.visitDay}"]`)?.focus({preventScroll: true}); return;
+    }
+    if (['places', 'next'].includes(d.jump)) {
+      const target = document.getElementById('day-' + d.jump);
+      target?.focus({preventScroll: true}); target?.scrollIntoView({block: 'start'}); return;
+    }
+    if (d.dayRestore !== undefined) {
+      state.dayFree = false; state.dayOpen = {}; render();
+      $('#day-places')?.focus(); return;
+    }
+    if (['dayMeet', 'dayFree', 'dayStrict'].includes(d.dayFilter)) {
+      state[d.dayFilter] = !state[d.dayFilter]; state.dayOpen = {}; render();
+      $('#todayBox [data-day-filter="' + d.dayFilter + '"]')?.focus({preventScroll: true}); return;
+    }
+    if (d.dayMore) {
+      const key = d.dayMore, expanded = state.dayOpen[key] === todayDate();
+      const before = $$('#rows-' + key + ' .pick').length;
+      state.dayOpen[key] = expanded ? '' : todayDate(); render();
+      (expanded ? $('#day-' + key) : $$('#rows-' + key + ' .pick')[before])?.focus(); return;
+    }
     if (d.pickDay) { chooseDay(d.pickDay, Boolean(el.closest('.t-days'))); return; }
     if (d.weekDay) { weekAt(d.weekDay); return; }
     if (d.advice !== undefined) { showAdvice(d.advice, d.adviceDate || ''); return; }
@@ -1023,11 +1087,16 @@
     if (d.cview) { state.cview = CHM.VIEW_KEYS.includes(d.cview) ? d.cview : 'list'; state.cLimit = PAGE; setHash(null, true); render(); $(`[data-cview="${state.cview}"]`)?.focus(); return; }
     if (d.view) { if (els.utility.open) els.utility.close(); if (els.detail.open) els.detail.close(); switchView(d.view); return; }
     if (d.venue && C.venues.some(v => v.id === d.venue)) { state.venueId = d.venue; state.view = 'venue'; setHash(null, true); if (els.detail.open) els.detail.close(); render(); W.scrollTo(0, 0); return; }
-    if (d.plan) { editVisit(d.plan, null, el.hasAttribute('data-plan-event') ? Number(d.planEvent) : null); return; }
+    if (d.plan) { editVisit(d.plan, null, el.hasAttribute('data-plan-event') ? Number(d.planEvent) : null, el.classList.contains('plan-event'), d.planDay ? d : null); return; }
+    if (d.cancelVisit !== undefined && editingVisit && !editingVisit.isNew) {
+      const visit = store.personal.visits[editingVisit.id];
+      if (visit) { visit.booking = 'cancelled'; finishVisit(visit.activity, visit); }
+      return;
+    }
     if (d.editVisit && store.personal.visits[d.editVisit]) { editVisit(store.personal.visits[d.editVisit].activity, d.editVisit); return; }
     if (d.ack && C.byId.has(d.ack)) { store.personal.tracked[d.ack] = P.snapshot(C.byId.get(d.ack), C.today()); store.persist(); render(); $('#saved-changes')?.focus(); return; }
     if (d.ics) { download(EX.eventFile(d.ics, Number(d.event))); return; }
-    if (d.open) { if (els.utility.open) els.utility.close(); openDetail(d.open); return; }
+    if (d.open) { if (els.utility.open) els.utility.close(); openDetail(d.open, true, el.closest('.day-map') ? todayDate() : el.closest('.outing-item') ? state.outingDate : ''); return; }
     if (d.save) { toggleSave(d.save); return; }
     if (el.hasAttribute('data-close')) { closeDetail(); return; }
     if (el.hasAttribute('data-close-utility')) { els.utility.close(); return; }
@@ -1053,6 +1122,19 @@
     const a = e.target.closest('a[data-id]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); const opening = !els.detail.open; openDetail(a.dataset.id, true, a.dataset.date || ''); if (opening) state.returnPick = a.dataset.pick || null;
   });
+  // The map is opt-in. It uses the same complete set as the places section,
+  // without taking the catalogue's hidden filters or plotting town centres.
+  els.todayBox.addEventListener('toggle', e => {
+    const box = e.target;
+    if (!box.isConnected || !box.dataset.placeMap) return;
+    state.mapDate = box.open ? box.dataset.placeMap : '';
+    if (box.open && !box.querySelector('.map-shell')) {
+      box.insertAdjacentHTML('beforeend', V.mapBox(dayPlaces)); mountMap(dayPlaces);
+    } else if (!box.open) {
+      if (disposeMap) { disposeMap(); disposeMap = null; }
+      box.querySelector('.map-shell')?.remove();
+    }
+  }, true);
   // The note on holidays stays open while its day is chosen (another language, a saved card), and is closed on another day.
   els.todayBox.addEventListener('toggle', e => { const day = e.target.dataset?.notice; if (day && e.target.isConnected) state.noticeOpen = e.target.open ? day : ''; }, true);
   // A phone's menu bar covers the bottom of the screen: an element that gets the focus under it is scrolled above it (WCAG 2.4.11), where
@@ -1192,11 +1274,15 @@
   });
   W.addEventListener('online', () => { sync.now(); if (cardText.failed.has(cardText.lang)) { cardText.triedAt = 0; retryCardText(); } });
   // Back on a page left open overnight: the start screen moves to the new day (its seven days are counted from today).
-  let shownDay = C.today();
+  let shownDay = C.today(), shownMinute = Math.floor(Date.now() / 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     sync.now();
-    if (C.today() !== shownDay) { shownDay = C.today(); if (state.view === 'today' && !els.detail.open && !els.sheet.open) render(); }
+    const minute = Math.floor(Date.now() / 60000);
+    if (C.today() !== shownDay || minute !== shownMinute) {
+      shownDay = C.today(); shownMinute = minute;
+      if (['today', 'catalog', 'week'].includes(state.view) && !document.querySelector('dialog[open]')) render();
+    }
     freshWeather();
   });
   // A page left open: what has become too old disappears, and a newer forecast is asked for, only while the page is looked at.

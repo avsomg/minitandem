@@ -534,12 +534,29 @@
   const validTime=value=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
   const trimText=(value,max)=>typeof value==='string'?value.slice(0,max):'';
   const maxVisits=200;
+  // Only a plan made from a published session has a baseline. Compare the source
+  // card, never a translated address or a position in the current dates array.
+  function sessionPlan(card,event) {
+    return {activity:card.id,date:event.date,time:event.start||'',eventVenue:eventAddress(card,event),eventEnd:event.end||''};
+  }
+  function sessionChanged(card,v) {
+    return typeof v.eventVenue==='string' && (['closed','excluded'].includes(card.status) ||
+      !card.events.some(e=>e.date===v.date&&(e.start||'')===v.time&&(e.end||'')===v.eventEnd&&eventAddress(card,e)===v.eventVenue));
+  }
+  function plannedVisitId(visits,{activity,date,time},except=null) {
+    if (!date) return null;
+    return Object.keys(visits).find(id=>{
+      const v=visits[id];
+      return id!==except&&v.activity===activity&&v.date===date&&v.time===time&&v.booking!=='cancelled';
+    }) || null;
+  }
   function validateVisits(raw,allowed) {
     if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
     const entries=Object.entries(raw).filter(([id,v])=>/^v-[a-z0-9-]{1,60}$/.test(id)&&v&&allowed.has(v.activity));
     if(entries.length>maxVisits)throw fail('visits.limit','More than 200 visits. Import cancelled, existing records unchanged.');
     return Object.fromEntries(entries.map(([id,v])=>[id,{
       activity:v.activity,date:validDate(v.date)?v.date:'',time:validTime(v.time)?v.time:'',
+      ...(validDate(v.date)&&typeof v.eventVenue==='string'?{eventVenue:trimText(v.eventVenue,500),eventEnd:validTime(v.eventEnd)||v.eventEnd==='24:00'?v.eventEnd:''}:{}),
       booking:bookingStateKeys.includes(v.booking)?v.booking:'unconfirmed',
       reply:trimText(v.reply,2000),bring:trimText(v.bring,1000),observations:trimText(v.observations,3000),outcome:outcomeKeys.includes(v.outcome)?v.outcome:'',
       attendance:attendanceKeys.includes(v.attendance)?v.attendance:'',usefulness:usefulnessKeys.includes(v.usefulness)?v.usefulness:'',information:informationKeys.includes(v.information)?v.information:'',
@@ -576,5 +593,5 @@
     const before=key=>key==='address'&&addressPlaceholder(previous.fields[key])?'':key==='events'?previous.fields[key].split('\n').map(line=>line.replace(/(?:address to be confirmed|visit address not published)$/i,'')).sort().join('\n'):previous.fields[key];
     return trackedFieldKeys.filter(key=>before(key)!==current.fields[key]).map(key=>({key,before:before(key),after:current.fields[key]}));
   }
-  window.MinitandemPlanning={ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();
