@@ -63,11 +63,22 @@ test('every active card says the same in the list, the card, the calendar file a
       if (!access || stacks[lang].C.isOver(english)) continue;
       const row = plain(V.row(english)), detail = plain(V.detail(a)), page = placePage(english, regions, TODAY, lang, text);
       const mark = {book: 'row.book', trial: 'row.trial', course: a.practical?.commitment?.value === true ? 'row.term' : 'row.course', full: 'row.full', free: 'row.noBooking', ask: 'ask.booking'}[access];
-      assert.ok(row.includes(esc(t(mark))), `${label}: ${access} in the list`);
+      // A stated deadline says that one has to book: its mark stands in the place of "Book ahead", beside any other mark.
+      const {C} = stacks[lang], due = P.bookingDeadline(english), day = C.upcoming(english)[0]?.date;
+      if (due) {
+        const said = C.deadlinePassed(english) ? t('row.deadlinePassed') : C.dayTooLate(english, day) ? t('row.lateFor', {date: F.shortDate(day)})
+          : due.date ? t('row.registerBy', {date: F.dateLabel(due.date)}) : t('row.registerAhead', {n: due.hours});
+        assert.ok(row.includes(esc(said)), `${label}: the deadline in the list`);
+      }
+      if (due && access === 'book') assert.ok(!row.includes(esc(t(mark))), label + ': the deadline replaces the general mark');
+      else assert.ok(row.includes(esc(t(mark))), `${label}: ${access} in the list`);
       assert.ok(page.includes(esc(F.accessText(a))), label + ': the page');
       // Once on the first screen: as the notice's title or as the row "Booking"; the whole sentence stands with the dates and the practical facts.
       const first = plain(V.detail(a).split('<dl class="kv kv-more">')[0]), groupsFull = Boolean(P.groupFull(a)), byTrial = P.trialCount(a);
       const says = {free: ['row.noBooking'], trial: [byTrial ? 'first.trials' : 'first.trialsSome'], book: ['first.book', 'row.book'], course: ['first.course', 'row.course'], full: ['first.full', 'row.full'], ask: ['first.ask', 'first.open']}[access];
+      // A group held back for its enrolment or membership names that instead of the general title.
+      const gate = ['book', 'ask'].includes(access) ? P.enrolmentGate(english) : '';
+      if (gate) says[0] = 'first.' + gate;
       if (!(access === 'course' && groupsFull)) assert.ok(says.some(key => first.includes(esc(t(key, {n: byTrial})))), `${label}: ${access} on the first screen`);
       else if (stacks[lang].C.closedToday(english)) {
         assert.ok(first.includes(esc(t('card.todayClosed'))), label + ': closure takes precedence');

@@ -528,6 +528,31 @@
     if(scenario(a)==='event'&&a.practical?.booking?.value===true)return 'reservation';
     return 'unknown';
   }
+  // A booking deadline the English card states for certain: {date} (the whole day still counts) or {hours} before a session; null otherwise.
+  // Only these exact sentences are read: when registration opens, or what is optional, is no deadline.
+  const EN_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function bookingDeadline(a) {
+    const booking=(a.english||a).practical?.booking;
+    if(booking?.value!==true)return null;
+    const text=String(booking.text??'').trim(),by=text.match(/^Registration (?:is )?required by (\d{1,2}) ([A-Z][a-z]+) (20\d\d)\.?$/);
+    if(by){
+      const date=`${by[3]}-${String(EN_MONTHS.indexOf(by[2])+1).padStart(2,'0')}-${by[1].padStart(2,'0')}`;
+      return validDate(date)?{date}:null;
+    }
+    const lead=text.match(/^Register with the group leader no later than (\d{1,3}) hours in advance\.?$/);
+    return lead&&Number(lead[1])>0?{hours:Number(lead[1])}:null;
+  }
+  // The English card asks for enrolment of the child by form, or names its price as a club membership: not something to just turn up to.
+  const ENROLMENT=/^Enrol?lment is done with a form, one form per child\b/i,MEMBERSHIP=/^CHF \d+(?:\.\d\d)?(?: (?!(?:no|not|without)\b)[\p{L}-]+)? membership contribution\b/iu;
+  // A group's weekly schedule without dated sessions, where nothing says one may come without booking, on trial or without committing.
+  const singleVisitUnknown=a=>a.format==='group'&&a.days.length>0&&!a.events.length
+    &&a.practical?.booking?.value!==false&&a.practical?.trial?.value!==true&&a.practical?.commitment?.value!==false;
+  // What keeps such a group from being a single visit: 'form' (enrolment), 'fee' (membership), '' neither. A free card is never held back.
+  function enrolmentGate(a) {
+    const english=a.english||a,booking=english.practical?.booking;
+    if(a.priceKind==='free'||!singleVisitUnknown(a))return '';
+    return booking?.value===true&&ENROLMENT.test(booking.text??'')?'form':MEMBERSHIP.test(english.price??'')?'fee':'';
+  }
   const bookingStateKeys=['unconfirmed','requested','confirmed','notneeded','cancelled'];
   const outcomeKeys=['','repeat','consider','skip'];
   const validDate=value=>typeof value==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
@@ -663,5 +688,5 @@
     if(a.english)Object.defineProperty(copy,'english',{value:a.english});
     return copy;
   }
-  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingDeadline,singleVisitUnknown,enrolmentGate,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();
