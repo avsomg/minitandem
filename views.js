@@ -194,7 +194,8 @@
       // The phone row prints what is known. What is not published is named once, in the "Ask" mark; booking is said as an action.
       const noSchedule = when === null && !upcoming.length && !next && /not published|to be confirmed/i.test(F.first((a.english || a).schedule));
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
-      const ended = C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended', {date: F.shortDate(a.scheduleValidThrough)})) : when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '';
+      // A dated closure after the confirmed hours ran out is said first, and the hours stay marked as unconfirmed.
+      const ended = [when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '', C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended', {date: F.shortDate(a.scheduleValidThrough)})) : ''].filter(Boolean).join('. ');
       const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
@@ -822,6 +823,7 @@
         const advice = S && S.action !== 'go' ? S.verdict : '';
         const settle = {full: () => plain(t('first.full'), t('first.fullMore') + (P.checkAge(a, C.today()) === null ? '' : ' ' + t('first.lastLook', {date: F.dateLabel(a.checked)})), {settles: true}), book: () => plain(t('first.book'), advice || t('first.bookMore'), {settles: true}),
           course: () => plain(t('first.course'), advice || t('first.courseMore'), {settles: true}), ask: () => plain(t('first.ask'), advice || t('first.askMore'), {settles: true})}[access];
+        if (over && ranOut && C.closedToday?.(card)) return plain(t('card.todayClosed'), t('first.hoursMore', {date: F.dateLabel(over.date)}));
         if (over) return !a.events.length ? plain(t('first.hours'), t('first.hoursMore', {date: F.dateLabel(over.date)})) : plain(t('warning.datesPassed'), t('first.passedMore'), {settles: true});
         const risk = P.obstacle(a);
         if (risk >= 0 && aligned) { noticed.add(own[risk]); return plain(t('first.risk'), own[risk], {card: true}); }

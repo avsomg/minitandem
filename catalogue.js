@@ -487,6 +487,13 @@
     }
     return answer;
   }
+  // Whether one statement both closes the date and prints the year of the day or period that holds it: a month, or a day of every year, does not.
+  function closedWithYear(schedule, notices, date, {checked = '', own = new Set()} = {}) {
+    const dated = statement => { const text = statement.replace(/\bre-?open.*$/i, ''); return singleDays(text).includes(date) || periodsOf(text, date).some(p => p.has && /\d{4}/.test(text.slice(p.index, p.index + p.length))); };
+    const closes = note => closedByNotice(note, date, {own, checked}) === 'closed';
+    return statements(plainDates(String(schedule || ''))).some(s => closedByDate(s, date) && dated(s))
+      || notices.some(note => closes(note) && statements(plainDates(String(note || ''))).some(s => closes(s) && dated(s)));
+  }
   // checked: the day the card's text was read, for a change of hours printed without a year. own: what the card calls itself (ownWords).
   // by: 'date' when a dated closure decided, whatever the weekday.
   function dayHours(schedule, date, {day = null, notices = [], checked = '', own = new Set()} = {}) {
@@ -631,10 +638,11 @@
       && !restrictedOn((a.english || a).schedule, weekdayOf(date)) && hoursOn(a, date).state !== 'closed';
     const OWN = new WeakMap();
     // The weekly hours of a card on a date (dayHours): {state, slot}, with the holidays of its own town and the notices printed on it.
+    const noticesOf = source => [...(source.notes || []), ...(source.practical?.warnings || [])];
     function hoursOn(a, date) {
       const day = !H ? null : a.region !== 'outside' ? H.forDay(placeNames(a), date) : H.known(date) ? {public: H.everywhere(date), school: ''} : {unknown: true}, source = a.english || a;
       if (!OWN.has(source)) OWN.set(source, ownWords(source));
-      return dayHours(source.schedule, date, {day, notices: [...(source.notes || []), ...(source.practical?.warnings || [])], checked: a.checked, own: OWN.get(source)});
+      return dayHours(source.schedule, date, {day, notices: noticesOf(source), checked: a.checked, own: OWN.get(source)});
     }
     // The moment the clock of this catalogue shows, in milliseconds.
     const nowMs = () => O.moment(today(), clock.nowHm());
@@ -653,9 +661,11 @@
       return access;
     }
     // Whether a card with weekly hours is closed today: on one of its weekdays, or by a closure with dates whatever the weekday.
+    // After the weekly hours have run out, only a closure printed with its year still says so.
     function closedToday(a) {
-      if (isArchive(a) || a.events.length || !a.days.length || (a.scheduleValidThrough && a.scheduleValidThrough < today())) return false;
-      const {state, by} = hoursOn(a, today());
+      if (isArchive(a) || a.events.length || !a.days.length) return false;
+      const {state, by} = hoursOn(a, today()), source = a.english || a;
+      if (a.scheduleValidThrough && a.scheduleValidThrough < today()) return by === 'date' && closedWithYear(source.schedule, noticesOf(source), today(), {checked: a.checked, own: OWN.get(source)});
       return state === 'closed' && (by === 'date' || a.days.includes(weekdayOf(today())));
     }
     // The part of the schedule that holds on a date, when the text holds others too: [{days, slot}] for the seven days from it, the days
