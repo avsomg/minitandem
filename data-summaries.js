@@ -508,24 +508,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": null
  },
- "swim-marly": {
-  "kind": "Parent-and-child swim class, indoor pool",
-  "when": "Wednesdays 14:00–14:30",
-  "price": "CHF 250 for 10 sessions",
-  "priceNote": "Pool entry included",
-  "age": "2–4 years",
-  "verdict": "The cycle ends 9 December. Ask about places, the price for joining late and a trial session before you pay.",
-  "action": "ask",
-  "good": [
-   "A parent takes part with the child. The class is in French.",
-   "Registration is confirmed by payment online or at the desk. Bookings are not taken by email.",
-   "Missed group sessions are not made up."
-  ],
-  "ask": [
-   "Availability of places, the price for joining late, a trial session and the specific instructor. The poster does not give a full biography of the instructor."
-  ],
-  "until": "2026-12-09"
- },
  "waldlehrpfad-fraeschels": {
   "kind": "Self-guided forest walk with plant booklet",
   "when": "Any day, no set hours",

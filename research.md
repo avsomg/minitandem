@@ -1835,7 +1835,7 @@ To confirm before visiting:
 
 ## Playgrounds Marly Grand-Pré
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Marly
 - District: Sarine / Saane
 - Checked: 2026-12-08
@@ -1843,30 +1843,34 @@ To confirm before visiting:
 - Age: 0 to 6 years
 - Adult: Accompanied by a parent or another caregiver during free play. The sources do not state whether adults must join in the play or may only watch.
 - Language: To be confirmed
-- Schedule: Sundays 9:30 to 11:30 (municipal announcement; organiser page lists no dates at check time)
+- Schedule: Sundays 9:30 to 11:30 at the small gym hall of Marly Grand-Pré
 - Price: Free entry
-- The organiser's Marly page currently lists no dates ('Keine Termine'), while the commune article lists Sunday dates. Confirm on the organiser's website before going.
-- The organiser warns that dates may be cancelled at short notice and asks families to check the website shortly before each session.
-- Popular halls can have waiting times. Seats cannot be reserved, so early arrival may help.
-- The organiser recommends comfortable clothing and anti-slip socks. Snacks (Znüni) may not be eaten in the halls.
-- Participants are responsible for their own insurance, according to the organiser's general information.
+- Date: 2027-01-10 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-01-17 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-01-24 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-01-31 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-02-21 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-02-28 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-03-07 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-03-14 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Date: 2027-03-21 09:30–11:30 · Rte des Ecoles 34, 1723 Marly
+- Dates can be cancelled at short notice: check the Playgrounds website shortly before each session.
+- Places cannot be reserved, so arriving early can help.
+- Insurance is the responsibility of the participants.
+- Snacks (Znüni) may not be eaten inside the halls.
 
-### Additional check: 2026-12-08
+### Additional check: 2026-12-30
 
-- **Dates and entry** (Organiser source): As of 1 November 2026 the official Marly Grand-Pré (petite halle) page lists no dates, says entry is free, and asks visitors to check the website for short-notice cancellations. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
-- **Dates, entry and notice** (Organiser source): As of 1 November 2026 the official Marly Grand-Pré (petite halle) page lists no dates, states free entry and asks visitors to check the website for short-notice cancellations. It does not publish an age range, adult participation rules, booking rules, language, contacts or a visitor entrance for this hall. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
-- **Address** (Organiser source): As of 1 November 2026 the organizer's hall directory lists Marly Grand-Pré (petite halle) at Rte des Ecoles 34, 1723 Marly. The directory does not say which entrance visitors should use, and it lists no dates for this hall. [Source](https://www.playgrounds.ch/)
-- **Entry and dates** (Organiser source): As of 7 November 2026 the official Marly Grand-Pré (petite halle) page says entry is free and lists no dates. It publishes no CHF amount. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
-- **Dates, entry and notice** (Organiser source): On 7 November 2026 the official Marly Grand-Pré (petite halle) page shows free entry, lists no dates and asks visitors to check the website for short-notice cancellations. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
-- **Sessions, age and registration** (Organiser source): The municipality of Marly announces sessions for children aged 0 to 6 in the small gym hall of Marly Grand-Pré on Sundays from 9:30 to 11:30, with free entry and no registration. The organiser's own Marly page, checked on 21 November 2026, lists no dates, so families should confirm that a session is running. [Source](https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans)
-- **Dates and entry** (Organiser source): On 8 December 2026 the organiser's Marly Grand-Pré (petite halle) page lists no dates and says entry is free. The municipality's article announces Sunday sessions from 9:30 to 11:30 without registration, so families should confirm that a session is running before going. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
+- **Dates and entry** (Organiser source): As of 30 December 2026 the organiser's Marly Grand-Pré (petite halle) page lists Sunday sessions on 10 January 2027 and later, up to 21 March 2027, each starting at 9:30 and lasting 120 minutes, and states free entry. [Source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
+- **Sessions and registration** (Organiser source): The municipality of Marly announces Sunday sessions from 9:30 to 11:30 in the small gym hall of Marly Grand-Pré, with free entry and no registration. [Source](https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans)
+- **Address** (Organiser source): The organiser's hall directory lists Marly Grand-Pré (petite halle) at Rte des Ecoles 34, 1723 Marly. [Source](https://www.playgrounds.ch/)
 
 To confirm before visiting:
-- Which Sunday dates are confirmed this season, given that the organiser's Marly page lists none?
 - Which language are the sessions held in?
 - Is there a contact for this hall?
 - Can adults simply watch, or are they expected to join in the play?
 - Is there parking, a toilet, a changing table or a breastfeeding space at the hall?
+- Are there any sessions after 21 March 2027?
 
 - [Official source](https://www.playgrounds.ch/de/wann-und-wo/m/marly/)
 - [Additional check: Address](https://www.playgrounds.ch/)
@@ -1879,7 +1883,7 @@ To confirm before visiting:
 - Duration: One session runs from 9:30 to 11:30 (120 minutes) [Source](https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans)
 - Indoors: Held in the small gym hall of Marly Grand-Pré [Source](https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans)
 - Cost calculation: Free entry at Marly per the commune and the organiser's Marly page. The organiser's general page lists CHF 5 for one child and CHF 8 from two children, free with KulturLegi, and season cards at CHF 25 (one child) or CHF 40 (from two children). These general tariffs are not stated to apply at Marly, so no all-in family price is computed. [Source](https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans)
-- Important: No dates are currently listed; check the website for short-notice cancellations
+- Important: Dates can be cancelled at short notice; check the organiser's website shortly before each session.
 - Coordinates of the address (not the entrance): 46.7824821472168, 7.14572286605835. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rte+des+Ecoles+34+1723+Marly&type=locations&origins=address&limit=5&sr=4326)
 
 ## Danse parent-enfant · FDance Fitness
@@ -1923,34 +1927,46 @@ To confirm before visiting:
 - Checked: 2026-09-27
 - Address: Rue des Frères-Lumière 2, 1723 Marly
 - Age: 2–4 years
-- Adult: Together with an adult
+- Adult: Parent-child format for one parent and one child together. The flyer does not state whether the parent swims alongside the child or only watches, or whether the child may be left alone.
 - Language: FR
-- Schedule: Wednesday 14:00–14:30 · cycle 23.09–09.12.2026
-- Price: CHF 250 / 10 sessions; entry included
+- Schedule: Wednesdays at 14:00; 10 lessons of 30 minutes in the winter 2027 cycle (individual dates in events)
+- Price: CHF 255 for the 10-lesson parent-child course (one parent and one child, admission included)
 - Contact: Piscine de Marly; 026 563 63 33; cours@marly-piscine.ch
-- Date: 2026-09-23 14:00–14:30
-- Date: 2026-09-30 14:00–14:30
-- Date: 2026-10-07 14:00–14:30
-- Date: 2026-10-28 14:00–14:30
-- Date: 2026-11-04 14:00–14:30
-- Date: 2026-11-11 14:00–14:30
-- Date: 2026-11-18 14:00–14:30
-- Date: 2026-11-25 14:00–14:30
-- Date: 2026-12-02 14:00–14:30
-- Date: 2026-12-09 14:00–14:30
+- Date: 2027-01-06 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-01-13 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-01-20 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-01-27 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-02-03 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-02-17 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-02-24 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-03-03 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-03-10 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Date: 2027-03-17 14:00 · Parent-child swimming PE2 (ages 2–4) · Rue des Frères-Lumière 2, 1723 Marly
+- Missed group lessons are not replaced or refunded.
 
-### Additional check: 2026-09-27
+### Additional check: 2026-12-30
 
-- **Registration and calendar** (Organiser source): The PE2 poster lists all 10 Wednesdays: 23 and 30 September; 7 and 28 October; 4, 11, 18 and 25 November; 2 and 9 December 2026, 14:00–14:30. Registration is confirmed by payment online or at the desk; bookings are not taken by email. Missed group sessions are not made up. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/07/Piscine-Marly-Flyer-cours-de-natation-2026-AU26v1.1.pdf)
+- **Winter 2027 calendar, price and registration** (Organiser source): The winter 2027 PE2 parent-child course (ages 2 to 4) runs on Wednesdays at 14:00 on 6, 13, 20 and 27 January; 3, 17 and 24 February; and 3, 10 and 17 March 2027. It has 10 lessons of 30 minutes for one parent and one child and costs CHF 255, with admission included. Registration is confirmed by payment, made online or at the pool reception using the course code, and bookings are not taken by email. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
 
 To confirm before visiting:
 - Availability of places, the price for joining late, a trial session and the specific instructor. The poster does not give a full biography of the instructor.
+- Which language is the course taught in?
+- Can parents watch a first lesson, and is a trial lesson available?
+- Can a parent or child arrive late or leave early?
+- What is the maximum group size?
+- Is the pool area stroller-accessible, and are there a visitor changing table, toilet and breastfeeding space?
+- Does the parent swim with the child in the water or watch from the side?
 
-- [Autumn 2026 cycle](https://www.marly-piscine.ch/wp-content/uploads/2026/07/Piscine-Marly-Flyer-cours-de-natation-2026-AU26v1.1.pdf)
+- [Additional check: Winter 2027 calendar, price and registration](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
 
 ### Visit conditions
 
+- Booking: Registration is confirmed by payment, made online or at the pool reception using the course code; bookings are not taken by email. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
+- Course payment: The course is sold as a 10-lesson block at one price. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
+- Duration: Each lesson lasts 30 minutes. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
 - Indoors: Indoor pool in the Piscine de Marly building [Source](https://www.marly-piscine.ch/histoire/)
+- Parking: Parking spaces are available outside, in front of the pool. Whether parking is paid is not stated. [Source](https://www.marly-piscine.ch/)
+- Cost calculation: CHF 255 covers the full 10-lesson course for one parent and one child, with admission included. The flyer lists no additional charges for this course. [Source](https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf)
 - Coordinates of the address (not the entrance): 46.776023864746094, 7.1523284912109375. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+des+Fr%C3%A8res-Lumi%C3%A8re+2+1723+Marly&type=locations&origins=address&limit=5&sr=4326)
 
 ## Né pour lire · Bibliothèque de Marly
@@ -8361,7 +8377,7 @@ To confirm before visiting:
 
 ## Le Pic Vert · restaurant with a playground
 
-- Status: Current information available
+- Status: Needs confirmation
 - Place: Grandvillard
 - District: Gruyère / Greyerz
 - Checked: 2026-12-09
@@ -8369,17 +8385,20 @@ To confirm before visiting:
 - Age: Age not published
 - Adult: Conditions for adult participation not published
 - Language: To be confirmed
-- Schedule: Wed–Thu 09:00–22:30; Fri–Sat 09:00–23:30; Sun 09:00–17:00
+- Schedule: Wednesday and Thursday 09:00–22:30; Friday and Saturday 09:00–23:30; Sunday 09:00–17:00. Published as the venue's own opening hours. Closed 20 December 2026 to 5 January 2027 for holidays, reopening Wednesday 6 January 2027. No separate opening hours are published for the playground.
 - Price: Price not published
 - Contact: Restaurant Le Pic Vert; +41 (0)26 320 41 76; picvert.restaurant@gmail.com
-- The restaurant's website announces closure from Sunday 20 December 2026 to Tuesday 5 January 2027. The last opening day before the closure is Saturday 19 December 2026. The website gives the reopening as "Wednesday 7 January 2027", but 7 January 2027 is a Thursday, so the reopening day is unclear. Check before visiting around the holidays.
-- The restaurant's website lists a lunch menu at CHF 20 on Wednesday to Friday at midday, which is a meal price and not a playground charge.
+- Temporary holiday closure published for 20 December 2026 to 5 January 2027, reopening on 6 January 2027. This is a break, not a permanent closure.
+- The published season listing for the opening hours ends on 31 December 2026; confirm availability after that date.
+- The playground has no opening hours of its own; the restaurant's hours apply.
+- No admission price, age range, supervision rule or booking rule for the playground is published.
+- The tourism listing says the restaurant has 40 indoor seats and 60 terrace seats.
 
-### Additional check: 2026-12-09
+### Additional check: 2026-12-30
 
 - **Availability and format** (Organiser source): The restaurant has a large children's playground and 60 seats on the terrace. [Source](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
 - **Opening period and play area** (Organiser source): The tourism listing gives the restaurant's opening period as 5 Feb to 31 Dec 2026 (Wed–Thu 09:00–22:30, Fri–Sat 09:00–23:30, Sun 09:00–17:00) and mentions a large children's play area and many parking spaces. It states no age range, adult-accompaniment rule or playground price. [Source](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
-- **Closure notice** (Organiser source): The restaurant's website announces closure from Sunday 20 December 2026 to Tuesday 5 January 2027. It gives the reopening as Wednesday 7 January 2027, but that date falls on a Thursday, so the exact reopening day is unclear. [Source](https://www.picvertgrandvillard.ch/)
+- **Closure notice** (Organiser source): The restaurant's website announces a holiday closure from Sunday 20 December 2026 to Tuesday 5 January 2027 and gives the reopening as Wednesday 6 January 2027. The tourism listing's published opening-hours period ends on 31 December 2026. [Source](https://www.picvertgrandvillard.ch/)
 
 To confirm before visiting:
 - Is the playground indoors or outdoors?
@@ -8387,7 +8406,7 @@ To confirm before visiting:
 - Is playground use free, or does it depend on ordering from the menu?
 - Are visitor toilets, a changing table and breastfeeding space available?
 - Are the playground and the restaurant open at the same times?
-- Does the restaurant reopen on Wednesday 6 January or Thursday 7 January 2027?
+- Do the restaurant's usual opening hours continue after 31 December 2026?
 
 - [Large playground, address and opening hours](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
 - [Additional check: Closure notice](https://www.picvertgrandvillard.ch/)
@@ -8397,7 +8416,7 @@ To confirm before visiting:
 - Indoors: Not published [Source](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
 - Parking: Many parking spaces are listed for visitors; whether parking is paid is not stated. [Source](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
 - Play area: A large children's play area is available at the restaurant. [Source](https://fribourg.ch/fr/la-gruyere/restaurants/restaurant-le-pic-vert/)
-- Cost calculation: Restaurant lunch menu published at CHF 20 on Wednesday to Friday at midday. This is a meal tariff only. No admission price for the playground is published, and it does not establish free playground access. [Source](https://www.picvertgrandvillard.ch/)
+- Cost calculation: The only published price is a set menu of CHF 20 at midday, Wednesday to Friday. This is a meal price, not admission to the playground. No playground fee is stated, and no all-in family price is calculated. [Source](https://www.picvertgrandvillard.ch/)
 - Important: The age range for the play equipment and the rules for playing without placing an order are not published.
 - Coordinates of the address (not the entrance): 46.5407829284668, 7.0837321281433105. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+de+la+Fruiti%C3%A8re+5+1666+Grandvillard&type=locations&origins=address&limit=5&sr=4326)
 

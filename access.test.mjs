@@ -117,7 +117,7 @@ test('"No booking" finds only places whose page says so, never a course, a silen
 
 test('a card that says registration is needed carries the fact, not only the sentence', () => {
   // A sentence in a note reaches neither the list nor the filter. These wait for a check of their source (corrections of 28 December 2026).
-  const WAITING = new Set(['danse-turin', 'fsg-domdidier-parent', 'swim-marly', 'jolimont', 'krabbel-kerzers', 'elki-schmitten-treff', 'maison-petits-villarlod']);
+  const WAITING = new Set(['danse-turin', 'fsg-domdidier-parent', 'jolimont', 'krabbel-kerzers', 'elki-schmitten-treff', 'maison-petits-villarlod']);
   const SAYS = /\b(?:registration|enrolment|booking) (?:is |are )?(?:required|needed|compulsory|binding|confirmed by|becomes effective)\b|\b(?:must|has to|have to) (?:register|be registered|be booked)\b|\bby registration only\b/i;
   const missing = active.filter(a => a.format !== 'self' && typeof a.practical?.booking?.value !== 'boolean')
     .filter(a => [a.schedule, a.price, a.intro, a.practical?.booking?.text, ...a.notes, ...(a.practical?.warnings || [])].some(text => String(text ?? '').split(/(?<=[.;]) /).some(part => SAYS.test(part) && !/\bwhether\b|\bnot (?:stated|published)\b/i.test(part)))).map(a => a.id).filter(id => !WAITING.has(id));

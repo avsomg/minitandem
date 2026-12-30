@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:50:47.855Z",
+  "generatedAt": "2026-12-30T19:47:49.138Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
   "total": 338,
   "catalog": 300,
@@ -60,8 +60,8 @@
     "price": 191,
     "address": 1
   },
-  "sources": 555,
-  "explicitScheduleEnd": 97,
+  "sources": 556,
+  "explicitScheduleEnd": 98,
   "seeLocalities": [
     "Murten",
     "Kerzers",

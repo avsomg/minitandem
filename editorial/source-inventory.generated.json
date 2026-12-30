@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:50:47.855Z",
+  "generatedAt": "2026-12-30T19:47:49.138Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -1665,6 +1665,20 @@
       ],
       "labels": [
         "Autumn 2026 cycle"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-e4bce8fecf02",
+      "url": "https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf",
+      "recordIds": [
+        "swim-marly"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: Winter 2027 calendar, price and registration"
       ],
       "monitoring": "not-configured"
     },

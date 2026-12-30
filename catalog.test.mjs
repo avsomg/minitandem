@@ -558,9 +558,16 @@ test('deep review covers active cards and preserves receipts for ended events',(
   // swim-duedingen has published Saturdays again since the approved update of 31 October 2026.
   assert.deepEqual(Array.from(byId.get('swim-duedingen').days),[6]);
   assert.deepEqual(Array.from(byId.get('elki-kerzers').days),[],'elki-kerzers: stale schedule must not appear as a weekday');
-  // playgrounds-marly: the full review of 21 November 2026 publishes Sundays 9:30–11:30 from the municipal announcement, with no end date.
+  // Marly's winter calendar has two Sundays without a session in February.
   assert.deepEqual(Array.from(byId.get('playgrounds-marly').days),[7]);
-  assert.equal(byId.get('playgrounds-marly').scheduleValidThrough,null);
+  const marly=byId.get('playgrounds-marly');
+  assert.equal(marly.scheduleValidThrough,'2027-03-21');
+  assert.deepEqual(Array.from(marly.events,e=>e.date),['01-10','01-17','01-24','01-31','02-21','02-28','03-07','03-14','03-21'].map(day=>'2027-'+day));
+  assert.ok(marly.events.every(e=>e.start==='09:30'&&e.end==='11:30'));
+  const marlyPicks=date=>C.dayPicks(date,{only:a=>a.id===marly.id,weekCounts:false}).count;
+  assert.equal(marlyPicks('2027-02-07'),0);
+  assert.equal(marlyPicks('2027-02-14'),0);
+  assert.equal(marlyPicks('2027-02-21'),1);
   // Only last season's course is published (to 25 March 2026): no weekday, and the card stays check. Since the full review of
   // 7 November 2026 that past end date is no longer kept as the horizon of a schedule that is still to be confirmed.
   assert.equal(byId.get('elki-kerzers').scheduleValidThrough,null);
