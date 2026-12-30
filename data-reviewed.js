@@ -196248,6 +196248,186 @@
         "Does the parent swim with the child in the water or watch from the side?"
       ]
     }
+  },
+  {
+    "jobId": "7e510a08-884e-412a-bbf0-3ebde50bcc11",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Age not published",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Once a month, 09:00 to 11:00, at the Kirchgemeindehaus Meyriez; no future dates are currently published.",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2026-09-23",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Krabbeltreff Meyriez",
+          "address": "Kirchgemeindehaus Meyriez, Chemin du Village 6, 3280 Meyriez"
+        }
+      ],
+      "address": "Kirchgemeindehaus Meyriez, Chemin du Village 6, 3280 Meyriez",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Kirchgemeinde Murten Sekretariat",
+          "phone": "026 672 37 00",
+          "email": "sekretariat@kirche-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kirche-murten.ch/krabbelgruppe",
+          "label": "Family meetings: programme and dates"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12103",
+          "label": "Meeting of 23 September: address and time"
+        }
+      ],
+      "notes": [
+        "Drop-in meeting: the programme page says no advance registration is needed.",
+        "A snack (Znüni) is mentioned. Whether it is included in any cost is not stated.",
+        "The page does not list dates after 23.09.2026, so the next meeting is not confirmed."
+      ],
+      "checked": "2026-12-17",
+      "reviewAfter": "2027-01-12",
+      "id": "krabbeltreff-meyriez",
+      "name": "Krabbeltreff Meyriez",
+      "category": "play",
+      "town": "Meyriez",
+      "parentDetails": "Parents are present with their young children; the meeting is described as a time for parents to meet other parents while the little ones play. Active participation and rules on leaving are not stated.",
+      "scheduleValidThrough": "2026-09-23",
+      "research": {
+        "date": "2026-12-17",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "The parish programme page describes the Meyriez Krabbeltreff as a monthly meeting from 9:00 to 11:00 without registration, with space to play, crawl, paint and explore and a snack. The page currently shows no further dates.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The church calendar lists the Krabbeltreff Meyriez on Wednesday 23 September 2026, 9:00 to 11:00, at the Kirchgemeindehaus Meyriez, Chemin du Village 6, 3280 Meyriez. That date has passed, and no later date was found in the sources checked, so the next meeting is not confirmed.",
+            "url": "https://www.kirche-murten.ch/veranstaltung/12103"
+          }
+        ],
+        "remaining": [
+          "What does a visit cost, if anything?",
+          "Is there an upper or lower age limit?",
+          "Which language is used at the meeting?",
+          "Are there facilities such as a toilet, changing table or parking at the venue?",
+          "Is the meeting held indoors, and is the entrance accessible with a stroller?",
+          "Will new Krabbeltreff Meyriez dates be published after 23 September 2026?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "No registration needed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 120,
+          "text": "2 hours (9–11 am)",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "A monthly drop-in meeting at the Kirchgemeindehaus in Meyriez, 09:00 to 11:00, where parents can meet other parents while the little ones play, crawl, paint and explore. No registration is needed and a snack is offered.",
+      "geo": {
+        "label": "Chemin du Village 6 3280 Meyriez",
+        "lat": 46.92420196533203,
+        "lon": 7.107992649078369,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Chemin+du+Village+6+3280+Meyriez&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-11-03",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The church calendar lists the Familien-Café Krabbeltreff Meyriez on Wednesday 24 March 2027, 09:00 to 11:00, at KGH Meyriez. Other dates are not covered by this check.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12808"
+        },
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "The parish programme page describes the Meyriez Krabbeltreff as taking place once a month, without registration and with a snack (Znüni).",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": [
+        "What does a visit cost, if anything?",
+        "Is there an upper or lower age limit?",
+        "Which language is used at the meeting?",
+        "Are there facilities such as a toilet, changing table or parking at the venue?",
+        "Is the meeting held indoors, and is the entrance accessible with a stroller?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "active",
+        "events": [
+          {
+            "date": "2027-03-24",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Krabbeltreff Meyriez",
+            "address": "KGH Meyriez"
+          }
+        ],
+        "schedule": "Wednesday 09:00–11:00 at KGH Meyriez for the session on 24 March 2027, verified on the exact event page. Other dates are not verified here.",
+        "scheduleValidThrough": "2027-03-24",
+        "intro": "Krabbeltreff in Meyriez: a meeting for families with babies and small children, with space to play, crawl, paint and explore, and time for parents to exchange and make contacts.",
+        "notes": [
+          "The Krabbeltreff in Meyriez is described by the organiser as taking place once a month.",
+          "Only the session on 24 March 2027 (09:00–11:00, KGH Meyriez) was verified in this review. Other dates are not verified here."
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "krabbeltreff-meyriez",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The church calendar lists the Familien-Café Krabbeltreff Meyriez on Wednesday 24 March 2027, 09:00 to 11:00, at KGH Meyriez. Other dates are not covered by this check.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12808"
+        },
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "The parish programme page describes the Meyriez Krabbeltreff as taking place once a month, without registration and with a snack (Znüni).",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": [
+        "What does a visit cost, if anything?",
+        "Is there an upper or lower age limit?",
+        "Which language is used at the meeting?"
+      ]
+    }
   }
 ];
 })();

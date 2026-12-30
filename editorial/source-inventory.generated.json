@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:47:49.138Z",
+  "generatedAt": "2026-12-30T20:05:18.036Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -2994,6 +2994,20 @@
       ],
       "labels": [
         "Meeting of 23 September: address and time"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-daa1b17558ab",
+      "url": "https://www.kirche-murten.ch/veranstaltung/12808",
+      "recordIds": [
+        "krabbeltreff-meyriez"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: Dates"
       ],
       "monitoring": "not-configured"
     },

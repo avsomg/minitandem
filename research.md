@@ -4819,7 +4819,7 @@ To confirm before visiting:
 
 ## Krabbeltreff Meyriez
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Meyriez
 - District: See / Lac
 - Checked: 2026-12-17
@@ -4827,18 +4827,17 @@ To confirm before visiting:
 - Age: Age not published
 - Adult: Parents are present with their young children; the meeting is described as a time for parents to meet other parents while the little ones play. Active participation and rules on leaving are not stated.
 - Language: To be confirmed
-- Schedule: Once a month, 09:00 to 11:00, at the Kirchgemeindehaus Meyriez; no future dates are currently published.
+- Schedule: Wednesday 09:00–11:00 at KGH Meyriez for the session on 24 March 2027, verified on the exact event page. Other dates are not verified here.
 - Price: Price not published
 - Contact: Kirchgemeinde Murten Sekretariat; 026 672 37 00; sekretariat@kirche-murten.ch
-- Date: 2026-09-23 09:00–11:00 · Krabbeltreff Meyriez · Kirchgemeindehaus Meyriez, Chemin du Village 6, 3280 Meyriez
-- Drop-in meeting: the programme page says no advance registration is needed.
-- A snack (Znüni) is mentioned. Whether it is included in any cost is not stated.
-- The page does not list dates after 23.09.2026, so the next meeting is not confirmed.
+- Date: 2027-03-24 09:00–11:00 · Familien-Café Krabbeltreff Meyriez · KGH Meyriez
+- The Krabbeltreff in Meyriez is described by the organiser as taking place once a month.
+- Only the session on 24 March 2027 (09:00–11:00, KGH Meyriez) was verified in this review. Other dates are not verified here.
 
-### Additional check: 2026-12-17
+### Additional check: 2026-12-30
 
-- **Format** (Organiser source): The parish programme page describes the Meyriez Krabbeltreff as a monthly meeting from 9:00 to 11:00 without registration, with space to play, crawl, paint and explore and a snack. The page currently shows no further dates. [Source](https://www.kirche-murten.ch/krabbelgruppe)
-- **Dates** (Organiser source): The church calendar lists the Krabbeltreff Meyriez on Wednesday 23 September 2026, 9:00 to 11:00, at the Kirchgemeindehaus Meyriez, Chemin du Village 6, 3280 Meyriez. That date has passed, and no later date was found in the sources checked, so the next meeting is not confirmed. [Source](https://www.kirche-murten.ch/veranstaltung/12103)
+- **Dates** (Organiser source): The church calendar lists the Familien-Café Krabbeltreff Meyriez on Wednesday 24 March 2027, 09:00 to 11:00, at KGH Meyriez. Other dates are not covered by this check. [Source](https://www.kirche-murten.ch/veranstaltung/12808)
+- **Format** (Organiser source): The parish programme page describes the Meyriez Krabbeltreff as taking place once a month, without registration and with a snack (Znüni). [Source](https://www.kirche-murten.ch/krabbelgruppe)
 
 To confirm before visiting:
 - What does a visit cost, if anything?
@@ -4846,10 +4845,10 @@ To confirm before visiting:
 - Which language is used at the meeting?
 - Are there facilities such as a toilet, changing table or parking at the venue?
 - Is the meeting held indoors, and is the entrance accessible with a stroller?
-- Will new Krabbeltreff Meyriez dates be published after 23 September 2026?
 
 - [Family meetings: programme and dates](https://www.kirche-murten.ch/krabbelgruppe)
 - [Meeting of 23 September: address and time](https://www.kirche-murten.ch/veranstaltung/12103)
+- [Additional check: Dates](https://www.kirche-murten.ch/veranstaltung/12808)
 
 ### Visit conditions
 

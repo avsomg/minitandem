@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:47:49.138Z",
+  "generatedAt": "2026-12-30T20:05:18.036Z",
   "grain": "One published catalogue card; formats include groups, individual offers, events and self-guided visits.",
   "total": 338,
   "catalog": 300,
@@ -23,8 +23,8 @@
   },
   "storedStatus": {
     "future": 12,
-    "active": 177,
-    "check": 111
+    "active": 178,
+    "check": 110
   },
   "checkedDates": [
     "2026-12-17",
@@ -60,7 +60,7 @@
     "price": 191,
     "address": 1
   },
-  "sources": 556,
+  "sources": 557,
   "explicitScheduleEnd": 98,
   "seeLocalities": [
     "Murten",
