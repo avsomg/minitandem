@@ -194416,6 +194416,771 @@
         "Do meetings continue after 12 July 2027? Families may wish to ask the organisers."
       ]
     }
+  },
+  {
+    "jobId": "58f83271-321b-409f-a52f-1ae03f5d02a8",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": null,
+      "max": null,
+      "age": "Families with babies and toddlers (no numeric age range published)",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Wednesdays 09:00-11:00, except during school holidays",
+      "days": [
+        3
+      ],
+      "events": [],
+      "address": "Deutsche Kirchgasse 20, 3280 Murten",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Kirchgemeinde Murten Sekretariat",
+          "phone": "026 672 37 00",
+          "email": "sekretariat@kirche-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kirche-murten.ch/krabbelgruppe",
+          "label": "Family meetings: programme and dates"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "label": "Meeting on 30 September: address and time"
+        }
+      ],
+      "notes": [
+        "Meetings alternate between Murten and Meyriez; this listing covers the Murten meetings.",
+        "The singing session runs 10:00-10:45 in Murten.",
+        "The story session runs 10:00-10:30 in Murten.",
+        "Small snacks are offered for children and adults.",
+        "An optional WhatsApp group shares regular news about upcoming family events.",
+        "The page currently lists no individual dates for the Murten café; check the weekly pattern before visiting."
+      ],
+      "checked": "2026-12-10",
+      "reviewAfter": "2026-12-10",
+      "id": "family-cafe-murten",
+      "name": "Familien-Café · games, songs and stories",
+      "category": "play",
+      "town": "Murten",
+      "parentDetails": "Families attend together with their children. Whether adults join in actively or only watch is not published.",
+      "scheduleValidThrough": null,
+      "research": {
+        "date": "2026-12-10",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The church page currently lists no individual dates for the Murten Familien-Café. The only dated entry shown, 16 December 2026, is a Krabbeltreff in Meyriez. The weekly Wednesday 09:00–11:00 pattern (not in school holidays) is still published, so the dates of the next Murten meetings need confirming.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Facilities",
+            "kind": "official",
+            "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          }
+        ],
+        "remaining": [
+          "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+          "Is there a charge for the café or the snacks?",
+          "In which language are the sessions held?",
+          "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+          "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+          "On which dates will the next Murten meetings take place?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "Open meeting: the organiser invites people simply to come along",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Held in rooms of the church hall (hall upstairs, seminar room downstairs)",
+          "source": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "checked": "2026-12-10"
+        },
+        "leader": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Drop-in visits; no course or purchase is mentioned",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        },
+        "duration": {
+          "value": null,
+          "text": "Length of one session not published; the café is open 09:00–11:00",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-30"
+        },
+        "playArea": {
+          "value": true,
+          "text": "The café has a play room",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "A family café for families with babies and toddlers, held on Wednesdays except during school holidays, alternating between Murten and Meyriez.",
+      "geo": {
+        "label": "Deutsche Kirchgasse 20 3280 Murten",
+        "lat": 46.92812728881836,
+        "lon": 7.118785381317139,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Deutsche+Kirchgasse+20+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Facilities",
+          "kind": "official",
+          "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": [
+        "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+        "Is there a charge for the café or the snacks?",
+        "In which language are the sessions held?",
+        "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+        "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+        "Which time applies to the singing session on 20 January 2027: 09:00–10:00 (event page) or 10:00–10:45 (programme)?",
+        "Only three Murten dates have their own event pages with times; the other listed Murten dates have no published times on the pages reviewed.",
+        "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source."
+      ]
+    },
+    "draft": {
+      "patch": {
+        "status": "active",
+        "schedule": "Wednesdays 09:00–11:00 in Murten, outside school holidays. Singing with the little ones runs 10:00–10:45 and the story circle 10:00–10:30 within those hours. The café alternates with Meyriez.",
+        "scheduleValidThrough": "2027-03-17",
+        "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten",
+        "events": [
+          {
+            "date": "2027-01-06",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Family café \"Gschichte Chischte\" (story circle)",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-01-20",
+            "start": "09:00",
+            "end": "10:00",
+            "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-01-27",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          }
+        ],
+        "intro": "Drop-in family café for families with babies and toddlers in Murten, run by the reformed parishes of Murten and Meyriez. It takes place on Wednesdays 09:00–11:00 outside school holidays in the Kirchgemeindehaus, with a play room, singing with movement and instruments, a story circle and small snacks for children and adults.",
+        "notes": [
+          "The café alternates between Murten and Meyriez; this card covers only the Murten dates.",
+          "Sessions run on Wednesdays outside school holidays, so check the listing for the exact date.",
+          "The programme lists singing with the little ones at 10:00–10:45 and the story circle at 10:00–10:30.",
+          "The event page for 20 January 2027 gives 09:00–10:00 for the singing session, so check the time before visiting.",
+          "Small snacks are offered for children and adults."
+        ],
+        "parentDetails": "Families with babies and toddlers attend together. The page does not say whether an adult must stay for the whole session or join the activities."
+      },
+      "practicalPatch": {},
+      "cardId": "family-cafe-murten",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": [
+        "Which time applies to the singing session on 20 January 2027: 09:00–10:00 (event page) or 10:00–10:45 (programme)?",
+        "Only three Murten dates have their own event pages with times; the other listed Murten dates have no published times on the pages reviewed.",
+        "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source."
+      ]
+    }
+  },
+  {
+    "jobId": "dc51dcf0-2326-4090-bae0-fdef417c350c",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Families with babies and toddlers (no numeric age range published)",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Wednesdays 09:00–11:00 in Murten, outside school holidays. Singing with the little ones runs 10:00–10:45 and the story circle 10:00–10:30 within those hours. The café alternates with Meyriez.",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2027-01-06",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Family café \"Gschichte Chischte\" (story circle)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        },
+        {
+          "date": "2027-01-20",
+          "start": "09:00",
+          "end": "10:00",
+          "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        },
+        {
+          "date": "2027-01-27",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        }
+      ],
+      "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Kirchgemeinde Murten Sekretariat",
+          "phone": "026 672 37 00",
+          "email": "sekretariat@kirche-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kirche-murten.ch/krabbelgruppe",
+          "label": "Family meetings: programme and dates"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "label": "Meeting on 30 September: address and time"
+        }
+      ],
+      "notes": [
+        "The café alternates between Murten and Meyriez; this card covers only the Murten dates.",
+        "Sessions run on Wednesdays outside school holidays, so check the listing for the exact date.",
+        "The programme lists singing with the little ones at 10:00–10:45 and the story circle at 10:00–10:30.",
+        "The event page for 20 January 2027 gives 09:00–10:00 for the singing session, so check the time before visiting.",
+        "Small snacks are offered for children and adults."
+      ],
+      "checked": "2026-12-10",
+      "reviewAfter": "2026-12-10",
+      "id": "family-cafe-murten",
+      "name": "Familien-Café · games, songs and stories",
+      "category": "play",
+      "town": "Murten",
+      "parentDetails": "Families with babies and toddlers attend together. The page does not say whether an adult must stay for the whole session or join the activities.",
+      "scheduleValidThrough": "2027-03-17",
+      "research": {
+        "date": "2026-12-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Facilities",
+            "kind": "official",
+            "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          }
+        ],
+        "remaining": [
+          "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+          "Is there a charge for the café or the snacks?",
+          "In which language are the sessions held?",
+          "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+          "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+          "Which time applies to the singing session on 20 January 2027: 09:00–10:00 (event page) or 10:00–10:45 (programme)?",
+          "Only three Murten dates have their own event pages with times; the other listed Murten dates have no published times on the pages reviewed.",
+          "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "Open meeting: the organiser invites people simply to come along",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Held in rooms of the church hall (hall upstairs, seminar room downstairs)",
+          "source": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "checked": "2026-12-10"
+        },
+        "leader": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Drop-in visits; no course or purchase is mentioned",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        },
+        "duration": {
+          "value": null,
+          "text": "Length of one session not published; the café is open 09:00–11:00",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-30"
+        },
+        "playArea": {
+          "value": true,
+          "text": "The café has a play room",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "Drop-in family café for families with babies and toddlers in Murten, run by the reformed parishes of Murten and Meyriez. It takes place on Wednesdays 09:00–11:00 outside school holidays in the Kirchgemeindehaus, with a play room, singing with movement and instruments, a story circle and small snacks for children and adults."
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Facilities",
+          "kind": "official",
+          "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The official event page for Wednesday 17 March 2027 lists the singing session in Murten from 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20. The event listing for Wednesday 20 January 2027 gives the singing session as 09:00 to 10:00, not the longer café window.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12703"
+        }
+      ],
+      "remaining": [
+        "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+        "Is there a charge for the café or the snacks?",
+        "In which language are the sessions held?",
+        "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+        "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+        "Only three Murten dates have their own event pages with times; the other listed Murten dates have no published times on the pages reviewed.",
+        "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source.",
+        "Is there a charge for the café or the snacks, and must anything be purchased to take part?",
+        "Which time and room apply to the Murten sessions on dates without their own confirmed event page?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": null,
+          "text": "Whether any purchase is required is not published; no price is listed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-30"
+        }
+      },
+      "cardId": "family-cafe-murten",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The official event page for Wednesday 17 March 2027 lists the singing session in Murten from 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20. The event listing for Wednesday 20 January 2027 gives the singing session as 09:00 to 10:00, not the longer café window.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12703"
+        }
+      ],
+      "remaining": [
+        "Is there a charge for the café or the snacks, and must anything be purchased to take part?",
+        "Which time and room apply to the Murten sessions on dates without their own confirmed event page?"
+      ]
+    }
+  },
+  {
+    "jobId": "4cb99e6c-1e01-41f2-80fc-2b760755b3e1",
+    "approvedOn": "2026-12-30",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Families with babies and toddlers (no numeric age range published)",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Wednesdays 09:00–11:00 in Murten, outside school holidays. Singing with the little ones runs 10:00–10:45 and the story circle 10:00–10:30 within those hours. The café alternates with Meyriez.",
+      "days": [
+        3
+      ],
+      "events": [
+        {
+          "date": "2027-01-06",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Family café \"Gschichte Chischte\" (story circle)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        },
+        {
+          "date": "2027-01-20",
+          "start": "09:00",
+          "end": "10:00",
+          "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        },
+        {
+          "date": "2027-01-27",
+          "start": "09:00",
+          "end": "11:00",
+          "title": "Family café \"Singe mit de Chliine\" (singing with the little ones)",
+          "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+        }
+      ],
+      "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Kirchgemeinde Murten Sekretariat",
+          "phone": "026 672 37 00",
+          "email": "sekretariat@kirche-murten.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kirche-murten.ch/krabbelgruppe",
+          "label": "Family meetings: programme and dates"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "label": "Meeting on 30 September: address and time"
+        },
+        {
+          "url": "https://www.kirche-murten.ch/veranstaltung/12703",
+          "label": "Additional check: Dates"
+        }
+      ],
+      "notes": [
+        "The café alternates between Murten and Meyriez; this card covers only the Murten dates.",
+        "Sessions run on Wednesdays outside school holidays, so check the listing for the exact date.",
+        "The programme lists singing with the little ones at 10:00–10:45 and the story circle at 10:00–10:30.",
+        "The event page for 20 January 2027 gives 09:00–10:00 for the singing session, so check the time before visiting.",
+        "Small snacks are offered for children and adults."
+      ],
+      "checked": "2026-12-10",
+      "reviewAfter": "2026-12-10",
+      "id": "family-cafe-murten",
+      "name": "Familien-Café · games, songs and stories",
+      "category": "play",
+      "town": "Murten",
+      "parentDetails": "Families with babies and toddlers attend together. The page does not say whether an adult must stay for the whole session or join the activities.",
+      "scheduleValidThrough": "2027-03-17",
+      "research": {
+        "date": "2026-12-30",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Facilities",
+            "kind": "official",
+            "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+            "url": "https://www.kirche-murten.ch/krabbelgruppe"
+          },
+          {
+            "field": "Dates",
+            "kind": "official",
+            "text": "The official event page for Wednesday 17 March 2027 lists the singing session in Murten from 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20. The event listing for Wednesday 20 January 2027 gives the singing session as 09:00 to 10:00, not the longer café window.",
+            "url": "https://www.kirche-murten.ch/veranstaltung/12703"
+          }
+        ],
+        "remaining": [
+          "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+          "Is there a charge for the café or the snacks?",
+          "In which language are the sessions held?",
+          "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+          "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+          "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+          "Only three Murten dates have their own event pages with times; the other listed Murten dates have no published times on the pages reviewed.",
+          "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source.",
+          "Is there a charge for the café or the snacks, and must anything be purchased to take part?",
+          "Which time and room apply to the Murten sessions on dates without their own confirmed event page?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "Open meeting: the organiser invites people simply to come along",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Held in rooms of the church hall (hall upstairs, seminar room downstairs)",
+          "source": "https://www.kirche-murten.ch/veranstaltung/12101",
+          "checked": "2026-12-10"
+        },
+        "leader": {
+          "value": null,
+          "text": "To be confirmed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-01"
+        },
+        "commitment": {
+          "value": null,
+          "text": "Whether any purchase is required is not published; no price is listed",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-30"
+        },
+        "duration": {
+          "value": null,
+          "text": "Length of one session not published; the café is open 09:00–11:00",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-11-30"
+        },
+        "playArea": {
+          "value": true,
+          "text": "The café has a play room",
+          "source": "https://www.kirche-murten.ch/krabbelgruppe",
+          "checked": "2026-12-10"
+        }
+      },
+      "addressPrecision": "exact",
+      "intro": "Drop-in family café for families with babies and toddlers in Murten, run by the reformed parishes of Murten and Meyriez. It takes place on Wednesdays 09:00–11:00 outside school holidays in the Kirchgemeindehaus, with a play room, singing with movement and instruments, a story circle and small snacks for children and adults."
+    },
+    "research": {
+      "date": "2026-12-30",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Facilities",
+          "kind": "official",
+          "text": "On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez.",
+          "url": "https://www.kirche-murten.ch/krabbelgruppe"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "The official event page for Wednesday 17 March 2027 lists the singing session in Murten from 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20. The event listing for Wednesday 20 January 2027 gives the singing session as 09:00 to 10:00, not the longer café window.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12703"
+        },
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "Six Murten family café dates each have their own official event page showing 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20, 3280 Murten: 6 January, 27 January, 24 February, 3 March, 10 March and 17 March 2027. The 20 January 2027 listing is not included as a session: its event listing shows 09:00 to 10:00, while the programme page gives the singing session in Murten as 10:00 to 10:45.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12697"
+        }
+      ],
+      "remaining": [
+        "Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.",
+        "Is there a charge for the café or the snacks?",
+        "In which language are the sessions held?",
+        "Is there a stroller-accessible entrance, a changing table or a toilet for visitors?",
+        "Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.",
+        "How long does one session last? The 09:00–11:00 span is the café's opening time.",
+        "Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source.",
+        "Is there a charge for the café or the snacks, and must anything be purchased to take part?",
+        "Which time and room apply to the Murten sessions on dates without their own confirmed event page?",
+        "Is the 20 January 2027 singing session in Murten held 09:00 to 10:00 as its event listing says, or 10:00 to 10:45 as the programme page says?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "events": [
+          {
+            "date": "2027-01-06",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café \"Gschichte Chischte\"",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-01-27",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Singe mit de Chliine",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-02-24",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Singe mit de Chliine",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-03-03",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Gschichte Chischte",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-03-10",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Singe mit de Chliine",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          },
+          {
+            "date": "2027-03-17",
+            "start": "09:00",
+            "end": "11:00",
+            "title": "Familien-Café Singe mit de Chliine",
+            "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten"
+          }
+        ]
+      },
+      "practicalPatch": {},
+      "cardId": "family-cafe-murten",
+      "findings": [
+        {
+          "field": "Dates",
+          "kind": "official",
+          "text": "Six Murten family café dates each have their own official event page showing 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20, 3280 Murten: 6 January, 27 January, 24 February, 3 March, 10 March and 17 March 2027. The 20 January 2027 listing is not included as a session: its event listing shows 09:00 to 10:00, while the programme page gives the singing session in Murten as 10:00 to 10:45.",
+          "url": "https://www.kirche-murten.ch/veranstaltung/12697"
+        }
+      ],
+      "remaining": [
+        "Is the 20 January 2027 singing session in Murten held 09:00 to 10:00 as its event listing says, or 10:00 to 10:45 as the programme page says?"
+      ]
+    }
   }
 ];
 })();

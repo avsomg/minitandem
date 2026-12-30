@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:09:39.404Z",
+  "generatedAt": "2026-12-30T15:45:11.476Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -2938,6 +2938,34 @@
       ],
       "labels": [
         "Meeting on 30 September: address and time"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-f586459d01ba",
+      "url": "https://www.kirche-murten.ch/veranstaltung/12703",
+      "recordIds": [
+        "family-cafe-murten"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: Dates"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-ee92269596b2",
+      "url": "https://www.kirche-murten.ch/veranstaltung/12697",
+      "recordIds": [
+        "family-cafe-murten"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: Dates"
       ],
       "monitoring": "not-configured"
     },

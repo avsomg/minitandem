@@ -651,13 +651,13 @@
   },
   {
     "id": "family-cafe-murten",
-    "address": "Deutsche Kirchgasse 20, 3280 Murten",
+    "address": "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten",
     "geo": {
       "label": "Deutsche Kirchgasse 20 3280 Murten",
       "lat": 46.92812728881836,
       "lon": 7.118785381317139,
       "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Deutsche+Kirchgasse+20+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
-      "checked": "2026-09-27",
+      "checked": "2026-12-30",
       "precision": "address"
     }
   },

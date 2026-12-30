@@ -4741,30 +4741,37 @@ To confirm before visiting:
 
 ## Familien-Café · games, songs and stories
 
-- Status: Needs confirmation
+- Status: Current information available
 - Place: Murten
 - District: See / Lac
 - Checked: 2026-12-10
-- Address: Deutsche Kirchgasse 20, 3280 Murten
+- Address: Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
 - Age: Families with babies and toddlers (no numeric age range published)
-- Adult: Families attend together with their children. Whether adults join in actively or only watch is not published.
+- Adult: Families with babies and toddlers attend together. The page does not say whether an adult must stay for the whole session or join the activities.
 - Language: To be confirmed
-- Schedule: Wednesdays 09:00-11:00, except during school holidays
+- Schedule: Wednesdays 09:00–11:00 in Murten, outside school holidays. Singing with the little ones runs 10:00–10:45 and the story circle 10:00–10:30 within those hours. The café alternates with Meyriez.
 - Price: Price not published
 - Contact: Kirchgemeinde Murten Sekretariat; 026 672 37 00; sekretariat@kirche-murten.ch
-- Meetings alternate between Murten and Meyriez; this listing covers the Murten meetings.
-- The singing session runs 10:00-10:45 in Murten.
-- The story session runs 10:00-10:30 in Murten.
+- Date: 2027-01-06 09:00–11:00 · Familien-Café "Gschichte Chischte" · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- Date: 2027-01-27 09:00–11:00 · Familien-Café Singe mit de Chliine · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- Date: 2027-02-24 09:00–11:00 · Familien-Café Singe mit de Chliine · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- Date: 2027-03-03 09:00–11:00 · Familien-Café Gschichte Chischte · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- Date: 2027-03-10 09:00–11:00 · Familien-Café Singe mit de Chliine · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- Date: 2027-03-17 09:00–11:00 · Familien-Café Singe mit de Chliine · Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten
+- The café alternates between Murten and Meyriez; this card covers only the Murten dates.
+- Sessions run on Wednesdays outside school holidays, so check the listing for the exact date.
+- The programme lists singing with the little ones at 10:00–10:45 and the story circle at 10:00–10:30.
+- The event page for 20 January 2027 gives 09:00–10:00 for the singing session, so check the time before visiting.
 - Small snacks are offered for children and adults.
-- An optional WhatsApp group shares regular news about upcoming family events.
-- The page currently lists no individual dates for the Murten café; check the weekly pattern before visiting.
 
-### Additional check: 2026-12-10
+### Additional check: 2026-12-30
 
 - **Format** (Organiser source): On song or story days, the play room and café are open 09:00–11:00. Songs with a music educator take place 10:00–10:45, and stories with a social educator 10:00–10:30. There is a small snack. Families are invited without registration. [Source](https://www.kirche-murten.ch/krabbelgruppe)
 - **Schedule** (Organiser source): The Familien-Café is open on Wednesdays from 09:00 to 11:00 except during school holidays, alternating between Murten and Meyriez. Families are invited to simply come along. [Source](https://www.kirche-murten.ch/krabbelgruppe)
-- **Dates** (Organiser source): The church page currently lists no individual dates for the Murten Familien-Café. The only dated entry shown, 16 December 2026, is a Krabbeltreff in Meyriez. The weekly Wednesday 09:00–11:00 pattern (not in school holidays) is still published, so the dates of the next Murten meetings need confirming. [Source](https://www.kirche-murten.ch/krabbelgruppe)
 - **Facilities** (Organiser source): On the days with songs or stories, the café with its play room is open from 09:00 to 11:00, and small snacks are offered for children and adults. [Source](https://www.kirche-murten.ch/krabbelgruppe)
+- **Dates** (Organiser source): The programme page now lists individual Murten family café dates from 6 January to 17 March 2027, alternating with Krabbeltreff dates in Meyriez. [Source](https://www.kirche-murten.ch/krabbelgruppe)
+- **Dates** (Organiser source): The official event page for Wednesday 17 March 2027 lists the singing session in Murten from 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20. The event listing for Wednesday 20 January 2027 gives the singing session as 09:00 to 10:00, not the longer café window. [Source](https://www.kirche-murten.ch/veranstaltung/12703)
+- **Dates** (Organiser source): Six Murten family café dates each have their own official event page showing 09:00 to 11:00 at the Kirchgemeindehaus, Deutsche Kirchgasse 20, 3280 Murten: 6 January, 27 January, 24 February, 3 March, 10 March and 17 March 2027. The 20 January 2027 listing is not included as a session: its event listing shows 09:00 to 10:00, while the programme page gives the singing session in Murten as 10:00 to 10:45. [Source](https://www.kirche-murten.ch/veranstaltung/12697)
 
 To confirm before visiting:
 - Cost, and whether children can only play and skip the shared part, to be confirmed. The meeting is not in Murten every Wednesday: some dates take place in Meyriez.
@@ -4774,15 +4781,20 @@ To confirm before visiting:
 - Where do the November sessions in Murten take place (room and address)? The published address belongs to the 30 September session.
 - Where do the 2 and 9 December sessions in Murten take place (room and address)? The published address belongs to the 30 September session.
 - How long does one session last? The 09:00–11:00 span is the café's opening time.
-- On which dates will the next Murten meetings take place?
+- Does attending or the snack cost anything? The card's earlier 'no purchase' wording is not explicitly stated by the source.
+- Is there a charge for the café or the snacks, and must anything be purchased to take part?
+- Which time and room apply to the Murten sessions on dates without their own confirmed event page?
+- Is the 20 January 2027 singing session in Murten held 09:00 to 10:00 as its event listing says, or 10:00 to 10:45 as the programme page says?
 
 - [Family meetings: programme and dates](https://www.kirche-murten.ch/krabbelgruppe)
 - [Meeting on 30 September: address and time](https://www.kirche-murten.ch/veranstaltung/12101)
+- [Additional check: Dates](https://www.kirche-murten.ch/veranstaltung/12703)
+- [Additional check: Dates](https://www.kirche-murten.ch/veranstaltung/12697)
 
 ### Visit conditions
 
 - Booking: Open meeting: the organiser invites people simply to come along [Source](https://www.kirche-murten.ch/krabbelgruppe)
-- Course payment: Drop-in visits; no course or purchase is mentioned [Source](https://www.kirche-murten.ch/krabbelgruppe)
+- Course payment: Whether any purchase is required is not published; no price is listed [Source](https://www.kirche-murten.ch/krabbelgruppe)
 - Leader: To be confirmed [Source](https://www.kirche-murten.ch/krabbelgruppe)
 - Duration: Length of one session not published; the café is open 09:00–11:00 [Source](https://www.kirche-murten.ch/krabbelgruppe)
 - Indoors: Held in rooms of the church hall (hall upstairs, seminar room downstairs) [Source](https://www.kirche-murten.ch/veranstaltung/12101)

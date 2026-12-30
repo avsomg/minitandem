@@ -7739,5 +7739,22 @@
         "lon": 7.191291332244873
       }
     ]
+  },
+  "Saal Kirchgemeindehaus im OG, Seminarraum EG und Küche, Deutsche Kirchgasse 20, 3280 Murten": {
+    "query": "Deutsche Kirchgasse 20 3280 Murten",
+    "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Deutsche+Kirchgasse+20+3280+Murten&type=locations&origins=address&limit=5&sr=4326",
+    "checked": "2026-12-30",
+    "results": [
+      {
+        "label": "Deutsche Kirchgasse 20 3280 Murten",
+        "lat": 46.92812728881836,
+        "lon": 7.118785381317139
+      },
+      {
+        "label": "Deutsche Kirchgasse 20a 3280 Murten",
+        "lat": 46.92792892456055,
+        "lon": 7.1185126304626465
+      }
+    ]
   }
 }
