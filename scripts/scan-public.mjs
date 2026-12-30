@@ -22,22 +22,16 @@ const PHONE=/(?:\+41|\b0)[ ]?[0-9]{2}[ ]?[0-9]{3}[ ]?[0-9]{2}[ ]?[0-9]{2}\b/g;
 // Placeholders and documentation addresses are not contact data; neither is the project's own public address.
 const HARMLESS_PHONE=/(?:000 00 00|123 45 67|00 00 00)$/;
 const HARMLESS_EMAIL=/@(?:[a-z0-9-]+\.)*(?:example\.(?:org|com|ch)|localhost)\b|^(?:a"b|owner|user|you|name)@|^hello@minitandem\.ch$/i;
-// data-de.js and data-fr.js are the same cards in German and French, organiser contacts included. editorial/approved-updates.json is
-// the catalogue layer that data-reviewed.js is compiled from: its entries carry the approved card records, organiser contacts included.
 // editorial/approved-summaries.json is the journal of approved short fields: an entry written before the contract refused contacts keeps them.
-export const CATALOGUE_FILES=new Set(['data.js','research.md','data-reviewed.js','data-de.js','data-fr.js','design/minitandem-mockup.html','editorial/approved-updates.json','editorial/approved-summaries.json']);
+export const CATALOGUE_FILES=new Set(['data.js','research.md','data-reviewed.js','data-de.js','data-fr.js','design/minitandem-mockup.html','editorial/approved-summaries.json']);
 const SKIP_BINARY=/\.(?:png|jpe?g|gif|webp|ico|woff2?|pdf|sqlite)$/i;
 // Third-party bundles contain long digit runs and the like; they are checked for secrets and paths only.
 const VENDOR=/^assets\/(?:leaflet|lucide)[\w.-]*\.js$/;
-// The owner decided on 24 November 2026 that the saved page text of approved-updates.json (draft.snapshots[].text, an organiser's page,
-// such as a list of book languages each named in its own script) is not checked for Cyrillic; editorial/public-audit.mjs follows the same
-// rule. A line is exempt only when it is exactly one such text as the file writes it, and only from the Cyrillic rule: every other line of
-// the file, the editor's own wording included, and every other rule on that line still count.
-const SNAPSHOT_TEXT_FILE='editorial/approved-updates.json';
-function snapshotTextLines(text){
-  let updates;
-  try{updates=JSON.parse(text).updates;}catch{return new Set();}
-  return new Set((updates||[]).flatMap(update=>(update.draft?.snapshots||[]).map(snapshot=>'"text": '+JSON.stringify(snapshot.text??''))));
+// Guard against a forced add or a renamed private journal, including copies in catalogue files.
+export function privateEvidence(file,text){
+  if(/(^|\/)approved-updates\.json(?:$|[.~-])/i.test(file))return true;
+  if(!text.includes('snapshots')&&!text.includes('appliedRecordRevision'))return false;
+  return /"snapshots"\s*:\s*(?!\s*\[\s*\])|"appliedRecordRevision"\s*:/.test(text);
 }
 
 export function filesToScan(root){
@@ -62,14 +56,14 @@ export function scan(root){
   const findings=[],catalogue={files:{},emails:0,phones:0};
   const files=filesToScan(root);
   for(const file of files){
+    if(privateEvidence(file,'')){findings.push({file,line:1,rule:'private-evidence'});continue;}
     if(SKIP_BINARY.test(file))continue;
     const text=fs.readFileSync(path.join(root,file),'utf8');
     const lines=text.split('\n');
     const rules=VENDOR.test(file)?RULES.filter(([name])=>!['cyrillic'].includes(name)):RULES;
-    const snapshotTexts=file===SNAPSHOT_TEXT_FILE?snapshotTextLines(text):new Set();
+    if(privateEvidence(file,text))findings.push({file,line:1,rule:'private-evidence'});
     lines.forEach((line,index)=>{
-      const snapshotText=snapshotTexts.has(line.trim().replace(/,$/,''));
-      for(const [name,pattern] of rules)if(!(name==='cyrillic'&&snapshotText)&&pattern.test(line))findings.push({file,line:index+1,rule:name});
+      for(const [name,pattern] of rules)if(pattern.test(line))findings.push({file,line:index+1,rule:name});
     });
     if(VENDOR.test(file))continue;
     const emails=(text.match(EMAIL)||[]).filter(address=>!HARMLESS_EMAIL.test(address));

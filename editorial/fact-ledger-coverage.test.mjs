@@ -8,7 +8,9 @@ import {digest} from './jobs.mjs';
 import {buildLedger,journalFields,ledgerCounts,validateLedger,summaryMarkdown,writeLedger,main} from './fact-ledger.mjs';
 import {ledgerFixture,resealFixture,writeJson} from './fact-ledger-fixture.mjs';
 
-// Copy the exact public entry at test time. Its private links below are synthetic,
+// Exact journal regressions run with the owner's private evidence. Other tests use synthetic records.
+const privateTest=(name,fn)=>test(name,{skip:fs.existsSync(path.join(root,'editorial','approved-updates.json'))?false:'requires private approval journal'},fn);
+// Copy the exact approved entry at test time. Its private links below are synthetic,
 // and do not claim to reproduce the owner's historical claims or verdicts.
 const publicJournal=()=>{
   const journal=JSON.parse(fs.readFileSync(path.join(root,'editorial/approved-updates.json'),'utf8'));
@@ -36,7 +38,7 @@ function replayPublicDraft(t){
   resealFixture(f);return f;
 }
 
-test('the exact committed journal covers schedule and events, independently of private verification',()=>{
+privateTest('the exact committed journal covers schedule and events, independently of private verification',()=>{
   const journal=publicJournal(),committed=JSON.parse(fs.readFileSync(path.join(root,'editorial/approved-updates.json'),'utf8'));
   assert.deepEqual(journal.updates[0],committed.updates.find(update=>update.jobId===journal.updates[0].jobId),'the regression keeps the exact public entry, not a simplified shape');
   const update=journal.updates[0],fields=journalFields(journal);
@@ -51,7 +53,7 @@ test('the exact committed journal covers schedule and events, independently of p
   assert.equal(counts.journalUnverified,2);assert.deepEqual(counts.unverifiedReasons,{'claim-not-found':2});
 });
 
-test('coverage counts unique card fields and uses the latest nonsuperseded patch for each one',()=>{
+privateTest('coverage counts unique card fields and uses the latest nonsuperseded patch for each one',()=>{
   const journal=publicJournal(),first=journal.updates[0],later=structuredClone(first);
   later.jobId='later-public-shape';delete later.draft.patch.events;journal.updates.push(later);
   const fields=journalFields(journal);assert.equal(fields.size,2);
@@ -61,7 +63,7 @@ test('coverage counts unique card fields and uses the latest nonsuperseded patch
   assert.equal(remaining.size,1);assert.equal(remaining.has('aef-estavayer-cafe\nevents'),false);
 });
 
-test('the exact public entry still fails on missing private evidence but prints both covered fields',async t=>{
+privateTest('the exact public entry still fails on missing private evidence but prints both covered fields',async t=>{
   const f=ledgerFixture(t),journal=publicJournal(),update=journal.updates[0];f.setCards([update.baseRecord]);
   writeJson(path.join(f.editorial,'approved-updates.json'),journal);
   const before=digest(journal),failure=await failedLedger(f),ledger=failure.ledger;
@@ -82,7 +84,7 @@ test('the exact public entry still fails on missing private evidence but prints 
   assert.equal(digest(JSON.parse(fs.readFileSync(path.join(f.editorial,'approved-updates.json'),'utf8'))),before);
 });
 
-test('the copied public draft format reaches verified when synthetic exact claims and all private links exist',async t=>{
+privateTest('the copied public draft format reaches verified when synthetic exact claims and all private links exist',async t=>{
   const f=replayPublicDraft(t),ledger=await buildLedger({root:f.root}),id='aef-estavayer-cafe';
   assert.deepEqual(f.draft,publicJournal().updates[0].draft,'retain the actual bindings, snapshots, empty event strings and prose');
   assert.equal(ledger.counts.journalCovered,2);assert.equal(ledger.counts.journalVerified,2);assert.equal(ledger.counts.journalUnverified,0);
@@ -107,7 +109,7 @@ for(const [reason,change] of [
   assert.match(summaryMarkdown(ledger),new RegExp('\\| '+reason+' \\| 1 \\|'));
 });
 
-test('a real-shaped journal event with an altered approved claim stays inherited with value-differs',async t=>{
+privateTest('a real-shaped journal event with an altered approved claim stays inherited with value-differs',async t=>{
   const f=replayPublicDraft(t);f.claims[1].value[0]={...f.claims[1].value[0],start:'10:00'};resealFixture(f);
   const ledger=await buildLedger({root:f.root}),row=getRow(ledger,'events','aef-estavayer-cafe');
   assert.equal(row.origin,'inherited');assert.equal(row.verification.reason,'value-differs');assert.equal(ledger.counts.journalCovered,2);

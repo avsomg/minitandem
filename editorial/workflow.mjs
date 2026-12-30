@@ -12,6 +12,7 @@ import {PATCH_FIELDS,PRACTICAL_FIELDS,CLAIM_FIELDS,CRITICAL_FIELDS,validateField
 import {OPEN_ACCESS,draftAccessParts,quotePassage,unwrittenAccessParts} from './open-access.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {approvalSummary} from './catalogue-journal.mjs';
+import {emptyJournal} from './approval-manifest.mjs';
 import {canClaimWorker,reconcileWorkerInputs} from './worker-input.mjs';
 import {NUMBER_FIELDS,numberProblem,writesNumber} from './quote-numbers.mjs';
 import {summaryRevision,summaryCards,currentSummaries,validateSummary,summaryCheckFields,emptySummaries} from './summary-contract.mjs';
@@ -571,7 +572,7 @@ export function commitResult(queue,{jobId,token,role,result},{getInputs=currentI
         if(job.payload.draft.reviewCoverage&&fullReviewFields(card).some(field=>!result.checkedCoverage?.includes(field)))throw Error('Patch review omits full-card coverage approval');
         if((job.payload.corrections||[]).some(c=>!result.checkedCorrectionFiles?.includes(c.file)))throw Error('Patch review omits correction resolution');
         if((job.payload.staleApprovedUpdates||[]).some(old=>!result.checkedStaleUpdates?.includes(old.jobId)))throw Error('Patch review omits stale update resolution');
-        const journal=read(path.join(outputRoot,'editorial','approved-updates.json'),{schema:1,project:PROJECT_ID,updates:[]});
+        const journal=read(path.join(outputRoot,'editorial','approved-updates.json'))??emptyJournal(outputRoot);
         if(journal.schema!==1||journal.project!==PROJECT_ID)throw Error('Wrong update journal');
         const draft=job.payload.draft;
         const updated=applyDraftRecord(card,draft,today());

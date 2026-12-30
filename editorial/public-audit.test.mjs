@@ -75,7 +75,7 @@ test('the workspace audit sorts files into groups and never reads private state'
 });
 test('groups: interface files, data files and pipeline code are told apart',()=>{
   for(const [file,group] of [['app.js','ui'],['i18n.js','ui'],['strings-de.js','ui'],['storage-migration.js','ui'],['i18n.test.mjs','ui'],['test-support.mjs','ui'],['views.js','ui'],['index.html','ui'],['verify-mobile.mjs','ui'],['catalog.test.mjs','ui'],['editorial/admin.js','ui'],['server.mjs','ui'],
-    ['data.js','data'],['regions.js','data'],['editorial/geocode-candidates.json','data'],['editorial/approved-updates.json','data'],
+    ['data.js','data'],['regions.js','data'],['editorial/geocode-candidates.json','data'],['editorial/approved-updates.json','private'],
     ['editorial/workflow.mjs','editorial'],['editorial/workflow.test.mjs','editorial'],['build.mjs','editorial'],['editorial/agent-policy.json','data'],
     ['editorial/OPERATIONS.md','docs'],['editorial/external-candidates/a.json','private'],['archive-ru/data.js','private']])
     assert.equal(groupOf(file),group,file);
@@ -94,8 +94,7 @@ test('code and documentation are checked for Cyrillic and the old name only; the
   write('research.md','# Catalogue\n\n## Own bound\n\n- Age: From 2.5 years\n\n## Leak\n\n- Age: For a child of 2.5 years\n');
   write('data-de.js','(window.MINITANDEM_CARDS = window.MINITANDEM_CARDS || {}).de = {\n"a":{"rev":"x","strings":{"age":"Ab 2,5 Jahren"}},\n"c":{"rev":"y","strings":{"age":"Für ein Kind von 2,5 Jahren"}}\n};\n');
   write('data-fr.js','(window.MINITANDEM_CARDS = window.MINITANDEM_CARDS || {}).fr = {\n"b":{"rev":"x","strings":{"age":"Jusqu’à 2,5 ans"}}\n};\n');
-  // Updates of a card with its own bound count as the card. On another card only the saved page text of approved-updates.json is exempt:
-  // other fields of the update and a snapshot's other fields still count, and data-reviewed.js has no snapshot exemption.
+  // The private journal is excluded, but public updates are checked.
   const ownUpdate={baseRecord:{id:'a',age:'From 2.5 years'},draft:{cardId:'a',snapshots:[{text:'dès 2.5 ans'}]}};
   const leakUpdate={baseRecord:{id:'c',age:'For a child of 2.5 years'},draft:{cardId:'c',snapshots:[{label:'from 2.5 years',text:'L’Arc-en-Ciel, de 2.5 ans à 5 ans,\n2.5\nans'}]}};
   write('editorial/approved-updates.json',JSON.stringify({schema:1,updates:[ownUpdate,leakUpdate]},null,2));
@@ -105,10 +104,10 @@ test('code and documentation are checked for Cyrillic and the old name only; the
   assert.deepEqual(report.groups.editorial.files,[]);
   // The translations of a card with its own 2.5 bound may say so too; another card's may not.
   assert.deepEqual(report.groups.data.files.map(row=>[row.file,row.referenceChildAge]).sort(),
-    [['data-de.js',1],['data-reviewed.js',3],['data.js',1],['editorial/approved-updates.json',2],['research.md',1]]);
+    [['data-de.js',1],['data-reviewed.js',3],['data.js',1],['research.md',1]]);
 });
 
-test('the saved page text of approved-updates.json is exempt from the Cyrillic check; its other fields and data-reviewed.js are not',t=>{
+test('only the private journal is excluded from the Cyrillic check',t=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-audit-cyrillic-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const write=(file,text)=>{fs.mkdirSync(path.dirname(path.join(root,file)),{recursive:true});fs.writeFileSync(path.join(root,file),text);};
@@ -122,7 +121,7 @@ test('the saved page text of approved-updates.json is exempt from the Cyrillic c
   write('editorial/approved-updates.json',JSON.stringify({schema:1,updates:[update({remaining:['Ask in '+word]})]},null,2));
   write('data-reviewed.js','window.APPROVED_UPDATES = '+JSON.stringify([update()])+';\n');
   assert.deepEqual(auditWorkspace(root).groups.data.files.map(row=>[row.file,row.cyrillicWords]).sort(),
-    [['data-reviewed.js',1],['editorial/approved-updates.json',1]]);
+    [['data-reviewed.js',1]]);
 });
 
 // Private contacts (decision of 14 October 2026). The numbers are invented and joined at run time, so that no line of this file holds one.
@@ -174,7 +173,7 @@ test('private contacts: every contact of the assembled catalogue must be on the 
 // (--root), the way a clean clone holds them. Contacts are invented; the real reviewed list is only read, never written.
 const repository=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const CATALOGUE_LAYERS=['data.js','data-reviewed.js','data-practical.js','regions.js','data-geo.js','planning.js','exchange.js',
-  '.gitignore','editorial/approved-updates.json',REVIEWED_CONTACTS];
+  '.gitignore',REVIEWED_CONTACTS];
 function cleanClone(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-audit-clone-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));

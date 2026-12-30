@@ -37,11 +37,11 @@ test('.dockerignore, read by a model of Docker\'s matching rules (no real build 
     const file=item.endsWith('/')?item+'some-file.json':item;
     assert.equal(excluded(file),true,item+' would enter the image');
   }
-  for(const file of ['editorial/release-identity.json','.env','.playwright-path','.workspace-in-use','.git/config','.publish/index.html','server-state/families.json',
+  for(const file of ['editorial/approved-updates.json','editorial/release-identity.json','.env','.playwright-path','.workspace-in-use','.git/config','.publish/index.html','server-state/families.json',
     'editorial/workflow-state/jobs.sqlite','editorial/external-review-receipts.json','editorial/agent-artifacts/0123.json','node_modules/x/index.js'])
     assert.equal(excluded(file),true,file+' would enter the image');
   for(const file of ['server.mjs','build.mjs','site.mjs','index.html','data.js','research.md','assets/leaflet.js','editorial/quality.mjs','editorial/package.json',
-    'editorial/package-lock.json','editorial/source-watch.json','editorial/approved-updates.json','docker/entrypoint.sh','.vercelignore',
+    'editorial/package-lock.json','editorial/source-watch.json','editorial/approval-manifest.json','docker/entrypoint.sh','.vercelignore',
     // The Caddy image copies these four from the context.
     'docker/Caddyfile','docker/site.caddy','docker/preview.Caddyfile','docker/access-log-entrypoint.sh',
     'case-study.mjs','content/fallstudie.de.md','content/fallstudie.en.md'])

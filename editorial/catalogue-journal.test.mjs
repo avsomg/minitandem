@@ -4,12 +4,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {loadCatalog,root} from './quality.mjs';
+import {parseRuntime} from './approval-manifest.mjs';
 import {publicApprovedUpdates} from './catalogue-journal.mjs';
 
 test('editorial catalogue sees an approved revision before generated JS is rebuilt',t=>{
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-live-journal-'));
   t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
-  const journal=JSON.parse(fs.readFileSync(path.join(root,'editorial','approved-updates.json'),'utf8'));
+  const journal={schema:1,project:'vmeste',updates:parseRuntime(fs.readFileSync(path.join(root,'data-reviewed.js'),'utf8'))};
   const current=structuredClone(loadCatalog().ACTIVITIES.find(card=>card.id==='mpe'));
   const file=path.join(directory,'journal.json'),generated=fs.readFileSync(path.join(root,'data-reviewed.js'),'utf8');
   journal.updates.push({jobId:'test-pending',approvedOn:'2026-10-02',baseRecord:current,research:current.research,
@@ -24,7 +25,7 @@ test('editorial catalogue sees an approved revision before generated JS is rebui
 test('live journal shares the public projection and still rejects changed bases and wrong project identity',t=>{
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-journal-base-'));
   t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
-  const journal=JSON.parse(fs.readFileSync(path.join(root,'editorial','approved-updates.json'),'utf8'));
+  const journal={schema:1,project:'vmeste',updates:parseRuntime(fs.readFileSync(path.join(root,'data-reviewed.js'),'utf8'))};
   const current=structuredClone(loadCatalog().ACTIVITIES.find(card=>card.id==='mpe'));
   const file=path.join(directory,'journal.json');
   journal.updates.push({jobId:'test-stale',approvedOn:'2026-10-02',baseRecord:{...current,age:'Wrong base'},research:current.research,

@@ -28,7 +28,7 @@ export const LANGS=['de','fr'];
 export const GATES=[['editorial/compile-review.mjs'],['maintain.mjs'],['editorial/profile.mjs'],['editorial/public-audit.mjs','--strict'],['scripts/scan-public.mjs']];
 // What a data release commits, if it changed. Anything else that changed is named apart, for a person to look at.
 export const RELEASE_FILES=['data-de.js','data-fr.js','data-reviewed.js','data-summaries.js','data-links.js','editorial/agent-policy.json','editorial/approved-summaries.json',
-  'editorial/approved-updates.json','editorial/link-status.json','editorial/profile.json','editorial/source-inventory.generated.json','research.md'];
+  'editorial/approval-manifest.json','editorial/link-status.json','editorial/profile.json','editorial/source-inventory.generated.json','research.md'];
 const CARD_ID=/^[a-z0-9][a-z0-9-]{0,119}$/;
 
 // build.mjs prints one JSON object after whatever else it says.

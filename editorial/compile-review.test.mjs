@@ -9,7 +9,8 @@ import {applyDraftRecord} from './workflow.mjs';
 import {verifyJournal} from './compile-review.mjs';
 import {migrateJournal} from './migrate-journal-approval-2026-10-15.mjs';
 
-// The tracked journal is checked from its own entries; the private artifacts are built here, so these tests run on a clean clone.
+// Real journal regressions complement approval-manifest.test.mjs, which runs in every checkout.
+const privateTest=(name,fn)=>test(name,{skip:fs.existsSync(path.join(root,'editorial','approved-updates.json'))?false:'requires private approval journal'},fn);
 const journal=()=>JSON.parse(fs.readFileSync(path.join(root,'editorial','approved-updates.json'),'utf8'));
 const currentIds=new Set(loadCatalog().ACTIVITIES.map(card=>card.id));
 const temp=t=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'minitandem-compile-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return dir;};
@@ -27,7 +28,7 @@ function privateCheckout(t,updates,{result=approval=>approval}={}){
   return dir;
 }
 
-test('a clean clone (no private artifacts) builds the journal from its tracked entries and says the cross-check was skipped',t=>{
+privateTest('a clean clone (no private artifacts) builds the journal from its tracked entries and says the cross-check was skipped',t=>{
   const updates=journal();
   assert.ok(updates.updates.length,'the tracked journal holds an approved update');
   const empty=temp(t);
@@ -35,7 +36,7 @@ test('a clean clone (no private artifacts) builds the journal from its tracked e
   assert.throws(()=>verifyJournal(updates,{currentIds,privateRoot:empty}),/only a --public build may skip/);
 });
 
-test('without private artifacts the internal digests still bind approval, draft, base and applied record',t=>{
+privateTest('without private artifacts the internal digests still bind approval, draft, base and applied record',t=>{
   const empty=temp(t),check=mutate=>{const updates=journal();mutate(updates.updates[0]);return ()=>verifyJournal(updates,{currentIds,privateRoot:empty,publicOnly:true});};
   assert.throws(check(u=>{delete u.approval;}),/lacks its approval summary/);
   assert.throws(check(u=>{u.approval.verdict='reject';}));
@@ -47,7 +48,7 @@ test('without private artifacts the internal digests still bind approval, draft,
   assert.throws(check(u=>{u.appliedRecordRevision='0'.repeat(64);}),/Applied snapshot/);
 });
 
-test('with private artifacts every entry is also checked against them, and a missing or different one fails',t=>{
+privateTest('with private artifacts every entry is also checked against them, and a missing or different one fails',t=>{
   const updates=journal(),dir=privateCheckout(t,updates);
   assert.deepEqual(verifyJournal(updates,{currentIds,privateRoot:dir}),{privateCrossCheck:'checked'});
   const differs=journal(),other=privateCheckout(t,differs,{result:r=>({...r,checkedFields:r.checkedFields.slice(1)})});
@@ -61,7 +62,7 @@ test('with private artifacts every entry is also checked against them, and a mis
   assert.throws(()=>verifyJournal(frozen,{currentIds,privateRoot:edited}));
 });
 
-test('the one-time migration adds the approval summary from the private artifact and leaves the approved content alone',t=>{
+privateTest('the one-time migration adds the approval summary from the private artifact and leaves the approved content alone',t=>{
   const updates=journal(),dir=privateCheckout(t,updates),before=structuredClone(updates.updates[0]);
   delete updates.updates[0].approval;
   assert.deepEqual(migrateJournal(updates,{artifactsDir:path.join(dir,'agent-artifacts')}),[before.jobId]);

@@ -2,6 +2,7 @@
 # public-audit.mjs --strict fails if a private path of its list is missing here.
 
 # 1. Private editorial state: queue, worker artifacts, search and verification records, source text
+editorial/approved-updates.json
 editorial/workflow-state/
 editorial/agent-artifacts/
 editorial/external-candidates/

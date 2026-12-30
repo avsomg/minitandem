@@ -27,6 +27,7 @@ scripts
 editorial/admin-session.test.mjs
 
 # Private paths, named again so that nothing above can let them in (same list as .gitignore and editorial/public-audit.mjs)
+editorial/approved-updates.json
 editorial/workflow-state
 editorial/agent-artifacts
 editorial/external-candidates
