@@ -118,3 +118,24 @@ test('a weekly pattern alone cannot establish individual dates or an alternating
     assert.equal(make({...a, events:[{date:day,start:'09:00',end:'11:00',address:'Venue A'}]}).dayPicks(day).count,1);
   }
 });
+
+test('an unpublished schedule or an appointment window is not an occurrence', () => {
+  for (const [id, day, schedule] of [
+    ['playgrounds-marly', '2027-02-07', 'Sundays 9:30 to 11:30 (municipal announcement; organiser page lists no dates at check time)'],
+    ['kibim-murten', '2027-02-07', 'Schedule not published'],
+    ['ptites-bottes-mamans', '2027-02-09', 'By arrangement, Mon–Sat; no fixed dates']
+  ]) {
+    const card = {...byId.get(id), schedule, events:[], days:[K.weekdayOf(day)], scheduleValidThrough:null};
+    const C = K.create({activities:[card], regions:W.CATALOG_REGIONS, towns:W.CATALOG_TOWNS, planning:P,
+      holidays:W.MINITANDEM_HOLIDAYS, traits:W.MINITANDEM_TRAITS, clock:{today:()=>day,nowHm:()=>'08:00'}});
+    assert.equal(C.repeatsOn(card, day), false, id);
+    assert.equal(C.repeatsOn({...card, english:card, schedule:'Traduction'}, day), false);
+    assert.equal(C.week([card], K.defaultFilters())[0].regular.length, 0);
+    assert.equal(C.dayPicks(day).count, 0);
+    assert.ok(C.filter(K.defaultFilters()).includes(card));
+    const dated = {...card, events:[{date:day,start:'09:00',end:'11:00'}]};
+    assert.equal(C.requiresSessionDate(dated), false);
+    assert.equal(C.sessionsOn(dated, day).length, 1);
+    assert.equal(C.requiresSessionDate({...card, schedule:'Sundays 09:30–11:30; no dates for holiday workshops'}), false);
+  }
+});
