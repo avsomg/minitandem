@@ -796,7 +796,9 @@
       return 'mailto:hello@minitandem.ch?subject=' + encodeURIComponent(t('report.mailSubject', {name: a.name})) + '&body=' + encodeURIComponent(t('report.mailBody', {name: a.name, id: a.id, link}).replace(/\n/g, '\r\n'));
     }
     // visit: {date, weather}: the day the card was opened from and the forecast.
-    function detail(card, {date = visitDate(card), weather = null} = {}) {
+    function detail(card, {date = '', weather = null} = {}) {
+      const chosenDate = date;
+      date ||= visitDate(card);
       // why: '' when the card is shown in the interface language, else why it is shown in English; card text then carries lang="en".
       const a = shown(card), status = C.statusOf(a, age()), seen = new Set(), why = ctx.inEnglish?.(a) || '', en = why ? ' lang="en"' : '';
       const cardText = text => `<span${en}>${esc(text)}</span>`;
@@ -916,7 +918,7 @@
       const fold = !byAge && (S || hoursShown) ? '' : `<details class="fold"><summary><span>${esc(t(byAge ? 'first.byAge' : 'first.allHours'))}</span>${ICON.chev(22)}</summary>${byAge || `<ul class="plain"${en}>${pieces.map(text => `<li>${esc(text)}</li>`).join('')}</ul>`}</details>`;
       // Under the rows: who comes along, the texts the rows shortened, the place, the animals and the kind of outing.
       const adult = ['yes', 'no'].includes(a.parent) ? strong(t('tile.adult.' + a.parent)) : a.format === 'self' ? quietWord('tile.unknown') : strong(t('first.open'));
-      const selected = upcoming.filter(e => e.date === date);
+      const selected = upcoming.filter(e => e.date === chosenDate);
       const one = P.addressByDate(a) && (selected.length === 1 || upcoming.length === 1) ? P.eventAddress(a, selected[0] || upcoming[0]) : '';
       const address = one ? `<span class="long"${en}>${esc(one)}</span>` : P.addressByDate(a) ? `<span class="np">${esc(t('fact.addressByDate'))}</span>` : !P.hasAddress(a) ? `<span class="np">${esc(t('common.addressTbc'))}</span>` + sourceLink(a) : `<span class="long"${en}>${esc(a.address)}</span>` + (a.addressPrecision === 'area' ? sub(t('fact.areaOnly')) : '');
       // What the page says of its animals: seeing, touching and riding apart, and silence about touching them named as that.

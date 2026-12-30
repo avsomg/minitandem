@@ -184,7 +184,11 @@
   const HOLIDAY_PART = /\b(?:in|during) (?:the )?(?:[a-z-]+ )?holidays\b/i;
   // true: the schedule gives this weekday only in such wording (or says its dates are unconfirmed), so it is no weekly opening.
   // false: a weekly slot, or the weekday is not mentioned at all (open places keep all seven days). A plain mention beats a restricted one.
+  const missingIndividualDates = schedule =>
+    /\bno\b[^.!?]{0,90}\bindividual (?:session )?dates\b(?: are)? (?:published|listed|available|provided)\b/i.test(schedule)
+    || /\bindividual (?:session )?dates (?:are )?not (?:yet )?(?:published|listed|available|provided)\b/i.test(schedule);
   function restrictedOn(schedule, weekday) {
+    if (missingIndividualDates(schedule)) return true;
     if (clausesOf(schedule).some(clause => !HOLIDAY_PART.test(clause) && DATES_UNCONFIRMED.test(clause))) return true;
     let named = false, plain = false;
     for (const clause of clausesOf(schedule)) {
@@ -613,8 +617,7 @@
       if (source.events.length) return false;
       if (!needsDates.has(source)) {
         const schedule = source.schedule || '';
-        const missing = /\bno\b[^.!?]{0,90}\bindividual (?:session )?dates\b(?: are)? (?:published|listed|available|provided)\b/i.test(schedule)
-          || /\bindividual (?:session )?dates (?:are )?not (?:yet )?(?:published|listed|available|provided)\b/i.test(schedule);
+        const missing = missingIndividualDates(schedule);
         const rotates = [schedule, ...(source.notes || [])].some(text => /\b(?:meetings?|sessions?|locations?|venues?) (?:alternate|alternates|alternating) between\b/i.test(text));
         needsDates.set(source, missing || rotates);
       }

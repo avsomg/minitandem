@@ -98,3 +98,12 @@ test('the detail opened from a visit leads with the chosen date, even if earlier
     assert.ok(s.C.upcoming(card)[0].date < day);
   }
 });
+
+test('a selected date uses its own address, a link to the series does not pick one', () => {
+  const s = stack(), card = s.byId.get('ne-pour-lire-granges-paccot');
+  const facts = date => s.V.detail(card, {date}).split('</dl>').slice(0,2).join('');
+  assert.ok(facts('').includes(s.t('fact.addressByDate')));
+  for (const event of s.C.upcoming(card)) {
+    assert.ok(facts(event.date).includes(s.V.esc(event.address)));
+  }
+});

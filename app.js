@@ -346,7 +346,7 @@
     syncPanel();
   }
   const todayHtml = onPlaces => V.today({onPlaces, date: todayDate(), weather, noticeOpen: state.noticeOpen === todayDate(), advice: state.advice});
-  const detailHtml = a => V.detail(a, {date: state.openDate || V.visitDate(a), weather});
+  const detailHtml = a => V.detail(a, {date: state.openDate, weather});
   // Asks for the days, and for the hours where something on the screen wants them (data-hours). Nothing says which place: both answers hold
   // all of them. Without the flag nothing is asked.
   function askWeather(box = null) {
