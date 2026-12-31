@@ -27,22 +27,29 @@ const DEPENDS=/\b(?:je nach(?:dem)?|abhangig|selon|en fonction d\w*|suivant (?:l
 // A sign-up for a season or year, or for the sessions held in one language, says nothing about booking a single visit.
 const PERIOD=/\b(?:jahres\w+|jahrlich\w*|saison\w*|semest\w*|quartal\w*|schuljahr\w*|trimest\w*|annuel\w*|annual\w*|yearly|season\w*|term(?:ly)?|(?:a|pour|toute) l'annee|(?:ganze|gesamte)[ns]? jahr|fur (?:das |ein )?jahr|(?:per|a|each|whole|full|entire|school) year|for the year)\b/;
 const LANGUAGE=/\b(?:deutsch\w*|franzosisch\w*|englisch\w*|francais\w*|allemande?s?|anglaise?s?|german|french|english)\b/;
-const TRIAL=/probe(?:lektion|stunde|training)|schnupper|\b(?:cours|seances?|lecons?) d'essai|\bessai gratuit|\b(?:trial|taster) (?:lesson|class|session|visit)/;
+// A bare "free trial" counts only where the phrase ends or is offered: not a "free trial period" or "free trial of" something.
+const TRIAL=/probe(?:lektion|stunde|training)|schnupper|\b(?:cours|seances?|lecons?) d'essai|\bessai gratuit|\b(?:trial|taster) (?:lesson|class|session|visit)|\bfree (?:trial|taster)(?=[.!,;]|$| (?:is )?(?:available|possible|offered|welcome)\b)/;
 // "No booking fees" is about money, not about whether to book.
 const NO_FEE=/\b(?:no|without|zero) (?:(?:additional|extra) )?(?:booking|registration|reservation|enrol+ment)(?: ?(?:or|and|\/) ?(?:booking|registration|reservation))?[ -](?:fees?|charges?|costs?|deposits?)\b|(?:\bsans|\bpas d'|\baucune) ?(?:inscription|reservation) payante\b/g;
 // A trial that is not free, or has no fee, is not denied.
 const PRICE=/gratis|gratuit|kostenlos|kosten|gebuhr|payant|\bfree\b|\bfees?\b|\bcharges?\b|\bcosts?\b|\bfrais\b|\bchf\b/;
-const NO_BOOKING=/\b(?:(?:keine (?:vor)?anmeldung|keine reservation)(?: ist)?(?: erforderlich| notig| notwendig)?|(?:anmeldung|reservation|reservierung) (?:ist )?nicht (?:erforderlich|notig|notwendig)|ohne (?:vor)?anmeldung|(?:sans|pas d'|aucune )\s?(?:inscription|reservation)s?(?: (?:prealable|necessaire|obligatoire|requise))*|(?:inscription|reservation) (?:n'est )?pas (?:necessaire|obligatoire|requise)|pas besoin de (?:s'inscrire|reserver)|no (?:prior )?(?:(?:pre-?)?registration|booking|reservation)(?: is)?(?: required| needed| necessary)?|(?:(?:pre-?)?registration|booking|reservation) is not (?:required|needed|necessary)|without (?:prior )?(?:(?:pre-?)?registration|booking))\b/;
+const NO_BOOKING=/\b(?:(?:keine (?:vor)?anmeldung|keine reservation)(?: ist)?(?: erforderlich| notig| notwendig)?|(?:anmeldung|reservation|reservierung) (?:ist )?nicht (?:erforderlich|notig|notwendig)|ohne (?:(?:vor)?anmeldung|einschreibung)|aucune (?:inscription|reservation) (?:prealable )?n'est (?:necessaire|obligatoire|requise)|(?:inscriptions?|reservations?) non (?:necessaires?|obligatoires?|requises?)|il n'est pas (?:necessaire|obligatoire) de (?:s'inscrire|reserver)|(?:sans|pas d'|aucune )\s?(?:inscription|reservation)s?(?: (?:prealable|necessaire|obligatoire|requise))*|(?:inscription|reservation) (?:n'est )?pas (?:necessaire|obligatoire|requise)|pas besoin de (?:s'inscrire|reserver)|no (?:prior )?(?:(?:pre-?)?registration|booking|reservation)(?: is)?(?: required| needed| necessary)?|(?:(?:pre-?)?registration|booking|reservation) is not (?:required|needed|necessary)|without (?:prior )?(?:(?:pre-?)?registration|booking))\b/;
+// Signing up only after trial lessons says that there are trials; it says nothing about their price or about booking them.
+const AFTER_TRIAL=/\binscription (?:seulement |uniquement )?apres (?:le|la|les|un|une|deux|trois|[1-3]) (?:(?:deux|trois|[23]) )?(?:cours|seances?|lecons?) d'essais?\b/;
+// Another sign-up word beside a denial may be another activity on the same line: "open play without registration, please register for courses".
+const SIGN_UP=/anmeld|angemeldet|einschreib|reservier|reservation|reserver|reservez|inscri|regist|booking|\bbook\b|sign[- ]?up/;
+// The heading "Anmeldung / Kosten:" directly before a denial of sign-up is its label, not a second sign-up.
+const BOOKING_HEADING=/\banmeldung ?\/ ?kosten ?:(?= ?(?:eine )?(?:anmeldung (?:ist )?nicht|(?:keine|ohne) (?:vor)?anmeldung)\b)/g;
 const RULES={
   trial:{
     no:/\b(?:keine (?:probe(?:lektion|stunde|training)|schnupper\w*)\w*|no (?:trial|taster) (?:lessons?|class(?:es)?|sessions?|visits?)|pas de (?:cours|seances?|lecons?) d'essai|(?:trial|taster) (?:lessons?|class(?:es)?|sessions?|visits?) (?:is|are) not (?:available|offered|possible))\b/,
-    yes:x=>TRIAL.test(x)&&/moglich|angeboten|gratis|kostenlos|willkommen|vereinbar|possible|offert|propose|gratuit|bienvenu|available|offered|\bfree\b|welcome|\bcan\b|\bkann\b|\bkonnen\b|\bpeut\b|\bpouvez\b|\bchf\b/.test(x)},
+    yes:x=>AFTER_TRIAL.test(x)||TRIAL.test(x)&&/moglich|angeboten|gratis|kostenlos|willkommen|vereinbar|possible|offert|propose|gratuit|bienvenu|available|offered|\bfree\b|welcome|\bcan\b|\bkann\b|\bkonnen\b|\bpeut\b|\bpouvez\b|\bchf\b/.test(x)},
   booking:{
     skip:[TRIAL,PERIOD,LANGUAGE],no:NO_BOOKING,
-    yes:x=>/\b(?:(?:anmeldung|voranmeldung|reservation|reservierung) (?:ist )?(?:zwingend )?(?:erforderlich|notwendig|obligatorisch|zwingend)|(?:mit|auf) voranmeldung|(?:inscription|reservation) (?:prealable )?(?:est )?(?:obligatoire|requise|necessaire)|(?:uniquement|seulement) sur (?:inscription|reservation)|sur (?:inscription|reservation) (?:uniquement|obligatoire)|(?:(?:pre-?)?registration|booking|reservation) (?:is )?(?:required|mandatory|compulsory|essential|necessary)|must (?:book|register|be booked) in advance)\b/.test(x)},
+    yes:x=>/\b(?:(?:anmeldung|voranmeldung|reservation|reservierung) (?:ist )?(?:zwingend )?(?:erforderlich|notwendig|notig|obligatorisch|zwingend)|(?:anmelde|reservations|reservierungs)pflichtig|(?:mit|auf) voranmeldung|(?:inscriptions?|reservations?) (?:prealables? )?(?:(?:est|sont) )?(?:obligatoires?|requises?|necessaires?|indispensables?)|(?:obligatoire|necessaire|indispensable) de (?:s'inscrire|reserver)|(?:uniquement|seulement) sur (?:inscription|reservation)|sur (?:inscription|reservation) (?:uniquement|obligatoire)|(?:(?:pre-?)?registration|booking|reservation) (?:is )?(?:required|mandatory|compulsory|essential|necessary)|must (?:book|register|be booked) in advance)\b/.test(x)},
   commitment:{
     no:/\b(?:keine abo-?pflicht|ohne abo-?(?:pflicht|zwang)|keine verpflichtung|sans (?:abonnement obligatoire|engagement)|no (?:subscription (?:is )?(?:required|needed)|commitment))\b/,
-    yes:x=>/\b(?:nur als (?:ganzer|gesamter|kompletter) (?:kurs|block) buchbar|(?:anmeldung|buchung) (?:gilt|ist verbindlich) fur (?:das |den )?(?:ganze|gesamte)[ns]? (?:semester|quartal|kurs|schuljahr)|inscription (?:est )?(?:valable )?pour (?:toute l'annee|tout le (?:semestre|trimestre|cours))|(?:registration|booking|enrolment) is for the (?:whole|full|entire) (?:course|term|semester|year)|(?:whole|full|entire) (?:course|term) (?:must|has to) be (?:booked|paid))\b/.test(x)}
+    yes:x=>/\b(?:nur als (?:ganzer|gesamter|kompletter) (?:kurs|block) buchbar|(?:anmeldung|buchung) (?:gilt|ist verbindlich) fur (?:das |den )?(?:ganze|gesamte)[ns]? (?:semester|quartal|kurs|schuljahr)|inscription (?:est )?(?:valable )?pour (?:toute l'annee|tout le (?:semestre|trimestre|cours))|(?:registration|booking|enrolment) is for the (?:whole|full|entire) (?:course|term|semester|year)|(?:whole|full|entire) (?:course|term|semester) (?:must|has to) be (?:booked|paid)|nur (?:semester|quartals)weise (?:buchbar|zahlbar)|(?:das )?(?:ganze|gesamte) (?:semester|quartal) muss bezahlt werden|muss das (?:ganze|gesamte) (?:semester|quartal) bezahlt werden|tout le (?:semestre|trimestre) doit etre (?:paye|regle)|payable (?:uniquement|seulement) (?:au|par) (?:semestre|trimestre))\b/.test(x)}
 };
 function stated(key,text){
   const {skip=[],no,yes}=RULES[key],raw=fold(text).replace(/\b(?:no|not) later than\b/g,'').replace(NO_FEE,' ');
@@ -51,8 +58,8 @@ function stated(key,text){
   if([HEDGE,DEPENDS,...skip].some(pattern=>pattern.test(x)))return null;
   if(no.test(x)){
     if(key==='trial'&&PRICE.test(x))return null;
-    const rest=x.replace(no,' ');
-    return NEGATION.test(rest)||yes(rest)||/\b(?:nur|only|uniquement|seulement)\b/.test(rest)?null:false;
+    const rest=(key==='booking'?x.replace(BOOKING_HEADING,' '):x).replace(no,' ');
+    return NEGATION.test(rest)||yes(rest)||key==='booking'&&SIGN_UP.test(rest)||/\b(?:nur|only|uniquement|seulement)\b/.test(rest)?null:false;
   }
   return yes(x)&&!NEGATION.test(x)?true:null;
 }
