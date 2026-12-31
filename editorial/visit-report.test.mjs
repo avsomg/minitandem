@@ -205,6 +205,81 @@ test('a run writes nothing, repeats byte for byte and ignores other entries',t=>
   assert.throws(()=>run(args,{load:()=>{throw Error('/private/path');}}),code('catalogue-unreadable'));
 });
 
+const archiveRun=(directory,cards,...more)=>JSON.parse(run(['--snapshots='+directory,'--as-of=2099-01-08',...more],{load:()=>({ACTIVITIES:cards})}));
+const skippedParsers=['calendar-selected-zurich-v1','synthetic-fixture-v1','monitor-text-v1','monitor-text-v2'];
+
+test('the archive option is explicit and takes no value',()=>{
+  assert.deepEqual(parseArguments(['--snapshots=/x','--controller-archive','--as-of=2099-01-08']),
+    {directory:'/x',ids:null,asOf,controllerArchive:true});
+  for(const args of [['--controller-archive'],['--snapshots=/x','--controller-archive=yes'],['--snapshots=/x','--controller-archive','--controller-archive']])
+    assert.throws(()=>parseArguments(args),code('usage'));
+  assert.throws(()=>readSnapshots('/x',{controllerArchive:true}),code('as-of-invalid'));
+});
+
+test('archive mode counts the skipped parsers, which change no freshness, coverage or owner',t=>{
+  const directory=folder(t),old='https://example.org/old';
+  const cards=[card(),card({id:'second',sources:[{url:other}]}),card({id:'third',sources:[{url:old}]})];
+  save(directory,page('Registration is required.'));
+  save(directory,page('Registration is required.',old,'2098-12-01T10:00:00Z'));
+  const plain=archiveRun(directory,cards);
+  const skip=(parser,address,fetchedAt,more)=>save(directory,page('No registration is required.',address,fetchedAt,{parser,...more}));
+  skip('calendar-selected-zurich-v1',url,'2099-01-06T10:00:00Z',{finalUrl:other});
+  skip('calendar-selected-zurich-v1',old,'2099-01-06T10:00:00Z');
+  skip('synthetic-fixture-v1',url,'2099-02-01T10:00:00Z');
+  skip('monitor-text-v1',other,'2099-01-06T10:00:00Z');
+  skip('monitor-text-v2',url,'2099-01-06T10:00:00Z');
+  assert.throws(()=>readSnapshots(directory),code('snapshot-invalid'));
+  const result=archiveRun(directory,cards,'--controller-archive');
+  assert.deepEqual(result.cards,plain.cards);
+  const {ignoredByParser,supersededSnapshots,...totals}=result.totals;
+  assert.deepEqual(totals,plain.totals);
+  assert.deepEqual([ignoredByParser,supersededSnapshots],
+    [{'calendar-selected-zurich-v1':2,'synthetic-fixture-v1':1,'monitor-text-v1':1,'monitor-text-v2':1},0]);
+});
+
+test('archive mode holds only the latest current captures and reports the cards as a full read does',t=>{
+  const directory=folder(t),second='https://example.org/second',cards=[card({sources:[{url},{url:other}]})];
+  const current=page('Registration is required.'),ahead=page('No registration is required.',url,'2099-02-01T10:00:00Z');
+  const view=page('Registration is required.\nAn alarm line.',url,'2099-01-05T10:00:00Z',{parser:'monitor-view-v2'});
+  // Names fix the reading order: older files come both after and before the newer one.
+  const files={a:current,b:page('No registration is required.',url,'2099-01-02T10:00:00Z'),
+    c:page('No registration is required.',url,'2099-01-03T10:00:00Z'),d:page('Registration is required.',second,'2099-01-02T10:00:00Z'),
+    e:page('Registration is required.',second),f:view,g:ahead,h:ahead,i:page('Registration is required.',other,'2099-02-01T10:00:00Z')};
+  for(const [name,value] of Object.entries(files))save(directory,value,name);
+  const read=readSnapshots(directory,{controllerArchive:true,asOf});
+  assert.deepEqual(read.snapshots.map(x=>x.id).sort(),[current.id,view.id,files.e.id].sort());
+  const full=visitReport(cards,Object.values(files),{asOf}),result=archiveRun(directory,cards,'--controller-archive');
+  assert.deepEqual(result.cards,full.cards);
+  assert.deepEqual([result.cards[0].coverage.usable,result.cards[0].coverage.futureOnly],[1,1]);
+  const {totals}=result;
+  assert.deepEqual([totals.snapshotFiles,totals.supersededSnapshots,totals.duplicateSnapshots,totals.futureSnapshots,totals.unusedSnapshots],[6,3,1,2,1]);
+});
+
+test('archive mode still fails on any other parser, an invalid file of any age or parser, and a symlink',t=>{
+  const good=page('Registration is required.');
+  const read=directory=>readSnapshots(directory,{controllerArchive:true,asOf});
+  const older=page('Registration is required.',url,'2099-01-01T10:00:00Z');
+  const bad={
+    'not-json':'{"secret text',
+    'view-v1':JSON.stringify(page('Registration is required.',url,'2099-01-05T10:00:00Z',{parser:'monitor-view-v1'})),
+    'new-parser':JSON.stringify(page('Registration is required.',url,'2099-01-05T10:00:00Z',{parser:'calendar-selected-zurich-v2'})),
+    'changed-older':JSON.stringify({...older,text:'Secret changed text of the page.'}),
+    ...Object.fromEntries(skippedParsers.flatMap(parser=>{
+      const skipped=page('Registration is required.',url,'2099-01-05T10:00:00Z',{parser});
+      return [['changed '+parser,JSON.stringify({...skipped,text:'Secret changed text of the page.'})],
+        ['project '+parser,JSON.stringify({...skipped,project:'elsewhere'})],['identity '+parser,JSON.stringify({...skipped,id:good.id})]];
+    }))
+  };
+  for(const [name,content] of Object.entries(bad)){
+    const directory=folder(t);save(directory,good);fs.writeFileSync(path.join(directory,'z.json'),content);
+    assert.throws(()=>read(directory),code('snapshot-invalid'),name);
+  }
+  const target=folder(t),directory=folder(t);
+  save(target,good);
+  fs.symlinkSync(path.join(target,good.id+'.json'),path.join(directory,'link.json'));
+  assert.throws(()=>read(directory),code('snapshot-symlink'));
+});
+
 test('the command reads the standard catalogue and prints a sanitized error',t=>{
   const script=fileURLToPath(new URL('./visit-report.mjs',import.meta.url)),directory=folder(t);
   const command=(...args)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8',maxBuffer:20_000_000});

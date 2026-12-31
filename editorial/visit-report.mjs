@@ -15,6 +15,9 @@ const MAX_FILE_BYTES=20_000_000;
 const FIELDS=['singleVisit','checkPlaces','deadline','trial','booking','commitment'];
 const CAPTURE_PARSERS=new Set(['cheerio-visible-body-v1','plain-text-v1','calendar-raw-v1','pdftotext-layout-v1','tesseract-eng-poster-v1','monitor-view-v2']);
 const WITHHELD='Stale capture withheld from screening.';
+// Parsers the controller's snapshot history also holds. They are no captures of a whole page for every card (a selected calendar is
+// scoped to one card), so --controller-archive verifies and counts them and uses nothing of them. Any other parser still fails the read.
+const ARCHIVE_SKIPPED_PARSERS=['calendar-selected-zurich-v1','synthetic-fixture-v1','monitor-text-v1','monitor-text-v2'];
 
 // Only the code of this error is ever printed: a message of fs or JSON.parse can quote a path or file content.
 export class ReportError extends Error{constructor(code){super(code);this.code=code;}}
@@ -44,16 +47,34 @@ function mixedOffers(text){
     INSTRUMENT.test(x)&&TRIAL.test(x)&&(EARLY_COURSE.test(x)||OTHER_COURSES.filter(pattern=>pattern.test(x)).length>1);
 }
 
-/** Reads the .json files of one flat folder. Any symlink or invalid snapshot fails the whole read: an older capture must not stand in for it. */
-export function readSnapshots(directory){
+/**
+ * Reads the .json files of one flat folder. Any symlink or invalid snapshot fails the whole read: an older capture must not stand in for it.
+ * controllerArchive: every file is verified as above, but only the texts the report at asOf can use are held: per URL the captures of the
+ * latest instant not after asOf. Older ones are counted as superseded; of future ones only id and URL are kept.
+ */
+export function readSnapshots(directory,{controllerArchive=false,asOf}={}){
   if(typeof directory!=='string'||!path.isAbsolute(directory))throw new ReportError('snapshots-not-absolute');
+  if(controllerArchive&&!validInstant(asOf))throw new ReportError('as-of-invalid');
   let entries;
   try{
     const folder=path.resolve(directory);
     if(!fs.lstatSync(folder).isDirectory())throw Error();
     entries=fs.readdirSync(folder,{withFileTypes:true}).map(entry=>({entry,file:path.join(folder,entry.name)}));
   }catch{throw new ReportError('snapshots-unreadable');}
-  const snapshots=[];let ignored=0;
+  const snapshots=[];let ignored=0,superseded=0;
+  const latest=new Map(),future={files:0,ids:new Set(),urls:new Set()};
+  const ignoredByParser=Object.fromEntries(ARCHIVE_SKIPPED_PARSERS.map(parser=>[parser,0]));
+  const keep=page=>{
+    if(!controllerArchive){snapshots.push(page);return;}
+    const time=Date.parse(page.fetchedAt);
+    // A future capture never supersedes one that is current at asOf.
+    if(time>Date.parse(asOf)){future.files++;future.ids.add(page.id);future.urls.add(page.url);return;}
+    const held=latest.get(page.url);
+    if(!held)latest.set(page.url,{time,pages:[page]});
+    else if(time===held.time)held.pages.push(page);
+    else if(time<held.time)superseded++;
+    else{superseded+=held.pages.length;latest.set(page.url,{time,pages:[page]});}
+  };
   for(const {entry,file} of entries.sort((a,b)=>compare(a.entry.name,b.entry.name))){
     if(entry.isSymbolicLink())throw new ReportError('snapshot-symlink');
     if(!entry.isFile()||!entry.name.endsWith('.json')){ignored++;continue;}
@@ -63,20 +84,26 @@ export function readSnapshots(directory){
         const stat=fs.fstatSync(handle);
         if(!stat.isFile()||stat.size>MAX_FILE_BYTES)throw Error();
         const value=validateSnapshot(JSON.parse(fs.readFileSync(handle,'utf8')));
-        if(!CAPTURE_PARSERS.has(value.parser))throw Error();
-        snapshots.push(value);
+        if(CAPTURE_PARSERS.has(value.parser))keep(value);
+        else if(controllerArchive&&ARCHIVE_SKIPPED_PARSERS.includes(value.parser))ignoredByParser[value.parser]++;
+        else throw Error();
       }finally{fs.closeSync(handle);}
     }catch{throw new ReportError('snapshot-invalid');}
   }
-  return {snapshots,ignored};
+  if(!controllerArchive)return {snapshots,ignored};
+  for(const {pages} of latest.values())for(const page of pages)snapshots.push(page);
+  return {snapshots,ignored,superseded,ignoredByParser,future};
 }
 
 const citedUrls=card=>[...new Set([...(card.sources||[]).map(source=>source?.url),
   ...Object.entries(card.practical||{}).filter(([key])=>key!=='photo').map(([,fact])=>fact?.source)]
   .flatMap(url=>{try{return [publicUrl(url)];}catch{return [];}}))];
 
-/** records: all catalogue records. snapshots: validated captures. ids: optional filter. asOf: the instant freshness is measured at. */
-export function visitReport(records,snapshots,{ids=null,asOf}){
+/**
+ * records: all catalogue records. snapshots: validated captures. ids: optional filter. asOf: the instant freshness is measured at.
+ * withheld: future captures the archive reader counted without holding them ({files, ids, urls}); none of them is among snapshots.
+ */
+export function visitReport(records,snapshots,{ids=null,asOf,withheld={files:0,ids:new Set(),urls:new Set()}}){
   if(!validInstant(asOf))throw new ReportError('as-of-invalid');
   const cards=records.filter(card=>!['closed','excluded'].includes(card.status));
   const known=new Set(cards.map(card=>card.id));
@@ -85,7 +112,7 @@ export function visitReport(records,snapshots,{ids=null,asOf}){
 
   const unique=new Map();
   for(const page of snapshots)unique.set(validateSnapshot(page).id,page);
-  const future=new Set(),latest=new Map();
+  const future=new Set(withheld.urls),latest=new Map();
   // At one instant the capture goes before the monitor's view of the same bytes.
   const rank=page=>page.parser==='monitor-view-v2'?1:0;
   const ordered=[...unique.values()].sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt)||rank(a)-rank(b)||compare(a.id,b.id));
@@ -101,8 +128,9 @@ export function visitReport(records,snapshots,{ids=null,asOf}){
   const screened=[...latest.values()].map(page=>stale.has(page.url)?
     snapshot({url:page.url,finalUrl:page.finalUrl,fetchedAt:page.fetchedAt,text:WITHHELD}):page);
 
-  const totals={published:cards.length,selected:selected.size,snapshotFiles:snapshots.length,duplicateSnapshots:snapshots.length-unique.size,
-    futureSnapshots:[...unique.values()].filter(page=>evidenceProblem(page,asOf,MAX_AGE_DAYS)==='future-evidence').length,
+  const totals={published:cards.length,selected:selected.size,snapshotFiles:snapshots.length+withheld.files,
+    duplicateSnapshots:snapshots.length-unique.size+withheld.files-withheld.ids.size,
+    futureSnapshots:[...unique.values()].filter(page=>evidenceProblem(page,asOf,MAX_AGE_DAYS)==='future-evidence').length+withheld.ids.size,
     unusedSnapshots:0,citations:0,usableCitations:0,missingCitations:0,staleCitations:0,futureOnlyCitations:0,skippedCalendarCitations:0,
     ambiguousCitations:0,cardsWithoutSources:0,cardsWithCoverageGaps:0,missingFields:0,missingFieldsWithoutCandidate:0,
     reviewCandidates:0,confirmations:0,blockedCandidates:0};
@@ -156,8 +184,9 @@ export function visitReport(records,snapshots,{ids=null,asOf}){
 }
 
 export function parseArguments(args,now=new Date()){
-  const options={};
+  const options={};let controllerArchive=false;
   for(const argument of args){
+    if(argument==='--controller-archive'&&!controllerArchive){controllerArchive=true;continue;}
     const match=argument.match(/^--(snapshots|ids|as-of)=(.+)$/s);
     if(!match||Object.hasOwn(options,match[1]))throw new ReportError('usage');
     options[match[1]]=match[2];
@@ -167,16 +196,17 @@ export function parseArguments(args,now=new Date()){
   if(day!==undefined&&!validDate(day))throw new ReportError('as-of-invalid');
   return {directory:options.snapshots,ids:options.ids===undefined?null:[...new Set(options.ids.split(',').filter(Boolean))],
     // A given day counts in full, in UTC.
-    asOf:day?day+'T23:59:59.999Z':now.toISOString()};
+    asOf:day?day+'T23:59:59.999Z':now.toISOString(),...(controllerArchive&&{controllerArchive})};
 }
 
 export function run(args,{load=loadCatalog,now}={}){
-  const {directory,ids,asOf}=parseArguments(args,now);
-  const {snapshots,ignored}=readSnapshots(directory);
+  const {directory,ids,asOf,controllerArchive}=parseArguments(args,now);
+  const {snapshots,ignored,superseded,ignoredByParser,future}=readSnapshots(directory,{controllerArchive,asOf});
   let records;
   try{records=load().ACTIVITIES;if(!Array.isArray(records))throw Error();}catch{throw new ReportError('catalogue-unreadable');}
-  const report=visitReport(records,snapshots,{ids,asOf});
+  const report=visitReport(records,snapshots,{ids,asOf,withheld:future});
   report.totals.ignoredEntries=ignored;
+  if(controllerArchive)Object.assign(report.totals,{supersededSnapshots:superseded,ignoredByParser});
   return JSON.stringify(report);
 }
 
