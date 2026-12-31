@@ -59,9 +59,17 @@ const ui={window:{}};
 for(const file of ['strings-en.js','views.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ui);
 const findingHeading=field=>{const key=ui.window.MinitandemViews.fieldLabel(field);return key?ui.window.MINITANDEM_STRINGS.en[key]:field;};
 const lines = ['# Minitandem: catalogue with sources', '', `Catalogue updated ${latestReview}. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.`, ''];
+// A gone page (data-links.js) is still named, as the source of what was read there, but not linked. The page that took
+// its place is linked apart from it, so that nothing checked on the old one is put down to the new one.
+const webAddress=url=>/^https:\/\//i.test(url||'');
+const linked=(label,url)=>{
+  const links=context.window.MINITANDEM_LINKS,{gone,instead}=links[url]||{};
+  if(!gone)return webAddress(url)?`[${label}](${url})`:label;
+  return `${label} (unavailable since ${gone})${webAddress(instead)&&!links[instead]?.gone?` [Current page](${instead})`:''}`;
+};
 for (const a of records) {
   const parents=context.window.MinitandemPlanning.forParents(a,context.window.MINITANDEM_LINKS);
-  const cite=(label,url)=>url===parents.supersededFlyer?'':` [${label}](${url})`;
+  const cite=(label,url)=>url===parents.supersededFlyer?'':` ${linked(label,url)}`;
   lines.push(`## ${a.name}`, '', `- Status: ${statuses[a.status]}`, `- Place: ${a.town}`, `- District: ${context.window.CATALOG_REGIONS[a.region]}`, `- Checked: ${a.checked}`, `- Address: ${a.address || 'To be confirmed'}${a.addressPrecision==='area'?' (descriptive area, exact entrances not established)':''}`, `- Age: ${a.age}`, `- Adult: ${a.parentDetails || parent[a.parent]}`, `- Language: ${a.languages.join(', ') || 'To be confirmed'}`, `- Schedule: ${a.schedule}`, `- Price: ${a.price}`);
   for (const c of a.contacts) lines.push(`- Contact: ${[c.name,c.phone,c.email].filter(Boolean).join('; ')}`);
   for (const e of a.events) lines.push(`- Date: ${e.date} ${e.start || 'time to be confirmed'}${e.end ? '–'+e.end : ''}${e.title?' · '+e.title:''}${e.address?' · '+e.address:''}`);
@@ -72,17 +80,17 @@ for (const a of records) {
     for(const f of a.research.findings) lines.push(`- **${findingHeading(f.field)}** (${kinds[f.kind]}): ${f.text}${cite('Source',f.url)}`);
     if(a.research.remaining.length) lines.push('','To confirm before visiting:',...a.research.remaining.map(q=>`- ${q}`),'');
   }
-  for (const s of parents.sources.filter(s=>!s.repeated)) lines.push(`- [${s.replaced?'Organiser source':s.label}](${s.url})`);
+  for (const s of parents.sources.filter(s=>!s.repeated)) lines.push(`- ${linked(s.replaced?'Organiser source':s.label,s.url)}`);
   if(a.practical){
     lines.push('','### Visit conditions','');
-    const labels={booking:'Booking',observe:'Observation',trial:'Trial',leave:'Leaving early',commitment:'Course payment',groupSize:'Group size',leader:'Leader',standardGerman:'Hochdeutsch',duration:'Duration',indoor:'Indoors',parking:'Parking',access:'Pushchair access',changing:'Changing table',toilet:'Toilet',feeding:'Feeding',playArea:'Play area',costNote:'Cost calculation'};
+    const labels={booking:'Booking',deadline:'Registration deadline',singleVisit:'Single visit',checkPlaces:'Availability',observe:'Observation',trial:'Trial',leave:'Leaving early',commitment:'Course payment',groupSize:'Group size',leader:'Leader',standardGerman:'Hochdeutsch',duration:'Duration',indoor:'Indoors',parking:'Parking',access:'Pushchair access',changing:'Changing table',toilet:'Toilet',feeding:'Feeding',playArea:'Play area',costNote:'Cost calculation'};
     for(const [key,label] of Object.entries(labels)){const f=a.practical[key];if(f)lines.push(`- ${label}: ${f.text}${cite('Source',f.source)}`);}
     for(const warning of a.practical.warnings||[])lines.push(`- Important: ${warning}`);
     if(a.practical.tariff)lines.push(`- Family calculation: ${a.practical.tariff.note}${cite('Tariff',a.practical.tariff.source)}`);
-    if(a.practical.photo)lines.push(`- Photo: ${a.practical.photo.caption} [${a.practical.photo.credit}](${a.practical.photo.source})`);
-    if(a.practical.gallery)lines.push(`- [Organiser's photographs](${a.practical.gallery})`);
+    if(a.practical.photo)lines.push(`- Photo: ${a.practical.photo.caption} ${linked(a.practical.photo.credit,a.practical.photo.source)}`);
+    if(a.practical.gallery)lines.push(`- ${linked("Organiser's photographs",a.practical.gallery)}`);
   }
-  if(a.geo)lines.push(`- Coordinates of the address (not the entrance): ${a.geo.lat}, ${a.geo.lon}. [Address register](${a.geo.source})`);
+  if(a.geo)lines.push(`- Coordinates of the address (not the entrance): ${a.geo.lat}, ${a.geo.lon}. ${linked('Address register',a.geo.source)}`);
   lines.push('');
 }
 fs.writeFileSync(path.join(root, 'research.md'), lines.join('\n'));

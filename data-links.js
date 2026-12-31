@@ -92,13 +92,16 @@ window.MINITANDEM_LINKS = Object.freeze({
   "instead": "https://tockify.com/educationfamiliale/agenda"
  },
  "https://torny.ch/images/A-2026/programme_2026.pdf": {
-  "gone": "2026-12-25"
+  "gone": "2026-12-25",
+  "instead": "https://torny.ch/fileadmin/user_upload/public/Fritime_calendrier_2026.pdf"
  },
  "https://torny.ch/index.php/fritime": {
-  "gone": "2026-12-25"
+  "gone": "2026-12-25",
+  "instead": "https://torny.ch/culture-loisirs-sports/fritime"
  },
  "https://www.artistfactory.ch/doc/AF_horaires_15.pdf": {
-  "gone": "2026-12-25"
+  "gone": "2026-12-25",
+  "instead": "https://www.artistfactory.ch/cours/horaires"
  },
  "https://www.bruenisried.ch/vorschulalter.php": {
   "gone": "2026-12-25"
@@ -106,6 +109,13 @@ window.MINITANDEM_LINKS = Object.freeze({
  "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements": {
   "gone": "2026-12-25",
   "instead": "https://www.dylan-bebesnageurs.ch/tarifs"
+ },
+ "https://www.kerzers.ch/index.php/heute/agenda/kinder-und-jugendarbeit-regio-kerzers-spielkafi-1": {
+  "gone": "2026-12-31"
+ },
+ "https://www.kerzers.ch/leben-kerzers/kirche": {
+  "gone": "2026-12-31",
+  "instead": "https://www.kerzers.ch/leben-in-kerzers/kirche.html/37"
  },
  "https://www.kerzers.ch/leben-kerzers/vereine": {
   "gone": "2026-12-25"

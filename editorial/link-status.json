@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checkedOn": "2026-12-25",
+ "checkedOn": "2026-12-31",
  "links": {
   "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58535/": {
    "state": "offer-missing",
@@ -144,17 +144,20 @@
   "https://torny.ch/images/A-2026/programme_2026.pdf": {
    "state": "gone",
    "why": "HTTP 404",
-   "since": "2026-12-25"
+   "since": "2026-12-25",
+   "instead": "https://torny.ch/fileadmin/user_upload/public/Fritime_calendrier_2026.pdf"
   },
   "https://torny.ch/index.php/fritime": {
    "state": "gone",
    "why": "HTTP 404",
-   "since": "2026-12-25"
+   "since": "2026-12-25",
+   "instead": "https://torny.ch/culture-loisirs-sports/fritime"
   },
   "https://www.artistfactory.ch/doc/AF_horaires_15.pdf": {
    "state": "gone",
    "why": "HTTP 404",
-   "since": "2026-12-25"
+   "since": "2026-12-25",
+   "instead": "https://www.artistfactory.ch/cours/horaires"
   },
   "https://www.bruenisried.ch/vorschulalter.php": {
    "state": "gone",
@@ -166,6 +169,17 @@
    "why": "HTTP 404",
    "since": "2026-12-25",
    "instead": "https://www.dylan-bebesnageurs.ch/tarifs"
+  },
+  "https://www.kerzers.ch/index.php/heute/agenda/kinder-und-jugendarbeit-regio-kerzers-spielkafi-1": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-31"
+  },
+  "https://www.kerzers.ch/leben-kerzers/kirche": {
+   "state": "gone",
+   "why": "HTTP 404",
+   "since": "2026-12-31",
+   "instead": "https://www.kerzers.ch/leben-in-kerzers/kirche.html/37"
   },
   "https://www.kerzers.ch/leben-kerzers/vereine": {
    "state": "gone",

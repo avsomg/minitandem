@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-30. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2026-12-31. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -258,9 +258,10 @@ To confirm before visiting:
 - Course fees are paid directly to the instructor.
 - Participants arrange their own insurance.
 
-### Additional check: 2026-12-08
+### Additional check: 2026-12-31
 
 - **Programme** (Organiser source): The school's programme page lists the horse afternoons for spring 2027 on 24 March, 28 April and 19 May, 14:00–17:00, at Hof Lengisried 5, 1716 Oberschrot, for ages 7–18 with 4–8 children. The fee is CHF 50 per afternoon including a healthy snack, and registration is due by 24 February 2027. [Source](https://www.bergahorn-schule.ch/freifaecher)
+- **Registration deadline** (Organiser source): The school's programme page publishes one common registration deadline, 24 February 2027, directly under the three spring dates of the horse afternoons at Hof Lengisried (24 March, 28 April and 19 May 2027). [Source](https://www.bergahorn-schule.ch/freifaecher)
 
 To confirm before visiting:
 - Late joining, the presence of a parent and the published qualification of the specific leader have not been established.
@@ -273,6 +274,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Registration required by 24 February 2027. [Source](https://www.bergahorn-schule.ch/freifaecher)
+- Registration deadline: Registration deadline for all three spring afternoons: 24 February 2027. [Source](https://www.bergahorn-schule.ch/freifaecher)
 - Group size: 4–8 children per group. [Source](https://www.bergahorn-schule.ch/freifaecher)
 - Duration: 14:00–17:00, about 180 minutes per afternoon. [Source](https://www.bergahorn-schule.ch/freifaecher)
 - Cost calculation: Course fees are paid directly to the instructor; the published price is CHF 50 per afternoon including a snack. No other costs or family total are published. [Source](https://www.bergahorn-schule.ch/freifaecher)
@@ -594,9 +596,10 @@ To confirm before visiting:
 - Registration at least 24 hours in advance. A small snack is provided.
 - The year of a published May meeting is not fully visible, so that meeting is not listed here.
 
-### Additional check: 2026-09-27
+### Additional check: 2026-12-31
 
 - **Registration** (Organiser source): Registration with the group leader is required at least 24 hours in advance. CHF 2 is charged per family per morning, and a small snack is provided. The next published meeting is 15 October 2026. The year of a published May meeting is not fully visible, so that meeting is not listed here. [Source](https://www.familientreffstursen.ch/krabbelgruppe)
+- **Registration deadline** (Organiser source): The organizer's page asks families to register up to 24 hours before the meeting. This is a general rule for the group, not tied to one date. [Source](https://www.familientreffstursen.ch/krabbelgruppe)
 
 To confirm before visiting:
 - The exact entrance to the Mehrzwecksaal and pushchair access; language of communication; weather and meeting place on 10 June 2027.
@@ -606,6 +609,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Register with the group leader no later than 24 hours in advance [Source](https://www.familientreffstursen.ch/krabbelgruppe)
+- Registration deadline: Registration is requested up to 24 hours before the meeting [Source](https://www.familientreffstursen.ch/krabbelgruppe)
 - Duration: The meeting runs 09:00–11:00; the option to leave early is not stated separately [Source](https://www.familientreffstursen.ch/krabbelgruppe)
 - Indoors: Mehrzwecksaal St. Ursen [Source](https://www.familientreffstursen.ch/krabbelgruppe)
 
@@ -1576,7 +1580,7 @@ To confirm before visiting:
 
 - [Restaurant: current contacts and opening hours](https://www.restaurant-jardin.ch/restaurant)
 - [Current menu page](https://www.restaurant-jardin.ch/menuekarten/spezialitaeten)
-- [2026 menu with drink and food prices](https://www.restaurant-jardin.ch/images/menus/Menukarte%20ab%2011.02.2026.pdf)
+- 2026 menu with drink and food prices (unavailable since 2026-12-25)
 - [Tourist office: playground and mini zoo](https://www.j3l.ch/fr/P4727/a-faire/boire-manger/restaurants/restaurant-le-jardin)
 - [Food4family: playground by the tables and toys inside; undated](https://www.food4family.ch/restaurantsuche/freiburg/lejardin/)
 - [Google Maps: reviews of the playground, viewed 27.09.2026](https://www.google.com/maps/place/Restaurant+Le+Jardin/@46.9349631,7.1263368,17z/data=!3m1!4b1!4m6!3m5!1s0x478e12e76e67a60f:0xc850bd4e288b5fd9!8m2!3d46.9349631!4d7.1263368!16s%2Fg%2F11f29_bh23)
@@ -1688,7 +1692,7 @@ To confirm before visiting:
 - Does the café take place during school holidays?
 
 - [Official source](https://www.marly.ch/social-et-sante/cohesion-sociale)
-- [AEF calendar: Café Parents-Enfants à Marly](https://tockify.com/educationfamiliale/detail/756/1790751600000)
+- AEF calendar: Café Parents-Enfants à Marly (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Additional check: Dates](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
@@ -1753,7 +1757,7 @@ To confirm before visiting:
 - Which Fridays between 8 January and 9 July 2027 does the café not run? Not every Friday is listed, so please confirm with Éducation Familiale.
 - What are the age range, cost, registration rule and session language of the Friday café? They are not published in the sources for this café, so please ask Éducation Familiale.
 
-- [AEF: autumn meetings and address](https://tockify.com/educationfamiliale/detail/782/1790924400000)
+- AEF: autumn meetings and address (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Commune: format with a parent and address](https://www.villars-sur-glane.ch/prestations/animation-de-0-a-5-ans/)
 - [Additional check: Published meetings](https://tockify.com/api/feeds/ics/educationfamiliale)
 
@@ -2033,7 +2037,7 @@ To confirm before visiting:
 
 ### Additional check: 2026-11-01
 
-- **Age and format** (Organiser source): The AcroYoga KIDS page lists children aged 4–8 with a parent and the hall École ViraJe, Route de Chésalles 21. A children's group without a parent is listed separately. [Source](https://haragati.com/acroyoga-2/)
+- **Age and format** (Organiser source): The AcroYoga KIDS page lists children aged 4–8 with a parent and the hall École ViraJe, Route de Chésalles 21. A children's group without a parent is listed separately. Source (unavailable since 2026-12-25)
 - **Season** (Organiser source): The main page announces a new schedule from November 2026 after a break. The Wednesday 10:30–11:30 session on the course page cannot be considered a confirmed session at present. [Source](https://haragati.com/)
 - **Season** (Organiser source): The organiser's homepage says new hours start in November 2026, after a leave. It gives no times for a children's AcroYoga group. [Source](https://haragati.com/)
 - **Age** (Organiser source): The AcroYoga page describes yoga and AcroYoga classes in Fribourg as for all ages. It does not publish a 4–8 age range, a parent format, a price or a venue for a children's group. [Source](https://haragati.com/acro-yoga/)
@@ -2046,7 +2050,7 @@ To confirm before visiting:
 
 - [Official source](https://www.haragati.com/)
 - [Marly 2026 directory](https://www.marly.ch/fileadmin/Version_RS_interactive.pdf)
-- [Age and format](https://haragati.com/acroyoga-2/)
+- Age and format (unavailable since 2026-12-25)
 - [Season](https://haragati.com/)
 - [Additional check: Age](https://haragati.com/acro-yoga/)
 
@@ -2163,7 +2167,7 @@ To confirm before visiting:
 - Is the café still held on the dates currently listed, and is there a session after 15 December 2026?
 - Is there a session on 23 March or 11 May 2027, which are Tuesdays not listed in the calendar?
 
-- [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/755/1790665200000)
+- AEF programme and published dates (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
 - [Additional check: Autumn series](https://tockify.com/api/feeds/ics/educationfamiliale)
 - [Additional check: venue](https://maison-petite-enfance.ch/)
@@ -2226,7 +2230,7 @@ To confirm before visiting:
 - Where can families read the AEF information flyer for this café? It could not be opened during this check, so age, price, registration and language remain unconfirmed.
 - The information flyer for this café could not be opened during this check, so age, price, registration, language and group size remain unconfirmed.
 
-- [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/758/1790751600000)
+- AEF programme and published dates (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
 - [Additional check: Autumn series](https://tockify.com/api/feeds/ics/educationfamiliale)
 
@@ -2300,7 +2304,7 @@ To confirm before visiting:
 - Are sessions currently scheduled after the dates already listed, and until when does the weekly café run?
 - Are there sessions after 8 July 2027?
 
-- [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/754/1790838000000)
+- AEF programme and published dates (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
 - [Additional check: Autumn series](https://tockify.com/api/feeds/ics/educationfamiliale)
 - [Additional check: practical.playArea](https://fribourg-centre.com/le-centre/services/)
@@ -2343,7 +2347,7 @@ To confirm before visiting:
 - What does it cost, if anything, and is registration needed?
 - Which ages of children is the café meant for, and in which language is it held?
 
-- [AEF programme and published dates](https://tockify.com/educationfamiliale/detail/790/1790773200000)
+- AEF programme and published dates (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
 - [Additional check: Autumn series](https://tockify.com/api/feeds/ics/educationfamiliale)
 
@@ -2381,8 +2385,8 @@ To confirm before visiting:
 - Is there a new date for the Vignettaz café after 7 November 2026?
 
 - [AEF calendar: both dates](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [AEF: meeting at Vignettaz](https://tockify.com/educationfamiliale/detail/750/1791378000000)
-- [Second date](https://tockify.com/educationfamiliale/detail/750/1794038400000/1)
+- AEF: meeting at Vignettaz (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
+- Second date (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 
 ### Visit conditions
 
@@ -2410,7 +2414,7 @@ To confirm before visiting:
 
 ### Additional check: 2026-11-07
 
-- **Dates and place** (Organiser source): AEF publishes meetings on 10 and 31 October 2026, 14:00–16:00, in building C of the Jura school at Avenue du Général-Guisan 59. [Source](https://tockify.com/educationfamiliale/detail/783/1791633600000)
+- **Dates and place** (Organiser source): AEF publishes meetings on 10 and 31 October 2026, 14:00–16:00, in building C of the Jura school at Avenue du Général-Guisan 59. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - **Meeting format** (Organiser source): Over coffee and a snack, adults discuss parenting. The meeting includes putting it into practice together with the children. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Dates and place** (Organiser source): The organiser's calendar lists the parent-child café at the Jura kindergarten, building C, on 10 and 31 October 2026, both 14:00–16:00. The 31 October meeting is not marked as cancelled. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Meeting format** (Organiser source): The organiser's calendar entry says that, together with the children, the group practises parenting here and now. It does not state an age range, price, registration rule or session language. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
@@ -2425,11 +2429,11 @@ To confirm before visiting:
 - What age is the meeting intended for, how much does it cost, is registration needed, and what language is it held in?
 
 - [AEF calendar: both dates](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [AEF: meeting at Jura](https://tockify.com/educationfamiliale/detail/783/1791633600000)
+- AEF: meeting at Jura (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 
 ### Visit conditions
 
-- Indoors: The meeting is held in building C of the Jura kindergarten. [Source](https://tockify.com/educationfamiliale/detail/783/1791633600000)
+- Indoors: The meeting is held in building C of the Jura kindergarten. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - Coordinates of the address (not the entrance): 46.811988830566406, 7.148173809051514. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Avenue+du+G%C3%A9n%C3%A9ral-Guisan+59+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326)
 
 ## Café parents-enfants · Farvagny
@@ -2464,7 +2468,7 @@ To confirm before visiting:
 - Is a new date planned for the café in Farvagny?
 
 - [AEF calendar: date, time, venue](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [AEF: meeting in Farvagny](https://tockify.com/educationfamiliale/detail/697/1791012600000/2)
+- AEF: meeting in Farvagny (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 
 ### Visit conditions
 
@@ -2494,7 +2498,7 @@ To confirm before visiting:
 
 ### Additional check: 2026-12-28
 
-- **Address and parking** (Organiser source): Salle AES in the Aviateur building, Rue de l’Eglise 26. AEF warns that the school car park is reserved for teachers and suggests parking at the Hôtel de Ville. [Source](https://tockify.com/educationfamiliale/detail/751/1791356400000/2)
+- **Address and parking** (Organiser source): Salle AES in the Aviateur building, Rue de l’Eglise 26. AEF warns that the school car park is reserved for teachers and suggests parking at the Hôtel de Ville. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - **Format** (Organiser source): The organiser's calendar describes the café as a coffee and a snack for adults to exchange on education, with the education practised together with the children on the spot. Age, price, registration and language are not stated in the calendar entries. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Commune listing** (Organiser source): On 20 November 2026 the Attalens commune event page for this café showed only one session, 17 June 2026, 9:00 to 11:00, marked as past, organised by Education familiale in the AES hall of the Aviateur school building. No upcoming session was listed on that page. [Source](https://www.attalens.ch/evenement/cafe-parents-enfants-8/)
 - **Published dates** (Organiser source): As of 28 December 2026 the organiser's calendar lists seven upcoming parent-child café sessions in Attalens, in the AES hall at Rue de l'Eglise 26: 13 January, 3 February, 10 March, 21 April, 12 May, 9 June and 7 July 2027, each 09:00–11:00. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
@@ -2507,12 +2511,12 @@ To confirm before visiting:
 - Are the parent-child café sessions in Attalens on 25 November and 2 and 16 December 2026 still going ahead? The organiser's calendar could not be checked on 20 November 2026.
 
 - [AEF calendar: six dates](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [AEF: venue and format](https://tockify.com/educationfamiliale/detail/751/1791356400000/2)
+- AEF: venue and format (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Commune: same hall and organiser](https://www.attalens.ch/evenement/cafe-parents-enfants-8/)
 
 ### Visit conditions
 
-- Indoors: The meeting takes place in the AES hall of the Aviateur school building. [Source](https://tockify.com/educationfamiliale/detail/751/1791356400000/2)
+- Indoors: The meeting takes place in the AES hall of the Aviateur school building. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - Coordinates of the address (not the entrance): 46.51081085205078, 6.850430488586426. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27Eglise+26+1616+Attalens&type=locations&origins=address&limit=5&sr=4326)
 
 ## Atelier Alimentation · Attalens
@@ -2533,7 +2537,7 @@ To confirm before visiting:
 
 ### Additional check: 2026-11-20
 
-- **Separate programme** (Organiser source): On 28 October 2026, 09:00–11:00, a meeting titled Atelier Alimentation à Attalens is published for the same venue. [Source](https://tockify.com/educationfamiliale/detail/751/1793174400000/3)
+- **Separate programme** (Organiser source): On 28 October 2026, 09:00–11:00, a meeting titled Atelier Alimentation à Attalens is published for the same venue. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - **Session and venue** (Organiser source): The organiser's calendar lists one meeting for this card, on 28 October 2026 from 09:00 to 11:00, in the AES room of the Attalens school building at Rue de l'Eglise 26. No later date was found, and this date has already passed. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Session dates** (Organiser source): The organiser's calendar currently lists only one session for this card: 28 October 2026, 09:00 to 11:00. That date has already passed and no later session is listed, so families should ask whether a new date is planned. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Parking** (Organiser source): The organiser's calendar entry says the school car park is reserved for teachers and that visitors can park near the Hôtel de Ville. No parking price is stated. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
@@ -2548,11 +2552,11 @@ To confirm before visiting:
 - Are children welcome at this meeting, and what ages is it for?
 
 - [AEF calendar: separate title and date](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [AEF: themed meeting](https://tockify.com/educationfamiliale/detail/751/1793174400000/3)
+- AEF: themed meeting (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 
 ### Visit conditions
 
-- Indoors: The meeting takes place in the AES room of the Aviateur school building. [Source](https://tockify.com/educationfamiliale/detail/751/1793174400000/3)
+- Indoors: The meeting takes place in the AES room of the Aviateur school building. Source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - Parking: The school car park is reserved for teachers; visitors can park near the Hôtel de Ville. No price is stated. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - Coordinates of the address (not the entrance): 46.51081085205078, 6.850430488586426. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%27Eglise+26+1616+Attalens&type=locations&origins=address&limit=5&sr=4326)
 
@@ -2585,7 +2589,7 @@ To confirm before visiting:
 - What language is the workshop held in?
 - Are further dates planned after 9 December 2026?
 
-- [Official source](https://tockify.com/educationfamiliale/detail/777/1790407800000)
+- Official source (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Next dates](https://tockify.com/api/feeds/ics/educationfamiliale)
 - [Additional check: Workshop listing](https://www.educationfamiliale.ch/fr/activites-familles)
 
@@ -4117,9 +4121,9 @@ To confirm before visiting:
 
 ### Additional check: 2026-10-03
 
-- **Booking and weather** (Organiser source): Booking is confirmed by a prepayment of CHF 40 via Twint. In bad weather, painting takes place in the studio. By prior arrangement, a transfer for up to four people from the Gypsera stop is possible; public parking is by the lake. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- **Contacts** (Organiser source): Questions about the workshop can be sent to the two course leaders by telephone or e-mail; their contact details are on the official page. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- **Session dates** (Organiser source): Sessions are published for 3, 10 and 17 October 2026; each starts at 14:00. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
+- **Booking and weather** (Organiser source): Booking is confirmed by a prepayment of CHF 40 via Twint. In bad weather, painting takes place in the studio. By prior arrangement, a transfer for up to four people from the Gypsera stop is possible; public parking is by the lake. Source (unavailable since 2026-12-25)
+- **Contacts** (Organiser source): Questions about the workshop can be sent to the two course leaders by telephone or e-mail; their contact details are on the official page. Source (unavailable since 2026-12-25)
+- **Session dates** (Organiser source): Sessions are published for 3, 10 and 17 October 2026; each starts at 14:00. Source (unavailable since 2026-12-25)
 
 To confirm before visiting:
 - Admission of young children, whether a parent must be present throughout, language, exact address and whether the adult is included in the price of the children's session.
@@ -4129,15 +4133,15 @@ To confirm before visiting:
 - At what time does the session end?
 - How much do parking and the possible transfer cost?
 
-- [Official source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
+- Official source (unavailable since 2026-12-25)
 
 ### Visit conditions
 
-- Booking: Advance booking is required. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- Group size: No more than 8 participants. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- Leader: Two course leaders [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- Parking: Public parking at Gypsera. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
-- Cost calculation: Paints, brushes and paper are provided free of charge. [Source](https://fribourg.ch/de/schwarzsee/veranstaltungen/aquarell-workshops-am-schwarzsee/)
+- Booking: Advance booking is required. Source (unavailable since 2026-12-25)
+- Group size: No more than 8 participants. Source (unavailable since 2026-12-25)
+- Leader: Two course leaders Source (unavailable since 2026-12-25)
+- Parking: Public parking at Gypsera. Source (unavailable since 2026-12-25)
+- Cost calculation: Paints, brushes and paper are provided free of charge. Source (unavailable since 2026-12-25)
 
 ## Snowli-Bambini · first skis
 
@@ -4472,7 +4476,7 @@ To confirm before visiting:
 - Schedule: Schedule to be confirmed
 - Price: Price not published
 - The municipal page states that the group is inactive.
-- [Official source](https://www.bruenisried.ch/vorschulalter.php)
+- Official source (unavailable since 2026-12-25)
 
 ## ElKi-Deutsch Tafers
 
@@ -4936,7 +4940,7 @@ To confirm before visiting:
 - Is the group held indoors for the whole session?
 
 - [Age, adult participation and registration](https://www.refkirche-kerzers.ch/krabbelgruppe-kerzers)
-- [Municipal directory: address and conditions](https://www.kerzers.ch/leben-kerzers/vereine)
+- Municipal directory: address and conditions (unavailable since 2026-12-25)
 - [Published dates for September–December 2026](https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=tag.keyword.one+-+Regionales&sucheStichwort=Regionales&sucheTyp=veranstaltungen)
 
 ### Visit conditions
@@ -5196,27 +5200,29 @@ To confirm before visiting:
 - The operator's course page lists Saturdays 14:00–17:00. The time and length of each group within this window, the current trimester and the availability of places must be agreed with the operator.
 - Swimwear is required for anyone who wants to access the pool.
 
-### Additional check: 2026-12-08
+### Additional check: 2026-12-31
 
 - **With the child** (Organiser source): Water 29–30 °C; pool 1.20–2.20 m. There is a small slide, equipment and changing surfaces. Steps lead to the changing rooms; pushchairs are left in the foyer. Free parking is a minute's walk away; a CHF 2 coin is needed for the locker. Parents do exercises with the little ones in the shallow part. [Source](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
-- **Full price** (Organiser source): The 2026/27 rate for Courtepin is CHF 324 per trimester. The organiser states explicitly that if a supplement for an adult is not listed in the table, adult entry is included. Missed sessions are not compensated; a trial is offered before registration, its price to be confirmed. [Source](https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements)
 - **Schedule** (Organiser source): The operator's Courtepin course page lists a Saturday window of 14:00–17:00. It publishes no group times or session length. [Source](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
 - **Schedule** (Organiser source): The pool's course listing for the babies' swimming course says the lessons are on Saturday afternoons from 14:00 to 16:30, for children from 4 months to 4 years. The operator's page gives a wider Saturday window of 14:00 to 17:00. [Source](https://piscinecourtepin.ch/de/kurse/)
+- **Trial** (Organiser source): The operator's tariff page says the trial lesson that comes before the quarterly subscriptions is free. [Source](https://www.dylan-bebesnageurs.ch/tarifs)
 
 To confirm before visiting:
-- What time and how long is the session for your family's group, how large is the group, what does the trial cost, which language is used and what are the rules on submersion?
 - Is the Saturday course running this season, and what is the exact time of your family's group within the 14:00 to 17:00 (operator) or 14:00 to 16:30 (pool) window?
-- Is the trimester block compulsory, and what do a trial and single visits cost? The tariff page could not be opened in this review.
+- What time and how long is the session for your family's group, how large is the group, which language is used and what are the rules on submersion?
+- Is the trimester block compulsory, and what does a single visit cost?
+- How do families book the free trial lesson, and on which dates is it offered at Courtepin?
 
 - [Operator: venue, session window and price](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
 - [Operator: age and parent participation](https://www.dylan-bebesnageurs.ch/)
 - [Pool: availability of the course and contact](https://piscinecourtepin.ch/de/kurse/)
-- [Full price](https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements)
+- Full price (unavailable since 2026-12-25) [Current page](https://www.dylan-bebesnageurs.ch/tarifs)
+- [Additional check: practical.trial](https://www.dylan-bebesnageurs.ch/tarifs)
 
 ### Visit conditions
 
-- Trial: A trial is offered before registration; its cost is not stated [Source](https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements)
-- Course payment: CHF 324 per trimester, adult entry included; missed sessions are not refunded [Source](https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements)
+- Trial: The trial lesson before enrolment is free. [Source](https://www.dylan-bebesnageurs.ch/tarifs)
+- Course payment: CHF 324 per trimester, adult entry included; missed sessions are not refunded Source (unavailable since 2026-12-25) [Current page](https://www.dylan-bebesnageurs.ch/tarifs)
 - Indoors: Indoor pool, water 29–30 °C [Source](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
 - Parking: Free parking about a minute from the building [Source](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
 - Pushchair access: Stairs lead to the changing rooms; it is suggested to leave the pushchair in the foyer [Source](https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin)
@@ -5518,7 +5524,7 @@ To confirm before visiting:
 
 - **About** (Organiser source): The organiser presents its family workshops as themed sessions for adults and children together. [Source](https://www.educationfamiliale.ch/fr/activites-familles)
 - **Workshop format and themes** (Organiser source): The organiser's activities page describes its family workshops as themed sessions for adults and children, and lists a theme of creating and playing with recycled material among them. [Source](https://www.educationfamiliale.ch/fr/activites-familles)
-- **Age** (Organiser source): The Courtepin family workshops are published for families with children aged 0 to 7. [Source](https://portail-jeunes.ch/ateliers-familles/)
+- **Age** (Organiser source): The Courtepin family workshops are published for families with children aged 0 to 7. Source (unavailable since 2026-12-25)
 - **Courtepin session listing** (Organiser source): The organiser's public calendar lists a Courtepin session titled "Créer et jouer" at the former German school, Rte de Fribourg 19, 1784 Courtepin. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **2026 programme** (Organiser source): The 2026 Courtepin programme lists three Tuesday-morning family workshops (22 September, 27 October, 24 November), 9:30 to 11:00, for families with children aged 0 to 7, at the former German school, Route de Fribourg 19. Registration is required, by e-mail. All three dates are now past. [Source](https://portail-jeunes.ch/wp-content/uploads/2026/09/2026-2_ATF_Courtepin_A4-F.pdf)
 
@@ -5535,7 +5541,7 @@ To confirm before visiting:
 - [2026 programme: topics, dates, venue and registration](https://portail-jeunes.ch/wp-content/uploads/2026/09/2026-2_ATF_Courtepin_A4-F.pdf)
 - [Organiser: format of the workshops for adults and children](https://www.educationfamiliale.ch/fr/activites-familles)
 - [Topics of the next meetings](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [Additional check: age](https://portail-jeunes.ch/ateliers-familles/)
+- Additional check: age (unavailable since 2026-12-25)
 
 ### Visit conditions
 
@@ -5613,9 +5619,9 @@ To confirm before visiting:
 - Are a changing table, toilet, parking and stroller access available at the pool?
 - Are further courses planned after 22.02.2027?
 
-- [MINIS 2: age, date, times and price](https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58792/)
-- [MINIS 4: age, date, times and price](https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58921/)
-- [MAXIS 3: age, date, times and adult participation](https://firstflow.wassererleben.ch/de/anmeldung/courseUid/58535/)
+- MINIS 2: age, date, times and price (unavailable since 2026-12-25)
+- MINIS 4: age, date, times and price (unavailable since 2026-12-25)
+- MAXIS 3: age, date, times and adult participation (unavailable since 2026-12-25)
 - [Age and format](https://firstflow.wassererleben.ch/de/kursorte/kursdetail/kanton/freiburg/locationName/hfr-meyriez-murten-ff/)
 
 ### Visit conditions
@@ -5818,7 +5824,7 @@ To confirm before visiting:
 - On which weekday do the sessions take place? The organiser page lists dates but no weekday.
 - Which weekday do the sessions take place on? The organiser page lists dates but no weekday.
 
-- [Municipal events calendar: date and time](https://www.kerzers.ch/index.php/heute/agenda/kinder-und-jugendarbeit-regio-kerzers-spielkafi-1)
+- Municipal events calendar: date and time (unavailable since 2026-12-31)
 - [Organiser: format for ages 6–99 and venue](https://www.jugendarbeit-kerzers.ch/?page_id=3667)
 
 ### Visit conditions
@@ -5863,7 +5869,7 @@ To confirm before visiting:
 
 - [Organiser's poster: family concert, date and start time](https://www.refkirche-kerzers.ch/?page=agenda&sucheDarstellung=agenda&sucheDarstellungTitel=Familien&sucheTyp=veranstaltungen&sucheZeitFenster=365&sucheZielgruppe=Familien)
 - [Organiser: concert 12.12.2026, 16:00–17:00, Kerzers church](https://www.refkirche-kerzers.ch/veranstaltung/57758)
-- [Municipal directory: contacts of the parish](https://www.kerzers.ch/leben-kerzers/kirche)
+- Municipal directory: contacts of the parish (unavailable since 2026-12-31) [Current page](https://www.kerzers.ch/leben-in-kerzers/kirche.html/37)
 - [Additional check: Admission](https://www.refkirche-kerzers.ch/)
 
 ### Visit conditions
@@ -6387,7 +6393,7 @@ To confirm before visiting:
 
 - [Library: age, dates and booking form](https://estabiblio.ch/nepourlire)
 - [Library: address and telephone](https://estabiblio.ch/)
-- [AEF: programme and times](https://tockify.com/educationfamiliale/detail/779/1791185400000)
+- AEF: programme and times (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Additional check: Dates and registration](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
@@ -6437,7 +6443,7 @@ To confirm before visiting:
 
 - [Library: dates, age, format and participation](https://estabiblio.ch/cafeparent)
 - [Library: address and telephone](https://estabiblio.ch/)
-- [AEF: time, address and series](https://tockify.com/educationfamiliale/detail/778/1790667000000)
+- AEF: time, address and series (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [Additional check: Dates and times](https://tockify.com/api/feeds/ics/educationfamiliale)
 
 ### Visit conditions
@@ -8281,7 +8287,7 @@ To confirm before visiting:
 - Are the 2027 opening hours published yet?
 
 - [Exhibition, hours and contact](https://fribourg.ch/fr/estavayer-payerne/musees/musee-romain-de-vallon/)
-- [Conflicting printed tariff](https://fribourg.ch/wp-content/uploads/2025/03/Info-guide-2026_web.pdf)
+- Conflicting printed tariff (unavailable since 2026-12-25)
 
 ### Visit conditions
 
@@ -9861,17 +9867,17 @@ To confirm before visiting:
 
 ### Additional check: 2026-09-28
 
-- **Availability and format** (Organiser source): The tourism page describes an alp buvette with a children's playground, 20 seats inside and 30 on the terrace. [Source](https://fribourg.ch/fr/romontregion/buvettes-alpage/buvette-du-defenant/?city=Fribourg&lang=fr)
+- **Availability and format** (Organiser source): The tourism page describes an alp buvette with a children's playground, 20 seats inside and 30 on the terrace. Source (unavailable since 2026-12-25)
 
 To confirm before visiting:
 - The current season, hours, menu prices and conditions of access to the playground are not published; the address differs between sources.
 
-- [Tourism: playground, address and contact](https://fribourg.ch/fr/romontregion/buvettes-alpage/buvette-du-defenant/?city=Fribourg&lang=fr)
+- Tourism: playground, address and contact (unavailable since 2026-12-25)
 - [2026 brochure: different address and closed on Tuesday](https://fribourg.ch/wp-content/uploads/2026/02/Brochure_Gen_Romont_2026_Final_light.pdf)
 
 ### Visit conditions
 
-- Indoors: The tourism page describes an alp buvette with a children's playground, 20 seats inside and 30 on the terrace. [Source](https://fribourg.ch/fr/romontregion/buvettes-alpage/buvette-du-defenant/?city=Fribourg&lang=fr)
+- Indoors: The tourism page describes an alp buvette with a children's playground, 20 seats inside and 30 on the terrace. Source (unavailable since 2026-12-25)
 - Important: The current season, hours, menu prices and conditions of access to the playground are not published; the address differs between sources.
 - Coordinates of the address (not the entrance): 46.66050338745117, 6.990008354187012. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+D%C3%A9f%C3%A9nant+5+1686+Grangettes-pr%C3%A8s-Romont&type=locations&origins=address&limit=5&sr=4326)
 
@@ -10768,16 +10774,16 @@ To confirm before visiting:
 
 ### Additional check: 2026-09-28
 
-- **Availability and format** (Organiser source): The tourist listing gives 10 October 2026, 09:00–18:00, and announces games and attractions for visitors to the market. [Source](https://fribourg.ch/fr/fribourg/evenements/marche-dautomne-a-grolley/)
+- **Availability and format** (Organiser source): The tourist listing gives 10 October 2026, 09:00–18:00, and announces games and attractions for visitors to the market. Source (unavailable since 2026-12-25)
 
 To confirm before visiting:
 - The age limits for the attractions and the possible cost of individual games are not published.
 
-- [Tourism: date, place, games and contact](https://fribourg.ch/fr/fribourg/evenements/marche-dautomne-a-grolley/)
+- Tourism: date, place, games and contact (unavailable since 2026-12-25)
 
 ### Visit conditions
 
-- Indoors: The tourist listing gives 10 October 2026, 09:00–18:00, and announces games and attractions for visitors to the market. [Source](https://fribourg.ch/fr/fribourg/evenements/marche-dautomne-a-grolley/)
+- Indoors: The tourist listing gives 10 October 2026, 09:00–18:00, and announces games and attractions for visitors to the market. Source (unavailable since 2026-12-25)
 - Important: The age limits for the attractions and the possible cost of individual games are not published.
 
 ## Le Sarrazin · lunch with a children's play area
@@ -11257,7 +11263,7 @@ To confirm before visiting:
 
 ### Additional check: 2026-12-15
 
-- **Availability and format** (Organiser source): The commune of Brünisried lists Waldspielgruppe Chlätter-Füchs as a preschool option and gives the phone numbers of two contact persons. [Source](https://www.bruenisried.ch/vorschulalter.php)
+- **Availability and format** (Organiser source): The commune of Brünisried lists Waldspielgruppe Chlätter-Füchs as a preschool option and gives the phone numbers of two contact persons. Source (unavailable since 2026-12-25)
 - **Schedule** (Organiser source): The group's 2026/27 price list gives a Tuesday group, Tuesday mornings 8:30–11:00 with one longer session a month (9:30–13:30), at CHF 245.00 per child per quarter. [Source](https://www.chlaetter-fuechs.ch/preisliste/)
 - **Schedule** (Organiser source): The 2026/27 price list says the full yearly programme with all times and special events is sent out before the school year starts, and that children must be brought and collected on time. [Source](https://www.chlaetter-fuechs.ch/preisliste/)
 - **Address** (Organiser source): The group's contact page publishes the coordinates of the forest site (Waldplatz) as 46°45’51.4″N 7°16’43.6″E. The postal address in Giffers is not the meeting place. [Source](https://www.chlaetter-fuechs.ch/kontakt/)
@@ -11276,7 +11282,7 @@ To confirm before visiting:
 - Is a place currently available, or is there a waiting list?
 - Can children arrive late or leave early?
 
-- [Commune: name of the forest group and contact details in the listing](https://www.bruenisried.ch/vorschulalter.php)
+- Commune: name of the forest group and contact details in the listing (unavailable since 2026-12-25)
 - [Additional check: schedule](https://www.chlaetter-fuechs.ch/preisliste/)
 - [Additional check: status](https://www.chlaetter-fuechs.ch/)
 - [Additional check: address](https://www.chlaetter-fuechs.ch/kontakt/)
@@ -12627,17 +12633,17 @@ To confirm before visiting:
 
 ### Additional check: 2026-09-28
 
-- **Availability and format** (Organiser source): The FriTime 2026 municipal programme lists a Christmas workshop on 21 November in Middes for 1H–4H. [Source](https://torny.ch/images/A-2026/programme_2026.pdf)
+- **Availability and format** (Organiser source): The FriTime 2026 municipal programme lists a Christmas workshop on 21 November in Middes for 1H–4H. Source (unavailable since 2026-12-25) [Current page](https://torny.ch/fileadmin/user_upload/public/Fritime_calendrier_2026.pdf)
 
 To confirm before visiting:
 - The venue address, fee, number of places and parent participation must be checked in the registration form.
 
-- [Municipal programme 2026: date, age and Middes](https://torny.ch/images/A-2026/programme_2026.pdf)
-- [Commune: registration rules](https://torny.ch/index.php/fritime)
+- Municipal programme 2026: date, age and Middes (unavailable since 2026-12-25) [Current page](https://torny.ch/fileadmin/user_upload/public/Fritime_calendrier_2026.pdf)
+- Commune: registration rules (unavailable since 2026-12-25) [Current page](https://torny.ch/culture-loisirs-sports/fritime)
 
 ### Visit conditions
 
-- Indoors: The FriTime 2026 municipal programme lists a Christmas workshop on 21 November in Middes for 1H–4H. [Source](https://torny.ch/images/A-2026/programme_2026.pdf)
+- Indoors: The FriTime 2026 municipal programme lists a Christmas workshop on 21 November in Middes for 1H–4H. Source (unavailable since 2026-12-25) [Current page](https://torny.ch/fileadmin/user_upload/public/Fritime_calendrier_2026.pdf)
 - Important: The venue address, fee, number of places and parent participation must be checked in the registration form.
 
 ## Pierrafortscha · glacial erratic boulder
@@ -13193,7 +13199,7 @@ To confirm before visiting:
 - How exactly does the trial lesson work for an adult–child pair, and is it free for this class?
 
 - [Parent–child programme](https://www.artistfactory.ch/cours/eveil_musical)
-- [2026 timetable, Fribourg branch](https://www.artistfactory.ch/doc/AF_horaires_15.pdf)
+- 2026 timetable, Fribourg branch (unavailable since 2026-12-25) [Current page](https://www.artistfactory.ch/cours/horaires)
 - [Prices and mandatory fee](https://www.artistfactory.ch/cours/tarifs)
 - [FAQ: trial lesson and cancellation terms](https://www.artistfactory.ch/infos/faq)
 - [Address and transport](https://www.artistfactory.ch/infos/contact)

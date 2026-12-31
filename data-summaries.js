@@ -259,28 +259,6 @@ window.MINITANDEM_SUMMARIES = Object.freeze({
   ],
   "until": null
  },
- "krabbel-ursen": {
-  "kind": "Baby and toddler playgroup with a parent",
-  "when": "Thursdays 09:00–11:00, on published dates",
-  "price": "CHF 2 per family per morning",
-  "priceNote": null,
-  "age": "From birth to Kindergarten",
-  "verdict": "Register with the group leader at least 24 hours before. Next published date is 10 Dec 2026.",
-  "action": "book",
-  "good": [
-   "A parent comes along. A small snack is provided.",
-   "Held indoors in the Mehrzwecksaal St. Ursen.",
-   "From age 4, check whether the child attends Kindergarten: admission depends on the start of schooling.",
-   "The 10 June 2027 meeting is at the Schwandholz fire pit in suitable weather; confirm the place first.",
-   "Early leaving is not stated separately."
-  ],
-  "ask": [
-   "Which is the exact entrance to the Mehrzwecksaal, and is there pushchair access?",
-   "Which language is used to communicate?",
-   "What is the weather and meeting place on 10 June 2027?"
-  ],
-  "until": "2026-12-10"
- },
  "leflon-bouloz-playground": {
   "kind": "Playground to play on your own, in a forest",
   "when": null,

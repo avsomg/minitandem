@@ -196428,6 +196428,541 @@
         "Which language is used at the meeting?"
       ]
     }
+  },
+  {
+    "jobId": "751e48f5-6181-4e55-b3da-3460201ae0b9",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "pferde-oberschrot",
+      "name": "Unterwegs mit Pferden",
+      "category": "horses",
+      "town": "Oberschrot",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": 7,
+      "max": 18,
+      "age": "7–18 years (published range; the school page says younger or older children may ask to take part)",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Spring 2027: afternoons on 24 March, 28 April and 19 May 2027, 14:00–17:00",
+      "days": [],
+      "events": [
+        {
+          "date": "2027-03-24",
+          "start": "14:00",
+          "end": "17:00",
+          "title": "Mit Pferden unterwegs Sein",
+          "address": "Hof Lengisried 5, 1716 Oberschrot"
+        },
+        {
+          "date": "2027-04-28",
+          "start": "14:00",
+          "end": "17:00",
+          "title": "Mit Pferden unterwegs Sein",
+          "address": "Hof Lengisried 5, 1716 Oberschrot"
+        },
+        {
+          "date": "2027-05-19",
+          "start": "14:00",
+          "end": "17:00",
+          "title": "Mit Pferden unterwegs Sein",
+          "address": "Hof Lengisried 5, 1716 Oberschrot"
+        }
+      ],
+      "address": "Hof Lengisried 5, 1716 Oberschrot",
+      "price": "CHF 50 per afternoon, including a healthy afternoon snack (gesundes Zvieri)",
+      "priceKind": "visit",
+      "amount": 50,
+      "contacts": [
+        {
+          "name": "Unterwegs sein mit Pferden",
+          "phone": "",
+          "email": "info@unterwegs-mit-pferden.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bergahorn-schule.ch/freifaecher",
+          "label": "Bergahorn 2026/27 programme"
+        },
+        {
+          "url": "https://unterwegs-mit-pferden.ch/",
+          "label": "Farm and contact"
+        }
+      ],
+      "notes": [
+        "Dress for the weather.",
+        "Children who are older or younger than the stated age may ask the organiser whether they can take part.",
+        "Registration is made directly with the organiser, by 24 February 2027.",
+        "Course fees are paid directly to the instructor.",
+        "Participants arrange their own insurance."
+      ],
+      "checked": "2026-12-08",
+      "scheduleValidThrough": "2027-05-19",
+      "research": {
+        "date": "2026-12-08",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Programme",
+            "kind": "official",
+            "text": "The school's programme page lists the horse afternoons for spring 2027 on 24 March, 28 April and 19 May, 14:00–17:00, at Hof Lengisried 5, 1716 Oberschrot, for ages 7–18 with 4–8 children. The fee is CHF 50 per afternoon including a healthy snack, and registration is due by 24 February 2027.",
+            "url": "https://www.bergahorn-schule.ch/freifaecher"
+          }
+        ],
+        "remaining": [
+          "Late joining, the presence of a parent and the published qualification of the specific leader have not been established.",
+          "May a parent stay during the sessions, and in which language are they held?",
+          "Are places still available after registration opens, and is late joining possible?"
+        ]
+      },
+      "region": "sense",
+      "reviewAfter": "2027-02-01",
+      "addressPrecision": "exact",
+      "parentDetails": "Conditions for adult participation not published",
+      "intro": "Afternoons with horses at Hof Lengisried in Oberschrot: learn about horses' needs and talents through ground work, lead exercises on a trail course, or guided rides in the forest, and help with grooming and feeding, with short theory inputs.",
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Registration required by 24 February 2027.",
+          "source": "https://www.bergahorn-schule.ch/freifaecher",
+          "checked": "2026-11-07"
+        },
+        "groupSize": {
+          "value": 8,
+          "text": "4–8 children per group.",
+          "source": "https://www.bergahorn-schule.ch/freifaecher",
+          "checked": "2026-11-07"
+        },
+        "duration": {
+          "value": 180,
+          "text": "14:00–17:00, about 180 minutes per afternoon.",
+          "source": "https://www.bergahorn-schule.ch/freifaecher",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "Course fees are paid directly to the instructor; the published price is CHF 50 per afternoon including a snack. No other costs or family total are published.",
+          "text": "Course fees are paid directly to the instructor; the published price is CHF 50 per afternoon including a snack. No other costs or family total are published.",
+          "source": "https://www.bergahorn-schule.ch/freifaecher",
+          "checked": "2026-12-08"
+        }
+      },
+      "geo": {
+        "label": "Lengisried 5 1716 Oberschrot",
+        "lat": 46.742958068847656,
+        "lon": 7.267961502075195,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Hof+Lengisried+5+1716+Oberschrot&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-12-10",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Programme",
+          "kind": "official",
+          "text": "The school's programme page lists the horse afternoons for spring 2027 on 24 March, 28 April and 19 May, 14:00–17:00, at Hof Lengisried 5, 1716 Oberschrot, for ages 7–18 with 4–8 children. The fee is CHF 50 per afternoon including a healthy snack, and registration is due by 24 February 2027.",
+          "url": "https://www.bergahorn-schule.ch/freifaecher"
+        },
+        {
+          "field": "practical.deadline",
+          "kind": "official",
+          "text": "The school's programme page publishes one common registration deadline, 24 February 2027, directly under the three spring dates of the horse afternoons at Hof Lengisried (24 March, 28 April and 19 May 2027).",
+          "url": "https://www.bergahorn-schule.ch/freifaecher"
+        }
+      ],
+      "remaining": [
+        "Late joining, the presence of a parent and the published qualification of the specific leader have not been established.",
+        "May a parent stay during the sessions, and in which language are they held?",
+        "Are places still available after registration opens, and is late joining possible?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "deadline": {
+          "value": {
+            "date": "2027-02-24"
+          },
+          "text": "Registration deadline for all three spring afternoons: 24 February 2027.",
+          "source": "https://www.bergahorn-schule.ch/freifaecher",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "pferde-oberschrot",
+      "findings": [
+        {
+          "field": "practical.deadline",
+          "kind": "official",
+          "text": "The school's programme page publishes one common registration deadline, 24 February 2027, directly under the three spring dates of the horse afternoons at Hof Lengisried (24 March, 28 April and 19 May 2027).",
+          "url": "https://www.bergahorn-schule.ch/freifaecher"
+        }
+      ],
+      "remaining": [
+        "Late joining, the presence of a parent and the published qualification of the specific leader have not been established.",
+        "May a parent stay during the sessions, and in which language are they held?",
+        "Are places still available after registration opens, and is late joining possible?"
+      ]
+    }
+  },
+  {
+    "jobId": "6af137b7-b24b-4e8e-97c8-565b0efbd4c8",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "krabbel-ursen",
+      "name": "Krabbelgruppe St. Ursen",
+      "category": "play",
+      "town": "St. Ursen",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": 0,
+      "max": null,
+      "age": "From birth to Kindergarten",
+      "parent": "yes",
+      "languages": [
+        "DE"
+      ],
+      "schedule": "09:00–11:00 · on published dates",
+      "days": [
+        4
+      ],
+      "events": [
+        {
+          "date": "2026-10-15",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-11-12",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2026-12-10",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2027-01-14",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2027-02-11",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2027-03-11",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2027-04-15",
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "date": "2027-06-10",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ],
+      "address": "Mehrzwecksaal St. Ursen",
+      "price": "CHF 2 / family / morning",
+      "priceKind": "visit",
+      "amount": 2,
+      "contacts": [],
+      "sources": [
+        {
+          "url": "https://www.familientreffstursen.ch/krabbelgruppe",
+          "label": "Official source"
+        }
+      ],
+      "notes": [
+        "From age 4, check whether the child attends Kindergarten: admission depends on the start of schooling, not only on age.",
+        "On 10.06.2027 the meeting is at the Schwandholz fire pit in suitable weather; confirm the place before visiting.",
+        "Registration at least 24 hours in advance. A small snack is provided.",
+        "The year of a published May meeting is not fully visible, so that meeting is not listed here."
+      ],
+      "checked": "2026-09-27",
+      "ageUpperUncertainFrom": 4,
+      "research": {
+        "date": "2026-09-27",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Registration with the group leader is required at least 24 hours in advance. CHF 2 is charged per family per morning, and a small snack is provided. The next published meeting is 15 October 2026. The year of a published May meeting is not fully visible, so that meeting is not listed here.",
+            "url": "https://www.familientreffstursen.ch/krabbelgruppe"
+          }
+        ],
+        "remaining": [
+          "The exact entrance to the Mehrzwecksaal and pushchair access; language of communication; weather and meeting place on 10 June 2027."
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": true,
+          "text": "Register with the group leader no later than 24 hours in advance",
+          "source": "https://www.familientreffstursen.ch/krabbelgruppe",
+          "checked": "2026-09-27"
+        },
+        "duration": {
+          "value": 120,
+          "text": "The meeting runs 09:00–11:00; the option to leave early is not stated separately",
+          "source": "https://www.familientreffstursen.ch/krabbelgruppe",
+          "checked": "2026-09-27"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Mehrzwecksaal St. Ursen",
+          "source": "https://www.familientreffstursen.ch/krabbelgruppe",
+          "checked": "2026-09-27"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2026-12-26"
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "Registration with the group leader is required at least 24 hours in advance. CHF 2 is charged per family per morning, and a small snack is provided. The next published meeting is 15 October 2026. The year of a published May meeting is not fully visible, so that meeting is not listed here.",
+          "url": "https://www.familientreffstursen.ch/krabbelgruppe"
+        },
+        {
+          "field": "practical.deadline",
+          "kind": "official",
+          "text": "The organizer's page asks families to register up to 24 hours before the meeting. This is a general rule for the group, not tied to one date.",
+          "url": "https://www.familientreffstursen.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": [
+        "The exact entrance to the Mehrzwecksaal and pushchair access; language of communication; weather and meeting place on 10 June 2027."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "deadline": {
+          "value": {
+            "hours": 24
+          },
+          "text": "Registration is requested up to 24 hours before the meeting",
+          "source": "https://www.familientreffstursen.ch/krabbelgruppe",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "krabbel-ursen",
+      "findings": [
+        {
+          "field": "practical.deadline",
+          "kind": "official",
+          "text": "The organizer's page asks families to register up to 24 hours before the meeting. This is a general rule for the group, not tied to one date.",
+          "url": "https://www.familientreffstursen.ch/krabbelgruppe"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "e21d1e77-a50d-4900-a977-188a80b2900c",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "region": "see",
+      "route": "outside",
+      "format": "group",
+      "status": "active",
+      "min": 0.33,
+      "max": 4,
+      "age": "From 4 months to 4 years; start at a weight of 6 kg or more",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Saturdays. The operator's Courtepin course page lists 14:00 to 17:00; the pool's course listing says the lessons are on Saturday afternoons from 14:00 to 16:30. The time of each group is not published.",
+      "days": [
+        6
+      ],
+      "events": [],
+      "address": "Chemin de la Bibera 12, 1791 Courtepin",
+      "price": "CHF 324 / trimester; adult entry included",
+      "priceKind": "course",
+      "amount": 324,
+      "contacts": [],
+      "sources": [
+        {
+          "url": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin",
+          "label": "Operator: venue, session window and price"
+        },
+        {
+          "url": "https://www.dylan-bebesnageurs.ch/",
+          "label": "Operator: age and parent participation"
+        },
+        {
+          "url": "https://piscinecourtepin.ch/de/kurse/",
+          "label": "Pool: availability of the course and contact"
+        },
+        {
+          "url": "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements",
+          "label": "Full price"
+        }
+      ],
+      "notes": [
+        "The operator's course page lists Saturdays 14:00–17:00. The time and length of each group within this window, the current trimester and the availability of places must be agreed with the operator.",
+        "Swimwear is required for anyone who wants to access the pool."
+      ],
+      "checked": "2026-09-27",
+      "reviewAfter": "2026-10-24",
+      "id": "swim-courtepin-babies",
+      "name": "Dylan Bébés Nageurs · swimming with a parent",
+      "category": "water",
+      "town": "Courtepin",
+      "parentDetails": "The parent is in the water with the child and takes part in the session until the child becomes independent.",
+      "research": {
+        "date": "2026-12-08",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "With the child",
+            "kind": "official",
+            "text": "Water 29–30 °C; pool 1.20–2.20 m. There is a small slide, equipment and changing surfaces. Steps lead to the changing rooms; pushchairs are left in the foyer. Free parking is a minute's walk away; a CHF 2 coin is needed for the locker. Parents do exercises with the little ones in the shallow part.",
+            "url": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin"
+          },
+          {
+            "field": "Full price",
+            "kind": "official",
+            "text": "The 2026/27 rate for Courtepin is CHF 324 per trimester. The organiser states explicitly that if a supplement for an adult is not listed in the table, adult entry is included. Missed sessions are not compensated; a trial is offered before registration, its price to be confirmed.",
+            "url": "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The operator's Courtepin course page lists a Saturday window of 14:00–17:00. It publishes no group times or session length.",
+            "url": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The pool's course listing for the babies' swimming course says the lessons are on Saturday afternoons from 14:00 to 16:30, for children from 4 months to 4 years. The operator's page gives a wider Saturday window of 14:00 to 17:00.",
+            "url": "https://piscinecourtepin.ch/de/kurse/"
+          }
+        ],
+        "remaining": [
+          "What time and how long is the session for your family's group, how large is the group, what does the trial cost, which language is used and what are the rules on submersion?",
+          "Is the Saturday course running this season, and what is the exact time of your family's group within the 14:00 to 17:00 (operator) or 14:00 to 16:30 (pool) window?",
+          "Is the trimester block compulsory, and what do a trial and single visits cost? The tariff page could not be opened in this review."
+        ]
+      },
+      "practical": {
+        "trial": {
+          "value": true,
+          "text": "A trial is offered before registration; its cost is not stated",
+          "source": "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements",
+          "checked": "2026-09-27"
+        },
+        "commitment": {
+          "value": true,
+          "text": "CHF 324 per trimester, adult entry included; missed sessions are not refunded",
+          "source": "https://www.dylan-bebesnageurs.ch/tarifs-et-abonnements",
+          "checked": "2026-09-27"
+        },
+        "changing": {
+          "value": true,
+          "text": "Changing boards in the changing rooms",
+          "source": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin",
+          "checked": "2026-09-27"
+        },
+        "parking": {
+          "value": true,
+          "text": "Free parking about a minute from the building",
+          "source": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin",
+          "checked": "2026-09-27"
+        },
+        "access": {
+          "value": false,
+          "text": "Stairs lead to the changing rooms; it is suggested to leave the pushchair in the foyer",
+          "source": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin",
+          "checked": "2026-09-27"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Indoor pool, water 29–30 °C",
+          "source": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin",
+          "checked": "2026-09-27"
+        }
+      },
+      "addressPrecision": "exact"
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "With the child",
+          "kind": "official",
+          "text": "Water 29–30 °C; pool 1.20–2.20 m. There is a small slide, equipment and changing surfaces. Steps lead to the changing rooms; pushchairs are left in the foyer. Free parking is a minute's walk away; a CHF 2 coin is needed for the locker. Parents do exercises with the little ones in the shallow part.",
+          "url": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The operator's Courtepin course page lists a Saturday window of 14:00–17:00. It publishes no group times or session length.",
+          "url": "https://www.dylan-bebesnageurs.ch/trouver-un-cours/courtepin"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The pool's course listing for the babies' swimming course says the lessons are on Saturday afternoons from 14:00 to 16:30, for children from 4 months to 4 years. The operator's page gives a wider Saturday window of 14:00 to 17:00.",
+          "url": "https://piscinecourtepin.ch/de/kurse/"
+        },
+        {
+          "field": "practical.trial",
+          "kind": "official",
+          "text": "The operator's tariff page says the trial lesson that comes before the quarterly subscriptions is free.",
+          "url": "https://www.dylan-bebesnageurs.ch/tarifs"
+        }
+      ],
+      "remaining": [
+        "Is the Saturday course running this season, and what is the exact time of your family's group within the 14:00 to 17:00 (operator) or 14:00 to 16:30 (pool) window?",
+        "What time and how long is the session for your family's group, how large is the group, which language is used and what are the rules on submersion?",
+        "Is the trimester block compulsory, and what does a single visit cost?",
+        "How do families book the free trial lesson, and on which dates is it offered at Courtepin?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "trial": {
+          "value": true,
+          "text": "The trial lesson before enrolment is free.",
+          "source": "https://www.dylan-bebesnageurs.ch/tarifs",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "swim-courtepin-babies",
+      "findings": [
+        {
+          "field": "practical.trial",
+          "kind": "official",
+          "text": "The operator's tariff page says the trial lesson that comes before the quarterly subscriptions is free.",
+          "url": "https://www.dylan-bebesnageurs.ch/tarifs"
+        }
+      ],
+      "remaining": [
+        "What time and how long is the session for your family's group, how large is the group, which language is used and what are the rules on submersion?",
+        "Is the trimester block compulsory, and what does a single visit cost?",
+        "How do families book the free trial lesson, and on which dates is it offered at Courtepin?"
+      ]
+    }
   }
 ];
 })();
