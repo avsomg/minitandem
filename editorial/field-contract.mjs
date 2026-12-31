@@ -1,5 +1,6 @@
 import {hasSwissMobile} from './contact-rule.mjs';
 import {accessValueProblem} from './open-access.mjs';
+import {deadlineValueProblem} from './visit-conditions.mjs';
 const text=value=>typeof value==='string'&&value.trim().length>0;
 const number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
 const strings=value=>Array.isArray(value)&&value.every(text);
@@ -83,7 +84,11 @@ export const FIELD_CONTRACT=Object.freeze({
   'practical.playArea':bool('A designated child play area is explicitly available; do not infer it from a family-friendly label.'),
   'practical.openAccess':spec('access','When a place visited on one\'s own (format self, outdoors, no dated events) can be visited, only as the official source states it. value is {mode,hours,days,season,closed,snow}, every part present, null when the source names no such limit. mode: free = the source says at any time; daylight = the source says daylight, dawn to dusk or the like; hours = published times, then hours {start,end} HH:mm. days: weekday numbers in order, Monday=1. season {from,to} MM-DD, both days included. closed [{from,to}] YYYY-MM-DD, dated closures of days that would otherwise be open. snow: true/false only when the source says the visit does or does not work in snow. Every stated part must be written in the quote. Silence, free admission, "public" or "freely accessible" without a time, an empty timetable or a photograph do not establish access: leave it unknown. A limit the source names but this form cannot hold (e.g. "in summer", "depending on weather") also makes it unknown; never drop the limit.',
     value=>accessValueProblem(value)==='',{problem:value=>{const problem=accessValueProblem(value);return problem&&`openAccess: ${problem}`;}}),
-  'practical.costNote':spec('string','Additional tariff conditions and missing costs. Never compute an unsupported all-in family price.',text)
+  'practical.costNote':spec('string','Additional tariff conditions and missing costs. Never compute an unsupported all-in family price.',text),
+  'practical.singleVisit':bool('Attending a single time is explicitly allowed (true) or explicitly refused (false) for this exact offer. A price, a single ticket, free entry, no booking, drop-in, a trial lesson or an optional subscription is not evidence. Not stated: unknown, null. true cannot stand beside a mandatory course or block purchase (practical.commitment true).'),
+  'practical.checkPlaces':bool('Families are explicitly advised or obliged to check for free places before coming (true), or explicitly told they need not (false). Never a number of places, a capacity or live availability; a price, free entry or a booking rule is not evidence. Not stated: unknown, null.'),
+  'practical.deadline':spec('deadline','Registration deadline of this exact offer; only when practical.booking is true. value is exactly {date:"YYYY-MM-DD"} (Swiss calendar day, included), {hours:1..999} (whole hours elapsed before the start) or {sessions:[{date,start:"HH:mm",by:"YYYY-MM-DD",time:"HH:mm" or null for the whole day}]}, sessions unique, ordered by date and start, each the date and start of exactly one event of the card. Every date, time and number must be written in the quote as a registration deadline; each session together with its deadline in one quote, and that quote writes no other session or deadline (bind several sessions separately). A deadline tied to one session is not a {date} or {hours} for the card. Years are 20xx. Do not compute a date from "the Friday before" or hours from days. Opening of registration, event dates, cancellation or discount deadlines are not this. Not stated: unknown, null.',
+    value=>deadlineValueProblem(value)==='',{problem:value=>{const problem=deadlineValueProblem(value);return problem&&`practical.deadline: ${problem}`;}})
 });
 export const PATCH_FIELDS=new Set(Object.keys(FIELD_CONTRACT).filter(k=>!k.startsWith('practical.')));
 export const PRACTICAL_FIELDS=Object.keys(FIELD_CONTRACT).filter(k=>k.startsWith('practical.')).map(k=>k.slice(10));
@@ -114,7 +119,11 @@ export function relevantPracticalFields(card){
 export function practicalFieldApplies(card,key){
   if(key==='openAccess')return openAccessApplies(card);
   if(['access','changing','toilet','feeding','playArea','parking','indoor','costNote'].includes(key))return true;
-  if(['booking','observe','leave','duration'].includes(key))return card.format!=='self'||card.practical?.scenario==='visit';
+  // A venue visited on one's own that has to be booked has visit conditions too.
+  const bookedVisit=card.format==='self'&&card.practical?.booking?.value===true;
+  if(key==='singleVisit')return ['group','individual','event'].includes(card.format)||bookedVisit;
+  if(['checkPlaces','deadline'].includes(key)&&bookedVisit)return true;
+  if(['booking','observe','leave','duration','checkPlaces','deadline'].includes(key))return card.format!=='self'||card.practical?.scenario==='visit';
   if(key==='standardGerman')return card.format!=='self'&&card.languages.some(x=>x==='DE'||x==='DE/FR');
   return card.format==='group'||card.format==='individual';
 }

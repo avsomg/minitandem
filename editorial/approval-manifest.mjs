@@ -7,7 +7,8 @@ import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {digest} from './jobs.mjs';
-import {PATCH_FIELDS,PRACTICAL_FIELDS,validDate} from './field-contract.mjs';
+import {PATCH_FIELDS,PRACTICAL_FIELDS,validDate,validateFieldValue} from './field-contract.mjs';
+import {CONDITION_KEYS,conditionCardProblem} from './visit-conditions.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 
 export const JOURNAL_FILE='editorial/approved-updates.json';
@@ -78,6 +79,16 @@ export function parseRuntime(text){
       draft.warnings!=null&&!Array.isArray(draft.warnings))throw Error(`${RUNTIME_FILE}: ${where} is malformed`);
     const unknown=Object.keys(draft.patch).find(key=>!PATCH_FIELDS.has(key))??Object.keys(practical).find(key=>!PRACTICAL_FIELDS.includes(key));
     if(unknown!==undefined)throw Error(`${RUNTIME_FILE}: ${where} patches an unknown field: ${unknown}`);
+    // A clean clone has no approval to look at, but it can refuse a visit condition that no approval could have carried.
+    for(const key of CONDITION_KEYS)if(Object.hasOwn(practical,key)){
+      const fact=practical[key];
+      exactKeys(fact,['value','text','source','checked'],[],`${where} practical.${key}`);
+      if(typeof fact.text!=='string'||!fact.text||typeof fact.source!=='string'||!fact.source.startsWith('https://')||!validDate(fact.checked))
+        throw Error(`${RUNTIME_FILE}: ${where} practical.${key} is malformed`);
+      validateFieldValue('practical.'+key,fact.value);
+    }
+    const inconsistent=conditionCardProblem({...baseRecord,...draft.patch,practical:{...baseRecord.practical,...practical}});
+    if(inconsistent)throw Error(`${RUNTIME_FILE}: ${where}: ${inconsistent}`);
   });
   return updates;
 }

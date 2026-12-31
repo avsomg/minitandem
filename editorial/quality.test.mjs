@@ -16,6 +16,15 @@ test('quality queue does not demand course conditions or menu prices from a cafe
   assert.ok(!row.missing.includes('commitment'));
 });
 
+test('coverage counts the visit conditions where they apply without adding them to any card\'s missing checks',()=>{
+  const group={...base,id:'group',format:'group'};
+  const booked={...base,id:'booked',practical:{booking:{value:true}}};
+  const report=qualityReport([base,group,booked],[],'2026-09-28');
+  const {singleVisit,checkPlaces,deadline}=report.coverage;
+  assert.deepEqual([singleVisit.applicable,checkPlaces.applicable,deadline.applicable],[2,2,1]);
+  for(const row of report.queue)for(const key of ['singleVisit','checkPlaces','deadline'])assert.ok(!row.missing.includes(key)&&!row.critical.includes(key));
+});
+
 test('imminent uncertain meeting outranks a distant venue and gets relevant questions',()=>{
   const event={...base,id:'event',name:'Meeting',format:'event',category:'music',status:'check',
     priceKind:'free',languages:[],events:[{date:'2026-09-29',start:'10:00',end:'11:00'}]};

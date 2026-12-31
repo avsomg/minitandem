@@ -10,6 +10,7 @@ import {readExternalReviewInputs,validateReceipt} from './external-review.mjs';
 import {locateQuote,evidenceProblem,validateSnapshot,writeJsonAtomic,publicUrl} from './evidence.mjs';
 import {PATCH_FIELDS,PRACTICAL_FIELDS,CLAIM_FIELDS,CRITICAL_FIELDS,validateFieldValue,validDate,fullReviewFields,openAccessApplies,FULL_REVIEW_UNKNOWN_TEXT,FULL_REVIEW_UNKNOWN_PRACTICAL_TEXT} from './field-contract.mjs';
 import {OPEN_ACCESS,draftAccessParts,quotePassage,unwrittenAccessParts} from './open-access.mjs';
+import {CONDITION_KEYS,CONDITION_FIELDS,conditionCardProblem,conditionEvidenceProblem,conditionTextProblem} from './visit-conditions.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {approvalSummary} from './catalogue-journal.mjs';
 import {emptyJournal} from './approval-manifest.mjs';
@@ -206,12 +207,17 @@ export function validateClaims(bundle,card,{now=new Date().toISOString()}={}){
       const unwritten=claim.field===OPEN_ACCESS?unwrittenAccessParts(claim.value,claim.quote,quotePassage(evidence.text,claim.quote)):[];
       if(unwritten.length)throw Error(`Invalid field claim: practical.openAccess ${unwritten.join(', ')} is not written in its quote, or its passage denies it or is ambiguous; without a clear passage the claim stays unknown`);
       if((CRITICAL.has(claim.field)||claim.field.startsWith('practical.'))&&(claim.kind!=='official'||claim.scope!=='exact-card'))throw Error('Critical claim requires exact official evidence');
+      const unsaid=CONDITION_FIELDS.includes(claim.field)?conditionEvidenceProblem(claim.field.slice(10),claim.value,[claim.quote],[quotePassage(evidence.text,claim.quote)]):'';
+      if(unsaid)throw Error(`Invalid field claim: ${claim.field}: ${unsaid}; without it the claim stays unknown`);
     }else if(claim.value!==null)throw Error('Unknown/conflicting claim must have null value');
   }
   return bundle;
 }
 export function assertConsistentClaims(claims){
   const values=new Map();
+  if(new Set(claims.filter(c=>c.field==='practical.deadline').map(c=>digest(c.value))).size>1)throw Error('Conflicting approved scalar claims: practical.deadline');
+  if(['practical.singleVisit','practical.commitment'].every(field=>claims.some(c=>c.field===field&&c.value===true)))
+    throw Error('Conflicting approved scalar claims: practical.singleVisit and practical.commitment');
   for(const claim of claims){
     if(!EXACT_FIELDS.has(claim.field)&&!claim.field.startsWith('practical.'))continue;
     if(Array.isArray(claim.value)||typeof claim.value==='object'||typeof claim.value==='string'&&claim.field.startsWith('practical.'))continue;
@@ -310,6 +316,18 @@ export function validateBindings(queue,draft,approved=[]){
       const captured=bindings.map(b=>zurichDay(snapshots.get(b.snapshotId).fetchedAt)).sort().at(-1),{checked}=draft.practicalPatch?.openAccess||{};
       if(!field.startsWith('review.')&&(checked<captured||checked>zurichDay(queue.now())))throw Error(`Access was not checked on the date it names: ${checked}, page captured ${captured}`);
     }
+    // Visit conditions: the quotes must say it, the public sentence adds no number, and the check is not older than its pages.
+    if(CONDITION_FIELDS.includes(targetField)){
+      const key=targetField.slice(10),quotes=bindings.map(b=>b.quote);
+      const unsaid=conditionEvidenceProblem(key,value,quotes,bindings.map(b=>quotePassage(snapshots.get(b.snapshotId).text,b.quote)));
+      if(unsaid)throw Error(`Invalid field value: ${targetField}: ${unsaid}`);
+      if(!field.startsWith('review.')){
+        const fact=draft.practicalPatch[key],invented=conditionTextProblem(key,fact,quotes);
+        if(invented)throw Error(`Invalid field value: ${targetField}: ${invented}`);
+        const captured=bindings.map(b=>zurichDay(snapshots.get(b.snapshotId).fetchedAt)).sort().at(-1);
+        if(fact.checked<captured||fact.checked>zurichDay(queue.now()))throw Error(`Invalid field value: ${targetField}: checked ${fact.checked}, page captured ${captured}`);
+      }
+    }
     if(field==='price'){
       const numbers=String(draft.patch.price).match(/\d+(?:[.,]\d+)?/g)||[];
       const quoted=bindings.flatMap(b=>b.quote.match(/\d+(?:[.,]\d+)?/g)||[]);
@@ -396,14 +414,18 @@ export function validateDraft(draft,card,{historical=false}={}){
         !date(fact.checked)?'checked needs a YYYY-MM-DD date':fact.checked>today()?'checked is in the future':!Object.hasOwn(fact,'value')?'no value':null;
       if(problem)throw Error(`Invalid practical patch: ${key}: ${problem}`);
       // What a fact says is its value, which the bindings and the reviewer check. Anything beside it would be published unchecked.
-      const beside=historical&&key!=='openAccess'?null:Object.keys(fact).find(name=>!['value','text','source','checked'].includes(name));
+      // openAccess and the visit conditions had no entries before their rules, so replayed journal entries are held to them too.
+      const strict=!historical||key==='openAccess'||CONDITION_KEYS.includes(key);
+      const beside=!strict?null:Object.keys(fact).find(name=>!['value','text','source','checked'].includes(name));
       if(beside)throw Error(`Invalid practical patch: ${key}: ${beside} is not part of a practical fact; only value is checked against the source`);
-      // openAccess had no entry before this rule, so a replayed journal entry is held to it too.
-      if(!historical||key==='openAccess')validateFieldValue('practical.'+key,fact.value);
+      if(strict)validateFieldValue('practical.'+key,fact.value);
       if(key==='openAccess'&&fact.value!==null&&!openAccessApplies({...updated,practical:{...card.practical,...draft.practicalPatch}}))
         throw Error('Invalid practical patch: openAccess: only for a place outdoors visited on one\'s own, without dated events');
     }
   }
+  // A change of events, booking or commitment must not leave a visit condition of the resulting card behind.
+  const inconsistent=conditionCardProblem({...updated,practical:{...card.practical,...draft.practicalPatch}});
+  if(inconsistent)throw Error('Invalid field value: '+inconsistent);
   if(draft.warnings&&!draft.warnings.every(w=>typeof w==='string'))throw Error('Invalid warnings');
   if(draft.patch.scheduleValidThrough!==undefined&&draft.patch.scheduleValidThrough!==null&&!date(draft.patch.scheduleValidThrough))throw Error('Invalid published schedule horizon');
   if(!historical&&draft.patch.scheduleValidThrough===null&&updated.events.length)throw Error('Cannot clear the published schedule horizon while dated events remain');

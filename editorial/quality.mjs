@@ -26,7 +26,7 @@ export function issueWeight(issue){
   return KIND_WEIGHT[issue.kind]??80;
 }
 export function qualityReport(records,sources,date,monitorState){
-  const fields=['booking','observe','trial','leave','commitment','groupSize','leader','standardGerman','access','changing'];
+  const fields=['booking','observe','trial','leave','commitment','groupSize','leader','standardGerman','access','changing','singleVisit','checkPlaces','deadline'];
   const active=records.filter(a=>!['closed','excluded'].includes(a.status));
   const watchedByRecord=new Map();
   for(const source of sources)for(const id of source.recordIds||[]){
@@ -70,7 +70,8 @@ export function qualityReport(records,sources,date,monitorState){
   return {generatedFor:date,records:active.length,unassigned:rows.length,stale:rows.filter(a=>a.stale).length,withoutMonitor:rows.filter(a=>!a.watched.length).length,
     ending:rows.filter(a=>a.ending).length,sourceAffected:rows.filter(a=>a.sourceIssues.length).length,imminent:rows.filter(a=>a.nextEvent&&a.nextEvent<=horizon).length,
     coverage:Object.fromEntries(fields.map(key=>{
-      const applicable=active.filter(a=>practicalFieldApplies(a,key)||a.practical?.[key]?.value!=null);
+      // A registration deadline is a gap only where one has to register.
+      const applicable=active.filter(a=>(key==='deadline'?a.practical?.booking?.value===true:practicalFieldApplies(a,key))||a.practical?.[key]?.value!=null);
       return [key,{known:applicable.filter(a=>a.practical?.[key]?.value!=null).length,
         unknown:applicable.filter(a=>a.practical?.[key]?.value==null).length,applicable:applicable.length,notApplicable:active.length-applicable.length}];
     })),queue:rows};

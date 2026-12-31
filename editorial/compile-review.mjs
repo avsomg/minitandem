@@ -7,6 +7,7 @@ import {digest} from './jobs.mjs';
 import {validateDraft,validateFullReview,applyDraftRecord} from './workflow.mjs';
 import {fullReviewFields} from './field-contract.mjs';
 import {draftAccessParts} from './open-access.mjs';
+import {CONDITION_KEYS} from './visit-conditions.mjs';
 import {publicApprovedUpdates,approvalSummary} from './catalogue-journal.mjs';
 import {JOURNAL_FILE,present,verifyPublicApprovals,assertJournalNotShorter,writeApprovals} from './approval-manifest.mjs';
 import {PROJECT_ID} from './project-id.mjs';
@@ -41,6 +42,8 @@ export function verifyJournal(updates,{currentIds,privateRoot=here,publicOnly=fa
       ...Object.keys(update.draft.practicalPatch||{}).map(k=>'practical.'+k),...(update.draft.warnings?['practical.warnings']:[]),...draftAccessParts(update.draft)];
     assert.ok(changed.every(field=>approval.checkedFields?.includes(field)),'Approval omits changed fields');
     if(update.draft.practicalPatch?.openAccess)assert.ok(approval.approvedBindings?.includes('practical.openAccess'),'Access fact lacks binding approval');
+    for(const key of CONDITION_KEYS)if(Object.hasOwn(update.draft.practicalPatch||{},key))
+      assert.ok(approval.approvedBindings?.includes('practical.'+key),'Visit condition lacks binding approval: '+key);
     if(update.draft.reviewCoverage){
       validateFullReview(update.draft,update.baseRecord,{date:update.approvedOn});
       assert.ok(fullReviewFields(update.baseRecord).every(field=>approval.checkedCoverage?.includes(field)),'Full review lacks independent coverage approval');

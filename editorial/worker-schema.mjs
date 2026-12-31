@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import Ajv from 'ajv';
 import {CLAIM_FIELDS,FIELD_CONTRACT} from './field-contract.mjs';
 import {PROJECT_ID} from './project-id.mjs';
+import {DEADLINE_SCHEMA} from './visit-conditions.mjs';
 
 const object=properties=>({type:'object',additionalProperties:false,properties,required:Object.keys(properties)});
 const literal=value=>({type:'string',enum:[value]});
@@ -31,6 +32,7 @@ export function claimValueSchema(field){
   if(rule.type==='integer[]')return {type:'array',items:{type:'integer',minimum:1,maximum:7}};
   if(rule.type==='string[]')return {type:'array',items:field==='languages'?{type:'string',enum:['DE','FR','DE/FR','EN','none']}:nonempty};
   if(rule.type==='access')return access;
+  if(rule.type==='deadline')return DEADLINE_SCHEMA;
   throw Error('No native worker schema for '+field);
 }
 const common={key:nonempty,scope:{type:'string',enum:['exact-card','venue-only','uncertain']},
