@@ -48,7 +48,10 @@ test('combined conditions use explicit facts, not the absence of restrictions',(
   assert.equal(P.matchesNeeds(allowed.get('sellenhof-group'),new Set(['small'])),true);
   assert.equal(P.matches(allowed.get('krabbel-giffers'),'walkin'),false);
   assert.equal(allowed.get('swim-courtepin-babies').practical.trial.value,true);
-  assert.match(allowed.get('swim-courtepin-babies').practical.trial.text,/cost is not stated/);
+  // The trial is published as free, so no open question may still ask its price; the regular price and booking questions can stay.
+  const open=allowed.get('swim-courtepin-babies').research.remaining;
+  assert.ok(open.length);
+  assert.deepEqual(Array.from(open.filter(q=>/trial[^,?]*\b(cost|price)|\b(cost|price) of (a |the )?trial|how much[^,?]*\btrial/i.test(q))),[]);
 });
 test('when filter never invents dates from regular opening hours and excludes ended events',()=>{
   assert.equal(P.matchesWhen(allowed.get('conservatoire'),'today','2026-09-27'),false);

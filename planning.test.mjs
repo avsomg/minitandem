@@ -143,7 +143,8 @@ test('combined conditions use explicit facts, not the absence of restrictions',(
   assert.equal(P.matchesNeeds(byId.get('sellenhof-group'),new Set(['small'])),true);
   assert.equal(P.matches(byId.get('krabbel-giffers'),'walkin'),false);
   assert.equal(byId.get('swim-courtepin-babies').practical.trial.value,true);
-  assert.match(byId.get('swim-courtepin-babies').practical.trial.text,/cost is not stated/);
+  assert.equal(byId.get('swim-courtepin-babies').practical.trial.text,'The trial lesson before enrolment is free.');
+  assert.equal(byId.get('swim-courtepin-babies').practical.trial.source,'https://www.dylan-bebesnageurs.ch/tarifs');
 });
 
 test('blocking closures and old tariffs appear before generic unknowns',()=>{
