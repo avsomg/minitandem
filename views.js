@@ -206,13 +206,18 @@
       return (single ? askSpan(t(single)) : '') +
         (replaced ? '' : ['book', 'trial'].includes(access) || ['course', 'full'].includes(access) && !gone(a) ? askSpan(t('row.' + (access === 'course' && a.practical?.commitment?.value === true ? 'term' : access))) : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
         (due ? askSpan(due) : '') + rules.map(r => askSpan(sessionText(r))).join('') +
-        (places ? askSpan(t(places)) : '') +
+        // A course mark already says to ask for a place; a second warning about places would only repeat it.
+        (places && access !== 'course' ? askSpan(t(places)) : '') +
         (P.entryRules(a).length && !gone(a) ? askSpan(t('row.entryRule')) : '');
     }
-    function askMark(a, {noTimes = false, language = false} = {}) {
+    // table: a list row, which in the table layout has columns for age, price and times. There only the booking question is left to ask.
+    function askMark(a, {noTimes = false, language = false, table = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
-      const ask = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : '', language && !a.languages.length ? 'language' : ''].filter(Boolean).map(k => t('ask.' + k));
-      return ask.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: ask.join(', ')}))}</span>` : '';
+      const keys = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', F.bounds(a) || fits || P.ageRecommended(a) ? '' : 'age', F.noPrice(a) ? 'price' : '', noTimes ? 'times' : '', language && !a.languages.length ? 'language' : ''].filter(Boolean);
+      const mark = (list, cls = '') => `<span class="r-mark ask${cls}">${esc(t('row.ask', {what: list.map(k => t('ask.' + k)).join(', ')}))}</span>`;
+      if (!keys.length) return '';
+      if (!table || keys.join() === 'booking') return mark(keys);
+      return mark(keys, ' r-narrow') + (keys[0] === 'booking' ? mark(['booking'], ' r-desk') : '');
     }
     // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
     const scheduleMark = (a, status, when) => when === null && (C.requiresSessionDate(a) || status === 'check' && C.meets(a)) && !C.isOver(a) ? `<span class="r-mark ask">${esc(t('row.checkSchedule'))}</span>` : '';
@@ -234,7 +239,7 @@
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
       // A dated closure after the confirmed hours ran out is said first, and the hours stay marked as unconfirmed.
       const ended = [when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '', C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended', {date: F.shortDate(a.scheduleValidThrough)})) : ''].filter(Boolean).join('. ');
-      const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a, date, start) + singleMark(a) + askMark(a, {noTimes: noSchedule});
+      const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-narrow"><span class="r-mark ask">${ended}</span></span>` : '') + weightMark(a) + bookingMark(a, date, start) + singleMark(a) + askMark(a, {noTimes: noSchedule, table: true});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         // Only the date is left to say; the card's page has the whole sentence, whose end, the date, a phone row would cut off.

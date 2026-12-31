@@ -223,6 +223,29 @@ test('places to check is a visible warning with or without booking, and never a 
   }
 });
 
+test('a course row asks for a place once; the payment condition stays and other rows keep the warning',()=>{
+  const course=card('course',{practical:facts({commitment:true,checkPlaces:true})}),plainCourse=card('plain-course',{priceKind:'course',practical:facts({checkPlaces:true})});
+  const open=card('open',{practical:facts({booking:true,checkPlaces:true})});
+  for(const lang of LANGS){
+    const S=stack([course,plainCourse,open],{lang}),places=S.said('row.checkPlaces');
+    for(const [a,key] of [[course,'row.term'],[plainCourse,'row.course']]){
+      const row=S.V.row(a);
+      assert.equal(count(row,S.said(key)),1,`${lang} ${a.id}`);
+      assert.ok(!row.includes(places),`${lang} ${a.id}`);
+    }
+    assert.equal(count(S.V.row(open),places),1,lang);
+  }
+});
+
+test('the table layout keeps the booking question and leaves out what its columns already say',()=>{
+  const unknown=card('unknown',{priceKind:'unknown'});
+  for(const lang of LANGS){
+    const S=stack([unknown],{lang}),row=S.V.row(unknown);
+    assert.ok(row.includes(`<span class="r-mark ask r-desk">${S.said('row.ask',{what:S.t('ask.booking')})}</span>`),lang);
+    assert.ok(row.includes('<span class="r-mark ask r-narrow">'),lang);
+  }
+});
+
 test('the public page shows the verified copy of the new facts under their own labels',()=>{
   const a=card('page',{practical:{booking:{value:true},singleVisit:{value:false,text:'No single lessons.'},checkPlaces:{value:true,text:'Ask for places.'},
     deadline:{value:{hours:24},text:'Register a day ahead.'}},research:{findings:[],remaining:[]}});
