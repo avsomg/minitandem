@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T11:39:10.566Z",
+  "generatedAt": "2026-12-31T22:12:17.369Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -6186,6 +6186,20 @@
       "monitoring": "not-configured"
     },
     {
+      "id": "source-8bf1cbf6956a",
+      "url": "https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf",
+      "recordIds": [
+        "maison-petits-villarlod"
+      ],
+      "regions": [
+        "sarine"
+      ],
+      "labels": [
+        "Additional check: practical.booking"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
       "id": "source-9d24d4be4e27",
       "url": "https://crossiety.app/groups/1274",
       "recordIds": [
@@ -7841,6 +7855,20 @@
       ],
       "labels": [
         "AEF calendar: first meeting"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-caeecbfaad39",
+      "url": "https://www.espacefamille.net/activites-en-famille",
+      "recordIds": [
+        "aef-bulle"
+      ],
+      "regions": [
+        "gruyere"
+      ],
+      "labels": [
+        "Additional check: Price and registration"
       ],
       "monitoring": "not-configured"
     },

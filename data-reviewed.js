@@ -196963,6 +196963,1621 @@
         "How do families book the free trial lesson, and on which dates is it offered at Courtepin?"
       ]
     }
+  },
+  {
+    "jobId": "fffce9c0-91a7-456f-9713-3cdb0323401e",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "minimove-villars-sur-glane",
+      "name": "MiniMove Villars-sur-Glâne",
+      "category": "movement",
+      "town": "Villars-sur-Glâne",
+      "route": "local",
+      "format": "group",
+      "status": "active",
+      "min": null,
+      "max": null,
+      "age": "Preschool age, with an adult reference person",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Sundays, 09:30–12:00, on the individually listed dates (next: 10 January 2027; last listed: 14 March 2027).",
+      "days": [
+        7
+      ],
+      "events": [
+        {
+          "date": "2027-01-10",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-01-24",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-02-07",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-02-14",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-02-21",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-02-28",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-03-07",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        },
+        {
+          "date": "2027-03-14",
+          "start": "09:30",
+          "end": "12:00",
+          "address": "Ecole primaire de Villars-Vert, Route de Villars-Vert 50, 1752 Villars-sur-Glâne"
+        }
+      ],
+      "address": "Villars-Vert primary school, Route de Villars-Vert 50, 1752 Villars-sur-Glâne",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "Fondation IdéeSport",
+          "phone": "062 286 01 55",
+          "email": "romandie@ideesport.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+          "label": "Organiser's programme page"
+        }
+      ],
+      "notes": [
+        "For preschool children with an adult reference person. No registration.",
+        "Bring indoor shoes and sports clothes.",
+        "The organiser takes photos and videos in the hall for its own communication. Insurance is up to the participants."
+      ],
+      "checked": "2026-12-28",
+      "scheduleValidThrough": "2027-03-14",
+      "reviewAfter": "2027-01-25",
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The organiser lists ten Sunday sessions from 10 January to 14 March 2027, each from 09:30 to 12:00. The table marks 24 January as a special event on resilience, 31 January as an event with Pedibus and 7 March as a special event on relaxation.",
+            "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+          },
+          {
+            "field": "Participation",
+            "kind": "official",
+            "text": "Taking part is free and needs no registration.",
+            "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+          }
+        ],
+        "remaining": [
+          "From what age is the hall suitable? The page says only \"preschool age\".",
+          "Which language is spoken in the sessions?",
+          "Does the adult join in the activities or mainly watch?"
+        ]
+      },
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "No registration is needed.",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+          "checked": "2026-12-28"
+        },
+        "duration": {
+          "value": 150,
+          "text": "One session runs from 09:30 to 12:00, about 150 minutes.",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+          "checked": "2026-12-28"
+        },
+        "indoor": {
+          "value": true,
+          "text": "The sessions take place in a sports hall; indoor shoes are needed.",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+          "checked": "2026-12-28"
+        }
+      },
+      "region": "sarine",
+      "parentDetails": "The offer is for children together with one adult reference person. The page does not say whether that adult takes part actively or only watches.",
+      "intro": "A sports hall opens on Sundays for fun and movement for preschool children with an adult, with a balanced snack.",
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Route de Villars-Vert 50 1752 Villars-sur-Glâne",
+        "lat": 46.80007553100586,
+        "lon": 7.131546974182129,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+50+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-12-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The organiser lists ten Sunday sessions from 10 January to 14 March 2027, each from 09:30 to 12:00. The table marks 24 January as a special event on resilience, 31 January as an event with Pedibus and 7 March as a special event on relaxation.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+        },
+        {
+          "field": "Participation",
+          "kind": "official",
+          "text": "Taking part is free and needs no registration.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+        },
+        {
+          "field": "practical.commitment",
+          "kind": "official",
+          "text": "The organiser states that taking part is free. No course, block or subscription purchase is mentioned. The page does not say whether a family may attend just once.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+        }
+      ],
+      "remaining": [
+        "From what age is the hall suitable? The page says only \"preschool age\".",
+        "Which language is spoken in the sessions?",
+        "Does the adult join in the activities or mainly watch?",
+        "Can families come for a single visit? The page does not say."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": false,
+          "text": "Taking part is free, so no course, block or subscription has to be bought.",
+          "source": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "minimove-villars-sur-glane",
+      "findings": [
+        {
+          "field": "practical.commitment",
+          "kind": "official",
+          "text": "The organiser states that taking part is free. No course, block or subscription purchase is mentioned. The page does not say whether a family may attend just once.",
+          "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane"
+        }
+      ],
+      "remaining": [
+        "Can families come for a single visit? The page does not say."
+      ]
+    }
+  },
+  {
+    "jobId": "cdfd72f3-1183-4fee-a655-fcfb0babb43d",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "snowli-weekly",
+      "name": "Snowli-Weekly · ski course",
+      "category": "movement",
+      "town": "Schwarzsee",
+      "route": "schwarzsee",
+      "format": "group",
+      "status": "active",
+      "min": 4,
+      "max": null,
+      "age": "4 to about 7 years",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Monday to Thursday, two lessons in a row (100 minutes) per day, 10:00–11:40 or 14:00–15:40",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "events": [],
+      "address": "Skischulbüro (ski school office, meeting point), Schwarzsee",
+      "price": "CHF 320.- for the whole four-day Snowli-Weekly course (Monday to Thursday); included extras not published",
+      "priceKind": "course",
+      "amount": 320,
+      "contacts": [
+        {
+          "name": "snowcenter.ch Ski- und Snowboardschule",
+          "phone": "026 412 00 18",
+          "email": ""
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+          "label": "Ski courses and prices"
+        },
+        {
+          "url": "https://www.swiss-ski-school.ch/de/schulen/schweizer-skischule-schwarzsee-snowcenter-ch-gmbh/",
+          "label": "School and teaching languages"
+        },
+        {
+          "url": "https://www.sss-schwarzsee.ch/kurse/agb/",
+          "label": "Cancellation"
+        }
+      ],
+      "notes": [
+        "Four days, two lessons in a row (100 minutes) per day.",
+        "At least 5 participants per instructor is published; no maximum group size is given.",
+        "Registration closes on Thursday for the following week.",
+        "For the Christmas, New Year and sports weeks, booking two weeks ahead is recommended.",
+        "On Fridays the school recommends booking a private lesson instead of the weekly course.",
+        "Lessons take place in the training area.",
+        "Lessons take place in any weather (general terms of the ski school).",
+        "A no-show without cancellation 24 hours in advance may be charged a 20% administration fee of the booking amount."
+      ],
+      "checked": "2026-12-08",
+      "ageUpperUncertainFrom": 7,
+      "research": {
+        "date": "2026-12-08",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Format",
+            "text": "Weekly: from 4 to about 7 years, minimum five children, four days Mon–Thu of 100 minutes, CHF 320.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+            "kind": "official"
+          },
+          {
+            "field": "Cancellation",
+            "text": "The school's rules provide for 24 hours' notice of cancellation; an administrative fee of 20% is possible. In case of illness or injury, a medical certificate is required for a refund.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/agb/",
+            "kind": "official"
+          },
+          {
+            "field": "Course details",
+            "kind": "official",
+            "text": "The course page lists Snowli-Weekly as a beginner weekly course for children aged 4 to about 7, Monday to Thursday, with lessons at 10:00–11:40 or 14:00–15:40, meeting at the ski school office, for CHF 320. The page gives no season dates.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+          },
+          {
+            "field": "Meeting point",
+            "kind": "official",
+            "text": "The course page names the ski school office as the meeting point for the Snowli-Weekly. It gives no street address for the office; the contact block lists the school as 1716 Schwarzsee.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "Registration for the Snowli-Weekly closes on Thursday for the following week. The school recommends registering two weeks ahead for the Christmas, New Year and sports weeks.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+          },
+          {
+            "field": "Weekly course listing",
+            "kind": "official",
+            "text": "The ski school's course page currently lists the Snowli-Weekly for children aged 4 to about 7, Monday to Thursday, for CHF 320, with registration by Thursday for the following week.",
+            "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+          }
+        ],
+        "remaining": [
+          "Confirm the 2026/27 season, tickets and rental, the instructor's language, parent presence and the terms of a trial lesson.",
+          "Is a parent allowed to stay during the lesson?",
+          "In which language is the course taught?",
+          "Which dates does the winter season run, and is the course offered in 2026/27?",
+          "Where exactly is the ski school office (meeting point) located in Schwarzsee?",
+          "Which dates does the winter season run?"
+        ]
+      },
+      "practical": {
+        "warnings": [
+          "The rate is not marked with the 2026/27 season; check snow, rental and tickets"
+        ],
+        "booking": {
+          "value": true,
+          "text": "Advance registration is required; the registration deadline is Thursday for the following week.",
+          "source": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+          "checked": "2026-12-08"
+        },
+        "duration": {
+          "value": 100,
+          "text": "100 minutes per day (two lessons in a row), on four days.",
+          "source": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+          "checked": "2026-12-08"
+        }
+      },
+      "region": "sense",
+      "reviewAfter": "2027-01-08",
+      "addressPrecision": "area",
+      "parentDetails": "Conditions for adult participation not published",
+      "intro": "Beginner ski course for children aged 4 to about 7, offered as a weekly course at the Schwarzsee ski school."
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Format",
+          "text": "Weekly: from 4 to about 7 years, minimum five children, four days Mon–Thu of 100 minutes, CHF 320.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+          "kind": "official"
+        },
+        {
+          "field": "Cancellation",
+          "text": "The school's rules provide for 24 hours' notice of cancellation; an administrative fee of 20% is possible. In case of illness or injury, a medical certificate is required for a refund.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/agb/",
+          "kind": "official"
+        },
+        {
+          "field": "Course details",
+          "kind": "official",
+          "text": "The course page lists Snowli-Weekly as a beginner weekly course for children aged 4 to about 7, Monday to Thursday, with lessons at 10:00–11:40 or 14:00–15:40, meeting at the ski school office, for CHF 320. The page gives no season dates.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        },
+        {
+          "field": "Meeting point",
+          "kind": "official",
+          "text": "The course page names the ski school office as the meeting point for the Snowli-Weekly. It gives no street address for the office; the contact block lists the school as 1716 Schwarzsee.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        },
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "Registration for the Snowli-Weekly closes on Thursday for the following week. The school recommends registering two weeks ahead for the Christmas, New Year and sports weeks.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        },
+        {
+          "field": "Weekly course listing",
+          "kind": "official",
+          "text": "The ski school's course page currently lists the Snowli-Weekly for children aged 4 to about 7, Monday to Thursday, for CHF 320, with registration by Thursday for the following week.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        },
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The ski school lists the Snowli-Weekly as a weekly course of four days with two lessons in a row (100 minutes) per day, for one course price of CHF 320. The page shows no single-day price for this product.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        }
+      ],
+      "remaining": [
+        "Confirm the 2026/27 season, tickets and rental, the instructor's language, parent presence and the terms of a trial lesson.",
+        "Is a parent allowed to stay during the lesson?",
+        "In which language is the course taught?",
+        "Which dates does the winter season run, and is the course offered in 2026/27?",
+        "Where exactly is the ski school office (meeting point) located in Schwarzsee?",
+        "Which dates does the winter season run?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": true,
+          "text": "The Snowli-Weekly is sold as one four-day course (Monday to Thursday) with a single course price. Buying the whole course is required; attendance rules are not part of this.",
+          "source": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "snowli-weekly",
+      "findings": [
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The ski school lists the Snowli-Weekly as a weekly course of four days with two lessons in a row (100 minutes) per day, for one course price of CHF 320. The page shows no single-day price for this product.",
+          "url": "https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "c37bc6d4-0678-4744-9c57-7e42c83d4005",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "artist-factory-parent",
+      "name": "Artist Factory · music with a parent",
+      "category": "music",
+      "town": "Givisiez",
+      "region": "sarine",
+      "route": "detour",
+      "format": "group",
+      "status": "active",
+      "min": 1.5,
+      "max": 4,
+      "age": "18 months–4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Weekly group lessons of 45 minutes; the weekday and time are not shown on the course page.",
+      "days": [],
+      "events": [],
+      "address": "Route du Mont Carmel 5, 1762 Givisiez",
+      "price": "CHF 147 per billing cycle (billed every two months) for the 45-minute weekly parent–child class, plus a school fee of CHF 15 per pupil per cycle",
+      "priceKind": "course",
+      "amount": 147,
+      "contacts": [
+        {
+          "name": "Artist Factory · administration",
+          "phone": "+41 26 525 09 02",
+          "email": "info@artistfactory.ch"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Parent–child programme",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "label": "2026 timetable, Fribourg branch",
+          "url": "https://www.artistfactory.ch/doc/AF_horaires_15.pdf"
+        },
+        {
+          "label": "Prices and mandatory fee",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "label": "FAQ: trial lesson and cancellation terms",
+          "url": "https://www.artistfactory.ch/infos/faq"
+        },
+        {
+          "label": "Address and transport",
+          "url": "https://www.artistfactory.ch/infos/contact"
+        }
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-05",
+      "notes": [
+        "Siblings under 18 months are welcome and take part in the class free of charge."
+      ],
+      "intro": "Parent–child music class for children aged 18 months to 4 years, held as weekly 45-minute group lessons with an accompanying adult. Lessons combine nursery rhymes, finger games, songs, movement, listening, instrument discovery and improvisation, and basic musical vocabulary. Classes have 4 to 6 children.",
+      "research": {
+        "date": "2026-12-16",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Age and group",
+            "kind": "official",
+            "text": "The programme is for ages 18 months to 4 years, 45 minutes weekly, 4–6 children. An adult takes part together with the child.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Trial lesson and commitment",
+            "kind": "official",
+            "text": "The school offers a free trial lesson without obligation. After enrolment, the course runs until the end of the school year and renews automatically. Cancellation requires a letter by post by 31 May.",
+            "url": "https://www.artistfactory.ch/infos/faq"
+          },
+          {
+            "field": "Schedule and group",
+            "kind": "official",
+            "text": "The parent–child class is a weekly 45-minute group lesson for 4 to 6 children. The course page does not show the weekday or time.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Price",
+            "kind": "official",
+            "text": "The parent–child class costs CHF 147 per billing cycle, and a school fee of CHF 15 per student per cycle is charged separately. A school year has four two-month billing cycles.",
+            "url": "https://www.artistfactory.ch/cours/tarifs"
+          },
+          {
+            "field": "Price",
+            "kind": "official",
+            "text": "The parent–child class costs CHF 147 per two-month billing cycle. A separate school fee of CHF 15 per pupil per cycle is also listed, and the FAQ says the course price does not include it, so both are charged each cycle. Whether any further total applies is not stated.",
+            "url": "https://www.artistfactory.ch/cours/tarifs"
+          },
+          {
+            "field": "Siblings",
+            "kind": "official",
+            "text": "On the parent–child programme page, siblings of the enrolled child who are under 18 months are welcome and take part in the class free of charge.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Age, length and group size",
+            "kind": "official",
+            "text": "The parent–child class is for children aged 18 months to 4 years, with weekly 45-minute group lessons and classes of 4 to 6 children.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          }
+        ],
+        "remaining": [
+          "How exactly does the free trial lesson work for an adult–child pair? Is it possible to start in the middle of a cycle, and how is the first invoice recalculated?",
+          "Which weekday and time does the parent–child group meet at the Givisiez academy, and is a place currently available?",
+          "Is there visitor parking at the academy itself, and is the entrance accessible with a stroller?",
+          "Which weekday and time does the parent–child class meet, and is a place currently available?",
+          "Who leads the parent–child class and in which language is it taught?",
+          "Which weekday and time does the parent–child class meet, at which branch does it take place, and is a place currently available?",
+          "Is there visitor parking at the venue where the class is held, and is the entrance accessible with a stroller?",
+          "How exactly does the trial lesson work for an adult–child pair, and is it free for this class?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Booking through the school is required",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "trial": {
+          "value": true,
+          "text": "The school offers a free trial lesson; agree the format for this particular group",
+          "source": "https://www.artistfactory.ch/infos/faq",
+          "checked": "2026-09-28"
+        },
+        "commitment": {
+          "value": true,
+          "text": "After enrolment, commitment until the end of the school year; cancellation by letter by post by 31 May, otherwise it renews",
+          "source": "https://www.artistfactory.ch/infos/faq",
+          "checked": "2026-09-28"
+        },
+        "groupSize": {
+          "value": 6,
+          "text": "4–6 children",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "duration": {
+          "value": 45,
+          "text": "45 minutes",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": null,
+          "text": "The course page does not say where the parent–child class takes place",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-11-07"
+        },
+        "parking": {
+          "value": null,
+          "text": "The contact page lists the La Chassotte car park about 400 m from the academy; visitor parking at the academy itself is not stated",
+          "source": "https://www.artistfactory.ch/infos/contact",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "A school fee of CHF 15 per student per billing cycle is charged in addition to the course price.",
+          "text": "A school fee of CHF 15 per student per billing cycle is charged in addition to the course price.",
+          "source": "https://www.artistfactory.ch/cours/tarifs",
+          "checked": "2026-11-07"
+        },
+        "warnings": [
+          "The PDF shows available places as of 22 September; confirm availability before booking",
+          "After enrolment, a commitment applies until the end of the school year"
+        ],
+        "gallery": "https://www.artistfactory.ch/cours/eveil_musical"
+      },
+      "parentDetails": "An accompanying adult (parent, grandparent or similar) attends with the young child and shares the lesson with them; the page does not say whether the adult must stay for the whole session.",
+      "geo": {
+        "label": "Route du Mont-Carmel 5 1762 Givisiez",
+        "lat": 46.813392639160156,
+        "lon": 7.136007308959961,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+Mont+Carmel+5+1762+Givisiez&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Age and group",
+          "kind": "official",
+          "text": "The programme is for ages 18 months to 4 years, 45 minutes weekly, 4–6 children. An adult takes part together with the child.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Trial lesson and commitment",
+          "kind": "official",
+          "text": "The school offers a free trial lesson without obligation. After enrolment, the course runs until the end of the school year and renews automatically. Cancellation requires a letter by post by 31 May.",
+          "url": "https://www.artistfactory.ch/infos/faq"
+        },
+        {
+          "field": "Schedule and group",
+          "kind": "official",
+          "text": "The parent–child class is a weekly 45-minute group lesson for 4 to 6 children. The course page does not show the weekday or time.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Price",
+          "kind": "official",
+          "text": "The parent–child class costs CHF 147 per billing cycle, and a school fee of CHF 15 per student per cycle is charged separately. A school year has four two-month billing cycles.",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "field": "Price",
+          "kind": "official",
+          "text": "The parent–child class costs CHF 147 per two-month billing cycle. A separate school fee of CHF 15 per pupil per cycle is also listed, and the FAQ says the course price does not include it, so both are charged each cycle. Whether any further total applies is not stated.",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "field": "Siblings",
+          "kind": "official",
+          "text": "On the parent–child programme page, siblings of the enrolled child who are under 18 months are welcome and take part in the class free of charge.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Age, length and group size",
+          "kind": "official",
+          "text": "The parent–child class is for children aged 18 months to 4 years, with weekly 45-minute group lessons and classes of 4 to 6 children.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Trial lesson",
+          "kind": "official",
+          "text": "The parent–child music class section offers a button to book a trial lesson. The school's general trial page says the first trial lesson is free and without commitment, but it does not name this parent–child group, and the group section gives no trial price, length or format.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        }
+      ],
+      "remaining": [
+        "How exactly does the free trial lesson work for an adult–child pair? Is it possible to start in the middle of a cycle, and how is the first invoice recalculated?",
+        "Which weekday and time does the parent–child group meet at the Givisiez academy, and is a place currently available?",
+        "Is there visitor parking at the academy itself, and is the entrance accessible with a stroller?",
+        "Which weekday and time does the parent–child class meet, and is a place currently available?",
+        "Who leads the parent–child class and in which language is it taught?",
+        "Which weekday and time does the parent–child class meet, at which branch does it take place, and is a place currently available?",
+        "Is there visitor parking at the venue where the class is held, and is the entrance accessible with a stroller?",
+        "How exactly does the trial lesson work for an adult–child pair, and is it free for this class?",
+        "How exactly does the trial lesson work for the parent–child group (format, length), and is it free for this class?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "trial": {
+          "value": true,
+          "text": "A trial lesson can be booked for the parent–child group; check the trial format for this group with the school",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "artist-factory-parent",
+      "findings": [
+        {
+          "field": "Trial lesson",
+          "kind": "official",
+          "text": "The parent–child music class section offers a button to book a trial lesson. The school's general trial page says the first trial lesson is free and without commitment, but it does not name this parent–child group, and the group section gives no trial price, length or format.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        }
+      ],
+      "remaining": [
+        "How exactly does the trial lesson work for the parent–child group (format, length), and is it free for this class?"
+      ]
+    }
+  },
+  {
+    "jobId": "4e9f4e8d-8e51-443e-846b-8ca6503f2e07",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "danse-turin",
+      "name": "Danse parent-enfant · FDance Fitness",
+      "category": "movement",
+      "town": "Marly",
+      "route": "fribourg",
+      "format": "group",
+      "status": "active",
+      "min": 2,
+      "max": 4,
+      "age": "2–4 years",
+      "parent": "yes",
+      "languages": [
+        "FR"
+      ],
+      "schedule": "Tuesday 09:15–10:15",
+      "days": [
+        2
+      ],
+      "events": [],
+      "address": "FDance Fitness, Route de Chésalles 7, Marly",
+      "price": "CHF 540 / September–June / adult–child pair",
+      "priceKind": "year",
+      "amount": 540,
+      "contacts": [
+        {
+          "name": "",
+          "phone": "",
+          "email": "contact@cristinadanse.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cristinadanse.ch/danse-parent-enfant/",
+          "label": "Official source"
+        },
+        {
+          "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/",
+          "label": "Instructor"
+        }
+      ],
+      "notes": [
+        "With a second child, the total cost for September–June is CHF 720.",
+        "Ask about places and a trial session."
+      ],
+      "checked": "2026-09-27",
+      "research": {
+        "date": "2026-12-29",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Instructor",
+            "kind": "official",
+            "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+            "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+          },
+          {
+            "field": "Participation and clothing",
+            "kind": "official",
+            "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          },
+          {
+            "field": "Registration",
+            "kind": "official",
+            "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+            "url": "https://cristinadanse.ch/danse-parent-enfant/"
+          }
+        ],
+        "remaining": [
+          "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.",
+          "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+        ]
+      },
+      "region": "sarine",
+      "reviewAfter": "2026-12-26",
+      "practical": {},
+      "geo": {
+        "label": "Route de Chésalles 7 1723 Marly",
+        "lat": 46.771568298339844,
+        "lon": 7.159298896789551,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=FDance+Fitness+Route+de+Ch%C3%A9salles+7+Marly&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Instructor",
+          "kind": "official",
+          "text": "The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology.",
+          "url": "https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/"
+        },
+        {
+          "field": "Participation and clothing",
+          "kind": "official",
+          "text": "The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        },
+        {
+          "field": "Registration",
+          "kind": "official",
+          "text": "The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        },
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The Marly course is priced as an annual course: CHF 540 per school year (September to June) for one adult and one child.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        }
+      ],
+      "remaining": [
+        "The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.",
+        "Is advance registration required for the Marly Tuesday course, and by when? The Saturday 18:00 deadline on the page applies only to the Farvagny Sunday sessions."
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": true,
+          "text": "The Marly course is sold as an annual course for the school year.",
+          "source": "https://cristinadanse.ch/danse-parent-enfant/",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "danse-turin",
+      "findings": [
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The Marly course is priced as an annual course: CHF 540 per school year (September to June) for one adult and one child.",
+          "url": "https://cristinadanse.ch/danse-parent-enfant/"
+        }
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "jobId": "19d09e06-facb-49c6-b087-861fe967cfb9",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "aef-bulle",
+      "name": "Café parents-enfants · Bulle",
+      "status": "active",
+      "format": "group",
+      "category": "play",
+      "parent": "yes",
+      "languages": [],
+      "addressPrecision": "exact",
+      "price": "Price not published",
+      "priceKind": "unknown",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33",
+          "phone": "026 321 48 70",
+          "email": "contact@educationfamiliale.ch"
+        }
+      ],
+      "checked": "2026-12-28",
+      "reviewAfter": "2027-01-25",
+      "town": "Bulle",
+      "region": "gruyere",
+      "route": "outside",
+      "min": 0,
+      "max": 7,
+      "age": "0–7 years",
+      "parentDetails": "Children come with a parent or another accompanying adult; adults can share questions about bringing up children over a coffee and snack.",
+      "address": "Espace Famille, Rue de Vevey 260, 1630 Bulle",
+      "schedule": "Wednesdays 15:00–17:00 on the listed dates, 6 January to 7 July 2027. On 3 March, 17 March and 5 May a themed workshop takes the place of the café.",
+      "days": [
+        3
+      ],
+      "sources": [
+        {
+          "url": "https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00",
+          "label": "Espace Famille: the café, its ages and times"
+        },
+        {
+          "url": "https://www.espacefamille.net/contact",
+          "label": "Espace Famille: visiting and postal address"
+        },
+        {
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale",
+          "label": "AEF calendar feed: all dates"
+        },
+        {
+          "url": "https://tockify.com/educationfamiliale/detail/800/1799244000000",
+          "label": "AEF calendar: first meeting"
+        },
+        {
+          "url": "https://www.educationfamiliale.ch/fr/activites-familles",
+          "label": "AEF: contact"
+        }
+      ],
+      "intro": "A Wednesday afternoon café for families with children aged 0 to 7 at Espace Famille in Bulle, with play, activities, conversation and a snack, led by Éducation Familiale.",
+      "notes": [
+        "Go to Rue de Vevey 260: the venue shows the entrance at the back of the orange building. The AEF calendar prints Route de la Pâla 137 and the venue’s page for the café 137A; the venue uses 137a as its postal address.",
+        "The venue says the café runs in school term, but both calendars also list 10 February, 31 March and 7 April, which fall in school holidays. Check before you go.",
+        "The AEF calendar also has 14 July, in the holidays. It is not yet in the venue’s list, which ends on 7 July, so it is not among the dates here.",
+        "Themed workshops replace the café on 3 March (sexuality), 17 March (nutrition) and 5 May (Créer et jouer)."
+      ],
+      "practical": {
+        "scenario": "event",
+        "duration": {
+          "value": 120,
+          "text": "One meeting runs from 15:00 to 17:00, 120 minutes.",
+          "source": "https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00",
+          "checked": "2026-12-28"
+        }
+      },
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "The AEF calendar lists 25 regular cafés on Wednesdays from 6 January to 14 July 2027, each from 15:00 to 17:00, and three themed workshops at the same time and place. The venue’s own list has 27 Wednesdays from 6 January to 7 July, the workshop days included; 14 July is not in it and is left out of the dates here.",
+            "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+          },
+          {
+            "field": "Format",
+            "kind": "official",
+            "text": "The venue describes the café as more structured than its open play sessions, with activities, discussion and a snack.",
+            "url": "https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00"
+          },
+          {
+            "field": "Address",
+            "kind": "official",
+            "text": "The contact page gives Rue de Vevey 260 as the address, with directions to it, a photo of the entrance and the words «Accès à l’arrière du bâtiment orange»; Route de la Pâla 137a is for postal mail. The AEF calendar prints Route de la Pâla 137, the venue’s café page 137A.",
+            "url": "https://www.espacefamille.net/contact"
+          }
+        ],
+        "remaining": [
+          "Does the café cost anything, and is registration needed?",
+          "Which language is spoken?",
+          "Does the café take place on the dates in school holidays, and on 14 July?"
+        ]
+      },
+      "events": [
+        {
+          "date": "2027-01-06",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-01-13",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-01-20",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-01-27",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-02-03",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-02-10",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-02-17",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-02-24",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-03-10",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-03-24",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-03-31",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-04-07",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-04-14",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-04-21",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-04-28",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-05-12",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-05-19",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-05-26",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-06-02",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-06-09",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-06-16",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-06-23",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-06-30",
+          "start": "15:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-07-07",
+          "start": "15:00",
+          "end": "17:00"
+        }
+      ],
+      "scheduleValidThrough": "2027-07-07",
+      "geo": {
+        "label": "Rue de Vevey 260 1630 Bulle",
+        "lat": 46.613983154296875,
+        "lon": 7.0382866859436035,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Vevey+260+1630+Bulle&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-12-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "The AEF calendar lists 25 regular cafés on Wednesdays from 6 January to 14 July 2027, each from 15:00 to 17:00, and three themed workshops at the same time and place. The venue’s own list has 27 Wednesdays from 6 January to 7 July, the workshop days included; 14 July is not in it and is left out of the dates here.",
+          "url": "https://tockify.com/api/feeds/ics/educationfamiliale"
+        },
+        {
+          "field": "Format",
+          "kind": "official",
+          "text": "The venue describes the café as more structured than its open play sessions, with activities, discussion and a snack.",
+          "url": "https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00"
+        },
+        {
+          "field": "Address",
+          "kind": "official",
+          "text": "The contact page gives Rue de Vevey 260 as the address, with directions to it, a photo of the entrance and the words «Accès à l’arrière du bâtiment orange»; Route de la Pâla 137a is for postal mail. The AEF calendar prints Route de la Pâla 137, the venue’s café page 137A.",
+          "url": "https://www.espacefamille.net/contact"
+        },
+        {
+          "field": "Price and registration",
+          "kind": "official",
+          "text": "The venue's page for the parent-child café says it is free of charge and needs no registration.",
+          "url": "https://www.espacefamille.net/activites-en-famille"
+        }
+      ],
+      "remaining": [
+        "Which language is spoken?",
+        "Does the café take place on the dates in school holidays, and on 14 July?"
+      ]
+    },
+    "draft": {
+      "patch": {
+        "price": "Free of charge (Gratuit), no registration needed",
+        "priceKind": "free",
+        "amount": 0
+      },
+      "practicalPatch": {
+        "booking": {
+          "value": false,
+          "text": "No registration needed.",
+          "source": "https://www.espacefamille.net/activites-en-famille",
+          "checked": "2026-12-31"
+        },
+        "commitment": {
+          "value": false,
+          "text": "Free café; no course or subscription has to be bought.",
+          "source": "https://www.espacefamille.net/activites-en-famille",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "aef-bulle",
+      "findings": [
+        {
+          "field": "Price and registration",
+          "kind": "official",
+          "text": "The venue's page for the parent-child café says it is free of charge and needs no registration.",
+          "url": "https://www.espacefamille.net/activites-en-famille"
+        }
+      ],
+      "remaining": [
+        "Which language is spoken?",
+        "Does the café take place on the dates in school holidays, and on 14 July?"
+      ]
+    }
+  },
+  {
+    "jobId": "a37bc56d-8ade-490e-9392-d8280ad249c7",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "artist-factory-parent",
+      "name": "Artist Factory · music with a parent",
+      "category": "music",
+      "town": "Givisiez",
+      "region": "sarine",
+      "route": "detour",
+      "format": "group",
+      "status": "active",
+      "min": 1.5,
+      "max": 4,
+      "age": "18 months–4 years",
+      "parent": "yes",
+      "languages": [],
+      "schedule": "Weekly group lessons of 45 minutes; the weekday and time are not shown on the course page.",
+      "days": [],
+      "events": [],
+      "address": "Route du Mont Carmel 5, 1762 Givisiez",
+      "price": "CHF 147 per billing cycle (billed every two months) for the 45-minute weekly parent–child class, plus a school fee of CHF 15 per pupil per cycle",
+      "priceKind": "course",
+      "amount": 147,
+      "contacts": [
+        {
+          "name": "Artist Factory · administration",
+          "phone": "+41 26 525 09 02",
+          "email": "info@artistfactory.ch"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Parent–child programme",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "label": "2026 timetable, Fribourg branch",
+          "url": "https://www.artistfactory.ch/doc/AF_horaires_15.pdf"
+        },
+        {
+          "label": "Prices and mandatory fee",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "label": "FAQ: trial lesson and cancellation terms",
+          "url": "https://www.artistfactory.ch/infos/faq"
+        },
+        {
+          "label": "Address and transport",
+          "url": "https://www.artistfactory.ch/infos/contact"
+        }
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2026-10-05",
+      "notes": [
+        "Siblings under 18 months are welcome and take part in the class free of charge."
+      ],
+      "intro": "Parent–child music class for children aged 18 months to 4 years, held as weekly 45-minute group lessons with an accompanying adult. Lessons combine nursery rhymes, finger games, songs, movement, listening, instrument discovery and improvisation, and basic musical vocabulary. Classes have 4 to 6 children.",
+      "research": {
+        "date": "2026-12-31",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Age and group",
+            "kind": "official",
+            "text": "The programme is for ages 18 months to 4 years, 45 minutes weekly, 4–6 children. An adult takes part together with the child.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Trial lesson and commitment",
+            "kind": "official",
+            "text": "The school offers a free trial lesson without obligation. After enrolment, the course runs until the end of the school year and renews automatically. Cancellation requires a letter by post by 31 May.",
+            "url": "https://www.artistfactory.ch/infos/faq"
+          },
+          {
+            "field": "Schedule and group",
+            "kind": "official",
+            "text": "The parent–child class is a weekly 45-minute group lesson for 4 to 6 children. The course page does not show the weekday or time.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Price",
+            "kind": "official",
+            "text": "The parent–child class costs CHF 147 per billing cycle, and a school fee of CHF 15 per student per cycle is charged separately. A school year has four two-month billing cycles.",
+            "url": "https://www.artistfactory.ch/cours/tarifs"
+          },
+          {
+            "field": "Price",
+            "kind": "official",
+            "text": "The parent–child class costs CHF 147 per two-month billing cycle. A separate school fee of CHF 15 per pupil per cycle is also listed, and the FAQ says the course price does not include it, so both are charged each cycle. Whether any further total applies is not stated.",
+            "url": "https://www.artistfactory.ch/cours/tarifs"
+          },
+          {
+            "field": "Siblings",
+            "kind": "official",
+            "text": "On the parent–child programme page, siblings of the enrolled child who are under 18 months are welcome and take part in the class free of charge.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Age, length and group size",
+            "kind": "official",
+            "text": "The parent–child class is for children aged 18 months to 4 years, with weekly 45-minute group lessons and classes of 4 to 6 children.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          },
+          {
+            "field": "Trial lesson",
+            "kind": "official",
+            "text": "The parent–child music class section offers a button to book a trial lesson. The school's general trial page says the first trial lesson is free and without commitment, but it does not name this parent–child group, and the group section gives no trial price, length or format.",
+            "url": "https://www.artistfactory.ch/cours/eveil_musical"
+          }
+        ],
+        "remaining": [
+          "How exactly does the free trial lesson work for an adult–child pair? Is it possible to start in the middle of a cycle, and how is the first invoice recalculated?",
+          "Which weekday and time does the parent–child group meet at the Givisiez academy, and is a place currently available?",
+          "Is there visitor parking at the academy itself, and is the entrance accessible with a stroller?",
+          "Which weekday and time does the parent–child class meet, and is a place currently available?",
+          "Who leads the parent–child class and in which language is it taught?",
+          "Which weekday and time does the parent–child class meet, at which branch does it take place, and is a place currently available?",
+          "Is there visitor parking at the venue where the class is held, and is the entrance accessible with a stroller?",
+          "How exactly does the trial lesson work for an adult–child pair, and is it free for this class?",
+          "How exactly does the trial lesson work for the parent–child group (format, length), and is it free for this class?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Booking through the school is required",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "trial": {
+          "value": true,
+          "text": "A trial lesson can be booked for the parent–child group; check the trial format for this group with the school",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-12-31"
+        },
+        "commitment": {
+          "value": true,
+          "text": "After enrolment, commitment until the end of the school year; cancellation by letter by post by 31 May, otherwise it renews",
+          "source": "https://www.artistfactory.ch/infos/faq",
+          "checked": "2026-09-28"
+        },
+        "groupSize": {
+          "value": 6,
+          "text": "4–6 children",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "duration": {
+          "value": 45,
+          "text": "45 minutes",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": null,
+          "text": "The course page does not say where the parent–child class takes place",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-11-07"
+        },
+        "parking": {
+          "value": null,
+          "text": "The contact page lists the La Chassotte car park about 400 m from the academy; visitor parking at the academy itself is not stated",
+          "source": "https://www.artistfactory.ch/infos/contact",
+          "checked": "2026-11-07"
+        },
+        "costNote": {
+          "value": "A school fee of CHF 15 per student per billing cycle is charged in addition to the course price.",
+          "text": "A school fee of CHF 15 per student per billing cycle is charged in addition to the course price.",
+          "source": "https://www.artistfactory.ch/cours/tarifs",
+          "checked": "2026-11-07"
+        },
+        "warnings": [
+          "The PDF shows available places as of 22 September; confirm availability before booking",
+          "After enrolment, a commitment applies until the end of the school year"
+        ],
+        "gallery": "https://www.artistfactory.ch/cours/eveil_musical"
+      },
+      "parentDetails": "An accompanying adult (parent, grandparent or similar) attends with the young child and shares the lesson with them; the page does not say whether the adult must stay for the whole session.",
+      "geo": {
+        "label": "Route du Mont-Carmel 5 1762 Givisiez",
+        "lat": 46.813392639160156,
+        "lon": 7.136007308959961,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+du+Mont+Carmel+5+1762+Givisiez&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Age and group",
+          "kind": "official",
+          "text": "The programme is for ages 18 months to 4 years, 45 minutes weekly, 4–6 children. An adult takes part together with the child.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Trial lesson and commitment",
+          "kind": "official",
+          "text": "The school offers a free trial lesson without obligation. After enrolment, the course runs until the end of the school year and renews automatically. Cancellation requires a letter by post by 31 May.",
+          "url": "https://www.artistfactory.ch/infos/faq"
+        },
+        {
+          "field": "Schedule and group",
+          "kind": "official",
+          "text": "The parent–child class is a weekly 45-minute group lesson for 4 to 6 children. The course page does not show the weekday or time.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Price",
+          "kind": "official",
+          "text": "The parent–child class costs CHF 147 per billing cycle, and a school fee of CHF 15 per student per cycle is charged separately. A school year has four two-month billing cycles.",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "field": "Price",
+          "kind": "official",
+          "text": "The parent–child class costs CHF 147 per two-month billing cycle. A separate school fee of CHF 15 per pupil per cycle is also listed, and the FAQ says the course price does not include it, so both are charged each cycle. Whether any further total applies is not stated.",
+          "url": "https://www.artistfactory.ch/cours/tarifs"
+        },
+        {
+          "field": "Siblings",
+          "kind": "official",
+          "text": "On the parent–child programme page, siblings of the enrolled child who are under 18 months are welcome and take part in the class free of charge.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Age, length and group size",
+          "kind": "official",
+          "text": "The parent–child class is for children aged 18 months to 4 years, with weekly 45-minute group lessons and classes of 4 to 6 children.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        },
+        {
+          "field": "Trial lesson",
+          "kind": "official",
+          "text": "The parent–child section of the course page has a button to book a trial lesson. The school's FAQ says it offers a free trial lesson without commitment to discover the instrument, the class or the teacher, but the page does not name the parent–child group and does not state the format, length or fee of a trial for it.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        }
+      ],
+      "remaining": [
+        "Which weekday and time does the parent–child group meet at the Givisiez academy, and is a place currently available?",
+        "Is there visitor parking at the academy itself, and is the entrance accessible with a stroller?",
+        "Which weekday and time does the parent–child class meet, and is a place currently available?",
+        "Who leads the parent–child class and in which language is it taught?",
+        "Which weekday and time does the parent–child class meet, at which branch does it take place, and is a place currently available?",
+        "Is there visitor parking at the venue where the class is held, and is the entrance accessible with a stroller?",
+        "What are the format, length and fee of a trial lesson for the parent–child group?",
+        "Can a family join the parent–child class partway through the school year, and how is the first invoice calculated?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "trial": {
+          "value": true,
+          "text": "A trial lesson can be requested for the parent–child class; the format, length and fee for this group are not stated",
+          "source": "https://www.artistfactory.ch/cours/eveil_musical",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "artist-factory-parent",
+      "findings": [
+        {
+          "field": "Trial lesson",
+          "kind": "official",
+          "text": "The parent–child section of the course page has a button to book a trial lesson. The school's FAQ says it offers a free trial lesson without commitment to discover the instrument, the class or the teacher, but the page does not name the parent–child group and does not state the format, length or fee of a trial for it.",
+          "url": "https://www.artistfactory.ch/cours/eveil_musical"
+        }
+      ],
+      "remaining": [
+        "What are the format, length and fee of a trial lesson for the parent–child group?",
+        "Can a family join the parent–child class partway through the school year, and how is the first invoice calculated?"
+      ]
+    }
+  },
+  {
+    "jobId": "67348522-9aff-4a51-837e-b4c46072872e",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "route": "outside",
+      "format": "group",
+      "status": "check",
+      "min": 2,
+      "max": 4.5,
+      "age": "2–4.5 years",
+      "parent": "unknown",
+      "languages": [],
+      "schedule": "Monday to Friday, mornings 8:00–11:30; afternoons 13:30–16:30 on Monday, Tuesday and Thursday; Wednesday and Friday mornings only",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "events": [],
+      "address": "Place de l’Ecole 2, 1695 Villarlod",
+      "price": "CHF 120 per month for one 3h30 morning workshop a week (children of Commune de Gibloux); CHF 240 per month for two mornings a week; CHF 360 per month for three mornings a week. Children from outside the commune and afternoon tariffs are on the registration page.",
+      "priceKind": "course",
+      "amount": null,
+      "contacts": [
+        {
+          "name": "La Maison des Petits",
+          "phone": "",
+          "email": "info@maisondespetits.com"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.maisondespetits.com/",
+          "label": "Organiser: age, group, address"
+        },
+        {
+          "url": "https://www.maisondespetits.com/ateliers",
+          "label": "Organiser: days and format"
+        },
+        {
+          "url": "https://www.maisondespetits.com/inscription-et-tarifs",
+          "label": "2026/27 rates and registration"
+        }
+      ],
+      "notes": [
+        "For Gibloux residents one morning is CHF 120/month, for others CHF 140/month; the registration and membership fees are listed separately.",
+        "The group opens only with at least six children registered; forest workshops for children from 3 years are held separately."
+      ],
+      "checked": "2026-12-09",
+      "reviewAfter": "2027-01-08",
+      "id": "maison-petits-villarlod",
+      "region": "sarine",
+      "name": "La Maison des Petits · preschool workshops",
+      "category": "creative",
+      "town": "Villarlod",
+      "parentDetails": "Conditions for adult participation not published",
+      "intro": "Weekly preschool workshops run by La Maison des Petits at Place de l’Ecole 2 in Villarlod for children from 2 years up to school entry. The organiser describes stable, regular groups with a mix of individual and group activities, focused on child development, language, autonomy and preparation for primary school. Opens only if at least 6 children are registered.",
+      "research": {
+        "date": "2026-12-09",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Availability and format",
+            "kind": "official",
+            "text": "The organiser accepts children from two years old into regular groups and publishes enrolment and rates for 2026/27.",
+            "url": "https://www.maisondespetits.com/"
+          },
+          {
+            "field": "schedule",
+            "kind": "official",
+            "text": "The Villarlod workshops run Monday to Friday mornings 8:00–11:30, with afternoons 13:30–16:30 on Monday, Tuesday and Thursday; the group opens only if at least 6 children are enrolled.",
+            "url": "https://www.maisondespetits.com/ateliers"
+          },
+          {
+            "field": "age",
+            "kind": "official",
+            "text": "The organiser lists the Villarlod workshops for children aged 2 to 4.5 years and says the group opens only if at least 6 children are registered.",
+            "url": "https://www.maisondespetits.com/ateliers"
+          },
+          {
+            "field": "price",
+            "kind": "official",
+            "text": "Workshop fees for 2026–2027 are charged per month for one, two or three weekly sessions of 3h30 (mornings) or 3h00 (afternoons), with separate rates for children of the Commune de Gibloux and others.",
+            "url": "https://www.maisondespetits.com/inscription-et-tarifs"
+          }
+        ],
+        "remaining": [
+          "Which language are the sessions held in?",
+          "May a parent stay during the workshop, or do children attend alone?",
+          "Do the workshops take place indoors?",
+          "Is advance registration required to join?",
+          "Until when is the weekly timetable valid this season?"
+        ]
+      },
+      "practical": {
+        "scenario": "course",
+        "indoor": {
+          "value": null,
+          "text": "The organiser's pages do not say whether the workshops take place indoors.",
+          "source": "https://www.maisondespetits.com/ateliers",
+          "checked": "2026-11-21"
+        },
+        "warnings": [
+          "The group opens only if at least 6 children are enrolled; check availability with the organiser."
+        ]
+      },
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Place de l'Ecole 2 1695 Villarlod",
+        "lat": 46.70467758178711,
+        "lon": 7.0208258628845215,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Place+de+l%E2%80%99Ecole+2+1695+Villarlod&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-28",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Availability and format",
+          "kind": "official",
+          "text": "The organiser accepts children from two years old into regular groups and publishes enrolment and rates for 2026/27.",
+          "url": "https://www.maisondespetits.com/"
+        },
+        {
+          "field": "schedule",
+          "kind": "official",
+          "text": "The Villarlod workshops run Monday to Friday mornings 8:00–11:30, with afternoons 13:30–16:30 on Monday, Tuesday and Thursday; the group opens only if at least 6 children are enrolled.",
+          "url": "https://www.maisondespetits.com/ateliers"
+        },
+        {
+          "field": "age",
+          "kind": "official",
+          "text": "The organiser lists the Villarlod workshops for children aged 2 to 4.5 years and says the group opens only if at least 6 children are registered.",
+          "url": "https://www.maisondespetits.com/ateliers"
+        },
+        {
+          "field": "price",
+          "kind": "official",
+          "text": "Workshop fees for 2026–2027 are charged per month for one, two or three weekly sessions of 3h30 (mornings) or 3h00 (afternoons), with separate rates for children of the Commune de Gibloux and others.",
+          "url": "https://www.maisondespetits.com/inscription-et-tarifs"
+        },
+        {
+          "field": "practical.booking",
+          "kind": "official",
+          "text": "The organiser's enrolment form for 2026–2027 has families enrol their child for the weekday workshops it lists, and says the workshops open from 6 enrolled children.",
+          "url": "https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf"
+        }
+      ],
+      "remaining": [
+        "Which language are the sessions held in?",
+        "May a parent stay during the workshop, or do children attend alone?",
+        "Do the workshops take place indoors?",
+        "Until when is the weekly timetable valid this season?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "booking": {
+          "value": true,
+          "text": "Families enrol their child for the workshops; the workshops open from 6 enrolled children.",
+          "source": "https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "maison-petits-villarlod",
+      "findings": [
+        {
+          "field": "practical.booking",
+          "kind": "official",
+          "text": "The organiser's enrolment form for 2026–2027 has families enrol their child for the weekday workshops it lists, and says the workshops open from 6 enrolled children.",
+          "url": "https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf"
+        }
+      ],
+      "remaining": [
+        "Which language are the sessions held in?",
+        "May a parent stay during the workshop, or do children attend alone?",
+        "Do the workshops take place indoors?",
+        "Until when is the weekly timetable valid this season?"
+      ]
+    }
   }
 ];
 })();

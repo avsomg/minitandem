@@ -463,7 +463,7 @@ To confirm before visiting:
 - [Parents and course languages](https://www.schwimmschule.ch/index.php/de/q-a)
 - [Payment when joining late](https://www.schwimmschule.ch/index.php/de/agb)
 - [Municipal pool page](https://www.duedingen.ch/sportanlagen/22702)
-- [Additional check: schedule](https://portal.schwimmschule.ch/?cHash=d1e57c66666329f3519f28b1583cb33a&tx_eddaylight_readobjects%5Baction%5D=index&tx_eddaylight_readobjects%5Bcontroller%5D=ReadObjects&tx_eddaylight_readobjects%5BpageId%5D=1&tx_eddaylight_readobjects%5BsortOrder%5D=location.name_de_CH%7Ctrue%7C45)
+- [Source](https://portal.schwimmschule.ch/?cHash=d1e57c66666329f3519f28b1583cb33a&tx_eddaylight_readobjects%5Baction%5D=index&tx_eddaylight_readobjects%5Bcontroller%5D=ReadObjects&tx_eddaylight_readobjects%5BpageId%5D=1&tx_eddaylight_readobjects%5BsortOrder%5D=location.name_de_CH%7Ctrue%7C45)
 
 ### Visit conditions
 
@@ -1906,11 +1906,12 @@ To confirm before visiting:
 - With a second child, the total cost for September–June is CHF 720.
 - Ask about places and a trial session.
 
-### Additional check: 2026-12-29
+### Additional check: 2026-12-31
 
 - **Instructor** (Organiser source): The instructor describes dance training in Huy and Brussels, Alvin Ailey intensives in New York and kindergarten teacher training at a Rudolf Steiner institution in Bern. This is the instructor's own biography; it does not confirm a university degree in child psychology. [Source](https://cristinadanse.ch/cristina-turin-danse-et-pedagogie-pour-enfants-a-fribourg/)
 - **Participation and clothing** (Organiser source): The adult dances together with the child: songs with movements, games and simple dances. Comfortable clothing, ballet shoes or non-slip socks, and tied-back hair are needed. CHF 540 for the school year covers the pair; with a second child from the same family, the total is CHF 720. [Source](https://cristinadanse.ch/danse-parent-enfant/)
 - **Registration** (Organiser source): The page says registration is compulsory, online or by WhatsApp, until Saturday 18:00 for the following Sunday class. This sits under the Farvagny pay-per-session offer (Sunday 10:00–11:00), not under the Marly annual course (Tuesday 9:15–10:15). The page does not say whether advance registration is required for the Marly Tuesday course or by when. [Source](https://cristinadanse.ch/danse-parent-enfant/)
+- **Course purchase** (Organiser source): The Marly course is priced as an annual course: CHF 540 per school year (September to June) for one adult and one child. [Source](https://cristinadanse.ch/danse-parent-enfant/)
 
 To confirm before visiting:
 - The cost of a trial session, availability of places, the possibility of joining after September and the language of the specific session.
@@ -1921,6 +1922,7 @@ To confirm before visiting:
 
 ### Visit conditions
 
+- Course payment: The Marly course is sold as an annual course for the school year. [Source](https://cristinadanse.ch/danse-parent-enfant/)
 - Coordinates of the address (not the entrance): 46.771568298339844, 7.159298896789551. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=FDance+Fitness+Route+de+Ch%C3%A9salles+7+Marly&type=locations&origins=address&limit=5&sr=4326)
 
 ## Piscine de Marly · parents-enfants PE2
@@ -2307,8 +2309,8 @@ To confirm before visiting:
 - AEF programme and published dates (unavailable since 2026-12-25) [Current page](https://tockify.com/educationfamiliale/agenda)
 - [AEF calendar](https://www.educationfamiliale.ch/fr/agenda)
 - [Additional check: Autumn series](https://tockify.com/api/feeds/ics/educationfamiliale)
-- [Additional check: practical.playArea](https://fribourg-centre.com/le-centre/services/)
-- [Additional check: schedule](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
+- [Source](https://fribourg-centre.com/le-centre/services/)
+- [Source](https://fribourg-centre.com/le-centre/cafes-parents-enfants/)
 
 ### Visit conditions
 
@@ -4259,7 +4261,7 @@ To confirm before visiting:
 - Lessons take place in any weather (general terms of the ski school).
 - A no-show without cancellation 24 hours in advance may be charged a 20% administration fee of the booking amount.
 
-### Additional check: 2026-12-08
+### Additional check: 2026-12-31
 
 - **Format** (Organiser source): Weekly: from 4 to about 7 years, minimum five children, four days Mon–Thu of 100 minutes, CHF 320. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 - **Cancellation** (Organiser source): The school's rules provide for 24 hours' notice of cancellation; an administrative fee of 20% is possible. In case of illness or injury, a medical certificate is required for a refund. [Source](https://www.sss-schwarzsee.ch/kurse/agb/)
@@ -4267,6 +4269,7 @@ To confirm before visiting:
 - **Meeting point** (Organiser source): The course page names the ski school office as the meeting point for the Snowli-Weekly. It gives no street address for the office; the contact block lists the school as 1716 Schwarzsee. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 - **Registration** (Organiser source): Registration for the Snowli-Weekly closes on Thursday for the following week. The school recommends registering two weeks ahead for the Christmas, New Year and sports weeks. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 - **Weekly course listing** (Organiser source): The ski school's course page currently lists the Snowli-Weekly for children aged 4 to about 7, Monday to Thursday, for CHF 320, with registration by Thursday for the following week. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
+- **Course purchase** (Organiser source): The ski school lists the Snowli-Weekly as a weekly course of four days with two lessons in a row (100 minutes) per day, for one course price of CHF 320. The page shows no single-day price for this product. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 
 To confirm before visiting:
 - Confirm the 2026/27 season, tickets and rental, the instructor's language, parent presence and the terms of a trial lesson.
@@ -4283,6 +4286,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Advance registration is required; the registration deadline is Thursday for the following week. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
+- Course payment: The Snowli-Weekly is sold as one four-day course (Monday to Thursday) with a single course price. Buying the whole course is required; attendance rules are not part of this. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 - Duration: 100 minutes per day (two lessons in a row), on four days. [Source](https://www.sss-schwarzsee.ch/kurse/kinder-1/first-experience/)
 - Important: The rate is not marked with the 2026/27 season; check snow, rental and tickets
 
@@ -4371,7 +4375,7 @@ To confirm before visiting:
 
 - [Official source](https://fribourg.ch/fr/schwarzsee/activites-en-plein-air/mini-golf-schwarzsee/)
 - [Schedule and payment](https://minigolf-tennis.clubdesk.com/gruppen)
-- [Additional check: age](https://www.minigolf-tennis.ch/aktive)
+- [Source](https://www.minigolf-tennis.ch/aktive)
 
 ### Visit conditions
 
@@ -5176,7 +5180,7 @@ To confirm before visiting:
 
 - [Municipal page: address, opening hours and format](https://www.murten-morat.ch/ludothek)
 - [Holidays](https://ludo-murten.ch/de/)
-- [Additional check: price](https://ludo-murten.ch/de/spielregeln)
+- [Source](https://ludo-murten.ch/de/spielregeln)
 
 ### Visit conditions
 
@@ -5217,7 +5221,7 @@ To confirm before visiting:
 - [Operator: age and parent participation](https://www.dylan-bebesnageurs.ch/)
 - [Pool: availability of the course and contact](https://piscinecourtepin.ch/de/kurse/)
 - Full price (unavailable since 2026-12-25) [Current page](https://www.dylan-bebesnageurs.ch/tarifs)
-- [Additional check: practical.trial](https://www.dylan-bebesnageurs.ch/tarifs)
+- [Source](https://www.dylan-bebesnageurs.ch/tarifs)
 
 ### Visit conditions
 
@@ -5323,7 +5327,7 @@ To confirm before visiting:
 - [Organisers: age, languages, venue and hours](https://portail-jeunes.ch/bulles-familles/)
 - [Meeting programme](https://portail-jeunes.ch/wp-content/uploads/2026/06/Flyer_Bulles-Familles_NEU.pdf)
 - [Start of the 2026/27 programme](https://portail-jeunes.ch/bulles%C2%B7familles/)
-- [Additional check: events](https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf)
+- [Source](https://portail-jeunes.ch/wp-content/uploads/2026/06/BullesFamilles_programme_26-27.pdf)
 
 ### Visit conditions
 
@@ -5541,7 +5545,7 @@ To confirm before visiting:
 - [2026 programme: topics, dates, venue and registration](https://portail-jeunes.ch/wp-content/uploads/2026/09/2026-2_ATF_Courtepin_A4-F.pdf)
 - [Organiser: format of the workshops for adults and children](https://www.educationfamiliale.ch/fr/activites-familles)
 - [Topics of the next meetings](https://tockify.com/api/feeds/ics/educationfamiliale)
-- Additional check: age (unavailable since 2026-12-25)
+- Source (unavailable since 2026-12-25)
 
 ### Visit conditions
 
@@ -5583,7 +5587,7 @@ To confirm before visiting:
 
 - [Ludothèque: collection, address, hours and family format](https://www.ludo-pinocchio.ch/index.php/fr-fr/)
 - [Municipal directory of associations](https://courtepin.ch/societes-locales/)
-- [Additional check: price](https://www.ludo-pinocchio.ch/index.php/fr-fr/tarifs-et-reglement)
+- [Source](https://www.ludo-pinocchio.ch/index.php/fr-fr/tarifs-et-reglement)
 
 ### Visit conditions
 
@@ -6223,7 +6227,7 @@ To confirm before visiting:
 - [Poster of the completed course: age, format and rate](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2026.1-Copy-1.pdf)
 - [Pool operator: address and contacts](https://www.schwimmbad-murten.ch/de/imprint)
 - [Additional check: status](https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern)
-- [Additional check: schedule](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
+- [Source](https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf)
 
 ### Visit conditions
 
@@ -7113,7 +7117,7 @@ To confirm before visiting:
 - Is a library card needed to use the children's corner, and is there an age range or adult-accompaniment rule for it?
 
 - [Cantonal directory: corner, collection, opening hours and contact](https://www.fr.ch/bcu/app/bibliotheques/40)
-- [Additional check: price](https://www.estabiblio.ch/)
+- [Source](https://www.estabiblio.ch/)
 
 ### Visit conditions
 
@@ -7590,7 +7594,7 @@ To confirm before visiting:
 - Are a toilet, a changing table or a feeding space available at the summit?
 
 - [Age, six play areas, entry and lift fare](https://fribourg.ch/fr/la-gruyere/activites-en-plein-air/la-saison-dalpage-vounetz/)
-- [Additional check: price](https://www.fribourg.ch/fr/la-gruyere/activites-en-plein-air/la-saison-dalpage-vounetz/)
+- [Source](https://www.fribourg.ch/fr/la-gruyere/activites-en-plein-air/la-saison-dalpage-vounetz/)
 - [Additional check: status](https://www.charmey.ch/activites/la-saison-dalpage/)
 
 ### Visit conditions
@@ -9206,8 +9210,8 @@ To confirm before visiting:
 - Do families need to reserve in advance for a normal visit, or can they buy a ticket at the desk?
 
 - [Pool, family area, address, hours and tariff](https://fribourg.ch/fr/regionlacdemorat/piscines/piscine-couverte-piscine-et-plage-morat/)
-- [Additional check: schedule](https://www.schwimmbad-murten.ch/de/)
-- [Additional check: parentDetails](https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf)
+- [Source](https://www.schwimmbad-murten.ch/de/)
+- [Source](https://www.schwimmbad-murten.ch/images/uploaded/Badeordnung%20deutsch_2023%20D-Copy-1.pdf)
 
 ### Visit conditions
 
@@ -9715,7 +9719,7 @@ To confirm before visiting:
 - Is entry free, and is registration needed before a visit?
 
 - [Tourist list of picnic sites, 22.06.2020](https://fribourg.ch/wp-content/uploads/2022/01/Places-de-pique-nique.pdf)
-- [Additional check: practical.playArea](https://www.laberra.ch/fr/activites-details/places-de-jeux)
+- [Source](https://www.laberra.ch/fr/activites-details/places-de-jeux)
 - [Additional check: Availability and format](https://www.laberra.ch/fr/restaurant-le-brand)
 
 ### Visit conditions
@@ -9910,7 +9914,7 @@ To confirm before visiting:
 - Are there age limits, supervision rules or a price for using the play area?
 
 - [Tourism: playground, address and hours 2026](https://fribourg.ch/fr/fribourg/restaurants/la-tomate/)
-- [Additional check: schedule](https://www.la-tomate.ch/)
+- [Source](https://www.la-tomate.ch/)
 
 ### Visit conditions
 
@@ -10375,26 +10379,28 @@ To confirm before visiting:
 - For Gibloux residents one morning is CHF 120/month, for others CHF 140/month; the registration and membership fees are listed separately.
 - The group opens only with at least six children registered; forest workshops for children from 3 years are held separately.
 
-### Additional check: 2026-12-09
+### Additional check: 2026-12-31
 
 - **Availability and format** (Organiser source): The organiser accepts children from two years old into regular groups and publishes enrolment and rates for 2026/27. [Source](https://www.maisondespetits.com/)
 - **Schedule** (Organiser source): The Villarlod workshops run Monday to Friday mornings 8:00–11:30, with afternoons 13:30–16:30 on Monday, Tuesday and Thursday; the group opens only if at least 6 children are enrolled. [Source](https://www.maisondespetits.com/ateliers)
 - **Age** (Organiser source): The organiser lists the Villarlod workshops for children aged 2 to 4.5 years and says the group opens only if at least 6 children are registered. [Source](https://www.maisondespetits.com/ateliers)
 - **Price** (Organiser source): Workshop fees for 2026–2027 are charged per month for one, two or three weekly sessions of 3h30 (mornings) or 3h00 (afternoons), with separate rates for children of the Commune de Gibloux and others. [Source](https://www.maisondespetits.com/inscription-et-tarifs)
+- **Booking** (Organiser source): The organiser's enrolment form for 2026–2027 has families enrol their child for the weekday workshops it lists, and says the workshops open from 6 enrolled children. [Source](https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf)
 
 To confirm before visiting:
 - Which language are the sessions held in?
 - May a parent stay during the workshop, or do children attend alone?
 - Do the workshops take place indoors?
-- Is advance registration required to join?
 - Until when is the weekly timetable valid this season?
 
 - [Organiser: age, group, address](https://www.maisondespetits.com/)
 - [Organiser: days and format](https://www.maisondespetits.com/ateliers)
 - [2026/27 rates and registration](https://www.maisondespetits.com/inscription-et-tarifs)
+- [Source](https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf)
 
 ### Visit conditions
 
+- Booking: Families enrol their child for the workshops; the workshops open from 6 enrolled children. [Source](https://www.maisondespetits.com/_files/ugd/b5777d_76a03312741240b691da5edc8841708e.pdf)
 - Indoors: The organiser's pages do not say whether the workshops take place indoors. [Source](https://www.maisondespetits.com/ateliers)
 - Important: The group opens only if at least 6 children are enrolled; check availability with the organiser.
 - Coordinates of the address (not the entrance): 46.70467758178711, 7.0208258628845215. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Place+de+l%E2%80%99Ecole+2+1695+Villarlod&type=locations&origins=address&limit=5&sr=4326)
@@ -10431,7 +10437,7 @@ To confirm before visiting:
 
 - [Public page of the ELKI Schmitten group](https://crossiety.app/groups/1274)
 - [Additional check: Event format and conditions](https://www.schmitten.ch/de/vereine/vereinsliste/welcome.php?action=showverein&verein_id=39515)
-- [Additional check: schedule](https://www.schmitten.ch/vereinsliste/39515)
+- [Source](https://www.schmitten.ch/vereinsliste/39515)
 
 ### Visit conditions
 
@@ -10818,7 +10824,7 @@ To confirm before visiting:
 - May an adult stay with the child in the play room, or is supervision provided?
 
 - [Tourism: premises and outdoor play area, address](https://fribourg.ch/fr/all/restaurants/le-sarrazin/)
-- [Additional check: schedule](https://lesarrazin.ch/)
+- [Source](https://lesarrazin.ch/)
 
 ### Visit conditions
 
@@ -11283,9 +11289,9 @@ To confirm before visiting:
 - Can children arrive late or leave early?
 
 - Commune: name of the forest group and contact details in the listing (unavailable since 2026-12-25)
-- [Additional check: schedule](https://www.chlaetter-fuechs.ch/preisliste/)
+- [Source](https://www.chlaetter-fuechs.ch/preisliste/)
 - [Additional check: status](https://www.chlaetter-fuechs.ch/)
-- [Additional check: address](https://www.chlaetter-fuechs.ch/kontakt/)
+- [Source](https://www.chlaetter-fuechs.ch/kontakt/)
 
 ### Visit conditions
 
@@ -13178,7 +13184,7 @@ To confirm before visiting:
 - Contact: Artist Factory · administration; +41 26 525 09 02; info@artistfactory.ch
 - Siblings under 18 months are welcome and take part in the class free of charge.
 
-### Additional check: 2026-12-16
+### Additional check: 2026-12-31
 
 - **Age and group** (Organiser source): The programme is for ages 18 months to 4 years, 45 minutes weekly, 4–6 children. An adult takes part together with the child. [Source](https://www.artistfactory.ch/cours/eveil_musical)
 - **Trial lesson and commitment** (Organiser source): The school offers a free trial lesson without obligation. After enrolment, the course runs until the end of the school year and renews automatically. Cancellation requires a letter by post by 31 May. [Source](https://www.artistfactory.ch/infos/faq)
@@ -13187,16 +13193,17 @@ To confirm before visiting:
 - **Price** (Organiser source): The parent–child class costs CHF 147 per two-month billing cycle. A separate school fee of CHF 15 per pupil per cycle is also listed, and the FAQ says the course price does not include it, so both are charged each cycle. Whether any further total applies is not stated. [Source](https://www.artistfactory.ch/cours/tarifs)
 - **Siblings** (Organiser source): On the parent–child programme page, siblings of the enrolled child who are under 18 months are welcome and take part in the class free of charge. [Source](https://www.artistfactory.ch/cours/eveil_musical)
 - **Age, length and group size** (Organiser source): The parent–child class is for children aged 18 months to 4 years, with weekly 45-minute group lessons and classes of 4 to 6 children. [Source](https://www.artistfactory.ch/cours/eveil_musical)
+- **Trial lesson** (Organiser source): The parent–child section of the course page has a button to book a trial lesson. The school's FAQ says it offers a free trial lesson without commitment to discover the instrument, the class or the teacher, but the page does not name the parent–child group and does not state the format, length or fee of a trial for it. [Source](https://www.artistfactory.ch/cours/eveil_musical)
 
 To confirm before visiting:
-- How exactly does the free trial lesson work for an adult–child pair? Is it possible to start in the middle of a cycle, and how is the first invoice recalculated?
 - Which weekday and time does the parent–child group meet at the Givisiez academy, and is a place currently available?
 - Is there visitor parking at the academy itself, and is the entrance accessible with a stroller?
 - Which weekday and time does the parent–child class meet, and is a place currently available?
 - Who leads the parent–child class and in which language is it taught?
 - Which weekday and time does the parent–child class meet, at which branch does it take place, and is a place currently available?
 - Is there visitor parking at the venue where the class is held, and is the entrance accessible with a stroller?
-- How exactly does the trial lesson work for an adult–child pair, and is it free for this class?
+- What are the format, length and fee of a trial lesson for the parent–child group?
+- Can a family join the parent–child class partway through the school year, and how is the first invoice calculated?
 
 - [Parent–child programme](https://www.artistfactory.ch/cours/eveil_musical)
 - 2026 timetable, Fribourg branch (unavailable since 2026-12-25) [Current page](https://www.artistfactory.ch/cours/horaires)
@@ -13207,7 +13214,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Booking through the school is required [Source](https://www.artistfactory.ch/cours/eveil_musical)
-- Trial: The school offers a free trial lesson; agree the format for this particular group [Source](https://www.artistfactory.ch/infos/faq)
+- Trial: A trial lesson can be requested for the parent–child class; the format, length and fee for this group are not stated [Source](https://www.artistfactory.ch/cours/eveil_musical)
 - Course payment: After enrolment, commitment until the end of the school year; cancellation by letter by post by 31 May, otherwise it renews [Source](https://www.artistfactory.ch/infos/faq)
 - Group size: 4–6 children [Source](https://www.artistfactory.ch/cours/eveil_musical)
 - Duration: 45 minutes [Source](https://www.artistfactory.ch/cours/eveil_musical)
@@ -13440,21 +13447,24 @@ To confirm before visiting:
 - Bring indoor shoes and sports clothes.
 - The organiser takes photos and videos in the hall for its own communication. Insurance is up to the participants.
 
-### Additional check: 2026-12-28
+### Additional check: 2026-12-31
 
 - **Schedule** (Organiser source): The organiser lists ten Sunday sessions from 10 January to 14 March 2027, each from 09:30 to 12:00. The table marks 24 January as a special event on resilience, 31 January as an event with Pedibus and 7 March as a special event on relaxation. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 - **Participation** (Organiser source): Taking part is free and needs no registration. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- **Commitment** (Organiser source): The organiser states that taking part is free. No course, block or subscription purchase is mentioned. The page does not say whether a family may attend just once. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 
 To confirm before visiting:
 - From what age is the hall suitable? The page says only "preschool age".
 - Which language is spoken in the sessions?
 - Does the adult join in the activities or mainly watch?
+- Can families come for a single visit? The page does not say.
 
 - [Organiser's programme page](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 
 ### Visit conditions
 
 - Booking: No registration is needed. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
+- Course payment: Taking part is free, so no course, block or subscription has to be bought. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 - Duration: One session runs from 09:30 to 12:00, about 150 minutes. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 - Indoors: The sessions take place in a sports hall; indoor shoes are needed. [Source](https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane)
 - Coordinates of the address (not the entrance): 46.80007553100586, 7.131546974182129. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Route+de+Villars-Vert+50+1752+Villars-sur-Gl%C3%A2ne&type=locations&origins=address&limit=5&sr=4326)
@@ -13642,7 +13652,7 @@ To confirm before visiting:
 - Adult: Children come with a parent or another accompanying adult; adults can share questions about bringing up children over a coffee and snack.
 - Language: To be confirmed
 - Schedule: Wednesdays 15:00–17:00 on the listed dates, 6 January to 7 July 2027. On 3 March, 17 March and 5 May a themed workshop takes the place of the café.
-- Price: Price not published
+- Price: Free of charge (Gratuit), no registration needed
 - Contact: Éducation Familiale: FR 026 321 48 70; DE 026 322 86 33; 026 321 48 70; contact@educationfamiliale.ch
 - Date: 2027-01-06 15:00–17:00
 - Date: 2027-01-13 15:00–17:00
@@ -13673,14 +13683,14 @@ To confirm before visiting:
 - The AEF calendar also has 14 July, in the holidays. It is not yet in the venue’s list, which ends on 7 July, so it is not among the dates here.
 - Themed workshops replace the café on 3 March (sexuality), 17 March (nutrition) and 5 May (Créer et jouer).
 
-### Additional check: 2026-12-28
+### Additional check: 2026-12-31
 
 - **Schedule** (Organiser source): The AEF calendar lists 25 regular cafés on Wednesdays from 6 January to 14 July 2027, each from 15:00 to 17:00, and three themed workshops at the same time and place. The venue’s own list has 27 Wednesdays from 6 January to 7 July, the workshop days included; 14 July is not in it and is left out of the dates here. [Source](https://tockify.com/api/feeds/ics/educationfamiliale)
 - **Format** (Organiser source): The venue describes the café as more structured than its open play sessions, with activities, discussion and a snack. [Source](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
 - **Address** (Organiser source): The contact page gives Rue de Vevey 260 as the address, with directions to it, a photo of the entrance and the words «Accès à l’arrière du bâtiment orange»; Route de la Pâla 137a is for postal mail. The AEF calendar prints Route de la Pâla 137, the venue’s café page 137A. [Source](https://www.espacefamille.net/contact)
+- **Price and registration** (Organiser source): The venue's page for the parent-child café says it is free of charge and needs no registration. [Source](https://www.espacefamille.net/activites-en-famille)
 
 To confirm before visiting:
-- Does the café cost anything, and is registration needed?
 - Which language is spoken?
 - Does the café take place on the dates in school holidays, and on 14 July?
 
@@ -13689,9 +13699,12 @@ To confirm before visiting:
 - [AEF calendar feed: all dates](https://tockify.com/api/feeds/ics/educationfamiliale)
 - [AEF calendar: first meeting](https://tockify.com/educationfamiliale/detail/800/1799244000000)
 - [AEF: contact](https://www.educationfamiliale.ch/fr/activites-familles)
+- [Additional check: Price and registration](https://www.espacefamille.net/activites-en-famille)
 
 ### Visit conditions
 
+- Booking: No registration needed. [Source](https://www.espacefamille.net/activites-en-famille)
+- Course payment: Free café; no course or subscription has to be bought. [Source](https://www.espacefamille.net/activites-en-famille)
 - Duration: One meeting runs from 15:00 to 17:00, 120 minutes. [Source](https://www.espacefamille.net/d-tails-de-l-v-nement/cafe-parent-enfant-2027-01-06-15-00)
 - Coordinates of the address (not the entrance): 46.613983154296875, 7.0382866859436035. [Address register](https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+Vevey+260+1630+Bulle&type=locations&origins=address&limit=5&sr=4326)
 

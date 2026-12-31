@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "vmeste",
-  "updates": 1047,
-  "journalSha256": "b1d0e06ec8e02ed5f0922db7905c21ee0cda14b45b18b58a7b8c8d6ac11c89dc",
-  "runtimeSha256": "acb862a8b7c0ecb9021199acdfb00686d30e7a54dbeec33fe8bc86ff46a778d4"
+  "updates": 1054,
+  "journalSha256": "7163175f792780da9ccda89e011f8e5963e18a487a5d47a8ed9a6a2291935502",
+  "runtimeSha256": "134cead4abd032277beed3d1091ae513df059fed50006c18507cffe373f2f716"
 }
