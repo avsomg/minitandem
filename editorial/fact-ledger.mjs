@@ -16,6 +16,7 @@ import {readRecord} from './page-record.mjs';
 import {normUrl} from './monitor.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {applyDraftRecord} from './workflow.mjs';
+import {combinedDeadline} from './visit-conditions.mjs';
 
 export const LEDGER_DIRECTORY='editorial/fact-ledger';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
@@ -157,7 +158,22 @@ function supportedClaims(candidate,field,db){
   }
   return {claims,problem};
 }
-function claimsForValue(field,value,claims){
+// Deadline claims of one session each: the value must hold every approved one, each proved by its own bound claim.
+function sessionClaims(value,claims,approved){
+  const combined=combinedDeadline(approved);
+  if(!combined)return null;
+  if(!equal(value,combined))return [];
+  const keys=claims.map(({claim})=>claim.key);
+  if(new Set(keys).size!==keys.length)return [];
+  const chosen=combined.sessions.map(session=>claims.find(({claim,binding})=>equal(claim.value.sessions?.[0],session)&&
+    [claim,binding].every(row=>row.kind==='official'&&row.scope==='exact-card')));
+  return chosen.every(Boolean)?chosen:[];
+}
+function claimsForValue(field,value,claims,approved){
+  if(field==='practical.deadline'){
+    const sessions=sessionClaims(value,claims,approved);
+    if(sessions)return sessions;
+  }
   if(field!=='events')return claims.filter(({claim})=>equal(claim.value,value)).slice(0,1);
   const chosen=new Set();
   for(const event of value){
@@ -295,7 +311,7 @@ export async function buildLedger({root=workspace,generatedAt=new Date().toISOSt
           else if(row.origin==='unknown')row.verification=issue('unknown-value');
           else try{
             Object.assign(candidate,approval);
-            const supported=supportedClaims(candidate,slot.field,db),claims=claimsForValue(slot.field,slot.value,supported.claims);
+            const supported=supportedClaims(candidate,slot.field,db),claims=claimsForValue(slot.field,slot.value,supported.claims,candidate.payload.approved||[]);
             if(!claims.length){row.verification=supported.problem||issue('value-differs',{comparedWith:'claim'});fields.push(row);continue;}
             validateFieldValue(slot.field,slot.value,{allowUnknown:false});
             if(!verdictCache.has(candidate.job.id))verdictCache.set(candidate.job.id,verdictFor(root,db,candidate));

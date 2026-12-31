@@ -10,7 +10,7 @@ import {readExternalReviewInputs,validateReceipt} from './external-review.mjs';
 import {locateQuote,evidenceProblem,validateSnapshot,writeJsonAtomic,publicUrl} from './evidence.mjs';
 import {PATCH_FIELDS,PRACTICAL_FIELDS,CLAIM_FIELDS,CRITICAL_FIELDS,validateFieldValue,validDate,fullReviewFields,openAccessApplies,FULL_REVIEW_UNKNOWN_TEXT,FULL_REVIEW_UNKNOWN_PRACTICAL_TEXT} from './field-contract.mjs';
 import {OPEN_ACCESS,draftAccessParts,quotePassage,unwrittenAccessParts} from './open-access.mjs';
-import {CONDITION_KEYS,CONDITION_FIELDS,conditionCardProblem,conditionEvidenceProblem,conditionTextProblem} from './visit-conditions.mjs';
+import {CONDITION_KEYS,CONDITION_FIELDS,combinedDeadline,conditionCardProblem,conditionEvidenceProblem,conditionTextProblem} from './visit-conditions.mjs';
 import {PROJECT_ID} from './project-id.mjs';
 import {approvalSummary} from './catalogue-journal.mjs';
 import {emptyJournal} from './approval-manifest.mjs';
@@ -215,7 +215,7 @@ export function validateClaims(bundle,card,{now=new Date().toISOString()}={}){
 }
 export function assertConsistentClaims(claims){
   const values=new Map();
-  if(new Set(claims.filter(c=>c.field==='practical.deadline').map(c=>digest(c.value))).size>1)throw Error('Conflicting approved scalar claims: practical.deadline');
+  combinedDeadline(claims);
   if(['practical.singleVisit','practical.commitment'].every(field=>claims.some(c=>c.field===field&&c.value===true)))
     throw Error('Conflicting approved scalar claims: practical.singleVisit and practical.commitment');
   for(const claim of claims){
@@ -298,7 +298,23 @@ export function validateBindings(queue,draft,approved=[]){
     // once each, by date then start time (orderDraftEvents sets that form). Every listed session must deeply equal a session of an approved events claim,
     // and this field's bindings must name that claim by claimKey. An unapproved or altered session, or a claim used without its binding, is rejected.
     // Every other exact field, scalar or list, must still equal the whole value of one approved claim.
-    if((EXACT_FIELDS.has(targetField)||exactPractical)&&claims.length){
+    // Deadline claims of one session each are the one other combination: the value holds every approved session and no other, and each
+    // session is bound to a claim of its own, whose quote alone must write it.
+    const combined=targetField==='practical.deadline'&&claims.length?combinedDeadline(approved):null;
+    if(combined){
+      if(!isDeepStrictEqual(value,combined))throw Error(`Patch contradicts approved value: ${field}; it must list every approved session rule and no other`);
+      const keys=bindings.map(b=>b.claimKey).filter(Boolean);
+      if(new Set(keys).size!==keys.length)throw Error(`Patch binding does not match an approved claim: ${field}; a claim is bound twice`);
+      for(const session of combined.sessions){
+        const slot=`${session.date} ${session.start}`;
+        const proof=claims.filter(c=>isDeepStrictEqual(c.value.sessions[0],session)&&c.status==='supported'&&c.kind==='official'&&c.scope==='exact-card')
+          .flatMap(c=>bindings.filter(b=>c.key&&b.claimKey===c.key).map(b=>({claim:c,binding:b})))[0];
+        if(!proof)throw Error(`Missing evidence binding for approved claim of the session ${slot}: ${field}`);
+        const {binding}=proof;
+        const unsaid=conditionEvidenceProblem('deadline',proof.claim.value,[binding.quote],[quotePassage(snapshots.get(binding.snapshotId).text,binding.quote)]);
+        if(unsaid)throw Error(`Invalid field value: ${targetField}: ${unsaid}`);
+      }
+    }else if((EXACT_FIELDS.has(targetField)||exactPractical)&&claims.length){
       if(targetField==='events'&&Array.isArray(value)&&value.length)for(const session of value){
         const from=claims.filter(c=>Array.isArray(c.value)&&c.value.some(e=>isDeepStrictEqual(e,session)));
         if(!from.length)throw Error(`Patch contradicts approved value: ${field}; no approved claim lists ${JSON.stringify(session)}`);

@@ -18,6 +18,8 @@ import {verifyJournal} from './compile-review.mjs';
 import {parseRuntime,renderRuntime} from './approval-manifest.mjs';
 import {promptFor} from './worker-prompt.mjs';
 import {PROJECT_ID} from './project-id.mjs';
+import {buildLedger} from './fact-ledger.mjs';
+import {ledgerFixture,resealFixture} from './fact-ledger-fixture.mjs';
 
 const url='https://example.org/course';
 const session={date:'2099-03-10',start:'09:30',by:'2099-03-03',time:null};
@@ -226,6 +228,86 @@ test('research claims cover all three fields through the native schema, from int
   validateClaims(bundle({}),card);
   assert.throws(()=>validateClaims(bundle({quote:'Entry is free.'}),card),/check for free places/);
   assert.throws(()=>validateClaims(bundle({field:'practical.deadline',value:{hours:24}}),card),/24 hours/);
+});
+
+// Two sessions of one day with different deadlines, one claim and one quote each.
+const sessions=[session,{date:session.date,start:'14:00',by:'2099-03-04',time:null}];
+const quotes=[quote,'Kurs am 10. März 2099 um 14:00 Uhr: Anmeldung bis 4. März 2099'];
+const twoPage=snapshot({url,fetchedAt:new Date().toISOString(),text:quotes.join('.\n')+'.'});
+const rules=sessions.map((row,index)=>({key:'rule-'+index,field:'practical.deadline',value:{sessions:[row]},status:'supported',scope:'exact-card',kind:'official',
+  source:url,quote:quotes[index],snapshotId:twoPage.id,note:'Stated.'}));
+const twoCard={...card,events:sessions.map((row,index)=>({date:row.date,start:row.start,end:['10:30','15:00'][index]}))};
+const bound=(field,index,claimKey)=>({field,source:url,quote:quotes[index],kind:'official',scope:'exact-card',snapshotId:twoPage.id,claimKey});
+const twoDraft={...draft,snapshots:[twoPage],practicalPatch:{deadline:fact({sessions},'Register by 3 March for 09:30 and by 4 March for 14:00.')},
+  bindings:[bound('practical.deadline',0,'rule-0'),bound('practical.deadline',1,'rule-1'),bound('research.findings.0',0,null)]};
+
+test('two session claims of one day pass research, verification, drafting and independent review together',t=>{
+  const context=queueFixture(t),{queue,outputRoot}=context,options={outputRoot,getInputs:()=>({records:[twoCard],corrections:new Map()})};
+  registerCaptured(queue,twoPage);
+  queue.enqueue({kind:'facts',cardId:card.id,inputRevision:'two',payload:{card:twoCard,cardRevision:digest(twoCard),requestedReview:'partial'}});
+  const step=(role,owner,result)=>{const job=queue.claim(role,owner);commitResult(queue,{jobId:job.id,token:job.token,role,result},options);return job;};
+  step('search','researcher',{bundle:{project:PROJECT_ID,cardId:card.id,snapshots:[twoPage],claims:rules}});
+  step('verify','verifier',{verdicts:rules.map(rule=>({key:rule.key,verdict:'approve',reason:'Stated for this session.'}))});
+  step('editor','editor',{draft:twoDraft});
+  step('verify','independent',{verdict:'approve',reason:'Checked.',draftHash:digest(twoDraft),checkedFields:['practical.deadline','research.findings','research.remaining'],
+    approvedBindings:['practical.deadline','research.findings.0']});
+  const journal=JSON.parse(fs.readFileSync(path.join(outputRoot,'editorial/approved-updates.json'),'utf8'));
+  assert.deepEqual(journal.updates.at(-1).draft.practicalPatch.deadline.value,{sessions});
+});
+
+test('session claims combine only whole, ordered, proven and without conflict',t=>{
+  const {queue}=queueFixture(t);registerCaptured(queue,twoPage);
+  const [first,second,finding]=twoDraft.bindings;
+  const withValue=value=>({...twoDraft,practicalPatch:{deadline:{...twoDraft.practicalPatch.deadline,value}}});
+  const reject=(change,pattern,approved=rules)=>assert.throws(()=>validateBindings(queue,change,approved),pattern);
+  assertConsistentClaims([...rules].reverse());
+  validateBindings(queue,twoDraft,[...rules].reverse());
+  for(const value of [{sessions:[sessions[0]]},{sessions:[...sessions].reverse()},{sessions:[...sessions,{...sessions[1],date:'2099-03-17'}]},
+    {sessions:[sessions[0],{...sessions[1],by:'2099-03-03'}]},null,{hours:24}])reject(withValue(value),/contradicts approved value/);
+  reject({...twoDraft,bindings:[first,finding]},/Missing evidence binding for approved claim of the session 2099-03-10 14:00/);
+  reject({...twoDraft,bindings:[first,{...second,claimKey:null},finding]},/approved claim of the session 2099-03-10 14:00/);
+  reject({...twoDraft,bindings:[first,{...second,claimKey:'rule-0'},finding]},/does not match an approved claim/);
+  reject({...twoDraft,bindings:[first,{...second,quote:'Anmeldung bis 4. März 2099'},finding]},/does not match an approved claim/);
+  reject({...twoDraft,bindings:[first,second,second,finding]},/bound twice/);
+  for(const change of [{status:'unknown'},{scope:'venue-only'},{kind:'visitor'}])
+    reject(twoDraft,/approved claim of the session/,[rules[0],{...rules[1],...change}]);
+  const conflicts=[[rules[0],{...rules[1],value:{sessions:[{...sessions[0],by:'2099-03-02'}]}}],[...rules,{key:'all',field:'practical.deadline',value:{hours:24}}],
+    [...rules,{key:'all',field:'practical.deadline',value:{date:'2099-03-03'}}],[...rules,{key:'both',field:'practical.deadline',value:{sessions}}],
+    [rules[0],{...rules[1],key:'rule-0'}],[...rules,{key:'no-booking',field:'practical.booking',value:false}]];
+  for(const approved of conflicts){
+    assert.throws(()=>assertConsistentClaims(approved),/Conflicting approved scalar claims: practical\.deadline/);
+    // A reused key also leaves a binding without its claim, which is refused first.
+    reject(twoDraft,/Conflicting approved scalar claims|does not match an approved claim/,approved);
+  }
+});
+
+test('the fact ledger verifies a session union only with proof for every approved session',async t=>{
+  const f=ledgerFixture(t),source=f.evidence.url,page=snapshot({...f.evidence,text:quotes.join('.\n')+'.'});
+  const claims=rules.map(rule=>({...rule,source,snapshotId:page.id}));
+  f.claims.splice(0,f.claims.length,...claims);f.bundle.snapshots=[page];
+  f.verdicts.splice(0,f.verdicts.length,...claims.map(claim=>({key:claim.key,verdict:'approve',reason:'Invented.'})));
+  f.base.events=twoCard.events;
+  const bindings=claims.map(claim=>({field:claim.field,claimKey:claim.key,quote:claim.quote,source,snapshotId:page.id,kind:claim.kind,scope:claim.scope}));
+  const read=async(value,used)=>{
+    Object.assign(f.draft,{patch:{},practicalPatch:{deadline:{value,text:'Register before your session.',source,checked:'2026-10-15'}},snapshots:[page],bindings:used});
+    f.draft.findings[0].url=source;resealFixture(f);f.setCards([applyDraftRecord(f.base,f.draft,'2026-10-15')]);
+    return (await buildLedger({root:f.root})).cards[0].fields.find(row=>row.field==='practical.deadline');
+  };
+  const row=await read({sessions},bindings);
+  assert.equal(row.origin,'verified');assert.deepEqual(row.evidence.map(proof=>proof.claimId),['rule-0','rule-1']);
+  assert.equal((await read({sessions},bindings.slice(0,1))).origin,'inherited');
+  assert.equal((await read({sessions:[sessions[0]]},bindings.slice(0,1))).origin,'inherited');
+});
+
+test('session directions reach only jobs that deal with session deadlines',()=>{
+  const prompt=(kind,payload)=>promptFor({id:'j',kind,input_revision:'r',payload:{card:twoCard,...payload}});
+  assert.match(prompt('facts',{}),/one supported practical\.deadline claim per date and start/);
+  for(const kind of ['integrate','review-patch']){
+    assert.match(prompt(kind,{approved:rules}),/give each claim its own binding/);
+    assert.doesNotMatch(prompt(kind,{approved:[]}),/give each claim its own binding/);
+  }
+  assert.match(prompt('verify-facts',{bundle:{claims:rules,snapshots:[]}}),/judge each separately/);
+  assert.doesNotMatch(prompt('verify-facts',{bundle:{claims:[],snapshots:[]}}),/judge each separately/);
 });
 
 test('workers learn the three fields only for a card they can apply to',()=>{

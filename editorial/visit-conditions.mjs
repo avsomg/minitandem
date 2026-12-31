@@ -2,6 +2,8 @@
 // consistency of a resulting card and a code-only floor for the quoted evidence live here. No model. The evidence rules accept a few stated
 // wordings in German, French and English; anything else stays unknown. Passing them is not an approval: the independent reviewer decides
 // whether the passage means this offer, this condition and, for a deadline, this session.
+import {isDeepStrictEqual} from 'node:util';
+
 export const CONDITION_KEYS=Object.freeze(['singleVisit','checkPlaces','deadline']);
 export const CONDITION_FIELDS=Object.freeze(CONDITION_KEYS.map(key=>'practical.'+key));
 
@@ -37,6 +39,30 @@ const object=properties=>({type:'object',additionalProperties:false,properties,r
 const day={type:'string',pattern:'^20\\d{2}-\\d{2}-\\d{2}$'},clock={type:'string',pattern:'^([01]\\d|2[0-3]):[0-5]\\d$'};
 export const DEADLINE_SCHEMA={anyOf:[object({date:day}),object({hours:{type:'integer',minimum:1,maximum:999}}),
   object({sessions:{type:'array',minItems:1,items:object({date:day,start:clock,by:day,time:{anyOf:[{type:'null'},clock]}})}})]};
+
+// Several approved deadline claims. Claims of one session each combine into one {sessions} value, which a card must carry whole.
+// null: nothing to combine (no claim, or claims of another form that all say the same). Any other disagreement is refused.
+export function combinedDeadline(claims){
+  const rules=claims.filter(claim=>claim.field==='practical.deadline');
+  if(!rules.length)return null;
+  const conflict=reason=>{throw Error('Conflicting approved scalar claims: practical.deadline'+reason);};
+  if(!rules.every(claim=>!deadlineValueProblem(claim.value)&&claim.value.sessions?.length===1)){
+    if(rules.some(claim=>!isDeepStrictEqual(claim.value,rules[0].value)))conflict('');
+    return null;
+  }
+  const slots=new Map();
+  for(const {value:{sessions:[session]}} of rules){
+    const slot=session.date+' '+session.start;
+    if(slots.has(slot)&&!isDeepStrictEqual(slots.get(slot),session))conflict(` for the session ${slot}`);
+    slots.set(slot,session);
+  }
+  if(slots.size>1){
+    const keys=rules.map(claim=>claim.key);
+    if(keys.some(key=>!key)||new Set(keys).size!==keys.length)conflict(': every session rule needs its own claim key');
+    if(claims.some(claim=>claim.field==='practical.booking'&&claim.value!==true))conflict(' and practical.booking');
+  }
+  return {sessions:[...slots].sort(([a],[b])=>a<b?-1:1).map(([,session])=>session)};
+}
 
 // Rules between facts, for the card that results from a change. Empty string when the card is consistent.
 export function conditionCardProblem(card){
