@@ -97,7 +97,7 @@
   function matches(a,preset) {
     if(!preset)return true;
     if(preset==='indoor')return a.practical?.indoor?.value===true;
-    if(preset==='walkin')return ['free','trial'].includes(access(a));
+    if(preset==='walkin')return ['free','trial'].includes(access(a))&&!noSingleVisit(a);
     if(preset==='booked')return a.practical?.booking?.value===true;
     // Neither said: not known, so it is no invitation to come unannounced.
     if(preset==='bookask')return typeof a.practical?.booking?.value!=='boolean';
@@ -179,7 +179,7 @@
   function access(a) {
     if(full(a))return 'full';
     if(admission(a)==='course')return 'course';
-    const booking=a.practical?.booking?.value;
+    const booking=visitConditions(a).booking;
     return booking===true?'book':booking===false?(trialOnly(a)?'trial':'free'):(a.format==='event'&&a.category==='events'?/\d/.test(String((a.english||a).price??'')):a.format!=='self'||admits(a))?'ask':'';
   }
   // A group paid for the year or the season: one visit cannot be bought, whatever the booking rule is.
@@ -305,7 +305,7 @@
       else reasons.push('ageToConfirm');
     }
     if(parentRequired&&a.parent==='yes')reasons.push('adultJoins');
-    if(walkinRequired&&a.practical?.booking?.value===false)reasons.push('noBookingBySource');
+    if(walkinRequired&&a.practical?.booking?.value===false&&!noSingleVisit(a))reasons.push('noBookingBySource');
     if(date&&a.events.some(e=>e.date===date))reasons.push('publishedDate');
     return reasons;
   }
@@ -522,18 +522,20 @@
   const noPlaces=text=>FULL.test(String(text??''));
   const admissionKeys=['dropin','reservation','course','unknown'];
   function admission(a) {
+    const {booking,commitment}=visitConditions(a);
     // A published course lesson is never an invitation to join an ongoing group.
-    if(a.priceKind==='course'||a.practical?.commitment?.value===true)return 'course';
-    if(a.practical?.booking?.value===false)return 'dropin';
-    if(scenario(a)==='event'&&a.practical?.booking?.value===true)return 'reservation';
+    if(a.priceKind==='course'||commitment===true)return 'course';
+    if(booking===false)return 'dropin';
+    if(scenario(a)==='event'&&booking===true)return 'reservation';
     return 'unknown';
   }
+  // The organiser says that one session cannot be had on its own, and no trial is offered: no first visit to suggest unasked. It is no
+  // statement about a course: that is access 'course' (commitment or a course price).
+  const noSingleVisit=a=>{const {singleVisit,trial}=visitConditions(a);return singleVisit===false&&trial!==true;};
   // A booking deadline the English card states for certain: {date} (the whole day still counts) or {hours} before a session; null otherwise.
   // Only these exact sentences are read: when registration opens, or what is optional, is no deadline.
   const EN_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  function bookingDeadline(a) {
-    const booking=(a.english||a).practical?.booking;
-    if(booking?.value!==true)return null;
+  function textDeadline(booking) {
     const text=String(booking.text??'').trim(),by=text.match(/^Registration (?:is )?required by (\d{1,2}) ([A-Z][a-z]+) (20\d\d)\.?$/);
     if(by){
       const date=`${by[3]}-${String(EN_MONTHS.indexOf(by[2])+1).padStart(2,'0')}-${by[1].padStart(2,'0')}`;
@@ -542,10 +544,74 @@
     const lead=text.match(/^Register with the group leader no later than (\d{1,3}) hours in advance\.?$/);
     return lead&&Number(lead[1])>0?{hours:Number(lead[1])}:null;
   }
+  // practical.deadline.value, a fresh copy in one of three exact shapes; anything else, a doubtful entry of a list included, is null.
+  // {date}: the whole Swiss day counts. {hours}: elapsed hours before the start. {sessions}: one rule for each session named by its date and
+  // start, by a day and a clock time (null: the whole day counts); it says nothing about any other session.
+  const onlyKeys=(value,keys)=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
+  function deadlineValue(value) {
+    if(onlyKeys(value,['date']))return validDate(value.date)?{date:value.date}:null;
+    if(onlyKeys(value,['hours']))return Number.isInteger(value.hours)&&value.hours>0&&value.hours<=999?{hours:value.hours}:null;
+    if(!onlyKeys(value,['sessions'])||!Array.isArray(value.sessions)||!value.sessions.length)return null;
+    // Unique and ordered by date and start, as editorial/visit-conditions.mjs requires.
+    let previous='';
+    const sessions=[];
+    for(const s of value.sessions){
+      if(!onlyKeys(s,['date','start','by','time'])||!validDate(s.date)||!validTime(s.start)||!validDate(s.by)||s.by>s.date||!(s.time===null||validTime(s.time))||s.by===s.date&&s.time!==null&&s.time>s.start||s.date+' '+s.start<=previous)return null;
+      previous=s.date+' '+s.start;sessions.push({date:s.date,start:s.start,by:s.by,time:s.time});
+    }
+    return {sessions};
+  }
+  // The six conditions of a first visit, each null when nobody states it; none is concluded from another, a price or a missing text.
+  // singleVisit: one session can be had on its own. checkPlaces: the organiser asks to check availability (never that places are free).
+  // Without the key practical.deadline, the two exact booking sentences (textDeadline) still count, marked derived:true; with the key,
+  // also with null, only its value does. A deadline needs booking true. The English card decides.
+  // Older checked wording that says one of two conditions outright. Whole sentences only: a price, a missing subscription or a near miss
+  // says nothing.
+  const SINGLE_WORDING=new Set(["Drop-in attendance; donation at the family's discretion",'Free single visit','Separate free sessions',
+    'Individual sessions, no course to buy','Individual sessions, no need to buy a course','Free standalone session']);
+  const PLACES_WORDING=['Availability is shown per age group and can change, so check the page for the group you want.',
+    'Availability changes, so please check the registration page for current places in both levels.'];
+  // The conditions read that way. A practical key of the same name, also with null, takes its place.
+  function legacyConditions(card) {
+    const p=card.practical||{},c=p.commitment,read={};
+    if(p.singleVisit===undefined&&c?.value===false&&validDate(c.checked)&&/^https?:\/\/\S+$/i.test(c.source||'')&&SINGLE_WORDING.has(c.text))read.singleVisit=true;
+    if(p.checkPlaces===undefined&&(card.notes||[]).some(note=>PLACES_WORDING.some(words=>note===words||String(note).endsWith('. '+words))))read.checkPlaces=true;
+    return read;
+  }
+  // The names of the conditions that visitConditions took from older wording.
+  const derivedConditions=a=>Object.keys(legacyConditions(a.english||a));
+  function visitConditions(a) {
+    const card=a.english||a,p=card.practical||{},yesNo=key=>typeof p[key]?.value==='boolean'?p[key].value:null,booking=yesNo('booking'),legacy=legacyConditions(card);
+    let deadline=null;
+    if(booking===true){
+      if(p.deadline!==undefined)deadline=deadlineValue(p.deadline?.value);
+      else {const read=textDeadline(p.booking);deadline=read&&{...read,derived:true};}
+      // A rule of one session counts only where exactly one date of the card has that day and start.
+      if(deadline?.sessions){
+        const sessions=deadline.sessions.filter(s=>(card.events||[]).filter(e=>e.date===s.date&&e.start===s.start).length===1);
+        deadline=sessions.length?{sessions}:null;
+      }
+    }
+    return {singleVisit:legacy.singleVisit??yesNo('singleVisit'),booking,deadline,commitment:yesNo('commitment'),trial:yesNo('trial'),checkPlaces:legacy.checkPlaces??yesNo('checkPlaces')};
+  }
+  function bookingDeadline(a) {
+    const {deadline}=visitConditions(a);
+    if(!deadline)return null;
+    const {derived,...due}=deadline;
+    return due;
+  }
+  // The rule for one session: {date} or {hours} for every session, {by,time} for the one a list names, null when nothing is said of it.
+  function sessionDeadline(a,date,start) {
+    const due=bookingDeadline(a);
+    if(!due?.sessions)return due;
+    const own=due.sessions.find(s=>s.date===date&&s.start===start);
+    return own?{by:own.by,time:own.time}:null;
+  }
   // The English card asks for enrolment of the child by form, or names its price as a club membership: not something to just turn up to.
   const ENROLMENT=/^Enrol?lment is done with a form, one form per child\b/i,MEMBERSHIP=/^CHF \d+(?:\.\d\d)?(?: (?!(?:no|not|without)\b)[\p{L}-]+)? membership contribution\b/iu;
   // A group's weekly schedule without dated sessions, where nothing says one may come without booking, on trial or without committing.
-  const singleVisitUnknown=a=>a.format==='group'&&a.days.length>0&&!a.events.length
+  // An explicit practical.singleVisit, either way, takes the place of this guess.
+  const singleVisitUnknown=a=>a.format==='group'&&a.days.length>0&&!a.events.length&&visitConditions(a).singleVisit===null
     &&a.practical?.booking?.value!==false&&a.practical?.trial?.value!==true&&a.practical?.commitment?.value!==false;
   // What keeps such a group from being a single visit: 'form' (enrolment), 'fee' (membership), '' neither. A free card is never held back.
   function enrolmentGate(a) {
@@ -688,5 +754,5 @@
     if(a.english)Object.defineProperty(copy,'english',{value:a.english});
     return copy;
   }
-  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,bookingDeadline,singleVisitUnknown,enrolmentGate,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,visitConditions,derivedConditions,noSingleVisit,sessionDeadline,bookingDeadline,singleVisitUnknown,enrolmentGate,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();

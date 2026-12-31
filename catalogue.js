@@ -902,7 +902,7 @@
         if (!/^Public (?:outdoor )?playground\b/i.test(source.intro) || source.schedule !== 'Schedule not published'
             || p.playArea?.value !== true || !p.playArea.source || !(p.playArea.checked <= date) || p.indoor?.value === true || p.openAccess) return false;
         if (!(source.checked <= date && date <= source.reviewAfter) || source.scheduleValidThrough || ageFit(a, age) === false
-            || !['', 'free'].includes(P.access(source)) || P.obstacle(source) >= 0 || hoursOn(a, date).state === 'closed') return false;
+            || !['', 'free'].includes(P.access(source)) || P.noSingleVisit(source) || P.obstacle(source) >= 0 || hoursOn(a, date).state === 'closed') return false;
         const words = [source.name, source.intro, source.address, ...(source.notes || []), ...(p.warnings || []), ...Object.values(p).map(f => f?.text)].join(' ');
         return !CLOSING.test(words) && !/\b(?:school|season(?:s|al)?|winter|summer|private|only|restricted|residents?|members?|construction|works|unavailable|renovation|access rules|not confirmed|not been checked)\b/i.test(words);
       });
@@ -931,15 +931,54 @@
     // A group's weekly schedule priced by the year, or one that takes enrolment or a membership (planning.js enrolmentGate), is no single
     // visit to suggest, unless the card explicitly says one may come without booking, on trial or without committing. Enrolment or a
     // membership alone does not leave out a free card. What is left out is missing from the picks and from `more`; the week view and the card keep it.
-    const notOneVisit = a => a.priceKind === 'year' && P.singleVisitUnknown(a) || P.enrolmentGate(a) !== '';
-    // Definitely too late to register (planning.js bookingDeadline) for a visit on `date` starting at `start`. A dated deadline counts to the
+    // An explicit statement that one session cannot be had on its own, with no trial (noSingleVisit), leaves the card out as well; an
+    // explicit statement that it can (singleVisitUnknown is then false) overrides both guesses, never a course or a full group.
+    const notOneVisit = a => P.noSingleVisit(a) || a.priceKind === 'year' && P.singleVisitUnknown(a) || P.enrolmentGate(a) !== '';
+    // Definitely too late to register (planning.js sessionDeadline) for a visit on `date` starting at `start`. A dated deadline counts to the
     // end of that day in Zurich; hours ahead count in elapsed time up to the start, and say nothing without a start or for a place one visits.
+    // A rule of one session (by, time) counts for that session alone.
     function tooLate(a, date, start) {
-      const due = P.bookingDeadline(a);
+      const due = P.sessionDeadline(a, date, start);
       if (!due) return false;
       if (due.date) return today() > due.date;
+      if (due.by) {
+        if (!due.time) return today() > due.by;
+        const by = O.moment(due.by, due.time);
+        return by !== null && nowMs() > by;
+      }
       const at = a.format !== 'self' && start ? O.moment(date, start) : null;
       return at !== null && nowMs() > at - due.hours * O.HOUR;
+    }
+    // Under hours ahead, a date with several starts of which some are already too late and some not: each start has to be told apart.
+    // Dated sessions, else the ranges of the weekly hours; without a date, that of the next session or weekly day. [] otherwise: the
+    // general words then hold.
+    function startRules(a, hours, date, start) {
+      const startsOn = day => a.events.length ? upcoming(a).filter(e => e.date === day && e.start).map(e => e.start)
+        : repeatsOn(a, day) ? slotRanges(hoursOn(a, day).slot).filter(r => day !== today() || !P.ended(r.end, clock.nowHm())).map(r => r.start) : [];
+      const day = date || (a.events.length ? upcoming(a)[0]?.date : [0, 1, 2, 3, 4, 5, 6].map(n => addDays(today(), n)).find(d => startsOn(d).length));
+      if (!day) return [];
+      const all = [...new Set(startsOn(day))].map(time => ({date: day, start: time, by: '', time: null, hours, stated: true, late: tooLate(a, day, time)}));
+      if (!all.some(r => r.late) || all.every(r => r.late)) return [];
+      return start ? all.filter(r => r.start === start) : all;
+    }
+    // What is said for the sessions of a date: [{date, start, by, time, late, stated}], in order. Under rules by session, a session the list
+    // does not name has stated false, and when every one of them is late, the next later one that is not follows. start: that session alone.
+    // Under hours ahead: startRules. [] under a dated deadline, or when nothing is to be said here.
+    function sessionRules(a, date, start = '') {
+      const due = P.bookingDeadline(a);
+      if (due?.hours) return startRules(a, due.hours, date, start);
+      if (!due?.sessions) return [];
+      const all = upcoming(a).filter(e => e.start);
+      const rule = e => {
+        const due = P.sessionDeadline(a, e.date, e.start);
+        return {date: e.date, start: e.start, by: due?.by || '', time: due?.time || null, stated: Boolean(due), late: tooLate(a, e.date, e.start)};
+      };
+      const from = date || all[0]?.date, day = all.filter(e => e.date === from && (!start || e.start === start)).map(rule);
+      if (!start && day.length && day.every(r => r.late)) {
+        const next = all.filter(e => e.date > from).map(rule).find(r => !r.late);
+        if (next) day.push(next);
+      }
+      return day.some(r => r.stated) ? day : [];
     }
     // For the card as a whole: the dated deadline has passed, or every upcoming session is past its own.
     function deadlinePassed(a) {
@@ -963,7 +1002,9 @@
         if (isArchive(a) || a.status === 'future' || P.admission(a) === 'course' || P.access(a) === 'full' || (byAge && ageFit(a, age) === false) || (only && !only(a))) continue;
         const add = (kind, ranges, extra) => {
           const clockNow = now ? timing(ranges, now) : {state: ''}, usual = extra.hours === 'usual';
-          if (clockNow.state === 'over' || tooLate(a, date, ranges[ranges.length - 1]?.start)) return;
+          // A rule by session closes only its own start: any other start of the day keeps it open.
+          const late = P.bookingDeadline(a)?.sessions ? ranges.length > 0 && ranges.every(r => tooLate(a, date, r.start)) : tooLate(a, date, ranges[ranges.length - 1]?.start);
+          if (clockNow.state === 'over' || late) return;
           // Usual hours on a holiday are no promise: no "open now", no "starts in 20 minutes".
           const when = usual ? {state: ''} : clockNow;
           const d = distanceOf(a, near);
@@ -1002,7 +1043,11 @@
       // What the week view lists for this date with no filter but the age: dated sessions (each), regular offers, places.
       const pool = activities.filter(a => matches(a, defaultFilters(), {age}));
       const sessions = pool.reduce((n, a) => n + sessionsOn(a, date).filter(e => !tooLate(a, date, e.start)).length, 0);
-      const repeating = pool.filter(a => listedOn(a, date) && !notOneVisit(a) && !tooLate(a, date, slotRanges(hoursOn(a, date).slot).at(-1)?.start));
+      const repeating = pool.filter(a => {
+        if (!listedOn(a, date) || notOneVisit(a)) return false;
+        const ranges = slotRanges(hoursOn(a, date).slot);
+        return P.bookingDeadline(a)?.sessions ? !ranges.length || !ranges.every(r => tooLate(a, date, r.start)) : !tooLate(a, date, ranges.at(-1)?.start);
+      });
       const places = repeating.filter(a => a.format === 'self').length, others = sessions + repeating.length - places;
       const shownPlaces = picks.filter(p => p.kind === 'place').length, shownOthers = picks.filter(p => ['session', 'regular'].includes(p.kind)).length;
       return {date, picks, count: unique.length, more: Math.max(0, others - shownOthers), places: Math.max(0, places - shownPlaces)};
@@ -1058,7 +1103,7 @@
     }
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
-    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, tooLate, deadlinePassed, dayTooLate, doneToday,isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
+    return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, tooLate, sessionRules, deadlinePassed, dayTooLate, doneToday,isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
       sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,

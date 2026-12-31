@@ -57,7 +57,7 @@
 
   // The practical facts in the order the card shows them. The translation of the cards (catalogue-i18n.js, and the translation pipeline,
   // which reads this line) uses the same order.
-  const PRACTICAL_ORDER = ['indoor', 'playArea', 'changing', 'toilet', 'feeding', 'access', 'parking', 'booking', 'observe', 'duration', 'commitment', 'groupSize', 'leader', 'trial', 'leave', 'standardGerman', 'costNote'];
+  const PRACTICAL_ORDER = ['indoor', 'playArea', 'changing', 'toilet', 'feeding', 'access', 'parking', 'booking', 'deadline', 'singleVisit', 'checkPlaces', 'observe','duration', 'commitment', 'groupSize', 'leader', 'trial', 'leave', 'standardGerman', 'costNote'];
   // A finding of the research has a short heading ("Team", "Payment terms"). A few are headed by the name of a card field instead
   // ("parentDetails", "practical.playArea"), which is code, not a word for parents: fieldLabel gives the key of the interface's own label
   // for that field ('' for any other heading). The card page and research.md (build.mjs) use it.
@@ -170,16 +170,44 @@
     function deadlineText(a) {
       const due = P.bookingDeadline(a);
       if (!due || C.isArchive(a) || C.isOver(a)) return '';
-      return C.deadlinePassed(a) ? t('row.deadlinePassed') : due.date ? t('row.registerBy', {date: F.dateLabel(due.date)}) : t('row.registerAhead', {n: due.hours});
+      // Rules by session have no one wording for the card (sessionText says them); only that all have passed.
+      return C.deadlinePassed(a) ? t('row.deadlinePassed') : due.sessions ? '' : due.date? t('row.registerBy', {date: F.dateLabel(due.date)}) : t('row.registerAhead', {n: due.hours});
     }
     // date: the day the mark stands beside. When that day alone is past its lead time, it is named instead of the general rule.
-    function bookingMark(a, date = C.upcoming(a)[0]?.date) {
-      const access = P.access(a), over = C.isOver(a), rule = deadlineText(a);
+    // What a rule by session says of one session (C.sessionRules), always with its day and start.
+    const sessionText = r => {
+      const at = {date: F.shortDate(r.date), start: r.start};
+      if (r.late) return t('row.sessionLate', at);
+      if (!r.stated) return t('row.sessionBook', at);
+      if (r.hours) return t('row.sessionAhead', {...at, n: r.hours});
+      return r.time ? t('row.sessionByTime', {...at, by: F.shortDate(r.by), time: r.time}) : t('row.sessionBy', {...at, by: F.shortDate(r.by)});
+    };
+    const sessionRules = (a, date, start) => C.isArchive(a) || C.isOver(a) ? [] : C.sessionRules(a, date, start);
+    // The first-visit statements that stand against just turning up, as dictionary keys: {single, places}, '' without.
+    const cautions = a => {
+      const {singleVisit, trial, checkPlaces} = P.visitConditions(a), access = P.access(a), open = !C.isArchive(a) && !gone(a);
+      return {single: open && singleVisit === false && !['course', 'full'].includes(access) ? (trial === true ? 'row.noSingleTrial' : 'row.noSingle') : '',
+        places: open && checkPlaces === true && access !== 'full' ? 'row.checkPlaces' : ''};
+    };
+    const askSpan = text => `<span class="r-mark ask">${esc(text)}</span>`;
+    // That one session can be had on its own, beside the booking mark and never in its place. Not for a course or a full group; where it
+    // was only read from older wording, not against a year's fee either.
+    const singleOffered = a => P.visitConditions(a).singleVisit === true && !C.isArchive(a) && !gone(a) && !['course', 'full'].includes(P.access(a))
+      && !(P.byYear(a) && P.derivedConditions(a).includes('singleVisit'));
+    const singleMark = a => singleOffered(a) ? `<span class="r-mark plain">${esc(t('row.singleVisit'))}</span>` : '';
+    // start (week view): the one session of the row.
+    function bookingMark(a, date = C.upcoming(a)[0]?.date, start = '') {
+      const access = P.access(a), over = C.isOver(a), rules = sessionRules(a, date, start), rule = rules.length ? '' : deadlineText(a);
       const due = rule && !C.deadlinePassed(a) && C.dayTooLate(a, date) ? t('row.lateFor', {date: F.shortDate(date)}) : rule;
-      // The deadline says that one has to book: "Book ahead" beside it would repeat or contradict it.
-      return (due && access === 'book' ? '' :['book', 'trial'].includes(access) || ['course', 'full'].includes(access) && !gone(a) ? `<span class="r-mark ask">${esc(t('row.' + (access === 'course' && a.practical?.commitment?.value === true ? 'term' : access)))}</span>` : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
-        (due ? `<span class="r-mark ask">${esc(due)}</span>` : '') +
-        (P.entryRules(a).length && !gone(a) ? `<span class="r-mark ask">${esc(t('row.entryRule'))}</span>` : '');
+      const {single, places} = cautions(a);
+      // The deadline says that one has to book: "Book ahead" beside it would repeat or contradict it. Where single visits are ruled out,
+      // neither "No booking" nor "Book ahead" may stand for them; with a trial, the trial's own booking mark stays.
+      const replaced = single === 'row.noSingle' || single && access === 'free' || (due || rules.length) && access === 'book';
+      return (single ? askSpan(t(single)) : '') +
+        (replaced ? '' : ['book', 'trial'].includes(access) || ['course', 'full'].includes(access) && !gone(a) ? askSpan(t('row.' + (access === 'course' && a.practical?.commitment?.value === true ? 'term' : access))) : access === 'free' && !over ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '') +
+        (due ? askSpan(due) : '') + rules.map(r => askSpan(sessionText(r))).join('') +
+        (places ? askSpan(t(places)) : '') +
+        (P.entryRules(a).length && !gone(a) ? askSpan(t('row.entryRule')) : '');
     }
     function askMark(a, {noTimes = false, language = false} = {}) {
       const a0 = age(), fits = Number.isFinite(a0) && C.ageFit(a, a0) === true;
@@ -191,7 +219,7 @@
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
-    function row(card, {time = '', lead = '', when = null, holiday = '', date} = {}) {
+    function row(card, {time = '', lead = '', when = null, holiday = '', date, start} = {}) {
       const a = shown(card), status = C.statusOf(a, age()), upcoming = C.upcoming(a), next = F.nextText(a, upcoming, C.past(a));
       const saved = personal().favorites.includes(a.id), dist = distanceText(a), en = ctx.inEnglish?.(a) ? ' lang="en"' : '';
       // The age slot holds an age: without a published bound it says so (or that the chosen age fits, "from birth" for example); the card
@@ -206,7 +234,7 @@
       // Closed today is said in the same place: as a mark on a phone, before the hours in the table.
       // A dated closure after the confirmed hours ran out is said first, and the hours stay marked as unconfirmed.
       const ended = [when === null && C.closedToday?.(card) ? esc(t('row.closedToday')) : '', C.isOver(a) && !C.isArchive(a) && !C.past(a).length ? esc(t('row.ended', {date: F.shortDate(a.scheduleValidThrough)})) : ''].filter(Boolean).join('. ');
-      const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a, date) + askMark(a, {noTimes: noSchedule});
+      const marks = scheduleMark(a, status, when) + (ended ? `<span class="r-mark ask">${ended}</span>` : '') + weightMark(a) + bookingMark(a, date, start) + singleMark(a) + askMark(a, {noTimes: noSchedule});
       const whenHtml = when !== null ? (lead ? `<b>${esc(lead)}</b>${when ? ' · ' : ''}` : '') + `<span${en}>${esc(when)}</span>` + (holiday ? holidayMark(holiday) : '')
         : upcoming.length ? `<span class="w-full">${esc(next)}</span><span class="w-short">${esc(F.nextShort(upcoming))}</span>`
         // Only the date is left to say; the card's page has the whole sentence, whose end, the date, a phone row would cut off.
@@ -219,14 +247,14 @@
         const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), scheduleMark(a, status, when), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
           S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         // The checked fact decides; the short text's own word is used only where the card has nothing to settle.
-        const act = P.access(a) ? bookingMark(a) : S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
+        const act = P.access(a) || cautions(a).single || cautions(a).places ? bookingMark(a) :S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
         const unknown = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
         // Every published date is over: said before the short fields, whose times would otherwise read as current.
         const over = !upcoming.length && C.isOver(a) && C.past(a).length ? `<span class="r-mark r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : '';
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
           `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
           `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
-          `<span class="r-l3"><span class="r-marks">${over}${ended ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
+          `<span class="r-l3"><span class="r-marks">${over}${ended ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act + singleMark(a)}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
       }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
@@ -250,7 +278,7 @@
       }
       if (!info || info.kind === 'session') return row(a);
       const weekday = K.weekdayOf(info.date), {slot} = C.hoursOn(a, info.date);
-      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule, holiday: dayMark(a, info.date)});
+      return row(a, {lead: t(info.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: slot ? `${t('weekday.' + weekday)} ${slot}` : shown(a).schedule, holiday: dayMark(a, info.date), date: info.date});
     }
     // What a day's line has to add: a holiday, or a text that does not say for certain which hours hold on that day.
     const dayMark = (a, date) => C.holidayMark?.(a, date) || (C.hoursOn(a, date).state === 'unsure' ? 'unsure' : '');
@@ -294,7 +322,7 @@
     function weekGroup(d, kind) {
       const mark = t(kind === 'regular' ? 'week.regularMark' : 'week.hoursMark');
       const note = holidaysKnown([d.date]) ? 'week.regularNoteKnown' : 'week.regularNote';
-      return (kind === 'places' ? `<p class="hint">${esc(t(note))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: C.seasonHours(a, d.date) && C.hoursOn(a, d.date).slot ? `${t('weekday.' + d.weekday)} ${C.hoursOn(a, d.date).slot}` : shown(a).schedule, holiday: dayMark(a, d.date)})).join('')}</ul>`;
+      return (kind === 'places' ? `<p class="hint">${esc(t(note))}</p>` : '') + `<ul class="list">${d[kind].map(a => row(a, {lead: mark, when: C.seasonHours(a, d.date) && C.hoursOn(a, d.date).slot ? `${t('weekday.' + d.weekday)} ${C.hoursOn(a, d.date).slot}` : shown(a).schedule, holiday: dayMark(a, d.date), date: d.date})).join('')}</ul>`;
     }
     function week(days) {
       const open = state().weekOpen || new Set();
@@ -308,7 +336,7 @@
       const note = holidaysKnown(days.map(d => d.date)) ? 'week.noteKnown' : 'week.note';
       return jump + `<p class="hint week-note">${esc(t(note))}</p>` + days.map(d => {
         const sessions = d.sessions.length ? `<p class="wsub">${esc(t('week.sessions', {n: d.sessions.length}))}</p><ul class="list">` +
-          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), date: e.date, when: [e.title, P.samePlace(s, e) && !P.addressByDate(s) ? '' : P.eventAddress(s, e)].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
+          d.sessions.map(({a, index}) => { const s = shown(a), e = s.events[index]; return row(a, {time: F.clockLabel(e), date: e.date, start: e.start, when: [e.title, P.samePlace(s, e) && !P.addressByDate(s) ? '' : P.eventAddress(s, e)].filter(Boolean).join(' · ')}); }).join('') + '</ul>' : '';
         const rest = folded(d, 'regular') + folded(d, 'places');
         return `<section class="wday" aria-labelledby="wd-${esc(d.date)}"><h3 id="wd-${esc(d.date)}" tabindex="-1">${esc(dayHeading(d))}</h3>` + holidayNotes(d.holidays) + sessions + rest +
           (sessions || rest ? '' : `<p class="hint">${esc(t('week.emptyDay'))}</p>`) + '</section>';
@@ -343,15 +371,16 @@
       const priceMark = a.priceKind === 'free' ? t('today.free') : a.priceKind === 'donation' ? t('today.donation') : '';
       const agePlain = fits && F.bounds(a) ? F.ageShort(a) : '';
       const venueHours = a.category === 'dining' && a.practical?.playArea?.value === true && p.kind === 'place' ? `<span class="r-mark ask">${esc(t('day.cafe'))}</span>` : '';
-      return venueHours + (fits && C.ageSure(a, a0) ? `<span class="r-mark ok">${ICON.tick(14)} ${esc(t('today.fits', {age: F.ageLabel(a0)}))}</span>` : agePlain ? `<span class="r-mark plain">${esc(agePlain)}</span>` : '') + weightMark(a) + bookingMark(a, date) +
+      return venueHours + (fits && C.ageSure(a, a0) ? `<span class="r-mark ok">${ICON.tick(14)} ${esc(t('today.fits', {age: F.ageLabel(a0)}))}</span>` : agePlain ? `<span class="r-mark plain">${esc(agePlain)}</span>` : '') + weightMark(a) + bookingMark(a, date) + (P.groupFull(a, C.today()) ? '' : singleMark(a)) +
         (priceMark ? `<span class="r-mark plain">${esc(priceMark)}</span>` : a.priceKind === 'visit' && !F.noPrice(a) && price.length <= 28 ? `<span class="r-mark plain"${en}>${esc(price)}</span>` : '') +
         (a.practical?.indoor?.value === true ? `<span class="r-mark plain">${esc(t('today.indoors'))}</span>` : '') + askMark(a, {language: C.meets(p.card), noTimes: !p.start && !['regular', 'open', 'playground'].includes(p.kind)});
     }
     // The one mark a short row of the tomorrow and weekend blocks has room for.
-    function oneMark(p) {
-      const a = p.card, booking = a.practical?.booking?.value, a0 = age();
-      return booking === true ? deadlineText(a) || t('row.book') : P.access(a) === 'trial' ? t('row.trial') : booking === false ? t('row.noBooking') : P.access(a) === 'ask' ? t('row.ask', {what: t('ask.booking')}) : Number.isFinite(a0) && C.ageSure(a, a0) ? t('today.fits', {age: F.ageLabel(a0)})
+    function oneMark(p, date) {
+      const a = p.card, booking = a.practical?.booking?.value, a0 = age(), {single, places} = cautions(a), rules = sessionRules(a, date);
+      const main = single ? t(single) : rules.length ? rules.map(sessionText).join(' · ') : booking === true ? deadlineText(a) || t('row.book') :P.access(a) === 'trial' ? t('row.trial') : booking === false ? t('row.noBooking') : P.access(a) === 'ask' ? t('row.ask', {what: t('ask.booking')}) : Number.isFinite(a0) && C.ageSure(a, a0) ? t('today.fits', {age: F.ageLabel(a0)})
         : a.priceKind === 'free' ? t('today.free') : a.priceKind === 'donation' ? t('today.donation') : a.practical?.indoor?.value === true ? t('today.indoors') : '';
+      return [main, places ? t(places) : ''].filter(Boolean).join(' · ');
     }
     const whereText = a => [C.venueFor(a)?.name, a.town].filter(Boolean).filter((v, i, all) => all.indexOf(v) === i).join(' · ');
     const savedMark = a => personal().favorites.includes(a.id) ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : '';
@@ -494,7 +523,7 @@
     }
     function shortRow(p, key, date, prefix = '') {
       const a = shown(p.card), en = ctx.inEnglish?.(a) ? ' lang="en"' : '', time = p.kind === 'session' ? (p.event.start || t('time.tbc')) : p.kind === 'open' ? (p.access.start === null || p.access.state === 'free' ? '' : `${hm(p.access.start)}–${hm(p.access.end)}`) : p.ranges[0]?.start || '';
-      const sub = [a.town, distanceText(a), p.kind === 'open' ? t(p.access.state === 'daylight' ? 'access.daylight' : 'access.free') : '', p.usual ? t('today.usualShort') : '', !p.usual || P.access(p.card) === 'ask' || P.bookingDeadline(p.card) ? oneMark(p) : ''].filter(Boolean).join(' · ');
+      const sub = [a.town, distanceText(a), p.kind === 'open' ? t(p.access.state === 'daylight' ? 'access.daylight' : 'access.free') : '', p.usual ? t('today.usualShort') : '', !p.usual || P.access(p.card) === 'ask' || P.bookingDeadline(p.card) || cautions(p.card).single || cautions(p.card).places ? oneMark(p, date) : ''].filter(Boolean).join(' · ');
       return `<li><a class="trow" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}" data-pick="${esc(key)}" data-date="${esc(date)}"><span class="t-t">${esc([prefix, time || (p.kind === 'open' ? '' : t('week.regularMark'))].filter(Boolean).join(' '))}</span>` +
         `<span class="t-n"><span class="t-name"><span${en}>${nm(a.name)}</span>${savedMark(a)}</span><span class="t-s">${esc(sub)}</span></span></a></li>`;
     }
@@ -527,7 +556,7 @@
       const s = state(), K = window.MinitandemCatalogue, radius = near && s.dayRadius;
       const within = a => (!radius || C.distanceOf(a, near)?.km <= radius) &&
         (!s.dayStrict || !Number.isFinite(a0) || C.ageSure(a, a0));
-      const allowed = a => within(a) && (!s.dayFree || P.access(a) === 'free');
+      const allowed = a => within(a) && (!s.dayFree || P.access(a) === 'free' && !P.noSingleVisit(a));
       const event = p => p.kind === 'session' || p.card.format !== 'self' || C.meets(p.card);
       const meeting = p => C.meets(p.card);
       const rank = p => (p.usual ? 4 : 0) + (p.kind === 'regular' && !p.start ? 2 : 0) + (meeting(p) ? 0 : 1);
@@ -761,8 +790,8 @@
       const varying = P.addressByDate(a), places = P.variedAddress(a);
       const wherePart = e => { const where = P.eventAddress(a, e), target = places && where && C.inFuture(e) && P.placeTarget(a, e); return !where ? esc(t('common.addressTbc')) : target ? link(mapURL(target.query), `${ICON.pin(14)}<span class="sr">${esc(t('card.map') + F.colon())} </span>${esc(where)}`, 'inline-link') : esc(where); };
       const line = e => {
-        const future = C.inFuture(e), idx = a.events.indexOf(e);
-        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${wherePart(e)}</span>` : ''}</span>` +
+        const future = C.inFuture(e), idx = a.events.indexOf(e), rule = future && e.start ? sessionRules(a, e.date, e.start)[0] : null;
+        return `<li class="drow${future ? '' : ' past'}"><span class="dtxt"><span class="dwhen">${esc(F.dayDate(e.date))} · ${esc(F.clockLabel(e))}${future ? '' : ` <span class="sr">(${esc(t('date.passedShort'))})</span><span aria-hidden="true">· ${esc(t('date.passedShort'))}</span>`}</span>${e.title ? `<span class="dsub">${esc(e.title)}</span>` : ''}${varying ? `<span class="dsub">${wherePart(e)}</span>` : ''}${rule ? `<span class="dsub">${esc(sessionText(rule))}</span>` : ''}</span>` +
           (future ? `<span class="dacts"><button type="button" class="iconbtn" data-plan="${esc(a.id)}" data-plan-event="${idx}" aria-label="${esc(t('dates.plan', {date: F.dayDate(e.date)}))}" title="${esc(t('visit.plan'))}">${ICON.calPlus(20)}</button><button type="button" class="iconbtn" data-ics="${esc(a.id)}" data-event="${idx}" aria-label="${esc(t('dates.ics', {date: F.dayDate(e.date)}))}" title="${esc(t('dates.icsTitle'))}">${ICON.download(20)}</button></span>` : '') + '</li>';
       };
       // Upcoming dates first; dates that have passed are folded away unless they are all there is.
@@ -827,20 +856,30 @@
       // The session the page speaks of, and its day when that alone is past the lead time while another date is still open.
       const session = upcoming.find(e => e.date === date) || upcoming[0];
       const lateDay = session && !C.deadlinePassed(card) && C.dayTooLate(card, session.date) ? session.date : '';
-      const note = notice();
+      const {singleVisit, checkPlaces} = P.visitConditions(a), single = cautions(a).single;
+      const note = placesToCheck(notice());
+      // A request to check places is said once on the first screen, beside whatever else is said there, unless the card is closed or over.
+      function placesToCheck(out) {
+        if (checkPlaces !== true || access === 'full' || part || over || C.isArchive(card)) return out;
+        // Read from older wording, it is our advice, not a request of the organiser's.
+        if (!out) return {title: t('first.checkPlaces'), text: t(P.derivedConditions(a).includes('checkPlaces') ? 'first.checkPlacesDerived' : 'first.checkPlacesMore')};
+        return {...out, extra: t('first.checkPlacesNote')};
+      }
       // The one notice {title, text, card (the text is the card's own), settles (it is about booking or places)}, the most serious first.
       function notice() {
         const plain = (title, text = '', more = {}) => ({title, text, ...more}), place = !P.hasAddress(a) && !a.events.some(e => P.eventAddress(a, e)) && (a.format !== 'self' || !P.placeTarget(a));
         if (C.isArchive(card)) return plain(warningText(all.find(w => ['closed', 'archived'].includes(w.code)) || {code: 'closed'}));
         // The short text says in the card's own words what to do; it stands under the action.
         const advice = S && S.action !== 'go' ? S.verdict : '';
-        let settle = {full: () => plain(t('first.full'), t('first.fullMore') + (P.checkAge(a, C.today()) === null ? '' : ' ' + t('first.lastLook', {date: F.dateLabel(a.checked)})), {settles: true}), book: () => plain(t('first.book'), advice || t('first.bookMore'), {settles: true}),
+        let settle = {full: () => plain(t('first.full'), t('first.fullMore') + (P.checkAge(a, C.today()) === null ? '' : ' ' + t('first.lastLook', {date: F.dateLabel(a.checked)})), {settles: true}), book: () => plain(t('first.book'), advice || (checkPlaces === true ? '' : t('first.bookMore')), {settles: true}),
           course: () => plain(t('first.course'), advice || t('first.courseMore'), {settles: true}), ask: () => plain(t('first.ask'), advice || t('first.askMore'), {settles: true})}[access];
         // A group kept out of Today for its enrolment or membership: that constraint instead of the general words. What follows outranks it.
         const gate = ['book', 'ask'].includes(access) ? P.enrolmentGate(card) : '';
         if (gate) settle = () => plain(t('first.' + gate), [t('first.' + gate + 'More'), advice].filter(Boolean).join(' '), {settles: true});
         if (['book', 'course'].includes(access) && C.deadlinePassed(card)) settle = () => plain(t('row.deadlinePassed'), t('first.deadlineMore'), {settles: true, deadline: true});
         else if (['book', 'course'].includes(access) && lateDay) settle = () => plain(t('row.deadlinePassedFor', {date: F.dayDate(lateDay)}), t('first.otherDates'), {settles: true, deadline: true});
+        // No single visits: before any booking or deadline wording (a course or a full group has its own, stronger notice).
+        if (single) settle = () => plain(t('first.noSingle'), t(single === 'row.noSingleTrial' ? 'first.noSingleTrialMore' : 'first.noSingleMore'), {settles: true});
         if (over && ranOut && C.closedToday?.(card)) return plain(t('card.todayClosed'), t('first.hoursMore', {date: F.dateLabel(over.date)}));
         if (over) return !a.events.length ? plain(t('first.hours'), t('first.hoursMore', {date: F.dateLabel(over.date)})) : plain(t('warning.datesPassed'), t('first.passedMore'), {settles: true});
         const risk = P.obstacle(a);
@@ -868,7 +907,7 @@
         if (n === part.total && n > 3) return say('first.groupsAll', {n});
         return n > 3 && timed ? say('first.groupsMany', {n, total: part.total}) : say('first.groupsFull', {groups: `${names.slice(0, -1).join(', ')} ${t('common.and')} ${names.at(-1)}`});
       }
-      const noteHtml = note ? `<div class="d-note" role="note">${ICON.notice(26)}<p><strong>${esc(note.title)}</strong>${note.text ? ` <span${note.card ? en : ''}>${esc(note.text)}</span>` : ''}</p></div>` : '';
+      const noteHtml = note ? `<div class="d-note" role="note">${ICON.notice(26)}<p><strong>${esc(note.title)}</strong>${note.text ? ` <span${note.card ? en : ''}>${esc(note.text)}</span>` : ''}${note.extra ? ` <span>${esc(note.extra)}</span>` : ''}</p></div>` : '';
       // ----- the rows: an icon, the name of the fact, its value and one more line -----
       const quietWord = key => `<span class="np">${esc(t(key))}</span>`, sub = (text, lang = '') => text ? `<span class="sub"${lang}>${esc(text)}</span>` : '';
       const row = (icon, label, value, more = '', cls = '') => `<div class="kv-r${cls}"><dt>${ICON[icon](26)}<span>${esc(label)}</span></dt><dd>${value}${more}</dd></div>`;
@@ -932,9 +971,21 @@
       const missed = due && lateDay && !said ? sub(t('row.deadlinePassedFor', {date: F.dayDate(lateDay)})) : '';
       // Under a notice of a passed deadline the row keeps only the lead time; a passed date has nothing left to add.
       const dueRow = !due ? '' : said && C.deadlinePassed(card) ? (hours ? row('booked', t('practical.booking'), strong(t('row.registerAhead', {n: hours}))) : '') : row('booked', t('practical.booking'), strong(due), missed);
-      const bookingRow = !live ? '' : due ? dueRow :access === 'free' ? row('booked', t('practical.booking'), strong(t('row.noBooking')))
+      // Rules by session: the sessions of the day the page speaks of, each with its day and start; under a passed-deadline notice only
+      // the one that is still open.
+      // A card without dated sessions: the day it was opened for, so that another day's starts are not said of it.
+      const rules = sessionRules(card, session?.date || chosenDate).filter(r => !said || !r.late);
+      const rulesRow = rules.length ? row('booked', t('practical.booking'), strong(sessionText(rules[0])), rules.slice(1).map(r => sub(sessionText(r))).join('')) : '';
+      const accessRow = !live ? '' : rulesRow ? rulesRow : due ? dueRow : singleVisit === false && !['course', 'full'].includes(access) ? (settled ? '' : row('booked', t('practical.singleVisit'), strong(t(single || 'row.noSingle'))))
+        : access === 'free' ? row('booked', t('practical.booking'), strong(t('row.noBooking')))
         : access === 'trial' ? row('booked', t('practical.booking'), strong(count ? t('first.trials', {n: count}) : t('first.trialsSome')), sub(t('first.trialsThen')))
         : access && !settled ? row('booked', t('practical.booking'), access === 'ask' ? strong(t('first.open')) : strong(t('row.' + access))) : '';
+      // That one session can be had on its own, said once: under the booking row, or in a row of its own when the notice above says how to
+      // book. Not beside anything that stands against the visit itself.
+      const oneOff = singleOffered(a) && live && !over && !part && !said && !C.deadlinePassed(card) && P.obstacle(a) < 0 &&
+        !C.closedToday?.(card) && !P.closedNow(a) && S?.action !== 'season';
+      const bookingRow = !oneOff ? accessRow : accessRow ? accessRow.replace(/<\/dd><\/div>$/, () => sub(t('row.singleVisit')) + '</dd></div>')
+        : row('booked', t('practical.singleVisit'), strong(t('row.singleVisit')));
       const trialRow = trial ? row('tryout', t('practical.trial'), strong(t('price.sessions', {price: F.francs(trial.amount), n: trial.n}))) : '';
       const termKeys = P.termKeys(a), termsRow = termKeys.length ? row('paper', t('first.terms'), `<span class="long">${esc(F.capital(termKeys.map(k => t('terms.' + k)).join(' · ')))}</span>`) : '';
       const langs = F.langText(a);
@@ -1091,11 +1142,13 @@
       }).join('') + '</div></details>';
     }
     // Beside a planned visit: what still has to be settled, until the family has noted an answer; and a rule for that day's hours.
+    // The rule of the one session a visit is planned for.
+    const plannedRule = v => v.date && v.time ? sessionRules(C.byId.get(v.activity), v.date, v.time).map(sessionText) : [];
     const beforeYouGo = (a, v) => v.booking === 'cancelled' ? '' : [
       visitChanged(v) && t('visit.changed'),
       v.date && C.requiresSessionDate(a) && t('day.verifyDate'),
       typeof v.eventVenue === 'string' && ['unconfirmed', 'requested'].includes(v.booking) && visitQuestions(v),
-      ...['book', 'trial', 'course', 'full', 'ask'].includes(P.access(a)) && ['unconfirmed', 'requested'].includes(v.booking) ? [sentence(F.accessText(a)), ...P.terms(a)] : [],
+      ...(['book', 'trial', 'course', 'full', 'ask'].includes(P.access(a)) || cautions(a).single || cautions(a).places) && ['unconfirmed', 'requested'].includes(v.booking) ? [sentence(F.accessText(a)), ...plannedRule(v), ...P.terms(a)] : [],
       ...P.entryRules(a, v.date).map(rule => F.ruleText(rule))].filter(Boolean).map(text => `<p class="verdict ask before-go">${esc(text)}</p>`).join('');
     function outing() {
       const day = state().outingDate, a0 = age();
@@ -1108,7 +1161,7 @@
         const backup = day >= C.today() && Number.isFinite(a0) && C.dayPicks(day, {age: a0, weekCounts: false, limit: 1,
           only: c => c.id !== a.id && c.town === a.town && P.scenario(c) === 'visit' && C.ageSure(c, a0)}).picks[0]?.card;
         const packing = v.bring.split('\n').map((line, i) => line.trim() ? `<li>${v['pack' + i] ? '✓ ' : ''}${esc(line.trim())}</li>` : '').join('');
-        return `<article class="outing-item"><div class="outing-head"><span>${esc(visitTime(v) || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(v.booking === 'unconfirmed' && P.access(card) === 'free' ? t('row.noBooking') : t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${beforeYouGo(a, v)}${organiserURL(a) ? link(organiserURL(a), esc(t('card.source')) + ICON.out(14), 'inline-link day-source') : ''}${otherDates(card, v)}${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
+        return `<article class="outing-item"><div class="outing-head"><span>${esc(visitTime(v) || t('visit.noTime'))}</span><strong>${esc(a.name)}</strong><button type="button" class="iconbtn" data-edit-visit="${esc(id)}" aria-label="${esc(t('visit.edit'))}" title="${esc(t('visit.edit'))}">${ICON.pencil(20)}</button></div><p>${esc(where.address || t(where.open === 'byDate' ? 'ics.addressByDate' : 'visit.addressTbc', {town: a.town}))}${where.address ? '' : sourceLink(a)}</p><p class="hint">${esc(v.booking === 'unconfirmed' && P.access(card) === 'free' && !cautions(card).single ? t('row.noBooking') : t('booking.' + v.booking))} · ${esc(F.parentShort(a))}</p>${beforeYouGo(a, v)}${organiserURL(a) ? link(organiserURL(a), esc(t('card.source')) + ICON.out(14), 'inline-link day-source') : ''}${otherDates(card, v)}${packing ? `<details class="more"><summary>${esc(t('visit.bring'))}</summary><ul class="plain">${packing}</ul></details>` : ''}<div class="rowbtns">${placeLink(a, where.target)}<button type="button" class="ghost" data-open="${esc(a.id)}">${esc(t('saved.openCard'))}</button></div>${backup ? `<p class="hint">${esc(t('outing.backup', {town: a.town}))} <button type="button" class="linkbtn" data-open="${esc(backup.id)}">${esc(shown(backup).name)}</button></p>` : ''}<p class="hint">${esc(t('outing.checked', {date: F.dateLabel(a.checked)}))}</p></article>`;
       }).join('');
       return `<section class="dsec outing"><h3>${esc(t('outing.title'))}</h3>${dates}<label class="glabel" for="outing-date">${esc(t('outing.date'))}</label><input class="field short" id="outing-date" type="date" value="${esc(day)}">${cards || `<p class="hint">${esc(t('outing.empty'))}</p>`}</section>`;
     }
@@ -1207,6 +1260,7 @@
         (draft.eventVenue ? `<p>${esc(draft.eventVenue)}</p>` : '') +
         (visitChanged(draft) ? `<p class="verdict ask">${esc(t('visit.changed'))}</p>` : '') +
         (isExisting && draft.booking !== 'cancelled' ? `<button type="button" class="linkbtn" data-cancel-visit>${esc(t('visit.cancelPlan'))}</button>` : '') +
+        plannedRule({...draft, activity: card.id}).map(text => `<p class="notice">${esc(text)}</p>`).join('') +
         P.terms(a).map(text => `<p class="notice">${esc(text)}</p>`).join('') + P.entryRules(a, draft.date).map(rule => `<p class="notice">${esc(F.ruleText(rule))}</p>`).join('') +
         `<p class="hint">${esc(t('visit.formAge', {age: a.age, parent: F.parentShort(a)}))}</p><form id="visit-form" class="visit-form"><div class="two"><div>${field('date', t('visit.date'), 'date')}</div><div>${field('time', t('visit.time'), 'time')}</div></div>` +
         select('booking', t('visit.booking'), P.bookingStateKeys, 'booking') + text('reply', t('visit.reply'), 2000) + text('bring', t('visit.bring'), 1000) +

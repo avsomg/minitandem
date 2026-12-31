@@ -122,6 +122,12 @@ export const ldScript=value=>`<script type="application/ld+json">${scriptJSON(va
 // The app hides a summary after its date (views.js summaryFor); a file cannot, and it is read for as long as the release is live. So a summary
 // that expires gives only its timeless fields here: no advice what to do next, and no point or question that names a day.
 const NAMES_DAY=/\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b\d{1,2}\.\d{1,2}\.|\b20\d{2}-\d{2}-\d{2}\b/i;
+// The six first-visit conditions (planning.js visitConditions, which builds them from checked shapes only: no text of the card), each null
+// when nobody states it. Rules of single sessions that are over on the day of the file are left out; with none left the deadline is null.
+function publicConditions(a,date){
+  const conditions=planning.visitConditions(a),sessions=conditions.deadline?.sessions?.filter(s=>s.date>=date);
+  return {...conditions,deadline:!sessions?conditions.deadline:sessions.length?{sessions}:null};
+}
 export function catalogueData(records,regions,{date,revision,summaries={}}){
   const text=value=>contactFree(value)&&value.trim()?value:undefined;
   const cards=records.filter(active).map(record=>{
@@ -134,13 +140,13 @@ export function catalogueData(records,regions,{date,revision,summaries={}}){
       age:text(a.age),min:Number.isFinite(a.min)?a.min:null,max:Number.isFinite(a.max)?a.max:null,schedule:text(a.schedule),
       sessions:a.events.filter(e=>e.date>=date).sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||''))).map(e=>defined({date:e.date,start:e.start,end:e.derivedEnd?undefined:e.end,title:text(e.title),address:e.address?text(planning.eventAddress(a,e)):undefined})),
       price:text(a.price),priceKind:a.priceKind,amount:Number.isFinite(a.amount)?a.amount:null,languages:a.languages,organiser:text(a.contacts?.[0]?.name),
-      checked:a.checked,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
+      checked:a.checked,visitConditions:publicConditions(a,date),visitConditionsDerived:planning.derivedConditions(a).length?[...planning.derivedConditions(a)]:undefined,url:site+placeURL(a.id,ROOT_LANG),pages:Object.fromEntries(PAGE_LANGS.map(lang=>[lang,site+placeURL(a.id,lang)])),
       sources:a.sources.filter(s=>!s.repeated&&/^https:\/\//i.test(s.url)).map(s=>defined({url:liveURL(s.url)||s.url,label:s.replaced?languageLayer('en').t('card.source'):text(s.label),unavailableSince:liveURL(s.url)?undefined:LINKS()[s.url]?.gone})),summary});
   });
   return {about:{site:site+'/',generated:date,revision,language:'en',cards:cards.length,
     note:'Facts on each card were checked against the organiser\'s own public pages on the date in "checked" and may have changed since. '+
       'This file is a snapshot of the day in "generated": sessions lists the dates that were ahead then, so compare them with today. '+
-      'Unknown values are absent or null, not guessed. Contacts are on the place pages, not here. status: active = current information, check = needs confirmation, '+
+      'Unknown values are absent or null, not guessed. visitConditions: what a first visit needs; a deadline marked "derived" was read from the booking sentence, and a rule for one session says nothing about the others. visitConditionsDerived, when present, names the conditions read from older checked wording of the card. Contacts are on the place pages, not here. status: active = current information, check = needs confirmation, '+
       'future = for later. Prices are in CHF; "amount" is the published amount for the unit the price text names. Ages are in years. Session times are Swiss local time.'},cards};
 }
 const LANGUAGE_WORDS={de:'German',fr:'French',en:'English'};
@@ -199,7 +205,7 @@ export function placePage(card,regions,date,lang='en',text=languageLayer(lang).c
   const facts=[[t('fact.age'),own(a.age)+(bounded&&!sameAge?`<br><span class="field-note">${esc(t('fact.publishedLimits',{value:limits}))}</span>`:'')],
     [t('fact.parent'),a.parentDetails?own(a.parentDetails):esc(F.parentLong(a))],
     [t('fact.languages'),langs?esc(langs):esc(t('common.notStated'))],
-    ...(P.access(a)?[[t('filter.booking'),esc(F.accessText(a))]]:[]),[t('fact.schedule'),own(a.schedule)],[t('fact.price'),own(a.price)],[t('fact.address'),addressHtml]];
+    ...(P.access(a)||P.noSingleVisit(a)||P.visitConditions(a).checkPlaces?[[t('filter.booking'),esc(F.accessText(a))]]:[]),[t('fact.schedule'),own(a.schedule)],[t('fact.price'),own(a.price)],[t('fact.address'),addressHtml]];
   const conditions=layer.practicalOrder.filter(key=>a.practical?.[key]?.text).map(key=>{const f=a.practical[key];return `<div><dt>${esc(t('practical.'+key))}</dt><dd>${own(f.text)}${/^https:\/\//i.test(f.source||'')&&f.source!==a.supersededFlyer?' '+link(f.source,t('card.source')):''}</dd></div>`;}).join('')
     +(a.notes.length?`<div><dt>${esc(t('card.goodToKnow'))}</dt><dd><ul${en}>${a.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></dd></div>`:'');
   // The warnings the page has always shown: the card's own and the two about dates that are over or details that are due for a new check.

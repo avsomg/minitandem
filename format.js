@@ -49,8 +49,17 @@
     // What a course price pays for. The unit of the tariff and the duty to buy more than one lesson are two facts: neither is guessed.
     const courseText = a => { const unit = P().priceUnit(a), bound = a.practical?.commitment?.value; return t('fact.price.' + (unit !== 'lesson' ? unit || 'unclear' : bound === true ? 'lessonBound' : bound === false ? 'lessonSingle' : 'lesson')); };
     const courseNote = a => courseText(a) + ' ' + t(a.practical?.trial?.value === true ? 'cost.askExtras' : 'cost.askTrial');
-    const accessText = a => (text => yearText(a) ? text.replace(/[.]?$/, '.') + yearText(a) : text)(({free: () => t('admission.dropin'), trial: () => t('admission.trial'), book: () => t(P().scenario(a) === 'event' ? 'admission.reservation' : 'admission.book'), course: () => t('admission.course') + '. ' + t('admission.courseJoin'),
-      full: () => t('admission.full'), ask: () => t(a.format === 'self' ? 'admission.entry' : 'admission.unknown')}[P().access(a)] || (() => t('admission.self')))());
+    // An explicit statement about single sessions takes the place of the year's fee sentence; one that rules them out, of the booking
+    // sentence too (a course or a full group says more). A request to check places is added to whatever else holds.
+    const sentences = (...parts) => parts.filter(Boolean).map((text, i, all) => i < all.length - 1 ? text.replace(/[.]?$/, '.') : text).join(' ');
+    const accessText = a => {
+      const access = P().access(a), {singleVisit, trial, checkPlaces} = P().visitConditions(a), settledElsewhere = access === 'course' || access === 'full';
+      const rule = () => ({free: () => t('admission.dropin'), trial: () => t('admission.trial'), book: () => t(P().scenario(a) === 'event' ? 'admission.reservation' : checkPlaces ? 'admission.bookOnly' : 'admission.book'), course: () => t('admission.course') + '. ' + t('admission.courseJoin'),
+        full: () => t('admission.full'), ask: () => t(checkPlaces ? 'admission.ruleUnknown' : a.format === 'self' ? 'admission.entry' : 'admission.unknown')}[access] || (() => t('admission.self')))();
+      const main = singleVisit === false && !settledElsewhere ? t(trial === true ? 'admission.noSingleTrial' : 'admission.noSingle') : rule();
+      // A single visit only read from older wording does not take the year's fee sentence away.
+      return sentences(main, singleVisit === null || P().derivedConditions(a).includes('singleVisit') ? yearText(a).trim() : '', checkPlaces === true && access !== 'full' ? t('admission.checkPlaces') : '');
+    };
     // A rule for some hours (planning.js entryRules) as a sentence of its own, with the language's colon.
     const ruleText = rule => t('card.entryRule', {rule: (rule.charAt(0).toUpperCase() + rule.slice(1)).replace(/^([^:\d]+): /, (_, day) => day + colon() + ' ')});
     const priceShort = a => noPrice(a) ? t('price.notPublished') : first(a.price);
@@ -106,7 +115,7 @@
       if (/^(?:check the price|price to be confirmed)\.?$/i.test(english.trim())) return {value: '', sub: '', whole: true, open: true};
       if (a.priceKind === 'free' && FREE.test(english)) { const rest = lead(a.price, {second: 60}); return {value: t('price.free'), sub: rest.sub, whole: rest.whole && rest.value.length < 24}; }
       if (block) return {value: t('price.sessions', {price: francs(block.amount), n: block.n}), sub: t(bound === true ? 'price.noSingle' : 'price.whole'), whole: false};
-      const said = lead(a.price, {comma: true}), own = {...said, value: francsIn(said.value), sub: francsIn(said.sub)}, note = course ? t({period: 'price.period', course: 'price.whole', lesson: bound === true ? 'price.lessonBound' : bound === false ? 'price.lessonSingle' : 'price.lessonAsk'}[unit] || 'price.unclear') : P().byYear(a) ? t(unit === 'period' && !/\b(?:year|season)\b/i.test(first(english).split('(')[0]) ? 'price.period' : 'price.year') : '';
+      const said = lead(a.price, {comma: true}), own = {...said, value: francsIn(said.value), sub: francsIn(said.sub)}, note = course ? t({period: 'price.period', course: 'price.whole', lesson: bound === true ? 'price.lessonBound' : bound === false ? 'price.lessonSingle' : 'price.lessonAsk'}[unit] || 'price.unclear') : P().byYear(a) && (P().visitConditions(a).singleVisit !== true || P().derivedConditions(a).includes('singleVisit')) ? t(unit === 'period' && !/\b(?:year|season)\b/i.test(first(english).split('(')[0]) ? 'price.period' : 'price.year') : '';
       // A fee on top that the short value leaves out is named, the whole price stands further down.
       const extra = !said.whole && /\bplus\b|\benrolment fee\b/i.test(english) ? t('price.extras') : '';
       return note || extra ? {...own, sub: [note, extra].filter(Boolean).join(' · '), whole: own.whole && !own.sub} : own;
