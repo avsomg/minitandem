@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:05:18.036Z",
+  "generatedAt": "2026-12-31T11:39:10.566Z",
   "sources": [
     {
       "id": "source-a9e685e2c5ed",
@@ -3316,6 +3316,20 @@
       ],
       "labels": [
         "Full price"
+      ],
+      "monitoring": "not-configured"
+    },
+    {
+      "id": "source-1f0053eb7eac",
+      "url": "https://www.dylan-bebesnageurs.ch/tarifs",
+      "recordIds": [
+        "swim-courtepin-babies"
+      ],
+      "regions": [
+        "see"
+      ],
+      "labels": [
+        "Additional check: practical.trial"
       ],
       "monitoring": "not-configured"
     },
