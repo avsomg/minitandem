@@ -1,6 +1,6 @@
 # Minitandem: catalogue with sources
 
-Catalogue updated 2026-12-31. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
+Catalogue updated 2027-01-01. The date of the in-depth check is shown on each card. Free places and future work are not guaranteed. All prices are in CHF; payment units are stated separately. Personal notes are not part of this file.
 
 ## Sellenhof · open children's Wednesday
 
@@ -13729,10 +13729,11 @@ To confirm before visiting:
 - No registration is needed.
 - The pages name the Singsaal Wolfacker without a street or house number.
 
-### Additional check: 2026-12-28
+### Additional check: 2027-01-01
 
 - **Schedule** (Organiser source): LivrEchange and the commune list the same four Wednesdays in 2027, each from 15:00 to 16:30. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
 - **Activity** (Organiser source): Families hear and tell stories, discover languages, play, read and make things; there is a snack. [Source](https://www.duedingen.ch/anlaesseaktuelles/7759687)
+- **Cost** (Organiser source): The commune page announces the Geschichtenwinter as free and without registration. [Source](https://www.duedingen.ch/anlaesseaktuelles/7759687)
 
 To confirm before visiting:
 - For which ages is the afternoon best suited?
@@ -13745,6 +13746,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: No registration is needed. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
+- Course payment: Free, no registration; no course or block purchase is needed. [Source](https://www.duedingen.ch/anlaesseaktuelles/7759687)
 - Duration: One meeting runs from 15:00 to 16:30, 90 minutes. [Source](https://www.livrechange.ch/fr/activites-regulieres.html)
 
 ## MEMO · Märchen auf Schweizerdeutsch

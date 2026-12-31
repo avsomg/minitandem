@@ -198775,6 +198775,176 @@
       ],
       "remaining": []
     }
+  },
+  {
+    "jobId": "1d511bbc-326a-4ebd-9c81-6b5b6d29c7cf",
+    "approvedOn": "2027-01-01",
+    "baseRecord": {
+      "status": "active",
+      "format": "group",
+      "addressPrecision": "area",
+      "priceKind": "free",
+      "amount": 0,
+      "checked": "2026-12-28",
+      "reviewAfter": "2027-01-25",
+      "languages": [],
+      "id": "geschichtenwinter-duedingen",
+      "name": "Geschichtenwinter · Düdingen",
+      "category": "books",
+      "town": "Düdingen",
+      "region": "sense",
+      "route": "fribourg",
+      "min": null,
+      "max": null,
+      "age": "For the whole family; no age is published",
+      "parent": "unknown",
+      "parentDetails": "The meeting is announced as an activity for the whole family. Whether a child may stay without an adult is not stated.",
+      "address": "Singsaal Wolfacker, 3186 Düdingen",
+      "areas": [
+        {
+          "name": "Singsaal Wolfacker",
+          "query": "Singsaal Wolfacker, 3186 Düdingen"
+        }
+      ],
+      "schedule": "Wednesdays 15:00–16:30 on four listed dates in 2027: 6 January, 3 February, 10 March and 14 April.",
+      "days": [
+        3
+      ],
+      "price": "Free",
+      "contacts": [
+        {
+          "name": "LivrEchange",
+          "phone": "026 422 25 85",
+          "email": "info@livrechange.ch"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.livrechange.ch/fr/activites-regulieres.html",
+          "label": "LivrEchange: dates and conditions"
+        },
+        {
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687",
+          "label": "Commune of Düdingen: first meeting"
+        }
+      ],
+      "intro": "An afternoon of stories in several languages for the whole family in the Wolfacker singing hall in Düdingen, with games, reading, crafts and a snack.",
+      "notes": [
+        "No registration is needed.",
+        "The pages name the Singsaal Wolfacker without a street or house number."
+      ],
+      "practical": {
+        "scenario": "event",
+        "booking": {
+          "value": false,
+          "text": "No registration is needed.",
+          "source": "https://www.livrechange.ch/fr/activites-regulieres.html",
+          "checked": "2026-12-28"
+        },
+        "duration": {
+          "value": 90,
+          "text": "One meeting runs from 15:00 to 16:30, 90 minutes.",
+          "source": "https://www.livrechange.ch/fr/activites-regulieres.html",
+          "checked": "2026-12-28"
+        }
+      },
+      "research": {
+        "date": "2026-12-28",
+        "outcome": "enriched",
+        "findings": [
+          {
+            "field": "Schedule",
+            "kind": "official",
+            "text": "LivrEchange and the commune list the same four Wednesdays in 2027, each from 15:00 to 16:30.",
+            "url": "https://www.livrechange.ch/fr/activites-regulieres.html"
+          },
+          {
+            "field": "Activity",
+            "kind": "official",
+            "text": "Families hear and tell stories, discover languages, play, read and make things; there is a snack.",
+            "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687"
+          }
+        ],
+        "remaining": [
+          "For which ages is the afternoon best suited?",
+          "Which languages are spoken on each date?",
+          "What is the street address of the singing hall?"
+        ]
+      },
+      "events": [
+        {
+          "date": "2027-01-06",
+          "start": "15:00",
+          "end": "16:30"
+        },
+        {
+          "date": "2027-02-03",
+          "start": "15:00",
+          "end": "16:30"
+        },
+        {
+          "date": "2027-03-10",
+          "start": "15:00",
+          "end": "16:30"
+        },
+        {
+          "date": "2027-04-14",
+          "start": "15:00",
+          "end": "16:30"
+        }
+      ],
+      "scheduleValidThrough": "2027-04-14"
+    },
+    "research": {
+      "date": "2027-01-01",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Schedule",
+          "kind": "official",
+          "text": "LivrEchange and the commune list the same four Wednesdays in 2027, each from 15:00 to 16:30.",
+          "url": "https://www.livrechange.ch/fr/activites-regulieres.html"
+        },
+        {
+          "field": "Activity",
+          "kind": "official",
+          "text": "Families hear and tell stories, discover languages, play, read and make things; there is a snack.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687"
+        },
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The commune page announces the Geschichtenwinter as free and without registration.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687"
+        }
+      ],
+      "remaining": [
+        "For which ages is the afternoon best suited?",
+        "Which languages are spoken on each date?",
+        "What is the street address of the singing hall?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": false,
+          "text": "Free, no registration; no course or block purchase is needed.",
+          "source": "https://www.duedingen.ch/anlaesseaktuelles/7759687",
+          "checked": "2027-01-01"
+        }
+      },
+      "cardId": "geschichtenwinter-duedingen",
+      "findings": [
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The commune page announces the Geschichtenwinter as free and without registration.",
+          "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687"
+        }
+      ],
+      "remaining": []
+    }
   }
 ];
 })();
