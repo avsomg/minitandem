@@ -198945,6 +198945,223 @@
       ],
       "remaining": []
     }
+  },
+  {
+    "jobId": "21b2a970-1e38-4fee-adc3-91e65941b9ce",
+    "approvedOn": "2027-01-01",
+    "baseRecord": {
+      "id": "memo-est-ce-que-ca-joue",
+      "name": "Est-ce que ça joue ? / Lass uns spielen! · MEMO",
+      "category": "play",
+      "town": "Fribourg",
+      "region": "sarine",
+      "route": "fribourg",
+      "format": "event",
+      "status": "active",
+      "min": 4,
+      "max": 104,
+      "age": "Ages 4 to 104; intergenerational game sessions",
+      "parent": "unknown",
+      "parentDetails": "",
+      "languages": [
+        "DE/FR"
+      ],
+      "address": "Rue de l’Hôpital 2, 1700 Fribourg",
+      "addressPrecision": "exact",
+      "schedule": "Wednesday 11 November 2026, Wednesday 27 January 2027 and Friday 12 March 2027, 15:00–18:00 each",
+      "days": [
+        3,
+        5
+      ],
+      "events": [
+        {
+          "date": "2026-11-11",
+          "start": "15:00",
+          "end": "18:00",
+          "title": "Est-ce que ça joue ? (de 4 à 104 ans) / Lass uns spielen! (von 4 bis 104 Jahren)",
+          "address": ""
+        },
+        {
+          "date": "2027-01-27",
+          "start": "15:00",
+          "end": "18:00",
+          "title": "Est-ce que ça joue ? (de 4 à 104 ans) / Lass uns spielen! (von 4 bis 104 Jahren)",
+          "address": ""
+        },
+        {
+          "date": "2027-03-12",
+          "start": "15:00",
+          "end": "18:00",
+          "title": "Est-ce que ça joue ? (de 4 à 104 ans) / Lass uns spielen! (von 4 bis 104 Jahren)",
+          "address": ""
+        }
+      ],
+      "scheduleValidThrough": "2027-03-12",
+      "price": "Free",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "MEMO",
+          "phone": "026 351 71 44",
+          "email": "memo@ville-fr.ch"
+        }
+      ],
+      "sources": [
+        {
+          "label": "City games listing",
+          "url": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren"
+        },
+        {
+          "label": "MEMO address and contacts",
+          "url": "https://www.ville-fribourg.ch/memo"
+        },
+        {
+          "label": "MEMO seasonal programme",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        },
+        {
+          "label": "MEMO programme November 2026–March 2027 (PDF)",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        }
+      ],
+      "checked": "2026-10-26",
+      "reviewAfter": "2026-11-11",
+      "intro": "Play games across generations at MEMO, where staff can explain the rules.",
+      "notes": [
+        "Borrow games on site or bring your own."
+      ],
+      "research": {
+        "date": "2026-11-21",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Games",
+            "kind": "official",
+            "text": "Bring your own games or borrow games on site; MEMO staff can explain the rules.",
+            "url": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren"
+          },
+          {
+            "field": "Sessions",
+            "kind": "official",
+            "text": "The city listing shows three game sessions, on 11 November 2026, 27 January 2027 and 12 March 2027, each from 15:00 to 18:00.",
+            "url": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren"
+          },
+          {
+            "field": "Facilities",
+            "kind": "official",
+            "text": "The MEMO page lists a changing table at the first-floor toilets and a cushion and comfortable space for breastfeeding.",
+            "url": "https://www.ville-fribourg.ch/memo"
+          }
+        ],
+        "remaining": [
+          "Is booking required?",
+          "Must an adult accompany children aged 4–6?",
+          "Do the games sessions take place indoors?",
+          "Is the session free of charge?",
+          "Are there further sessions on 13 March 2027?",
+          "In which language are the sessions held?"
+        ]
+      },
+      "practical": {
+        "duration": {
+          "value": 180,
+          "text": "Each listed session runs 15:00–18:00.",
+          "source": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren",
+          "checked": "2026-11-21"
+        },
+        "changing": {
+          "value": true,
+          "text": "A changing table is available at the first-floor toilets of MEMO.",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-11-21"
+        },
+        "toilet": {
+          "value": true,
+          "text": "Visitor toilets are on the first floor of MEMO.",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-11-21"
+        },
+        "feeding": {
+          "value": true,
+          "text": "MEMO offers a cushion and a comfortable space for breastfeeding.",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-11-21"
+        },
+        "playArea": {
+          "value": true,
+          "text": "MEMO has a room fitted out for toddlers; it is a general venue space, not a statement about these sessions.",
+          "source": "https://www.ville-fribourg.ch/memo",
+          "checked": "2026-11-21"
+        }
+      },
+      "geo": {
+        "label": "Rue de l'Hôpital 2 1700 Fribourg",
+        "lat": 46.805633544921875,
+        "lon": 7.154872894287109,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+1700+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-10-31",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2027-01-01",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Games",
+          "kind": "official",
+          "text": "Bring your own games or borrow games on site; MEMO staff can explain the rules.",
+          "url": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren"
+        },
+        {
+          "field": "Sessions",
+          "kind": "official",
+          "text": "The city listing shows three game sessions, on 11 November 2026, 27 January 2027 and 12 March 2027, each from 15:00 to 18:00.",
+          "url": "https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren"
+        },
+        {
+          "field": "Facilities",
+          "kind": "official",
+          "text": "The MEMO page lists a changing table at the first-floor toilets and a cushion and comfortable space for breastfeeding.",
+          "url": "https://www.ville-fribourg.ch/memo"
+        },
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The city's winter programme page says all of its animations are free.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": [
+        "Is booking required?",
+        "Must an adult accompany children aged 4–6?",
+        "Do the games sessions take place indoors?",
+        "Are there further sessions on 13 March 2027?",
+        "In which language are the sessions held?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": false,
+          "text": "No course or block has to be bought: the city says all animations in its winter programme are free.",
+          "source": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
+          "checked": "2027-01-01"
+        }
+      },
+      "cardId": "memo-est-ce-que-ca-joue",
+      "findings": [
+        {
+          "field": "Cost",
+          "kind": "official",
+          "text": "The city's winter programme page says all of its animations are free.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": []
+    }
   }
 ];
 })();

@@ -13334,17 +13334,17 @@ To confirm before visiting:
 - Date: 2027-03-12 15:00–18:00 · Est-ce que ça joue ? (de 4 à 104 ans) / Lass uns spielen! (von 4 bis 104 Jahren)
 - Borrow games on site or bring your own.
 
-### Additional check: 2026-11-21
+### Additional check: 2027-01-01
 
 - **Games** (Organiser source): Bring your own games or borrow games on site; MEMO staff can explain the rules. [Source](https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren)
 - **Sessions** (Organiser source): The city listing shows three game sessions, on 11 November 2026, 27 January 2027 and 12 March 2027, each from 15:00 to 18:00. [Source](https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren)
 - **Facilities** (Organiser source): The MEMO page lists a changing table at the first-floor toilets and a cushion and comfortable space for breastfeeding. [Source](https://www.ville-fribourg.ch/memo)
+- **Cost** (Organiser source): The city's winter programme page says all of its animations are free. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 
 To confirm before visiting:
 - Is booking required?
 - Must an adult accompany children aged 4–6?
 - Do the games sessions take place indoors?
-- Is the session free of charge?
 - Are there further sessions on 13 March 2027?
 - In which language are the sessions held?
 
@@ -13355,6 +13355,7 @@ To confirm before visiting:
 
 ### Visit conditions
 
+- Course payment: No course or block has to be bought: the city says all animations in its winter programme are free. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 - Duration: Each listed session runs 15:00–18:00. [Source](https://www.ville-fribourg.ch/agenda/est-ce-que-ca-joue-de-4-a-104-ans-lass-uns-spielen-von-4-bis-104-jahren)
 - Changing table: A changing table is available at the first-floor toilets of MEMO. [Source](https://www.ville-fribourg.ch/memo)
 - Toilet: Visitor toilets are on the first floor of MEMO. [Source](https://www.ville-fribourg.ch/memo)
