@@ -1,6 +1,7 @@
 // Screening on invented cards and pages only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import {locateQuote,snapshot} from './evidence.mjs';
 import {screenVisitSources} from './visit-screen.mjs';
 
@@ -145,6 +146,26 @@ test('shared pages, stated values and conflicts are marked',()=>{
   assert.equal(first.candidates.length,1);
   assert.deepEqual([first.candidates[0].shared,first.candidates[0].stated,first.candidates[0].conflict],[true,true,true]);
   assert.deepEqual(second.candidates.map(x=>[x.url,x.shared,x.conflict]),[[other,false,true],[url,true,true]]);
+});
+
+test('a card value from another vm context is compared as data',()=>{
+  const conflicts=(text,value,events=[])=>{
+    const made=vm.runInNewContext(`(${JSON.stringify(card({events,practical:{deadline:{value,source:url}}}))})`);
+    return screenVisitSources([made],[page(text)])[0].candidates.map(x=>x.conflict);
+  };
+  const hours='Inscription au plus tard 24 heures avant.',date='Inscription jusqu’au 3 mars 2099.';
+  assert.deepEqual(conflicts(hours,{hours:24}),[false]);
+  assert.deepEqual(conflicts(date,{date:'2099-03-03'}),[false]);
+  for(const value of [{hours:48},{hours:'24'},{hours:24,date:'2099-03-03'},{date:'2099-03-03'}])
+    assert.deepEqual(conflicts(hours,value),[true],JSON.stringify(value));
+  for(const value of [{date:'2099-03-04'},{date:['2099-03-03']},'2099-03-03'])
+    assert.deepEqual(conflicts(date,value),[true],JSON.stringify(value));
+
+  const text='Kurs am 10. März 2099 um 09:30 Uhr: Anmeldung bis 3. März 2099',events=[{date:'2099-03-10',start:'09:30'}];
+  const session={date:'2099-03-10',start:'09:30',by:'2099-03-03',time:null};
+  assert.deepEqual(conflicts(text,{sessions:[session]},events),[false]);
+  for(const change of [{by:'2099-03-04'},{time:'12:00'},{time:'null'},{by:['2099-03-03']},{extra:true}])
+    assert.deepEqual(conflicts(text,{sessions:[{...session,...change}]},events),[true],JSON.stringify(change));
 });
 
 test('a raw calendar is screened for no card and is reported apart from missing pages',()=>{

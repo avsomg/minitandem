@@ -105,8 +105,12 @@ function findings(quote,text,events){
 }
 
 // Two values of one field can both hold. Session deadlines disagree only where they give one session different deadlines.
-const agree=(a,b)=>a?.sessions&&b?.sessions?
-  a.sessions.every(x=>b.sessions.every(y=>x.date!==y.date||x.start!==y.start||isDeepStrictEqual(x,y))):isDeepStrictEqual(a,b);
+// Catalogue values come from a vm context: clone both sides here, so that the data is compared and not the prototypes of another realm.
+const agree=(left,right)=>{
+  const [a,b]=structuredClone([left,right]);
+  return a?.sessions&&b?.sessions?
+    a.sessions.every(x=>b.sessions.every(y=>x.date!==y.date||x.start!==y.start||isDeepStrictEqual(x,y))):isDeepStrictEqual(a,b);
+};
 
 function citedUrls(card){
   const cited=[...(card.sources||[]).map(source=>source?.url),
