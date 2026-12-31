@@ -695,6 +695,10 @@
     }
     return [...pages.values()];
   }
+  // A source that an approved check added is labelled after its finding (regions.js), which can be the name of a card field
+  // ("Additional check: practical.booking"): code, not a title. Lists show the generic "Source" for it. label: the English one. The
+  // record keeps the label, as translations and courseFlyer are matched against it.
+  const technicalSource=label=>/^Additional check: (?:practical\.[A-Za-z]+|intro|parentDetails|age|schedule|price|address|languages|format|events|notes)$/.test(String(label??''));
   // ---- A newer course flyer, and lesson ends that follow from it ----
   // Both are for what a parent is shown. The record itself, its evidence and its hashes stay as they are.
   // Read by pattern, not with URL: the build and the plain pages run this file without it. A login in the address is not accepted.
@@ -754,5 +758,5 @@
     if(a.english)Object.defineProperty(copy,'english',{value:a.english});
     return copy;
   }
-  window.MinitandemPlanning={forParents,listedSources,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,visitConditions,derivedConditions,noSingleVisit,sessionDeadline,bookingDeadline,singleVisitUnknown,enrolmentGate,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
+  window.MinitandemPlanning={forParents,listedSources,technicalSource,ageGroups,groupFull,countDays,PLACES_DAYS,undatedStart,blockPrice,trialPrice,trialCount,termKeys,obstacle,closedNow,repeatsPlaces,noPlaces,access,terms,repeatsTerms,priceUnit,byYear,entryRules,repeatsRule,ageRecommended,MONTHS_UNTIL_AGE,ageOfMonths,ageMonths,ageYear,maxInMonths,ageWithin,ageInside,ageKilos,addressPlaceholder,hasAddress,address,samePlace,variedAddress,addressByDate,eventAddress,placeTarget,destination,visitPlace,STALE_CHECK_DAYS,checkAge,checkStale,scenario,range,matches,needKeys,matchesNeeds,ended,matchesWhen,facilityKeys,attendanceKeys,usefulnessKeys,informationKeys,warnings,ageUncertain,ageFrom,agePart,ageAssumed,ageWeight,visit,visitFieldKeys,shareIds,shareURL,familyPrice,matchReasons,pastNotice,withoutPastNotices,noticeDays,current,admission,admissionKeys,visitConditions,derivedConditions,noSingleVisit,sessionDeadline,bookingDeadline,singleVisitUnknown,enrolmentGate,bookingStateKeys,outcomeKeys,validDate,validTime,sessionPlan,sessionChanged,plannedVisitId,validateVisits,mergeVisits,snapshot,validateTracked,changes,trackedFieldKeys,maxVisits,fail};
 })();
