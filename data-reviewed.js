@@ -198578,6 +198578,203 @@
         "Until when is the weekly timetable valid this season?"
       ]
     }
+  },
+  {
+    "jobId": "8965c5ed-c38b-4b1f-89c0-fa6721263be6",
+    "approvedOn": "2026-12-31",
+    "baseRecord": {
+      "id": "memo-musik-entdecken-2027-03-16",
+      "name": "MEMO · Musik entdecken",
+      "category": "music",
+      "town": "Fribourg",
+      "region": "sarine",
+      "route": "fribourg",
+      "format": "event",
+      "status": "active",
+      "min": 2,
+      "max": 4,
+      "age": "2–4 years",
+      "parent": "yes",
+      "parentDetails": "The programme describes a session for a child together with an adult.",
+      "languages": [
+        "DE"
+      ],
+      "address": "Rue de l’Hôpital 2, Fribourg",
+      "schedule": "16 March 2027 · 10:00–10:45",
+      "days": [
+        2
+      ],
+      "events": [
+        {
+          "date": "2027-03-16",
+          "start": "10:00",
+          "end": "10:45"
+        }
+      ],
+      "scheduleValidThrough": "2027-03-16",
+      "price": "Free; booking opens on 22 October 2026",
+      "priceKind": "free",
+      "amount": 0,
+      "contacts": [
+        {
+          "name": "MEMO",
+          "phone": "026 351 71 44",
+          "email": "memo@ville-fr.ch"
+        }
+      ],
+      "sources": [
+        {
+          "label": "MEMO programme November 2026 – March 2027",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        },
+        {
+          "label": "PDF with the exact date and age",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        },
+        {
+          "url": "https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/",
+          "label": "Additional check: Date, age and booking"
+        }
+      ],
+      "checked": "2026-09-28",
+      "reviewAfter": "2027-03-16",
+      "intro": "A musical moment for the family at MEMO in Fribourg.",
+      "notes": [
+        "The programme gives the language as Swiss German (CH-DE); Standard German is not confirmed.",
+        "The programme marks booking as compulsory. Booking opens on 22 October 2026 at 16:00; availability of places is not yet known."
+      ],
+      "research": {
+        "date": "2026-11-24",
+        "outcome": "rechecked",
+        "findings": [
+          {
+            "field": "Date and age",
+            "kind": "official",
+            "text": "The seasonal programme states 16 March 2027, 10:00–10:45, 2–4 years and booking.",
+            "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+          },
+          {
+            "field": "Leaders and language",
+            "kind": "official",
+            "text": "The programme names the leader and gives the language as Swiss German (CH-DE); Standard German is not confirmed.",
+            "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+          },
+          {
+            "field": "Price and start of booking",
+            "kind": "official",
+            "text": "The city describes all events of the season as free. Registration opens on 22 October 2026 at 16:00.",
+            "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+          },
+          {
+            "field": "Date, age and booking",
+            "kind": "official",
+            "text": "The city event page lists one session on Tuesday 16 March 2027, 10:00–10:45, for ages 2 to 4, by registration, at MEMO, Rue de l’Hôpital 2, Fribourg. It names an instructor from Les Ateliers Musique as the leader.",
+            "url": "https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/"
+          }
+        ],
+        "remaining": [
+          "Is booking open for this date and is there a free place?",
+          "Which language is the session held in, and is an adult expected to take part with the child?",
+          "Is the session free of charge?"
+        ]
+      },
+      "practical": {
+        "booking": {
+          "value": true,
+          "text": "Booking through MEMO from 22 October 2026, 16:00",
+          "source": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
+          "checked": "2026-09-28"
+        },
+        "indoor": {
+          "value": true,
+          "text": "Session at MEMO",
+          "source": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf",
+          "checked": "2026-09-28"
+        },
+        "duration": {
+          "value": 45,
+          "text": "10:00–10:45",
+          "source": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf",
+          "checked": "2026-09-28"
+        },
+        "leader": {
+          "value": "Instructor from Les Ateliers Musique",
+          "text": "Led by an instructor from Les Ateliers Musique",
+          "source": "https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/",
+          "checked": "2026-11-24"
+        }
+      },
+      "addressPrecision": "exact",
+      "geo": {
+        "label": "Rue de l'Hôpital 2 1700 Fribourg",
+        "lat": 46.805633544921875,
+        "lon": 7.154872894287109,
+        "source": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=Rue+de+l%E2%80%99H%C3%B4pital+2+Fribourg&type=locations&origins=address&limit=5&sr=4326",
+        "checked": "2026-09-27",
+        "precision": "address"
+      }
+    },
+    "research": {
+      "date": "2026-12-31",
+      "outcome": "rechecked",
+      "findings": [
+        {
+          "field": "Date and age",
+          "kind": "official",
+          "text": "The seasonal programme states 16 March 2027, 10:00–10:45, 2–4 years and booking.",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        },
+        {
+          "field": "Leaders and language",
+          "kind": "official",
+          "text": "The programme names the leader and gives the language as Swiss German (CH-DE); Standard German is not confirmed.",
+          "url": "https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf"
+        },
+        {
+          "field": "Price and start of booking",
+          "kind": "official",
+          "text": "The city describes all events of the season as free. Registration opens on 22 October 2026 at 16:00.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        },
+        {
+          "field": "Date, age and booking",
+          "kind": "official",
+          "text": "The city event page lists one session on Tuesday 16 March 2027, 10:00–10:45, for ages 2 to 4, by registration, at MEMO, Rue de l’Hôpital 2, Fribourg. It names an instructor from Les Ateliers Musique as the leader.",
+          "url": "https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/"
+        },
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The City of Fribourg says all events in the MEMO programme are free so that as many people as possible can take part. No course or block purchase is required.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": [
+        "Is booking open for this date and is there a free place?",
+        "Which language is the session held in, and is an adult expected to take part with the child?"
+      ]
+    },
+    "draft": {
+      "patch": {},
+      "practicalPatch": {
+        "commitment": {
+          "value": false,
+          "text": "No course or block purchase; the city says all its programme events are free",
+          "source": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
+          "checked": "2026-12-31"
+        }
+      },
+      "cardId": "memo-musik-entdecken-2027-03-16",
+      "findings": [
+        {
+          "field": "Course purchase",
+          "kind": "official",
+          "text": "The City of Fribourg says all events in the MEMO programme are free so that as many people as possible can take part. No course or block purchase is required.",
+          "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir"
+        }
+      ],
+      "remaining": []
+    }
   }
 ];
 })();

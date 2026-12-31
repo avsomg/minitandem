@@ -13023,17 +13023,17 @@ To confirm before visiting:
 - The programme gives the language as Swiss German (CH-DE); Standard German is not confirmed.
 - The programme marks booking as compulsory. Booking opens on 22 October 2026 at 16:00; availability of places is not yet known.
 
-### Additional check: 2026-11-24
+### Additional check: 2026-12-31
 
 - **Date and age** (Organiser source): The seasonal programme states 16 March 2027, 10:00–10:45, 2–4 years and booking. [Source](https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf)
 - **Leaders and language** (Organiser source): The programme names the leader and gives the language as Swiss German (CH-DE); Standard German is not confirmed. [Source](https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf)
 - **Price and start of booking** (Organiser source): The city describes all events of the season as free. Registration opens on 22 October 2026 at 16:00. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 - **Date, age and booking** (Organiser source): The city event page lists one session on Tuesday 16 March 2027, 10:00–10:45, for ages 2 to 4, by registration, at MEMO, Rue de l’Hôpital 2, Fribourg. It names an instructor from Les Ateliers Musique as the leader. [Source](https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/)
+- **Course purchase** (Organiser source): The City of Fribourg says all events in the MEMO programme are free so that as many people as possible can take part. No course or block purchase is required. [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 
 To confirm before visiting:
 - Is booking open for this date and is there a free place?
 - Which language is the session held in, and is an adult expected to take part with the child?
-- Is the session free of charge?
 
 - [MEMO programme November 2026 – March 2027](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 - [PDF with the exact date and age](https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf)
@@ -13042,6 +13042,7 @@ To confirm before visiting:
 ### Visit conditions
 
 - Booking: Booking through MEMO from 22 October 2026, 16:00 [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
+- Course payment: No course or block purchase; the city says all its programme events are free [Source](https://www.ville-fribourg.ch/pssst-ecoute-voir)
 - Leader: Led by an instructor from Les Ateliers Musique [Source](https://fribourg.ch/de/freiburg/veranstaltungen/musik-entdecken/)
 - Duration: 10:00–10:45 [Source](https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf)
 - Indoors: Session at MEMO [Source](https://cdnm.heyzine.com/files/uploaded/v3/1b5babb077c83e6573328f25c4443b9921836c54.pdf)
