@@ -29,7 +29,12 @@ test('each citation keeps its own label: linked while its page is there, dated a
     const has=text=>assert.ok(section.includes(text+'\n'),`${a.id}: ${text}`);
     const cited=(before,label,url)=>has(url===parents.supersededFlyer?before:`${before} ${citation(label,url)}`);
     for(const f of a.research?.findings||[])cited(`): ${f.text}`,'Source',f.url);
-    for(const s of parents.sources.filter(s=>!s.repeated))has(`\n- ${citation(s.replaced?'Organiser source':s.label,s.url)}`);
+    for(const s of parents.sources.filter(s=>!s.repeated)){
+      // A label naming a card field is a machine key: it reads "Source", with the same link. Listed here, apart from planning.js, so a change there shows.
+      const technical=/^Additional check: (?:practical\.[A-Za-z]+|intro|parentDetails|age|schedule|price|address|languages|format|events|notes)$/.test(s.label);
+      has(`\n- ${citation(s.replaced?'Organiser source':technical?'Source':s.label,s.url)}`);
+      if(technical)assert.ok(!section.includes(s.label),`${a.id}: raw label ${s.label}`);
+    }
     for(const [key,label] of Object.entries(conditions))if(p[key])cited(`\n- ${label}: ${p[key].text}`,'Source',p[key].source);
     if(p.tariff)cited(`\n- Family calculation: ${p.tariff.note}`,'Tariff',p.tariff.source);
     if(p.photo)has(`\n- Photo: ${p.photo.caption} ${citation(p.photo.credit,p.photo.source)}`);

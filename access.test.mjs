@@ -18,7 +18,17 @@ test('one rule: a price is no booking rule, silence is said where it matters and
   assert.equal(P.access(like('swim-marly', false)), 'course', 'a course is never "no booking"');
   assert.equal(P.access(like('murten-family-pool', null)), 'ask', 'a pool that sells an entry and is silent on booking');
   assert.equal(P.access(like('murten-family-pool', false)), 'free');
-  assert.equal(P.access(like('danse-turin', null)), 'ask'); assert.equal(P.access(like('danse-turin', true)), 'book');
+  // A group that is explicitly no course: invented from a real card, so that a later check of that card cannot turn it into one.
+  const group = booking => { const a = like('danse-turin', booking, {priceKind: 'year'}); return {...a, practical: {...a.practical, commitment: {value: false}}}; };
+  assert.equal(P.access(group(null)), 'ask'); assert.equal(P.access(group(true)), 'book');
+  // A course stays a course, whether its booking rule is unknown or says to book: the list and the card say to ask for a place.
+  for (const booking of [null, true]) {
+    const course = like('danse-turin', booking, {priceKind: 'course'});
+    assert.equal(P.access(course), 'course', `a course, booking ${booking}`);
+    const mark = stacks.en.t(course.practical.commitment?.value === true ? 'row.term' : 'row.course');
+    assert.ok(plain(stacks.en.V.row(course)).includes(esc(mark)), `booking ${booking}: the course mark in the list`);
+    assert.ok(plain(stacks.en.V.detail(course).split('<dl class="kv kv-more">')[0]).includes(esc(stacks.en.t('first.course'))) || plain(stacks.en.V.detail(course).split('<dl class="kv kv-more">')[0]).includes(esc(stacks.en.t('row.course'))), `booking ${booking}: the course advice on the first screen`);
+  }
   for (const id of ['gumefens-beach', 'biblio-marly', 'sentier-botanique-vully', 'kinderfeier', 'neyruz-les-simon']) assert.equal(P.access(like(id, null)), '', id + ': no false warning');
   const full = {notes: ['The group is currently full for the 2026-2027 season and registrations are closed.']};
   assert.equal(P.access(like('fsg-domdidier-parent', null, full)), 'full'); assert.equal(P.access(like('fsg-domdidier-parent', false, full)), 'full');

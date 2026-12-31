@@ -929,7 +929,14 @@ test('detail presentation preserves every note, finding, question, price and sou
       const split=rule&&terms.length>1&&!html.includes(V.esc(rule));
       if(split)for(const part of rule.split(/(?<=[.!?])\s+/))assert.ok(html.includes(V.esc(part))||P.repeatsTerms(a,part),a.id+': '+part);
       const texts=[...a.notes.filter(note=>!repeated.includes(note)&&!again.includes(note)),a.intro||'',...(a.research?.findings||[]).map(f=>f.text),
-        ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...P.listedSources(a.sources,V.liveURL).map(s=>s.label)];
+        ...Object.values(a.practical||{}).map(f=>f?.text).filter(text=>text&&!(split&&text===rule)),...a.contacts.flatMap(c=>[c.name,c.phone,c.email]).filter(Boolean),...P.listedSources(a.sources,V.liveURL).map(s=>s.label).filter(label=>!P.technicalSource(label))];
+      // A label that is a field name is code (planning.js technicalSource): its own link reads "Source" instead, and the key is nowhere.
+      for(const source of P.listedSources(a.sources,V.liveURL).filter(s=>P.technicalSource(s.label))){
+        const address=V.liveURL(source.url),anchors=html.match(/<a\b[^>]*>.*?<\/a>|<span class="gone">.*?<\/span>\s*<\/span>/gs)||[];
+        const shownAs=address?anchors.filter(x=>x.includes(`href="${V.esc(address)}"`)):anchors.filter(x=>x.startsWith('<span class="gone">'));
+        assert.ok(shownAs.some(x=>x.includes(`>${V.esc(t('card.source'))}</span>`)),a.id+': "Source" with the link of '+source.url);
+        assert.ok(!html.includes(V.esc(source.label)),a.id+': the field name is not shown: '+source.label);
+      }
       // The schedule stands statement by statement (format.js statements), the price and the age as written or in the short form of the rows.
       const said=html.replace(/<[^>]+>/g,' ').toLowerCase();
       const silent=/^(?:the )?(?:schedule|(?:public |daily )?(?:opening )?hours) (?:is |are )?(?:not published|not stated|to be confirmed)\.?$/i.test(String(a.schedule).trim())
