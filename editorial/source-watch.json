@@ -685,7 +685,8 @@
       "recordIds": [
         "jouons",
         "encore-jura",
-        "encore-schonberg"
+        "encore-schonberg",
+        "geschichtenwinter-duedingen"
       ],
       "intervalDays": 7,
       "required": [
@@ -2898,6 +2899,453 @@
       "intervalDays": 14,
       "required": [
         "Ateliers"
+      ]
+    },
+    {
+      "id": "visit-73f87fda0f6e",
+      "url": "https://familybloom.ch/de/ueber-uns/unsere-tarife",
+      "type": "html",
+      "recordIds": [
+        "familybloom-mini-move"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Mini move"
+      ]
+    },
+    {
+      "id": "visit-9035b74a56e1",
+      "url": "https://firstflow.wassererleben.ch/de/anmeldung/courseUid/59593/",
+      "type": "html",
+      "recordIds": [
+        "firstflow-meyriez-2026"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "HFR Meyriez-Murten",
+        "Kursanmeldung"
+      ]
+    },
+    {
+      "id": "visit-9e026b3d1a67",
+      "url": "https://lamaisondespitchounes.ch/activites/",
+      "type": "html",
+      "recordIds": [
+        "aef-romont"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Maison des Pitchounes"
+      ]
+    },
+    {
+      "id": "visit-11a0cdbf284a",
+      "url": "https://lentrepot.ch/infos-pratiques/",
+      "type": "html",
+      "recordIds": [
+        "entrepot-mini-bulle"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Bienvenue à L'Entrepôt"
+      ]
+    },
+    {
+      "id": "visit-13de8ed73dc7",
+      "url": "https://ludo-murten.ch/de/spielregeln",
+      "type": "html",
+      "recordIds": [
+        "ludothek-murten"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Was ist eine Ludothek?",
+        "Spiele"
+      ]
+    },
+    {
+      "id": "visit-6502795b9915",
+      "url": "https://ludothek-plaffeien.ch/reglement",
+      "type": "html",
+      "recordIds": [
+        "ludo-plaffeien"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Reglement",
+        "Spiele"
+      ]
+    },
+    {
+      "id": "visit-cbf5c4ec1a65",
+      "url": "https://ludothequegruyere.ch/tarifs/",
+      "type": "html",
+      "recordIds": [
+        "ludo-gruyere-bulle"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Nos règles du jeu",
+        "Ludothèque"
+      ]
+    },
+    {
+      "id": "visit-1ab20e920475",
+      "url": "https://ludothequegruyere.ch/wp-content/uploads/2026/09/Fritime-automne-2026.pdf",
+      "type": "pdf",
+      "recordIds": [
+        "fritime-piccolo-bulle"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Fritime Piccolo"
+      ],
+      "maxBytes": 6000000
+    },
+    {
+      "id": "visit-30a86ce37e6b",
+      "url": "https://maison-petite-enfance.ch/",
+      "type": "html",
+      "recordIds": [
+        "mpe"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Maison de la Petite Enfance"
+      ]
+    },
+    {
+      "id": "visit-8765d9f8f6de",
+      "url": "https://trip-trap-marly.ch/fr/inscription/",
+      "type": "html",
+      "recordIds": [
+        "trip-trap-marly"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Qui peut être inscrit"
+      ]
+    },
+    {
+      "id": "visit-07da7b9aeb71",
+      "url": "https://wuennewil-flamatt.ch/bildung-soziales/tageseltern-krabbelgruppen/",
+      "type": "html",
+      "recordIds": [
+        "krabbel-flamatt",
+        "krabbel-wuennewil"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Tageseltern & Krabbelgruppen"
+      ]
+    },
+    {
+      "id": "visit-a0f03f09ee29",
+      "url": "https://wuennewil-flamatt.ch/wp-content/uploads/bsk-pdf-manager/2025/10/Flyer_Krabbelgruppe.pdf",
+      "type": "pdf",
+      "recordIds": [
+        "krabbel-flamatt",
+        "krabbel-wuennewil"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Krabbelgruppen"
+      ],
+      "maxBytes": 6000000
+    },
+    {
+      "id": "visit-1c42c591f072",
+      "url": "https://www.artistfactory.ch/cours/eveil_musical",
+      "type": "html",
+      "recordIds": [
+        "artist-factory-parent"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "éveil musical parent/enfant"
+      ]
+    },
+    {
+      "id": "visit-674ca200bdcb",
+      "url": "https://www.artistfactory.ch/infos/faq",
+      "type": "html",
+      "recordIds": [
+        "artist-factory-parent"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Artist",
+        "essai"
+      ]
+    },
+    {
+      "id": "visit-afad00d87772",
+      "url": "https://www.bas-intyamon.ch/vie-locale-et-tourisme/places-de-loisirs",
+      "type": "html",
+      "recordIds": [
+        "enney-sarine-play"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Places de loisirs",
+        "Intyamon"
+      ]
+    },
+    {
+      "id": "visit-ea0c04800aa8",
+      "url": "https://www.biblio-ludo-granges-paccot.ch/NetBiblio/libraryNews/list?type=Event",
+      "type": "html",
+      "recordIds": [
+        "aef-granges-paccot",
+        "ne-pour-lire-granges-paccot"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Cafés parents-enfants",
+        "Granges-Paccot"
+      ]
+    },
+    {
+      "id": "visit-0001c93205d6",
+      "url": "https://www.charmey.ch/activites/la-saison-dalpage/",
+      "type": "html",
+      "recordIds": [
+        "saison-alpage-charmey"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Saison d'alpage"
+      ]
+    },
+    {
+      "id": "visit-8e287e816885",
+      "url": "https://www.chlaetter-fuechs.ch/preisliste/",
+      "type": "html",
+      "recordIds": [
+        "bruenisried-forest-playgroup"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Preisliste",
+        "Quartal"
+      ]
+    },
+    {
+      "id": "visit-f9cb9f4a6bc1",
+      "url": "https://www.duedingen.ch/anlaesseaktuelles/7759687",
+      "type": "html",
+      "recordIds": [
+        "geschichtenwinter-duedingen"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Geschichtenwinter"
+      ]
+    },
+    {
+      "id": "visit-1f0053eb7eac",
+      "url": "https://www.dylan-bebesnageurs.ch/tarifs",
+      "type": "html",
+      "recordIds": [
+        "swim-courtepin-babies"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Tarifs des différents cours"
+      ]
+    },
+    {
+      "id": "visit-caeecbfaad39",
+      "url": "https://www.espacefamille.net/activites-en-famille",
+      "type": "html",
+      "recordIds": [
+        "aef-bulle"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Activités en famille"
+      ]
+    },
+    {
+      "id": "visit-d7ffb998a804",
+      "url": "https://www.fr.ch/mhnf/evenements/histoires-naturelles-du-mercredi-2",
+      "type": "html",
+      "recordIds": [
+        "mhnf-histoires-naturelles-du-mercredi"
+      ],
+      "intervalDays": 14,
+      "required": [
+        "Histoires naturelles du mercredi"
+      ]
+    },
+    {
+      "id": "visit-2625ee4778e6",
+      "url": "https://www.fr.ch/mhnf/evenements/la-chaumiere-sanime-5",
+      "type": "html",
+      "recordIds": [
+        "mhnf-chaumiere"
+      ],
+      "intervalDays": 14,
+      "required": [
+        "La Chaumière"
+      ]
+    },
+    {
+      "id": "visit-3e9b6f088558",
+      "url": "https://www.fsgestavayer.ch/?page_id=53",
+      "type": "html",
+      "recordIds": [
+        "fsg-elki-lully"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Parents-enfants",
+        "Estavayer"
+      ]
+    },
+    {
+      "id": "visit-cb1ae1ab6c08",
+      "url": "https://www.ideesport.ch/fr/programmes/minimove/minimove-villars-sur-glane",
+      "type": "html",
+      "recordIds": [
+        "minimove-villars-sur-glane"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "MiniMove Villars-sur-Glâne"
+      ]
+    },
+    {
+      "id": "visit-8b1b1521cd86",
+      "url": "https://www.ludo-pinocchio.ch/index.php/fr-fr/tarifs-et-reglement",
+      "type": "html",
+      "recordIds": [
+        "ludo-pinocchio-courtepin"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Tarifs et règlement"
+      ]
+    },
+    {
+      "id": "visit-e4bce8fecf02",
+      "url": "https://www.marly-piscine.ch/wp-content/uploads/2026/11/Piscine-Marly-Flyer-cours-de-natation-2027-HI27v1.0.pdf",
+      "type": "pdf",
+      "recordIds": [
+        "swim-marly"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "COURS DE NATATION",
+        "Marly"
+      ],
+      "maxBytes": 6000000
+    },
+    {
+      "id": "visit-ca279585d652",
+      "url": "https://www.marly.ch/article/les-matinees-playgrounds-reviennent-a-marly-pour-les-0-6-ans",
+      "type": "html",
+      "recordIds": [
+        "playgrounds-marly"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Playgrounds"
+      ]
+    },
+    {
+      "id": "visit-0414729ab7cb",
+      "url": "https://www.schwimmbad-murten.ch/de/baby-badeplausch-mit-eltern",
+      "type": "html",
+      "recordIds": [
+        "baby-bade-murten"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Baby Badeplausch mit Eltern",
+        "Babyschwimmen"
+      ]
+    },
+    {
+      "id": "visit-d6aee252c9c1",
+      "url": "https://www.schwimmbad-murten.ch/images/uploaded/Babyschwimmen%2027.1.pdf",
+      "type": "pdf",
+      "recordIds": [
+        "baby-bade-murten"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Baby Bade-Plausch",
+        "Kleinkinderschwimmen"
+      ],
+      "maxBytes": 6000000
+    },
+    {
+      "id": "visit-ff2bfa8efab2",
+      "url": "https://www.schwimmschule.ch/index.php/de/agb",
+      "type": "html",
+      "recordIds": [
+        "swim-buissonnets",
+        "swim-duedingen",
+        "swim-tentlingen"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Allgemeine Geschäftsbedingungen",
+        "Schwimmschule"
+      ]
+    },
+    {
+      "id": "visit-1578c169e44e",
+      "url": "https://www.studiodansebulle.com/tarifs",
+      "type": "html",
+      "recordIds": [
+        "zumba-mini-bulle"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "Abonnement",
+        "Zumba"
+      ]
+    },
+    {
+      "id": "visit-cfad0b8a36db",
+      "url": "https://www.studiomusicale.ch/infos-preise",
+      "type": "html",
+      "recordIds": [
+        "stimm-family"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "STIMM-Family"
+      ]
+    },
+    {
+      "id": "visit-ea2f9c1b0d1d",
+      "url": "https://www.ville-fribourg.ch/pssst-ecoute-voir",
+      "type": "html",
+      "recordIds": [
+        "memo-buchstart",
+        "memo-est-ce-que-ca-joue",
+        "memo-eveil-musical-2027-02-16",
+        "memo-musik-entdecken-2027-03-16"
+      ],
+      "intervalDays": 14,
+      "required": [
+        "Pssst, écoute voir",
+        "MEMO"
+      ]
+    },
+    {
+      "id": "visit-79dc7ce39484",
+      "url": "https://www.tvplaffeien.ch/home",
+      "type": "html",
+      "recordIds": [
+        "elki-plaffeien"
+      ],
+      "intervalDays": 30,
+      "required": [
+        "TV Plaffeien"
       ]
     }
   ]
