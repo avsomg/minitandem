@@ -244,6 +244,55 @@ test('the parser rebaseline pass moves the reading to v2 without a signal',async
   assert.deepEqual([world.row.visit.status,world.state.sources.course.visit.baseline.parser,world.signals],['baseline','v2',[]]);
 });
 
+// A PDF source with a fake text reader. `sent` holds the validator of each request; a matching one is answered with 304.
+function pdfSite(){
+  const watched={...source,url:'https://example.org/course.pdf',type:'pdf'},world=site({watched}),sent=[];
+  const pdfImpl=async bytes=>bytes.toString('utf8');
+  const poll=(line,etag,options={})=>world.run(null,{pdfImpl,...options,fetchImpl:async(_url,{headers})=>{
+    sent.push(headers['if-none-match']??null);
+    if(headers['if-none-match']===etag)return reply(null,{status:304});
+    return reply(`ElKi Treff Beispieldorf\n${line}`,{type:'application/pdf',headers:{etag}});
+  }});
+  return {world,watched,sent,poll,get entry(){return world.state.sources.course;}};
+}
+
+test('PDF: a change between the first and second poll is one signal with both versions, then quiet',async()=>{
+  const pdf=pdfSite(),{world,sent,poll}=pdf;
+  await poll(REQUIRED,'a');
+  assert.deepEqual(world.row.visit,{status:'baseline'});
+  const first=pdf.entry.version;
+  await poll(NONE,'b');
+  assert.deepEqual([world.row.result,world.row.visit.status],['changed','signals']);
+  assert.deepEqual(world.brief(),[['booking','changed',[true],[false]]]);
+  const [signal]=world.signals;
+  assert.deepEqual([signal.before.version,signal.after.version],[first,pdf.entry.version]);
+  assert.notEqual(signal.before.version,signal.after.version);
+  // The same text again with new validators (200), then a 304.
+  await poll(NONE,'c');
+  assert.deepEqual([world.row.result,world.row.visit],['unchanged',{status:'unchanged'}]);
+  await poll(NONE,'c');
+  assert.equal(world.row.result,'unchanged-304');
+  assert.deepEqual(world.signals,[signal]);
+  assert.deepEqual(world.state.queue.map(q=>[q.kind,q.occurrences]),[['content-changed',1]]);
+  assert.deepEqual(sent,[null,'a','b','c']);
+});
+
+test('PDF: a stored hash without a visit reading stays stable, and another reader is still detected',async()=>{
+  const pdf=pdfSite(),{world,watched,sent,poll}=pdf;
+  await poll(REQUIRED,'a',{records:[]});
+  await poll(REQUIRED,'a');
+  assert.deepEqual(world.row.visit,{status:'baseline'});
+  await poll(NONE,'b');
+  assert.deepEqual(world.brief(),[['booking','changed',[true],[false]]]);
+  assert.deepEqual(sent,[null,null,'a']);
+  const held=world.signals;
+  watched.ignoreLines=['^CHF'];
+  await poll(REQUIRED,'d');
+  assert.deepEqual(world.row.visit,{status:'baseline',reason:'reader-changed'});
+  assert.deepEqual(world.signals,held);
+  assert.equal(sent.at(-1),null);
+});
+
 test('main: signals are reported on later runs, and a dry run writes nothing',async t=>{
   const files=new Map([['/synthetic/source-watch.json',JSON.stringify({sources:[{...source,intervalDays:0}]})]]),writes=[];
   t.mock.method(fs,'readFile',async file=>{

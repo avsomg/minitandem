@@ -163,11 +163,14 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
     // Same text once the host rules are applied to the stored version: not a change, only the hash moves.
     const sameAfterIgnore=async(version,text)=>{if(!rules)return false;const old=await readOld(readVersion,source.id,version);return old!=null&&dropIgnored(old,rules)===text;};
     let failedRaw=null,alarmNote=null;
-    const visit=visitContext(source,records,rebuild?'v2':parser,rules);
+    // PDF text is the same under both parsers, but entry.parser is stored for HTML only: a PDF is v2 on its first fetch and v1 afterwards.
+    // Its visit reading keeps the parser of the stored baseline, so that this switch is not taken for another reader.
+    const visitParser=rebuild?'v2':source.type==='pdf'?entry.visit?.baseline?.parser??parser:parser;
+    const visit=visitContext(source,records,visitParser,rules);
     // Visit conditions of a page that was read and parsed (see visit-watch.mjs). It only adds to the entry and the result row.
     const watch=page=>{
       if(!visit)return {};
-      const seen=watchVisit({context:visit,visit:entry.visit,sourceId:source.id,type:source.type,redirect:entry.redirect?.class,now,...page});
+      const seen=watchVisit({context:visit,visit:entry.visit,sourceId:source.id,type:source.type,redirect:entry.redirect?.class,now,...page,parser:visitParser});
       if(seen.visit)entry.visit=seen.visit;
       return {visit:seen.row};
     };
