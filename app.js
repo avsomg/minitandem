@@ -666,6 +666,8 @@
     const panel = els.panel, home = $('#fhome', panel); if (!home) return;
     const on = screened(), screen = on && SCREENS[state.fscreen] ? state.fscreen : 'home';
     if (!on) state.fempty = false;
+    // Read before anything here is moved or hidden: once its control is hidden, the focus may no longer be there to read.
+    const held = panel.contains(document.activeElement) ? document.activeElement : null;
     // The one time control: under the day buttons of the phone's first screen, else at the end of the "When" group.
     const time = $('#timeRow', panel), dayNote = $('#fDayNote', home), whenGroup = $('#g-when', panel);
     if (on && time.previousElementSibling !== dayNote) dayNote.after(time);
@@ -691,7 +693,6 @@
       const {fkind, fval} = b.dataset, chip = fkind !== 'fmt' && $(`.chip[data-kind="${fkind}"][data-val="${fval}"]`, panel);
       if (!chip) continue;
       chip.hidden = on && (fkind === 'indoor' || chip.getAttribute('aria-pressed') !== 'true');
-      if (chip.hidden && chip === document.activeElement) ($('.chip:not([hidden])', chip.parentElement) || back).focus({preventScroll: true});
     }
     // Activities and places: a choice that lists nothing with the other filters is folded away, unless it is chosen; one button unfolds them.
     let zeros = 0;
@@ -708,6 +709,12 @@
     row.hidden = !on || screen !== 'things' || !zeros;
     toggle.setAttribute('aria-expanded', String(state.fempty));
     toggle.textContent = state.fempty ? t('fscreen.emptyHide') : t('fscreen.emptyShow', {n: zeros});
+    // Only a focused control that is now hidden, itself or with its group, hands the focus on, once everything is shown or hidden: to the
+    // first button left beside it, else to the way back (on the first screen, its first link).
+    if (on && held?.closest('[hidden]')) {
+      const beside = held.closest('.chips'), next = beside && $$('button', beside).find(b => !b.closest('[hidden]'));
+      (next || (back.hidden ? $('[data-fscreen]', home) : back)).focus({preventScroll: true});
+    }
   }
   // Moves to a screen; the focus goes to the way back, or from it to the way on that was taken. The scroll starts at the top of the screen.
   function filterScreen(screen) {
