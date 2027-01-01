@@ -73,11 +73,49 @@ try{
   };
   assert.equal(await page.locator('#fhome').isVisible(),true,'The filters open on their first screen');
   await tappable('on the first screen');
+  // The time of day stands on this first screen: a select and, for a start time of one's own, a clock field.
+  const time=page.locator('#fhome #timeSel'),timeFrom=page.locator('#fhome #timeFrom');
+  const reachable=async(control,what)=>{
+    assert.equal(await control.isVisible(),true,what+' is not visible on the first screen');
+    await control.click({trial:true});
+    assert((await control.boundingBox()).height>=44,what+' below 44px');
+  };
+  const neutral=async when=>{
+    assert.equal(await time.inputValue(),'','A time is still chosen '+when);
+    assert.equal(await timeFrom.inputValue(),'','A start time is left over '+when);
+    assert.equal(await timeFrom.isVisible(),false,'The clock field still shows '+when);
+    assert.equal(await page.locator('#fcount').textContent(),'','A filter is still counted '+when);
+  };
+  await reachable(time,'The time select');
+  await neutral('at the start');
+  await time.selectOption('from');
+  await reachable(timeFrom,'The start time');
+  assert.equal(await timeFrom.inputValue(),'15:00');
+  await timeFrom.fill('16:15');
+  assert.match(await page.locator('#fcount').textContent(),/1 filter active/);
+  // A cleared clock field gets the time in use back when it loses focus.
+  await timeFrom.fill('');
+  // Focus moves to the adjacent time select instead of calling blur(): in Chromium with iPhone emulation,
+  // timeFrom.blur() was traced to leave the field as the active element, with no blur or focusout fired.
+  await time.focus();
+  assert.equal(await time.evaluate(el=>el===document.activeElement),true,'The time select did not gain focus');
+  assert.equal(await timeFrom.inputValue(),'16:15','The time in use is not shown again after the field was cleared');
+  assert.match(await page.locator('#fchips [data-remove="time"]').textContent(),/16:15/);
+  assert.match(await page.locator('#fcount').textContent(),/1 filter active/);
+  await page.locator('#sheet [data-reset]').first().click();
+  await neutral('after the reset');
+  // A start time chosen again begins at the default, not at the one removed.
+  await time.selectOption('from');
+  assert.equal(await timeFrom.inputValue(),'15:00','The removed start time came back');
+  await page.locator('#sheet [data-reset]').first().click();
+  await neutral('after the second reset');
   for(const screen of ['things','language','extra']){await showScreen(page,screen);await tappable('on '+screen);}
   // The exact age is offered only with 0, 1 or 2 years: it is the one select of its screen that may be out of sight, measured once shown.
   // A select counts on the screen that shows its group.
-  const selects=async()=>page.locator('#sheet select.field').evaluateAll(list=>list.filter(el=>!el.closest('.group')?.hidden).map(el=>({id:el.id,shown:el.checkVisibility(),height:el.getBoundingClientRect().height})));
-  const measured=async(hidden,when)=>{const list=await selects();assert.deepEqual(list.filter(el=>!el.shown).map(el=>el.id),hidden,'Out of sight '+when);assert(list.filter(el=>el.shown).every(el=>el.height>=44),'Select below 44px '+when);};
+  // The time select is the one exception: it belongs to the first screen (measured there above) and is put away with it on every other.
+  const selects=async()=>page.locator('#sheet select.field').evaluateAll(list=>list.filter(el=>el.id!=='timeSel'&&!el.closest('.group')?.hidden).map(el=>({id:el.id,shown:el.checkVisibility(),height:el.getBoundingClientRect().height})));
+  const timeAway=async when=>assert.deepEqual(await page.locator('#timeSel').evaluateAll(list=>list.map(el=>({homeHidden:el.closest('#fhome')?.hidden,shown:el.checkVisibility()}))),[{homeHidden:true,shown:false}],'The time select is not put away with the first screen '+when);
+  const measured=async(hidden,when)=>{await timeAway(when);const list=await selects();assert.deepEqual(list.filter(el=>!el.shown).map(el=>el.id),hidden,'Out of sight '+when);assert(list.filter(el=>el.shown).every(el=>el.height>=44),'Select below 44px '+when);};
   const year=n=>page.locator(`#sheet .chip[data-age="${n}"]`);
   await measured([],'on the screen of more filters');
   await showScreen(page,'age');await tappable('on the age');
