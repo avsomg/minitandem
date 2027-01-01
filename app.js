@@ -91,7 +91,7 @@
   state.outingDate = nextOuting();
 
   const els = {};
-  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
+  for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'timeNote', 'timeDetail', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
     'sheet', 'sheetBody', 'sheetDone', 'sheetNote', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
     'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
@@ -164,7 +164,10 @@
   /* ---------- rendering ---------- */
   let disposeMap = null, resultKey = '', lastItems = [], renderToken = 0, lastDays = [];
   const age = () => store.personal.age;
-  const filterCount = () => C.activeCount(state.f, age());
+  // The time of day applies to the List and the Map; elsewhere it is neither counted nor shown as a filter that is on.
+  const timed = () => Boolean(state.f.time) && K.TIME_VIEWS.includes(state.view);
+  const viewFilters = () => timed() ? state.f : {...state.f, time: ''};
+  const filterCount = () => C.activeCount(viewFilters(), age());
   const placeName = () => {
     const place = state.f.place;
     if (!place) return t('place.anywhere.short');
@@ -179,6 +182,7 @@
     for (const [kind, set, prefix] of [['cat', f.categories, 'category'], ['fmt', f.formats, 'format'], ['kind', f.kinds, 'kind'], ['animal', f.animals, 'animal'], ['lang', f.languages, 'langFilter'], ['day', f.days, 'weekday'], ['need', f.needs, 'needs']])
       for (const value of set) out.push({key: kind + ':' + value, label: t(prefix + '.' + value)});
     for (const [kind, prefix] of [['when', 'when'], ['price', 'priceFilter'], ['status', 'statusFilter'], ['preset', 'preset']]) if (f[kind]) out.push({key: kind, label: t(prefix + '.' + f[kind])});
+    if (timed()) out.push({key: 'time', label: V.timeLabel(f.time)});
     if (f.parentMatch) out.push({key: 'adult', label: t('filter.withAdult')});
     if (f.radius && state.near) out.push({key: 'radius', label: t('near.radiusKm', {km: f.radius})});
     return out;
@@ -194,7 +198,7 @@
     else if (kind === 'indoor') f.indoor = false;
     else if (kind === 'adult') f.parentMatch = false;
     else if (kind === 'radius') f.radius = 0;
-    else if (['when', 'price', 'status', 'preset'].includes(kind)) f[kind] = '';
+    else if (['when', 'time', 'price', 'status', 'preset'].includes(kind)) f[kind] = '';
     state.limit = PAGE; render();
   }
   const filterContext = () => ({age: age(), view: state.view, personal: store.personal, venueId: state.venueId, sharedIds: state.sharedIds, near: state.near});
@@ -238,12 +242,12 @@
     // The number on Filters: the conditions that the age and place beside it do not already show (the label says all of them).
     const beyond = activeFilters().filter(f => !['age', 'place'].includes(f.key)).length;
     els.fpMore.dataset.n = beyond ? String(beyond) : '';
-    els.count.innerHTML = (n === total && !C.anyFilter(state.f, a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
+    els.count.innerHTML = (n === total && !C.anyFilter(viewFilters(), a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
     // The count bar holds the count and the way to distances (until a point is set). Below it, in the page flow: how many filters are on,
     // each of them as a chip that removes it, the rainy-day switch while it is off, and Reset.
     if (plansOnly) els.count.textContent = '';
     els.barR.hidden = publicView() || plansOnly; els.nearOpen.hidden = !!state.near || isMap;
-    els.fchips.hidden = publicView() || plansOnly; els.resetTop.hidden = !C.anyFilter(state.f, a0);
+    els.fchips.hidden = publicView() || plansOnly; els.resetTop.hidden = !C.anyFilter(viewFilters(), a0);
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = view === 'catalog' ? V.filterChips(activeFilters(), C.quickFilters(state.f)) : V.filterChips(activeFilters());
     // Nothing for today, this weekend or the next 7 days, but something without the day: the sheet's button takes off the day alone and says
@@ -275,9 +279,15 @@
     // Meet-ups of families alone are listed: what that word promises, and those left out because nothing is said about booking.
     const meet = view === 'catalog' && state.f.formats.size === 1 && state.f.formats.has('meet');
     els.meetNote.hidden = !meet; els.meetNote.innerHTML = meet ? V.meetNote(state.f.preset === 'walkin' ? C.filter({...state.f, preset: 'bookask'}, filterContext()).length : 0) : '';
-    els.whenNote.hidden = !K.DAY_WHEN.includes(state.f.when) || !n;
-    els.whenNote.textContent = els.whenNote.hidden ? '' : t(C.holidaysKnown(C.whenDates(state.f.when) || []) ? 'note.whenRegularKnown' : 'note.whenRegular');
-    $('#filterNotes').hidden = els.countNote.hidden && els.whenNote.hidden;
+    els.whenNote.hidden = !(K.DAY_WHEN.includes(state.f.when) || timed()) || !n;
+    els.whenNote.textContent = els.whenNote.hidden ? '' : t(C.holidaysKnown((timed() ? C.timeDates(state.f) : C.whenDates(state.f.when)) || []) ? 'note.whenRegularKnown' : 'note.whenRegular');
+    // With a time of day, also with no result: one line says which days and how many are left out for want of a time; how it counts is
+    // explained in "About these results".
+    const unknownTime = timed() ? C.timeUnknown(state.f, filterContext()) : 0;
+    els.timeNote.hidden = els.timeDetail.hidden = !timed();
+    els.timeNote.innerHTML = timed() ? V.timeNote(state.f, unknownTime) : '';
+    els.timeDetail.innerHTML = timed() ? V.timeDetail(unknownTime) : '';
+    $('#filterNotes').hidden = els.countNote.hidden && els.whenNote.hidden && els.timeDetail.hidden;
     // body of the results
     const shown = list.slice(0, state.limit);
     els.listhead.hidden = isMap || isWeek || !n;
@@ -337,7 +347,7 @@
     markTab('today'); panelTitles(true);
     retryCardText();
     els.viewTitle.hidden = true; els.childcareBox.hidden = true; els.childcareBox.innerHTML = '';
-    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.themeNote, els.meetNote, els.whenNote, els.contentNote, els.nearNote,
+    for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.themeNote, els.meetNote, els.whenNote, els.timeNote, els.contentNote, els.nearNote,
       els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
     for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
     els.count.textContent = '';
@@ -448,7 +458,7 @@
   }
   function mountMap(list) {
     const token = renderToken;
-    loadMapLibs().then(() => { if (token === renderToken && $('#places-map')) disposeMap = W.MinitandemMap.mount($('#places-map'), list.map(V.shown), t); })
+    loadMapLibs().then(() => { if (token === renderToken && $('#places-map')) disposeMap = W.MinitandemMap.mount($('#places-map'), list.map(state.view === 'map' ? V.mapItem : V.shown), t); })
       .catch(() => { const note = $('#map-error'); if (note) note.hidden = false; });
   }
 
@@ -528,7 +538,7 @@
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
     els.fchipList.innerHTML = CV.filterChips(chips);
     els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
-    els.countNote.hidden = true; els.themeNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true;
+    els.countNote.hidden = true; els.themeNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true; els.timeNote.hidden = true;
     // In German or French: said once at the top while some texts of the places are English (all of them until translations exist).
     const covered = status || I.lang() === 'en' ? null : CH.coverage();
     els.contentNote.hidden = !covered || covered.translated === covered.total;
@@ -622,6 +632,12 @@
       const group = {cat: 'category', fmt: 'format', kind: 'kind', animal: 'animal'}[kind], num = group ? $('.num', b) : null;
       if (num) { num.dataset.total ??= num.textContent; num.textContent = counts ? counts[group][val] : num.dataset.total; }
     }
+    const own = f.time.startsWith('from:'), from = $('#timeFrom', panel);
+    $('#timeRow', panel).hidden = !K.TIME_VIEWS.includes(state.view);
+    $('#timeSel', panel).value = own ? 'from' : f.time;
+    $('#timeFromRow', panel).hidden = !own;
+    // No hidden time of one's own is kept once it is off; a field being typed in is left alone.
+    if (!own || document.activeElement !== from) from.value = own ? f.time.slice(5) : '';
     $('#adult', panel).setAttribute('aria-checked', String(f.parentMatch));
     $('#sort option[value="near"]', panel).disabled = !state.near;
     $('#sort', panel).value = f.sort;
@@ -641,7 +657,7 @@
   }
   // A filter that is on and the screen where it is changed; the first screen shows its own buttons pressed, so they are not repeated in a line.
   const screenOf = key => { const kind = key.split(':')[0]; return kind === 'age' ? 'age' : kind === 'place' || kind === 'radius' ? 'place' : THINGS[kind] ? 'things' : kind === 'lang' ? 'language' : 'extra'; };
-  const onHome = key => key === 'fmt:meet' || key === 'indoor' || (key === 'preset' && state.f.preset === 'walkin') || (key === 'price' && state.f.price === 'free') || (key === 'when' && K.DAY_WHEN.includes(state.f.when));
+  const onHome = key => key === 'time' || key === 'fmt:meet' ||key === 'indoor' || (key === 'preset' && state.f.preset === 'walkin') || (key === 'price' && state.f.price === 'free') || (key === 'when' && K.DAY_WHEN.includes(state.f.when));
   function homePressed(kind, val) {
     const f = state.f;
     return kind === 'when' ? f.when === val : kind === 'fmt' ? f.formats.has(val) : kind === 'preset' ? f.preset === val : kind === 'price' ? f.price === val : kind === 'indoor' ? f.indoor : false;
@@ -650,6 +666,10 @@
     const panel = els.panel, home = $('#fhome', panel); if (!home) return;
     const on = screened(), screen = on && SCREENS[state.fscreen] ? state.fscreen : 'home';
     if (!on) state.fempty = false;
+    // The one time control: under the day buttons of the phone's first screen, else at the end of the "When" group.
+    const time = $('#timeRow', panel), dayNote = $('#fDayNote', home), whenGroup = $('#g-when', panel);
+    if (on && time.previousElementSibling !== dayNote) dayNote.after(time);
+    else if (!on && time.parentElement !== whenGroup) whenGroup.append(time);
     // The way back and the first screen come first in the panel, before the distances, so that the reading and Tab order is the order shown.
     const back = $('#fBack', panel);
     if (panel.firstElementChild !== back) { panel.prepend(home); panel.prepend(back); }
@@ -713,6 +733,9 @@
     if (key === 'indoor') f.indoor = true; else if (key === 'fmt:meet') f.formats.add('meet'); else f.preset = 'walkin';
     state.limit = PAGE; render(); $(`[data-remove="${key === 'preset:walkin' ? 'preset' : key}"]`, els.fchips)?.focus({preventScroll: true});
   }
+  function setTime(value) {
+    state.f.time = value; state.limit = PAGE; render();
+  }
   function setAge(n) {
     if (n === store.personal.age) return;
     store.personal.age = n;
@@ -732,10 +755,17 @@
       if (e.target.id === 'age') { const hint = $('#ageHint', panel); hint.textContent = hint.dataset.text; hint.classList.remove('err'); syncPanel(); }
       else if (e.target.id === 'ageMonths') setAge(e.target.value === '' ? P.ageYear(age()) : P.ageOfMonths(Number(e.target.value)));
       else if (e.target.id === 'place') { state.f.place = e.target.value; if (state.f.place && state.f.radius) { state.f.radius = 0; toast(t('near.radiusCleared')); } state.limit = PAGE; render(); }
+      // A start time of one's own begins at 15:00; a clock field left empty gets the time in use back (focusout, below).
+      else if (e.target.id === 'timeSel') setTime(e.target.value === 'from' ? 'from:' + ($('#timeFrom', panel).value || '15:00') : e.target.value);
+      else if (e.target.id === 'timeFrom') { if (K.timeWindow('from:' + e.target.value)) setTime('from:' + e.target.value); }
       else if (e.target.id === 'nearRadius') setRadius(Number(e.target.value));
       else if (e.target.id === 'sort') { state.f.sort = e.target.value; render(); }
       else if (e.target.id === 'nearTown') chooseTown(e.target.value);
       else if (e.target.id === 'ccOpens' || e.target.id === 'ccCloses') { CH.toggle(state.cf, e.target.id === 'ccOpens' ? 'opens' : 'closes', e.target.value); state.cLimit = PAGE; render(); }
+    });
+    // The clock field never stays empty or half typed while another time filters.
+    panel.addEventListener('focusout', e => {
+      if (e.target.id === 'timeFrom' && state.f.time.startsWith('from:')) e.target.value = state.f.time.slice(5);
     });
     panel.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -1033,7 +1063,8 @@
     'sync-use-local': () => sync.keepLocal().then(r => { if (r === 'applied') els.utility.close(); }).catch(error => toast(syncError(error))),
     'theme-only': () => { const theme = themeOffer(); if (!theme) return; state.f = {...state.f, query: '', [theme.name]: new Set([theme.value])}; els.q.value = ''; state.limit = PAGE; render(); $(`[data-remove="${theme.key}"]`, els.fchips)?.focus({preventScroll: true}); },
     'meet-ask': () => { state.f.preset = 'bookask'; state.limit = PAGE; render(); $('[data-remove="preset"]', els.fchips)?.focus({preventScroll: true}); },
-    'include-unknown': () => { state.f.includeUnknownAge = true; render(); },
+    'clear-time': () => { setTime(''); els.results.focus({preventScroll: true}); },
+    'include-unknown': () =>{ state.f.includeUnknownAge = true; render(); },
     'add-child': () => {
       const host = $('#family-children'); if (!host || host.children.length >= 6) return;
       host.insertAdjacentHTML('beforeend', `<label class="costl">${esc(t('cost.childAge'))}<input class="field short family-child-age" type="number" min="0" max="15" step="0.5" value=""></label>`);

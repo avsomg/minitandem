@@ -23,6 +23,15 @@
   // The "when" choices that mean days (as opposed to "has upcoming dates"): they count regular groups and opening hours as well.
   const DAY_WHEN = ['today', 'weekend', 'week'];
   const DAY_KEYS = [1, 2, 3, 4, 5, 6, 7];
+  // The time-of-day filter (f.time): a named part of the day, or 'from:HH:MM' for a start time of the visitor's own. Swiss clock time.
+  // Each is [from, to): 12:00 is afternoon, 17:00 is evening. It applies to the List and the Map only.
+  const DAYTIMES = {morning: ['00:00', '12:00'], afternoon: ['12:00', '17:00'], evening: ['17:00', '24:00']};
+  const TIME_VIEWS = ['catalog', 'map'];
+  function timeWindow(value) {
+    if (Object.hasOwn(DAYTIMES, value)) return DAYTIMES[value];
+    const own = /^from:((?:[01]\d|2[0-3]):[0-5]\d)$/.exec(String(value || ''));
+    return own ? [own[1], '24:00'] : null;
+  }
   // 'childcare' is the Daycare tab (childcare.js); the address names it like the other views.
   // 'today' is the start screen (dayPicks below); the address names it like the other views.
   const VIEWS = ['today', 'catalog', 'week', 'map', 'saved', 'archive', 'shared', 'venue', 'childcare'];
@@ -73,7 +82,7 @@
   // The map, its caption, the distance filter and sorting share one test: every session is where the card is (planning.js samePlace).
   const onMap = a => Boolean(a.geo) && a.addressPrecision !== 'area' && !window.MinitandemPlanning.variedAddress(a);
   function defaultFilters() {
-    return {query: '', place: '', categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', price: '', status: '',
+    return {query: '', place: '', categories: new Set(), formats: new Set(), kinds: new Set(), animals: new Set(), languages: new Set(), days: new Set(), needs: new Set(), when: '', time: '', price: '', status: '',
       scenario: '', preset: '', indoor: false, radius: 0, parentMatch: false, includeUnknownAge: true, planStatus: '', sort: 'default'};
   }
   // Swiss calendar dates as 'YYYY-MM-DD'; weekdays as on the cards and in the day filter: 1 = Monday ... 7 = Sunday.
@@ -728,6 +737,57 @@
       for (const date of dates) if (listedOn(a, date)) return {date, kind: a.format === 'self' ? 'place' : 'regular'};
       return null;
     }
+    // The days a time of day is looked for on: those of the chosen day filter, else today and the six days after it (also beside "has
+    // upcoming dates"), and of these the chosen weekdays. null while no time of day is chosen.
+    function timeDates(f) {
+      if (!timeWindow(f.time)) return null;
+      const dates = whenDates(f.when) || [0, 1, 2, 3, 4, 5, 6].map(n => addDays(today(), n));
+      return f.days?.size ? dates.filter(date => f.days.has(weekdayOf(date))) : dates;
+    }
+    // How a card meets the time of day, on the first of those days that does: {state: 'match', date, kind, ...}. A dated session counts by
+    // its start (eventIndex); a regular group or course by the start of its hours that day; a place visited on one's own when its hours
+    // overlap the time (ranges: the hours that meet it), today only with what is left of them. 'unknown': no day matches, and on at least
+    // one the card may be on at a time nobody can tell (no start, no or uncertain hours, dates not published). 'no': nothing speaks for it.
+    function timeMatch(a, f) {
+      const dates = timeDates(f);
+      if (!dates) return null;
+      const [from, to] = timeWindow(f.time), startsIn = start => start >= from && start < to;
+      let unknown = false;
+      for (const date of dates) {
+        const sessions = sessionsOn(a, date).map(e => ({e, start: hm(e.start)})).sort((x, y) => x.start.localeCompare(y.start));
+        // Today a meeting that has already started is no time to choose any more; a place stays while its hours last.
+        const now = date === today() ? hm(clock.nowHm()) : '', place = a.format === 'self';
+        const session = sessions.find(s => s.start && startsIn(s.start) && s.start >= now);
+        if (session) return {state: 'match', date, kind: 'session', eventIndex: a.events.indexOf(session.e)};
+        if (sessions.some(s => !s.start)) unknown = true;
+        // A card with dates of its own has no other days; "has upcoming dates" asks for published dates alone.
+        if (a.events.length || isArchive(a) || f.when === 'upcoming') continue;
+        if (a.days.length && !a.days.includes(weekdayOf(date))) continue;
+        const {state, slot} = hoursOn(a, date), access = accessOn(a, date);
+        if (state === 'closed' || (access && ['closed', 'season'].includes(access.state))) continue;
+        // No weekdays, weekdays that do not say which date, or hours past their confirmed period.
+        if (!a.days.length || requiresSessionDate(a) || restrictedOn((a.english || a).schedule, weekdayOf(date)) || (a.scheduleValidThrough && a.scheduleValidThrough < date)) { unknown = true; continue; }
+        if (date === today() && doneToday(a)) continue;
+        const all = slotRanges(slot);
+        if (state === 'unsure' || !all.length) { unknown = true; continue; }
+        const ranges = all.filter(r => {
+          if (!place) return startsIn(r.start) && r.start >= now;
+          if (now && P.ended(r.end, now)) return false;
+          // Hours that end after midnight are open to the end of this day.
+          const end = r.end > r.start ? r.end : '24:00', first = [r.start, from, now].sort().at(-1);
+          return first < (end < to ? end : to);
+        });
+        if (ranges.length) return {state: 'match', date, kind: place ? 'place' : 'regular', ranges};
+      }
+      return {state: unknown ? 'unknown' : 'no'};
+    }
+    // How many cards the other filters would list whose time cannot be told: said beside the results, never counted as matches.
+    function timeUnknown(f, context = {}) {
+      if (!timeWindow(f.time) || !TIME_VIEWS.includes(context.view || 'catalog')) return 0;
+      // Every other filter applies, the day too: a card the day alone leaves out is not left out for want of a time.
+      const other = {...f, time: ''};
+      return activities.filter(a => matches(a, other, context) && timeMatch(a, f).state === 'unknown').length;
+    }
     // The end belongs to this visit, regardless of admission. The weekday and the general catalogue still show the offer.
     const listedOn = (a, date) => repeatsOn(a, date) && (date !== today() || !doneToday(a));
     function distanceOf(a, from) {
@@ -803,8 +863,10 @@
       // Rainy day: only cards whose organiser states the activity is indoors; unknown and outdoor cards are left out.
       if (f.indoor && !P.matches(a, 'indoor')) return false;
       if (!P.matchesNeeds(a, f.needs)) return false;
+      // With a time of day, the day and the time have to hold on one and the same date (timeMatch, below).
+      const timed = TIME_VIEWS.includes(view) && Boolean(timeWindow(f.time));
       if (f.when) {
-        if (DAY_WHEN.includes(f.when)) { if (!whenInfo(a, f)) return false; }
+        if (DAY_WHEN.includes(f.when)) { if (!timed && !whenInfo(a, f)) return false; }
         else if (!P.matchesWhen(a, f.when, today(), clock.nowHm())) return false;
       }
       // A distance limit: only cards with a known distance within it (unknown distances are left out while it is on).
@@ -823,6 +885,7 @@
         const text = searchText(a, personal?.notes?.[a.id] || '');
         if (!matchesSearch(text, f.query) && !a.events.some(e => matchesSearch(text + ' ' + searchable(e.title || ''), f.query))) return false;
       }
+      if (timed && timeMatch(a, f).state !== 'match') return false;
       return true;
     }
     function sortItems(items, f, {age = null, view = 'catalog', near = null} = {}) {
@@ -1066,7 +1129,7 @@
     // Filters shown as active: every option chosen in the panel counts once; the search text has its own field.
     function activeCount(f, age) {
       return (Number.isFinite(age) ? 1 : 0) + (f.place ? 1 : 0) + f.categories.size + f.formats.size + f.kinds.size + f.animals.size + f.languages.size + f.days.size + f.needs.size
-        + (f.when ? 1 : 0) + (f.price ? 1 : 0) + (f.status ? 1 : 0) + (f.scenario ? 1 : 0) + (f.preset ? 1 : 0) + (f.indoor ? 1 : 0) + (f.radius ? 1 : 0) + (f.parentMatch ? 1 : 0);
+        + (f.when ? 1 : 0) + (f.time ? 1 : 0) + (f.price ? 1 : 0) + (f.status ? 1 : 0) + (f.scenario ? 1 : 0) + (f.preset ? 1 : 0) + (f.indoor ? 1 : 0) + (f.radius ? 1 : 0) + (f.parentMatch ? 1 : 0);
     }
     const anyFilter = (f, age) => Boolean(f.query.trim()) || activeCount(f, age) > 0;
     function ageSummary(items, age) {
@@ -1083,7 +1146,7 @@
       const set = (key, allowed, number = false) => { f[key] = new Set((Array.isArray(saved[key]) ? saved[key] : []).map(x => number ? Number(x) : x).filter(x => allowed.includes(x))); };
       set('categories', CATEGORY_KEYS); set('formats', FORMAT_FILTER_KEYS); set('kinds', KIND_KEYS); set('animals', ANIMAL_KEYS); set('languages', LANGUAGE_KEYS); set('days', DAY_KEYS, true); set('needs', P.needKeys);
       const one = (key, allowed) => { if (allowed.includes(saved[key])) f[key] = saved[key]; };
-      one('when', WHEN_KEYS); if (RADIUS_KEYS.includes(Number(saved.radius))) f.radius = Number(saved.radius); one('price', ['', ...PRICE_KEYS]); one('status', ['', ...STATUS_FILTER_KEYS]); one('scenario', SCENARIO_KEYS); one('preset', PRESET_KEYS);
+      one('when', WHEN_KEYS); if (timeWindow(saved.time)) f.time = saved.time; if (RADIUS_KEYS.includes(Number(saved.radius))) f.radius = Number(saved.radius); one('price', ['', ...PRICE_KEYS]); one('status', ['', ...STATUS_FILTER_KEYS]); one('scenario', SCENARIO_KEYS); one('preset', PRESET_KEYS);
       one('sort', SORT_KEYS); one('planStatus', ['', 'none', ...PERSONAL_KEYS.filter(Boolean)]);
       if (typeof saved.query === 'string') f.query = saved.query.slice(0, 500);
       f.parentMatch = saved.parentMatch === true;
@@ -1104,9 +1167,9 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, tooLate, sessionRules, deadlinePassed, dayTooLate, doneToday,isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, timeDates, timeMatch, timeUnknown, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
-  window.MinitandemCatalogue = {create, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
+  window.MinitandemCatalogue = {create, TIME_VIEWS, timeWindow, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,
     CATEGORY_KEYS, FORMAT_KEYS, FORMAT_FILTER_KEYS, KIND_KEYS, ANIMAL_KEYS, cardSays, themeOf, LANGUAGE_KEYS, PRICE_KEYS, STATUS_FILTER_KEYS, PERSONAL_KEYS, WHEN_KEYS, PRESET_KEYS, SCENARIO_KEYS, SORT_KEYS, DAY_KEYS, VIEWS};
 })();

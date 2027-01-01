@@ -926,6 +926,9 @@ body[data-view="catalog"] #sheetDone { background: #356554; color: #fff; border-
 .fday { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 4px 8px; border: 0; border-radius: 12px; background: #f2f5f3; color: #182f26; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
 .fday[aria-pressed="true"] { background: #ddf3e6; color: #00412a; box-shadow: inset 0 0 0 1px #4b836b; font-weight: 600; }
 .fdaynote { margin-top: 8px; }
+.ftime { display: grid; gap: 6px; min-width: 0; margin-top: 12px; }
+.ftime-from { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ftime[hidden], .ftime-from[hidden] { display: none; }
 .fprefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
 .fpref { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: #182f26; font: inherit; font-size: 14.5px; font-weight: 500; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
 .fpref::before { content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px; border: 1.5px solid #6f857a; border-radius: 6px; }

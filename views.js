@@ -230,7 +230,7 @@
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
-    function row(card, {time = '', lead = '', when = null, holiday = '', date, start} = {}) {
+    function row(card, {time = '', lead = '', when = null, holiday = '', date, start, wrap = false} = {}) {
       const a = shown(card), status = C.statusOf(a, age()), upcoming = C.upcoming(a), next = F.nextText(a, upcoming, C.past(a));
       const saved = personal().favorites.includes(a.id), dist = distanceText(a), en = ctx.inEnglish?.(a) ? ' lang="en"' : '';
       // The age slot holds an age: without a published bound it says so (or that the chosen age fits, "from birth" for example); the card
@@ -271,15 +271,34 @@
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
         `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(townInName(a) ? C.regions[a.region] : placeLine(a))}</span></span>` +
         `<span class="r-facts">${townInName(a) ? '' : `<span class="r-town-m">${esc(a.town)}</span>`}<span class="r-age${F.bounds(a) || rec || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(priceBeside(F.priceShort(a), marks))}</span></span>` +
-        `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${ended ? `<span class="r-ended">${ended}. </span>` : ''}${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
+        `<span class="r-l3"><span class="r-when${lead || time || more || wrap ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${ended ? `<span class="r-ended">${ended}. </span>` : ''}${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
     // time its schedule gives for the matching weekday when the text says it plainly (scheduleSlot), else its whole schedule, and with the
     // holiday mark of that day (holidayMark) as in the week view.
     // Without a day filter, weekdays chosen in the filter panel do the same: a card that repeats on each of them shows the time of each (for
     // its next such day, so that "until" and "from" in the text are checked) when the text gives it plainly; otherwise the row is as usual.
+    // Under a time of day (List and Map): the row options that name the very day and time that matched, never an earlier session that
+    // does not. null while the filter is off or does not apply to the view.
+    function timeLine(a) {
+      const {f, view} = state(), K = window.MinitandemCatalogue, m = K.TIME_VIEWS.includes(view) ? C.timeMatch(a, f) : null;
+      if (m?.state !== 'match') return null;
+      const day = F.dayDate(m.date);
+      if (m.kind === 'session') {
+        const s = shown(a), e = s.events[m.eventIndex];
+        return {when: [day, F.clockLabel(e), e.title, P.samePlace(s, e) && !P.addressByDate(s) ? '' : P.eventAddress(s, e)].filter(Boolean).join(' · '), date: m.date, start: e.start, wrap: true};
+      }
+      // Hours that are only the usual ones (a notice, dates outside the holiday data) are marked to be checked.
+      return {lead: t(m.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: `${day} · ${m.ranges.map(r => `${r.start}–${r.end}`).join(', ')}`,
+        holiday: dayMark(a, m.date) || (C.hoursOn(a, m.date).state === 'usual' ? 'unsure' : ''), date: m.date};
+    }
+    // The same in one line, for the map's popups and address lists.
+    const timeText = a => { const line = timeLine(a); return line ? [line.lead, line.when, line.holiday ? t('row.holiday.' + line.holiday) : ''].filter(Boolean).join(' · ') : ''; };
+    const mapItem = a => { const matchText = timeText(a); return matchText ? {...shown(a), matchText} : shown(a); };
     function dayRow(a) {
-      const f = state().f, K = window.MinitandemCatalogue, info = C.whenInfo(a, f);
+      const timed = timeLine(a);
+      if (timed) return row(a, timed);
+      const f = {...state().f, time: ''}, K = window.MinitandemCatalogue, info = C.whenInfo(a, f);
       if (!info && f.days.size) {
         const slots = [...f.days].sort((x, y) => x - y).map(day => {
           const date = [0, 1, 2, 3, 4, 5, 6].map(n => K.addDays(C.today(), n)).find(d => K.weekdayOf(d) === day), slot = C.repeatsOn(a, date) && C.hoursOn(a, date).slot;
@@ -319,6 +338,17 @@
 
     // Under the count while only meet-ups are listed. ask: how many more are left out by "no booking needed" because their pages do not say.
     const meetNote = ask => esc(t('note.meet')) + (ask ? ` ${esc(t('note.meetAsk', {n: ask}))} <button type="button" class="linkbtn" data-action="meet-ask">${esc(t('note.meetAskShow'))}</button>` : '');
+
+    // Beside the results while a time of day is chosen. unknown: how many are left out because their time cannot be told.
+    function timeNote(f, unknown) {
+      const period = f.when === 'upcoming' ? t('daytime.periodDated') : f.when ? t('when.' + f.when) : t('daytime.periodDefault');
+      const days = [...f.days].sort((x, y) => x - y).map(day => t('weekday.' + day)).join(', ');
+      // One line above the results; the time itself is on its chip.
+      return esc([period, days, unknown ? t('daytime.unknownShort', {n: unknown}) : ''].filter(Boolean).join(' · '));
+    }
+    // The longer explanation, inside "About these results".
+    const timeDetail = unknown => esc(t('daytime.note')) + (unknown ? ` ${esc(t('daytime.unknown', {n: unknown}))}` : '') +
+      ` <button type="button" class="linkbtn" data-action="clear-time">${esc(t('daytime.clear'))}</button>`;
 
     // Under the count when the search is the name of a kind of place or a topic (app.js themeOffer).
     const themeNote = theme => `${esc(t(theme.key === 'animal:contact' ? 'note.themeContact' : 'note.theme', {name: theme.label, n: theme.n}))} <button type="button" class="linkbtn" data-action="theme-only">${esc(theme.instead?.length ? t('note.themeInstead', {name: theme.instead.join(', ')}) : t('note.themeShow'))}</button>`;
@@ -694,7 +724,7 @@
         traitGroup('g-kind', 'kind', C_KEYS.kind) + traitGroup('g-animal', 'animal', C_KEYS.animal) +
         group('g-cat', t('filter.category'), `<div class="chips">${C_KEYS.category.map(k => chip('cat', k, t('category.' + k), count({field: 'category', value: k}))).join('')}</div>`) +
         ask('when') +
-        group('g-when', t('filter.when'), `<div class="chips">${C_KEYS.when.map(k => chip('when', k, t('when.' + k))).join('')}</div><p class="hint">${esc(t(holidaysKnown(C.whenDates?.('week') || []) ? 'filter.whenHintKnown' : 'filter.whenHint'))}</p>`) +
+        group('g-when', t('filter.when'), `<div class="chips">${C_KEYS.when.map(k => chip('when', k, t('when.' + k))).join('')}</div><p class="hint">${esc(t(holidaysKnown(C.whenDates?.('week') || []) ? 'filter.whenHintKnown' : 'filter.whenHint'))}</p>` + timeControl()) +
         group('g-days', t('filter.days'), `<div class="chips">${C_KEYS.days.map(n => chip('day', String(n), t('weekday.' + n))).join('')}</div>`) +
         ask('format') +
         group('g-fmt', t('filter.format'), `<div class="chips">${C_KEYS.format.map(k => chip('fmt', k, t('format.' + k), count({field: 'format', value: k}))).join('')}</div>`) +
@@ -709,6 +739,15 @@
         // On the screen of activities and places: the choices that list nothing with the other filters, folded behind one button (app.js).
         `<div class="fempty" id="fEmptyRow" hidden><button type="button" class="linkbtn" id="fEmpty" aria-expanded="false"></button><p class="hint">${esc(t('fscreen.emptyHint'))}</p></div>`;
     }
+    // The time of day: one control for both widths. It stands in the "When" group; on the phone's first screen app.js (syncScreens) moves it
+    // under the day buttons. The clock field shows only for a start time of the visitor's own.
+    function timeControl() {
+      const options = [['', 'any'], ['morning', 'morning'], ['afternoon', 'afternoon'], ['evening', 'evening'], ['from', 'custom']];
+      return `<div class="ftime" id="timeRow"><label class="glabel" for="timeSel">${esc(t('daytime.label'))}</label><span class="select"><select class="field" id="timeSel" aria-describedby="timeHint">${options.map(([value, key]) => `<option value="${value}">${esc(t('daytime.' + key))}</option>`).join('')}</select></span>` +
+        `<div class="ftime-from" id="timeFromRow" hidden><label for="timeFrom">${esc(t('daytime.fromLabel'))}</label><input class="field short" type="time" id="timeFrom"></div><p class="hint" id="timeHint">${esc(t('daytime.hint'))}</p></div>`;
+    }
+    // The words of a chosen time, for its chip and the note beside the results.
+    const timeLabel = value => value.startsWith('from:') ? t('daytime.fromTime', {time: value.slice(5)}) : t('daytime.' + value);
     /* The first screen of the List's filters (app.js filterScreen): the age and the place, three days, four conditions chosen often, then the
        way to the other groups, each with what is chosen in it. Every button sets the same filters as the groups below; nothing here is kept
        apart. Shown in the List only; the other views show the groups as before. */
@@ -1204,7 +1243,8 @@
     }
     function mapBox(cards) {
       const onMap = window.MinitandemCatalogue.onMap, items = cards.map(shown), located = items.filter(onMap), missing = items.filter(a => !onMap(a));
-      const list = (rowsList, fallback) => rowsList.map(a => `<div class="map-list-row"><button type="button" class="linkbtn" data-open="${esc(a.id)}">${esc(a.name)}</button><p>${esc(P.address(a) || fallback(a))}</p></div>`).join('');
+      const matched = new Map(cards.map(a => [a.id, timeText(a)]));
+      const list = (rowsList, fallback) => rowsList.map(a => `<div class="map-list-row"><button type="button" class="linkbtn" data-open="${esc(a.id)}">${esc(a.name)}</button>${matched.get(a.id) ? `<p class="map-when">${esc(matched.get(a.id))}</p>` : ''}<p>${esc(P.address(a) || fallback(a))}</p></div>`).join('');
       // Beside the count, the way to the cards the map cannot show, and from their list back; both only where there is a map to return to.
       const jumps = located.length && missing.length, back = jumps ? `<button type="button" class="linkbtn map-back" data-map-back>${esc(t('map.back'))}</button>` : '';
       return `<div class="map-shell"><p class="hint">${esc(t('map.caption', {located: located.length, total: items.length, n: items.length}))}</p>${jumps ? `<button type="button" class="linkbtn map-jump" data-map-missing>${esc(t('map.showMissing', {n: missing.length}))}</button>` : ''}${located.length ? `<div id="places-map" class="places-map" role="region" aria-label="${esc(t('map.label'))}"></div><p id="map-error" role="status" hidden>${esc(t('map.tilesFailed'))}</p>` : ''}<p class="hint">${esc(t('map.credit'))}</p>` +
@@ -1300,7 +1340,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, hoursLine, row, dayRow, rows, planEventButton, weeklyPlanButton, filterChips, meetNote, themeNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, timeLabel, timeNote, timeDetail, mapItem, hoursLine, row, dayRow, rows, planEventButton, weeklyPlanButton, filterChips, meetNote, themeNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, liveURL, goneSince, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

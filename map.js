@@ -26,7 +26,7 @@
       const a=group[0],latlng=[a.geo.lat,a.geo.lon];bounds.push(latlng);
       const popup=document.createElement('div');popup.className='map-popup';
       const address=document.createElement('p');address.textContent=a.geo.label;popup.append(address);
-      for(const place of group){const button=document.createElement('button');button.type='button';button.className='linkbtn';button.dataset[openKey]=place.id;button.textContent=place.name;popup.append(button);}
+      for(const place of group){const button=document.createElement('button');button.type='button';button.className='linkbtn';button.dataset[openKey]=place.id;button.textContent=place.name;popup.append(button);if(place.matchText){const when=document.createElement('p');when.textContent=place.matchText;popup.append(when);}}
       const marker=L.marker(latlng,{recordCount:group.length,icon:L.divIcon({className:'place-marker',html:String(group.length),iconSize:[44,44],iconAnchor:[22,22]}),title:group.map(a=>a.name).join('; '),alt:group.map(a=>a.name).join('; '),keyboard:true});
       marker.bindPopup(popup,{maxWidth:260}).addTo(markers);
     }
