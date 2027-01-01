@@ -9,6 +9,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {PROJECT_ID} from './project-id.mjs';
 import {takeProcessLock} from './process-lock.mjs';
 import {openChains,urgentJob} from './jobs.mjs';
+import {visitStatus} from './visit-status.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const zurich=(now,options)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',...options}).format(now);
@@ -152,6 +153,9 @@ export function runCycle({base=here,home=os.homedir(),now=new Date(),run=runNode
   const root=path.dirname(base),stateDirectory=path.join(base,'workflow-state','cycle'),stateFile=path.join(stateDirectory,'state.json');
   const queueFile=path.join(base,'workflow-state','jobs.sqlite');
   const policy=readPolicy(base),record={project:PROJECT_ID,startedAt:now.toISOString(),...(/^[A-Za-z0-9._-]{1,64}$/.test(runId||'')?{runId}:{})};
+  // Counts of unreviewed visit signals, in every record: a skipped or paused run must not hide them from --status. Never a reason to notify.
+  const visits=()=>visitStatus(path.join(base,'monitor-state.json'));
+  record.visitSignals=visits();
   const finish=()=>{
     if(dryRun)return record;
     fs.mkdirSync(path.join(stateDirectory,'log'),{recursive:true,mode:0o700});
@@ -194,6 +198,7 @@ export function runCycle({base=here,home=os.homedir(),now=new Date(),run=runNode
     record.changes=digest(queueFile,marks.lastEventId,{now,journalFile:path.join(base,'approved-updates.json')});
     record.approvedUpdates=approvedUpdates(base).slice(before).map(updateBrief);
     record.finishedAt=new Date().toISOString();
+    record.visitSignals=visits();
     // The number the owner reads is the day's total after this run; the cap was planned from the count before it.
     record.claimedBeforeRun=record.claimedToday;record.claimedToday=queueMarks(queueFile,new Date(record.finishedAt)).claimedToday;
     writeJson(stateFile,{...state,runs:(state.runs||0)+1,lastRunAt:record.startedAt,lastEventId:record.changes?.lastEventId??marks.lastEventId,

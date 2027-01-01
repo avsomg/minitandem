@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {JobQueue} from './jobs.mjs';
 import {root,loadCatalog,qualityReport} from './quality.mjs';
 import {writeJsonAtomic} from './evidence.mjs';
+import {visitStatus} from './visit-status.mjs';
 
 export function jobMetrics(queue){
   const events=queue.db.prepare("SELECT job_id,kind,details,created_at FROM events WHERE kind IN ('claimed','completed','usage','retry','attention') ORDER BY id").all();
@@ -42,6 +43,7 @@ export function operationsReport(queue){
   return {schema:1,...queue.summary(),quality:{date:quality.generatedFor,records:quality.records,stale:quality.stale,
     sourceAffected:quality.sourceAffected,imminent:quality.imminent,coverage:quality.coverage},
     external:external?{generatedFor:external.generatedFor,summary:external.summary}:null,
+    visitSignals:visitStatus(monitorFile),
     ...jobMetrics(queue)};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

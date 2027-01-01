@@ -5,6 +5,8 @@ import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {existsSync} from 'node:fs';
 import {JobQueue,sourceSignal} from './jobs.mjs';
+import {pendingVisitSignals} from './visit-watch.mjs';
+import {reviewVisitSignal} from './visit-status.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const file=path.join(here,'monitor-state.json');
@@ -23,6 +25,12 @@ export function resolveFromDispositions(state,dispositions,now=new Date().toISOS
   return resolved;
 }
 async function main(){
+// Before the state is read: it is read under the cycle lock. An empty id is refused and does not fall through to the task list.
+if(args.some(a=>a==='--visit-reviewed'||a.startsWith('--visit-reviewed='))){
+  const signal=reviewVisitSignal({base:here,id:value('visit-reviewed'),reason:value('reason')});
+  console.log(JSON.stringify({reviewed:signal.id,field:signal.field,cardIds:signal.cardIds},null,2));
+  return;
+}
 const state=JSON.parse(await fs.readFile(file,'utf8'));
 if(value('show')){
   const task=state.queue.find(q=>q.id===value('show'));
@@ -60,7 +68,7 @@ if(value('show')){
     }finally{queue.close();}
   }
   const open=state.queue.filter(q=>q.status==='open');
-  console.log(JSON.stringify({open:open.length,tasks:open.map(q=>({id:q.id,kind:q.kind,sourceId:q.sourceId,recordIds:q.recordIds,firstSeen:q.firstSeen,occurrences:q.occurrences,details:q.details,...(['possible-closure','possible-reopen'].includes(q.kind)?{lines:(q.details?.lines||[]).map(l=>({cats:l.cats,strength:l.strength,text:l.text,context:l.context}))}:{}),...(q.kind==='redirect-changed'?{redirect:`${q.details?.from} -> ${q.details?.to} (${q.details?.class})`}:{})}))},null,2));
+  console.log(JSON.stringify({open:open.length,visitSignals:pendingVisitSignals(state),tasks:open.map(q=>({id:q.id,kind:q.kind,sourceId:q.sourceId,recordIds:q.recordIds,firstSeen:q.firstSeen,occurrences:q.occurrences,details:q.details,...(['possible-closure','possible-reopen'].includes(q.kind)?{lines:(q.details?.lines||[]).map(l=>({cats:l.cats,strength:l.strength,text:l.text,context:l.context}))}:{}),...(q.kind==='redirect-changed'?{redirect:`${q.details?.from} -> ${q.details?.to} (${q.details?.class})`}:{})}))},null,2));
 }
 
 }

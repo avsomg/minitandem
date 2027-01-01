@@ -41,7 +41,7 @@ const EARLY_COURSE=/\b(?:fruherziehung|musikalische grundschule|eltern[- ]kind|e
 const OTHER_COURSES=[/\b(?:ensemble(?:s|unterricht)|ensembles? (?:class(?:es)?|lessons?))\b/,/\b(?:(?:kinder|jugend)?chor|chorale|choeur|choir)\b/,
   /\b(?:(?:kinder|jugend)?orchester|orchestre|orchestra)\b/,/\b(?:gruppenkurs\w*|cours collectifs?|group (?:class(?:es)?|courses?))\b/,
   /\b(?:tanzkurs\w*|cours de danse|dance class(?:es)?)\b/];
-function mixedOffers(text){
+export function mixedOffers(text){
   const x=fold(text);
   return BUNDLE.test(x.replace(NO_BUNDLE,' '))&&PER_SESSION.test(x.replace(NO_SESSION,' '))||
     INSTRUMENT.test(x)&&TRIAL.test(x)&&(EARLY_COURSE.test(x)||OTHER_COURSES.filter(pattern=>pattern.test(x)).length>1);

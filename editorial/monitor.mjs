@@ -9,6 +9,7 @@ import {newAlarms,significance,ALARM_PARSER} from './alarm.mjs';
 import {pageState,notFoundLine} from './page-state.mjs';
 import {writeRecord,hasRecord as hasPageRecord} from './page-record.mjs';
 import {toolCommand,requireSourceTools,localToolFailure} from './local-tools.mjs';
+import {visitContext,needsVisitBaseline,watchVisit,pendingVisitSignals} from './visit-watch.mjs';
 import {compact,htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostOf,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes,pageAlarms,fullView} from './page-text.mjs';
 // The text functions moved to page-text.mjs (the controller's capture uses them too); the names stay importable from here.
 export {htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes};
@@ -113,7 +114,7 @@ function recovered(queue,sourceId,now){
 // is lost for good, a title-only change leaves no content task to rescue it) and, after a good fetch, the attempt time (it is due again;
 // a failed fetch keeps its backoff). The hash stays: a content change of the same run was issued, and a repeat would only merge into it.
 function holdBack(entry,prior){
-  for(const key of ['alarm','alarmHistory','etag','lastModified',...entry.error==null?['lastAttempt']:[]])
+  for(const key of ['alarm','alarmHistory','visit','etag','lastModified',...entry.error==null?['lastAttempt']:[]])
     if(key in prior)entry[key]=prior[key];else delete entry[key];
 }
 export function rebaseline(state,ids,note,now=new Date().toISOString()){
@@ -123,6 +124,8 @@ export function rebaseline(state,ids,note,now=new Date().toISOString()){
     if(!entry?.hash)throw Error(`no baseline for source: ${id}`);
     (entry.baselineHistory??=[]).push({at:now,hash:entry.hash,version:entry.version,note:note.trim()});
     delete entry.hash;delete entry.version;delete entry.etag;delete entry.lastModified;
+    // The scope of the page changed: the next reading is a new visit baseline. Unreviewed visit signals stay.
+    if(entry.visit)delete entry.visit.baseline;
   }
 }
 /**
@@ -160,6 +163,14 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
     // Same text once the host rules are applied to the stored version: not a change, only the hash moves.
     const sameAfterIgnore=async(version,text)=>{if(!rules)return false;const old=await readOld(readVersion,source.id,version);return old!=null&&dropIgnored(old,rules)===text;};
     let failedRaw=null,alarmNote=null;
+    const visit=visitContext(source,records,rebuild?'v2':parser,rules);
+    // Visit conditions of a page that was read and parsed (see visit-watch.mjs). It only adds to the entry and the result row.
+    const watch=page=>{
+      if(!visit)return {};
+      const seen=watchVisit({context:visit,visit:entry.visit,sourceId:source.id,type:source.type,redirect:entry.redirect?.class,now,...page});
+      if(seen.visit)entry.visit=seen.visit;
+      return {visit:seen.row};
+    };
     const succeed=()=>{
       entry.lastSuccess=now;entry.errorCount=0;entry.error=null;entry.nextRetry=null;entry.lastFailedText=null;
       if(spreadDays>0)entry.lastAttempt=new Date(Date.parse(now)-spreadOffset(source.id,spreadDays,source.intervalDays??7)*DAY).toISOString();
@@ -169,7 +180,8 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
       const headers={'user-agent':'MinitandemCatalogMonitor/1.0 (editorial source check; no indexing)','accept':'text/html, text/calendar, application/pdf;q=0.9, */*;q=0.5','accept-language':acceptLanguage(source.url)};
       // Rolling next-event snapshots change as time passes, even if the feed bytes do not. A parser rebaseline needs the full body.
       // A version that has no page record yet is fetched in full once (no validators), so that the record of this fetch can be written.
-      const conditional=!rebuild&&entry.hash&&!source.eventIds?.length&&await hasRecord(source.id,entry.version??entry.hash.slice(0,12));
+      // A page without a visit baseline of the present reader is requested in full as well.
+      const conditional=!rebuild&&entry.hash&&!source.eventIds?.length&&!needsVisitBaseline(visit,entry.visit)&&await hasRecord(source.id,entry.version??entry.hash.slice(0,12));
       if(conditional&&entry.etag)headers['if-none-match']=entry.etag;
       if(conditional&&entry.lastModified)headers['if-modified-since']=entry.lastModified;
       const host=(()=>{try{return new URL(source.url).hostname;}catch{return source.url;}})();
@@ -248,7 +260,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
         if(entry.redirect&&HIGH_REDIRECT.includes(entry.redirect.class)&&!state.queue.some(q=>q.sourceId===source.id&&q.kind==='redirect-changed'&&q.status==='open'))
           issue(state.queue,source,'redirect-changed',now,{from:source.url,to:finalUrl,class:entry.redirect.class,httpStatus:response.status});
         entry.etag=response.headers.get('etag')??null;entry.lastModified=response.headers.get('last-modified')??null;
-        succeed();results.push(row);continue;
+        succeed();results.push({...row,...watch({text:textV2,raw,contentType:type,status:response.status,hash:hashV2,parser:'v2'})});continue;
       }
       if(current){
         const compared=newAlarms(prior.alarm?.keys,current,prior.alarmHistory,now);
@@ -280,7 +292,8 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
       entry.lastModified=response.headers.get('last-modified')??null;
       const recordError=await keep(hash,parser);
       succeed();
-      results.push({id:source.id,result:!previousHash?'baseline':hash===previousHash||ignoredOnly?'unchanged':'changed',chars:text.length,...(alarmNote?{alarm:alarmNote}:{}),...(recordError?{recordError}:{})});
+      results.push({id:source.id,result:!previousHash?'baseline':hash===previousHash||ignoredOnly?'unchanged':'changed',chars:text.length,...(alarmNote?{alarm:alarmNote}:{}),...(recordError?{recordError}:{}),
+        ...watch({text,raw,contentType:type,status:response.status,hash,parser})});
     }catch(error){
       // The reader of this Mac did not start: that is no answer about the source, so the run stops instead of filing an outage.
       if(localToolFailure(error))throw Object.assign(Error(`${source.id} was not read: ${String(error.message??error)}. Nothing was recorded for this run.`),{code:'LOCAL_TOOL_MISSING'});
@@ -318,7 +331,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
     fuse.alarms=pending.map(item=>({sourceId:item.source.id,kind:item.kind,lines:item.lines.map(line=>line.text)}));
     for(const item of pending){
       holdBack(item.entry,item.prior);
-      const row=results.find(result=>result.id===item.source.id);if(row)row.withheld='alarm-fuse';
+      const row=results.find(result=>result.id===item.source.id);if(row){row.withheld='alarm-fuse';if(row.visit)row.visit={status:'retained',reason:'alarm-fuse'};}
     }
   }else for(const item of pending)issue(state.queue,item.source,item.kind,now,{url:item.source.url,finalUrl:item.finalUrl,parser:ALARM_PARSER,lines:item.lines,...(item.siteWide?{siteWide:item.siteWide}:{})});
   // Only a fetch with no answer, or a server error (a proxy or a host in trouble), speaks for an outage. A 403, a 404 or a challenge page is an
@@ -333,7 +346,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
   }
   for(const item of unavailable)if(item.open&&!(outage.tripped&&noAnswer.includes(item)))issue(state.queue,item.source,'source-unavailable',now,item.details);
   state.lastRun=now;
-  return {state,results,openTasks:state.queue.filter(q=>q.status==='open').length,fuse,outageFuse:outage,siteWide};
+  return {state,results,openTasks:state.queue.filter(q=>q.status==='open').length,fuse,outageFuse:outage,siteWide,visitSignals:pendingVisitSignals(state)};
 }
 async function writeJsonAtomic(file,value){await fs.mkdir(path.dirname(file),{recursive:true});const tmp=`${file}.tmp-${process.pid}`;await fs.writeFile(tmp,JSON.stringify(value,null,2)+'\n');await fs.rename(tmp,file);}
 const flag=(args,name)=>args.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3);
@@ -391,6 +404,7 @@ export async function main(args,baseDir=here,{records}={}){
   if(!dryRun)await writeJsonAtomic(statePath,report.state);
   const out={results:report.results,openTasks:report.openTasks,state:statePath};
   if(report.siteWide.length)out.siteWide=report.siteWide;
+  if(report.visitSignals.length)out.visitSignals=report.visitSignals;
   if(report.fuse.tripped){out.fuse=report.fuse;out.exitCode=2;}
   if(report.outageFuse.tripped){out.outageFuse=report.outageFuse;out.exitCode=2;}
   if(dryRun){out.dryRun=true;out.wouldIssue=report.state.queue.filter(q=>q.status==='open'&&q.lastSeen===now).map(q=>({sourceId:q.sourceId,kind:q.kind}));}
