@@ -641,6 +641,7 @@
   'visit.noDate': 'No date chosen',
   'visit.noTime': 'No time chosen',
   'visit.addressTbc': '{town}; address to be confirmed',
+  'visit.placeByDate': 'The place depends on the date: check with the organiser.',
   'visit.limit': 'You have reached the limit of 200 visits. Edit an existing visit instead, and export a backup.',
   'visit.invalid': 'Check the date and time of the visit.',
   'visit.saved': 'Visit saved. Nothing was sent to the organiser.',

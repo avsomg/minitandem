@@ -90,6 +90,33 @@ test('only the local record has a session baseline, the shared file has the exis
   assert.doesNotMatch(s.V.saved().html + s.V.visitForm(s.byId.get(id), clean, true).body, /<img src=x>/);
 });
 
+test('the visit form names the place once, and none where it depends on the date', () => {
+  for (const lang of ['fr', 'de', 'en']) {
+    const s = stack({lang});
+    const form = (card, plan) => s.V.visitForm(card, s.P.validateVisits({'v-test': {activity: card.id, ...plan}}, s.byId)['v-test'], false).body;
+    const line = text => `>${s.V.esc(text)}</p>`, count = (html, text) => html.split(line(text)).length - 1;
+
+    const fixed = s.byId.get(id), address = s.P.address(s.V.shown(fixed));
+    assert.ok(address && !s.P.addressByDate(fixed));
+    for (const plan of [{}, {date}, {date: '2028-01-01', time: '10:00'}]) assert.equal(count(form(fixed, plan), address), 1, lang);
+    const session = s.P.sessionPlan(fixed, fixed.events.find(e => e.date === date));
+    assert.equal(count(form(fixed, session), session.eventVenue), 1, lang + ': the session place is not repeated');
+
+    const varied = s.byId.get('ne-pour-lire-granges-paccot'), event = s.C.upcoming(varied)[0];
+    assert.ok(s.P.addressByDate(varied));
+    for (const plan of [{}, {date: event.date}]) {
+      const html = form(varied, plan);
+      assert.equal(count(html, s.t('visit.placeByDate')), 1, lang);
+      for (const e of varied.events) assert.ok(!e.address || !html.includes(s.V.esc(e.address)), lang + ': no address is assumed');
+    }
+    // A planned session names its own place, and keeps the warning ready for another date.
+    const planned = s.P.sessionPlan(varied, event), html = form(varied, planned);
+    assert.equal(count(html, planned.eventVenue), 1, lang);
+    assert.ok(html.includes(`data-any="${s.V.esc(s.t('visit.placeByDate'))}"`));
+    assert.equal(count(form(fixed, {date, eventVenue: ''}), s.t('common.addressTbc')), 1, lang + ': an unknown place stays open');
+  }
+});
+
 test('the detail opened from a visit leads with the chosen date, even if earlier dates are available', () => {
   for (const lang of ['fr','de','en']) {
     const s = stack({lang}), card=s.byId.get('minimove-schonberg');

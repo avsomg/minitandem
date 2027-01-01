@@ -641,6 +641,7 @@
   'visit.noDate': 'Aucune date choisie',
   'visit.noTime': 'Aucune heure choisie',
   'visit.addressTbc': '{town} ; adresse à confirmer',
+  'visit.placeByDate': 'Le lieu dépend de la date : vérifiez auprès de l’organisateur.',
   'visit.limit': 'La limite de 200 visites est atteinte. Modifiez plutôt une visite existante et exportez une sauvegarde.',
   'visit.invalid': 'Vérifiez la date et l’heure de la visite.',
   'visit.saved': 'Visite enregistrée. Rien n’a été envoyé à l’organisateur.',

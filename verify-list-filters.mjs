@@ -2,7 +2,7 @@
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels,panelChip} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels,panelChip,showScreen} from './scripts/browser-support.mjs';
 const engine=engineName(),screenshots=artifactDirectory('list-filters'),fixture=await serveSite(),url=fixture.url;
 const quick=key=>`#fchips [data-quick="${key}"]`,remove=key=>`#fchips [data-remove="${key}"]`;
 let browser;
@@ -70,7 +70,23 @@ try{
     await page.waitForFunction(()=>!document.querySelector('#sheet').open);
     await open();
     await page.locator('#fhome [data-fkind="fmt"][data-fval="meet"]').click();await page.locator('#fhome [data-fkind="preset"][data-fval="walkin"]').click();
-    assert.equal(await count(),all);await close();
+    assert.equal(await count(),all);
+    // More filters repeats no button of the first screen; a booking or day chosen there stays visible beside its alternatives.
+    const chip=(kind,val)=>page.locator(`#panel .chip[data-kind="${kind}"][data-val="${val}"]`);
+    await showScreen(page,'extra');
+    for(const [kind,val] of [['when','today'],['when','weekend'],['when','week'],['preset','walkin'],['price','free'],['indoor','1']])assert.equal(await chip(kind,val).isVisible(),false,`${label}: ${kind}:${val} is offered once`);
+    for(const [kind,val] of [['when','upcoming'],['preset','booked'],['preset','bookask'],['price','visit'],['day','2']])assert.equal(await chip(kind,val).isVisible(),true,`${label}: ${kind}:${val}`);
+    await (await panelChip(page,'preset','walkin')).click();await showScreen(page,'extra');
+    assert.equal(await chip('preset','walkin').isVisible(),true,label+': the chosen booking keeps its context');
+    await chip('preset','walkin').focus();await page.keyboard.press('Enter');
+    assert.equal(await chip('preset','walkin').isVisible(),false);
+    await expectFocus(page,'#panel .chip[data-kind="preset"][data-val="booked"]',label+': the focus stays in the group');
+    assert.equal(await count(),all);
+    // The desktop column shows every chip after a resize, the sheet hides the repeats again.
+    await close();await page.setViewportSize(targets[1].viewport);
+    await page.waitForFunction(()=>document.querySelector('#panel .chip[data-kind="indoor"]').checkVisibility());
+    await page.setViewportSize(target.viewport);
+    await page.waitForFunction(()=>document.querySelector('#panel .chip[data-kind="indoor"]').hidden);
     }
     // Kinds of places and animals: the panel's number is the list, on the map too; a word that names one offers it beside the mentions.
     const numberOf=async(kind,val)=>{const n=await number(kind,val);await open();await (await panelChip(page,kind,val)).click();if(kind==='kind')await page.screenshot({path:path.join(screenshots,label+'-panel.png')});await close();return n;};

@@ -685,6 +685,14 @@
     for (const small of $$('[data-sum]', home)) small.textContent = sums[small.dataset.sum].join(' · ');
     for (const b of $$('[data-fkind]', home)) b.setAttribute('aria-pressed', String(homePressed(b.dataset.fkind, b.dataset.fval)));
     $('#fDayNote', home).hidden = !K.DAY_WHEN.includes(state.f.when);
+    // A choice with a button on the first screen is not offered twice. A day, booking or price that is on stays among its alternatives,
+    // which would replace it; "indoors" has none. The meet-ups chip stays with its numbers.
+    for (const b of $$('[data-fkind]', home)) {
+      const {fkind, fval} = b.dataset, chip = fkind !== 'fmt' && $(`.chip[data-kind="${fkind}"][data-val="${fval}"]`, panel);
+      if (!chip) continue;
+      chip.hidden = on && (fkind === 'indoor' || chip.getAttribute('aria-pressed') !== 'true');
+      if (chip.hidden && chip === document.activeElement) ($('.chip:not([hidden])', chip.parentElement) || back).focus({preventScroll: true});
+    }
     // Activities and places: a choice that lists nothing with the other filters is folded away, unless it is chosen; one button unfolds them.
     let zeros = 0;
     for (const id of SCREENS.things) {
@@ -1233,6 +1241,13 @@
       e.preventDefault();
       try { sync.connect($('#sync-url').value, $('#sync-key').value); els.utility.close(); } catch (error) { toast(errorText(error)); }
     }
+  });
+  // The place of the visit form belongs to the date and time it opened with; for others only what holds on any day is said.
+  els.utility.addEventListener('input', e => {
+    const line = $('#visit-place');
+    if (!line || !editingVisit || !['date', 'time'].includes(e.target.name)) return;
+    const {date, time} = editingVisit.baseline, fields = e.target.form.elements;
+    line.textContent = fields.date.value === date && fields.time.value === time ? line.dataset.opened : line.dataset.any;
   });
   els.panel.addEventListener('submit', e => e.preventDefault());
   // The search field serves the Daycare tab too, with its own words.

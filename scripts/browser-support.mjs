@@ -30,10 +30,16 @@ export async function showScreen(page,screen){
   if(!await link.isVisible()&&await page.locator('#fBack').isVisible())await page.locator('#fBack').click();
   if(await link.isVisible())await link.click();
 }
-// The chip of a filter, made reachable: its screen, and the choices without results shown when it is one of them.
+// The chip of a filter, made reachable: its screen, and the choices without results shown when it is one of them. Where the List's
+// first screen has the button for a choice (the meet-ups chip aside), that button is the visible control and is returned instead.
 export async function panelChip(page,kind,val){
   const chip=page.locator(`#panel .chip[data-kind="${kind}"][data-val="${val}"]`);
   if(await chip.isVisible())return chip;
+  const first=page.locator(`#fhome [data-fkind="${kind}"][data-fval="${val}"]`);
+  if(kind!=='fmt'&&await first.count()){
+    if(!await first.isVisible()&&await page.locator('#fBack').isVisible())await page.locator('#fBack').click();
+    if(await first.isVisible())return first;
+  }
   await showScreen(page,SCREEN_OF[kind]||'extra');
   if(!await chip.isVisible()&&await page.locator('#fEmpty').isVisible()&&await page.locator('#fEmpty').getAttribute('aria-expanded')!=='true')await page.locator('#fEmpty').click();
   return chip;

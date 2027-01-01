@@ -1309,8 +1309,12 @@
       const select = (k, label, keys, prefix) => `<label class="glabel" for="visit-${k}">${esc(label)}</label><span class="select"><select class="field" id="visit-${k}" name="${k}">${keys.map(v => `<option value="${v}" ${draft[k] === v ? 'selected' : ''}>${esc(keyed(prefix, v))}</option>`).join('')}</select></span>`;
       const lines = draft.bring.split('\n').slice(0, 20);
       const packed = lines.filter(line => line.trim());
-      return {title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(sentence(F.accessText(a)))} ${esc(t('visit.formNote'))}</p>` +
-        (draft.eventVenue ? `<p>${esc(draft.eventVenue)}</p>` : '') +
+      // Where: the place of the planned session, else the one address all dates share. The date can be changed in the form, so a card held
+      // at several places names none (app.js swaps the two texts).
+      const anyDay = P.addressByDate(a) ? t('visit.placeByDate') : P.visitPlace(a, '').address || t('common.addressTbc');
+      const opened = typeof draft.eventVenue === 'string' ? draft.eventVenue || t('common.addressTbc') : anyDay;
+      return{title: t(isExisting ? 'visit.formEdit' : 'visit.formNew'), body: `<p><strong>${esc(a.name)}</strong></p><p class="notice">${esc(sentence(F.accessText(a)))} ${esc(t('visit.formNote'))}</p>` +
+        `<p id="visit-place" data-opened="${esc(opened)}" data-any="${esc(anyDay)}">${esc(opened)}</p>` +
         (visitChanged(draft) ? `<p class="verdict ask">${esc(t('visit.changed'))}</p>` : '') +
         (isExisting && draft.booking !== 'cancelled' ? `<button type="button" class="linkbtn" data-cancel-visit>${esc(t('visit.cancelPlan'))}</button>` : '') +
         plannedRule({...draft, activity: card.id}).map(text => `<p class="notice">${esc(text)}</p>`).join('') +

@@ -641,6 +641,7 @@
   'visit.noDate': 'Kein Datum gewählt',
   'visit.noTime': 'Keine Zeit gewählt',
   'visit.addressTbc': '{town}; Adresse noch nicht bestätigt',
+  'visit.placeByDate': 'Der Ort hängt vom Termin ab: bitte beim Anbieter prüfen.',
   'visit.limit': 'Die Grenze von 200 Besuchen ist erreicht. Bearbeiten Sie stattdessen einen bestehenden Besuch und exportieren Sie eine Sicherung.',
   'visit.invalid': 'Prüfen Sie Datum und Uhrzeit des Besuchs.',
   'visit.saved': 'Besuch gespeichert. Es wurde nichts an den Anbieter gesendet.',
