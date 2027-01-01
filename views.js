@@ -221,6 +221,12 @@
     }
     // A meet-up still listed as running whose details are due for a check: nobody should set out on the old hours alone.
     const scheduleMark = (a, status, when) => when === null && (C.requiresSessionDate(a) || status === 'check' && C.meets(a)) && !C.isOver(a) ? `<span class="r-mark ask">${esc(t('row.checkSchedule'))}</span>` : '';
+    // A list row says each thing once. A price that is nothing but "free" and "no registration" drops the second half where the row's own
+    // "no booking" mark says it; any other word in the price keeps the whole text, and "free" alone never adds the mark.
+    const FREE_WALK_IN = /^((?:free(?: admission| entry| of charge)?|gratuit|entrée (?:libre|gratuite)|gratis|kostenlos|eintritt frei|freier eintritt|kostenloser eintritt)(?: \((?:gratuit|gratis)\))?)(?:,| and| et| und)? (?:no (?:registration|booking)(?: required| needed)?|without (?:registration|booking)|sans (?:inscription|réservation)(?: préalable)?|ohne (?:voranmeldung|anmeldung|reservation)|keine (?:anmeldung|reservation) (?:nötig|erforderlich))\.?$/i;
+    const priceBeside = (text, marks) => marks.includes(`<span class="r-mark ok">${esc(t('row.noBooking'))}</span>`) ? String(text).replace(FREE_WALK_IN, '$1') : text;
+    // The town is already in a name that ends in " · <town>".
+    const townInName = a => { const parts = String(a.name).split(' · '); return parts.length > 1 && parts.at(-1).trim() === a.town; };
     // A row of the list. opts (week view): time is a session's time, shown first; lead is a bold first part of the date line
     // ("Regular, confirm holidays", "Hours"), when replaces the rest of it; holiday ('school' or 'public', C.holidayMark) ends that line
     // with a mark that the day may differ. Card text that falls back to English carries lang="en".
@@ -249,22 +255,22 @@
       const S = when === null && summaryFor(a);
       if (S) {
         const place = String(a.name).split(' · ')[0], ok = C.ageSure(a, age());
-        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), scheduleMark(a, status, when), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
-          S.price ? `<span class="r-mark plain">${esc(S.price)}</span>` : ''].join('');
         // The checked fact decides; the short text's own word is used only where the card has nothing to settle.
         const act = P.access(a) || cautions(a).single || cautions(a).places ? bookingMark(a) :S.action === 'book' ? `<span class="r-mark ask">${esc(t('row.book'))}</span>` : S.action === 'go' ? `<span class="r-mark ok">${esc(t('row.noBooking'))}</span>` : '';
         const unknown = [P.access(a) === 'ask' && !gone(a) ? 'booking' : '', S.age ? '' : 'age', S.price ? '' : 'price', S.when ? '' : 'times'].filter(Boolean).map(k => t('ask.' + k));
         // Every published date is over: said before the short fields, whose times would otherwise read as current.
         const over = !upcoming.length && C.isOver(a) && C.past(a).length ? `<span class="r-mark r-old">${esc(t('row.lastDate', {date: F.shortDate(C.past(a).at(-1).date)}))}</span>` : '';
+        const chips = [S.age ? `<span class="r-mark ${ok ? 'ok' : 'plain'}">${ok ? ICON.tick(14) + ' ' : ''}${esc(S.age)}</span>` : '', weightMark(a), scheduleMark(a, status, when), S.when ? `<span class="r-mark plain">${esc(S.when)}</span>` : '',
+          S.price ? `<span class="r-mark plain">${esc(priceBeside(S.price, over ? '' : act))}</span>` : ''].join('');
         return `<li><a class="row has-summary c-${esc(a.category)}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
           `<span class="r-main"><span class="r-name"><span>${esc(S.kind)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span>` +
-          `<span class="r-cat"><span class="r-catname">${esc(place)} · ${esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
+          `<span class="r-cat"><span class="r-catname">${esc(place)}${place === a.town ? '' : ' · ' + esc(a.town)}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span></span>` +
           `<span class="r-l3"><span class="r-marks">${over}${ended ? `<span class="r-mark ask">${ended}</span>` : ''}${chips}${over ? '' : act + singleMark(a)}${unknown.length ? `<span class="r-mark ask">${esc(t('row.ask', {what: unknown.join(', ')}))}</span>` : ''}</span></span></a></li>`;
       }
       return `<li><a class="row c-${esc(a.category)}${time ? ' has-time' : ''}" href="${esc(hashFor(a.id))}" data-id="${esc(a.id)}">` + categoryIcon(a.category) +
         `<span class="r-main"><span class="r-cat">${time ? `<b class="r-time">${esc(time)}</b>` : ''}<span class="r-catname">${esc(t('category.' + a.category))}</span>${dist ? `<span class="r-dist">${esc(dist)}</span>` : ''}</span>` +
-        `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(placeLine(a))}</span></span>` +
-        `<span class="r-facts"><span class="r-town-m">${esc(a.town)}</span><span class="r-age${F.bounds(a) || rec || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(F.priceShort(a))}</span></span>` +
+        `<span class="r-name"><span${en}>${nm(a.name)}</span>${saved ? `<span class="r-saved" title="${esc(t('row.saved'))}">${ICON.bookmarkOn(14)}<span class="sr">${esc(t('row.saved'))}</span></span>` : ''}</span><span class="r-town-d">${esc(townInName(a) ? C.regions[a.region] : placeLine(a))}</span></span>` +
+        `<span class="r-facts">${townInName(a) ? '' : `<span class="r-town-m">${esc(a.town)}</span>`}<span class="r-age${F.bounds(a) || rec || fits && C.ageSure(a, a0) ? ' known' : ''}">${ageMark}${esc(ageText)}</span><span class="r-price${a.priceKind !== 'unknown' ? ' known' : ''}${F.noPrice(a) ? '' : ' own'}"${F.noPrice(a) ? '' : en}>${esc(priceBeside(F.priceShort(a), marks))}</span></span>` +
         `<span class="r-l3"><span class="r-when${lead || time || more ? ' is-wrap' : ''}${noSchedule ? ' is-unknown' : ''}">${ended ? `<span class="r-ended">${ended}. </span>` : ''}${whenHtml}</span><span class="r-status st${status === 'active' ? ' is-current' : ''}${status === 'future' ? '' : ' is-plain'}">${status === 'active' ? '' : `<i class="dot ${statusClass[status]}" aria-hidden="true"></i>`}${esc(t('status.' + status + '.short'))}</span>${marks ? `<span class="r-marks">${marks}</span>` : ''}</span></a></li>`;
     }
     // Under "today", "this weekend" or "next 7 days" a card that counts through its weekly hours is marked as in the week view, with the
@@ -1199,9 +1205,11 @@
     function mapBox(cards) {
       const onMap = window.MinitandemCatalogue.onMap, items = cards.map(shown), located = items.filter(onMap), missing = items.filter(a => !onMap(a));
       const list = (rowsList, fallback) => rowsList.map(a => `<div class="map-list-row"><button type="button" class="linkbtn" data-open="${esc(a.id)}">${esc(a.name)}</button><p>${esc(P.address(a) || fallback(a))}</p></div>`).join('');
-      return `<div class="map-shell"><p class="hint">${esc(t('map.caption', {located: located.length, total: items.length, n: items.length}))}</p>${located.length ? `<div id="places-map" class="places-map" role="region" aria-label="${esc(t('map.label'))}"></div><p id="map-error" role="status" hidden>${esc(t('map.tilesFailed'))}</p>` : ''}<p class="hint">${esc(t('map.credit'))}</p>` +
+      // Beside the count, the way to the cards the map cannot show, and from their list back; both only where there is a map to return to.
+      const jumps = located.length && missing.length, back = jumps ? `<button type="button" class="linkbtn map-back" data-map-back>${esc(t('map.back'))}</button>` : '';
+      return `<div class="map-shell"><p class="hint">${esc(t('map.caption', {located: located.length, total: items.length, n: items.length}))}</p>${jumps ? `<button type="button" class="linkbtn map-jump" data-map-missing>${esc(t('map.showMissing', {n: missing.length}))}</button>` : ''}${located.length ? `<div id="places-map" class="places-map" role="region" aria-label="${esc(t('map.label'))}"></div><p id="map-error" role="status" hidden>${esc(t('map.tilesFailed'))}</p>` : ''}<p class="hint">${esc(t('map.credit'))}</p>` +
         `<details class="more"><summary>${esc(t('map.addresses', {n: located.length}))}</summary>${list(located, a => t('visit.addressTbc', {town: a.town}))}</details>` +
-        (missing.length ? `<details class="more"><summary>${esc(t('map.missing', {n: missing.length}))}</summary><p class="hint">${esc(t('map.missingNote'))}</p>${list(missing, a => t('visit.addressTbc', {town: a.town}))}</details>` : '') + '</div>';
+        (missing.length ? `<details class="more map-missing"><summary>${esc(t('map.missing', {n: missing.length}))}</summary>${back}<p class="hint">${esc(t('map.missingNote'))}</p>${list(missing, a => t('visit.addressTbc', {town: a.town}))}${missing.length > 5 ? back : ''}</details>` : '') + '</div>';
     }
     // alt (day filters): {n, when, keepsAge} — what the same day filter finds without the other filters, offered instead of a dead end.
     // ways: what one condition less would list ({key, label, n}, app.js waysOut), each a button that takes off that condition only.

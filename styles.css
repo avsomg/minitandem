@@ -140,7 +140,7 @@ h1 { margin: 0; font-size: 28px; font-weight: 700; color: var(--brand); letter-s
 .r-facts .known { color: var(--t); }
 .r-l3 { grid-area: l3; display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 13.5px; color: var(--d); }
 .r-l3 .r-status { order: -1; color: var(--t); }
-.r-when { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-when { min-width: 0; overflow-wrap: break-word; }
 /* Week view: the time of a session (or "Regular") leads, and the line may wrap so that a weekly schedule is read whole. */
 .r-when.is-wrap { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .w-short { display: none; }
@@ -372,7 +372,8 @@ dialog .toast { position: absolute; top: 76px; bottom: auto; }
   /* The age slot and the interface's phrase for an unknown price are labels and grow with their text; only the organiser's own words in the price slot are clamped to two lines (the card page holds them whole). */
   .r-price.own { -webkit-line-clamp: 2; overflow: hidden; }
   /* Week view: the time or the weekly schedule is read whole. */
-  .r-when.is-wrap { display: block; overflow: visible; }
+  /* A next date and its count are never cut. */
+  .r-when.is-wrap, .r-when:has(> .w-full) { display: block; overflow: visible; }
   /* The column is headed "Next date": the date without "Next:". */
   .w-full { display: none; }
   .w-short { display: inline; }
@@ -536,6 +537,8 @@ details.more[open] > summary { margin-bottom: 6px; }
 .map-popup p { margin: 8px 0 !important; }
 .map-list-row { padding: 6px 0; border-top: 1px solid var(--r); }
 .map-list-row p { margin: 0; font-size: 14px; color: var(--d); }
+.map-jump, .map-back { justify-self: start; padding-inline: 0; text-align: left; }
+.map-missing > summary { scroll-margin-top: 12px; }
 .venue { display: grid; gap: 8px; }
 .about-actions { margin-bottom: 8px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; }

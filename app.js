@@ -452,6 +452,15 @@
       .catch(() => { const note = $('#map-error'); if (note) note.hidden = false; });
   }
 
+  // From the count above the map to the list of cards without a point, and back. Nothing is drawn again, so filters and the map stay.
+  function mapJump(button, toList) {
+    const shell = button.closest('.map-shell'), list = $('.map-missing', shell);
+    if (toList) list.open = true;
+    const target = toList ? $('summary', list) : $('.map-jump', shell);
+    target.focus({preventScroll: true});
+    (toList ? target : shell).scrollIntoView({block: 'start', behavior: W.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+
   /* ---------- the Daycare tab ---------- */
   function loadChildcare() {
     if (CH.loaded || childcare.status === 'loading' || childcare.status === 'failed') return;
@@ -1051,6 +1060,7 @@
     if (!el) return;
     const d = el.dataset;
     if (d.lang) { switchLanguage(d.lang); return; }
+    if (d.mapMissing !== undefined || d.mapBack !== undefined) { mapJump(el, d.mapMissing !== undefined); return; }
     // The name at the top starts over: the start screen on the current day, no filters.
     if (el.id === 'brand') { e.preventDefault(); state.f = K.defaultFilters(); state.view = 'today'; state.todayDate = ''; state.dayMeet = state.dayFree = state.dayStrict = false; state.dayRadius = 0; state.mapDate = ''; state.dayOpen = {}; setHash(null, true); render(); W.scrollTo(0, 0); return; }
     if (P.validDate(d.visitDay)) {
