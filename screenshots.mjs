@@ -5,6 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 
 import {loadPlaywright} from './playwright-loader.mjs';
+import {openFilters,search} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const root=path.dirname(fileURLToPath(import.meta.url));
 const url=process.argv[2]||process.env.APP_URL||pathToFileURL(path.join(root,'.publish/index.html')).href;
@@ -25,11 +26,11 @@ try{
     await page.evaluate(()=>window.scrollTo(0,640));
     await page.screenshot({path:path.join(out,'app-list-mobile-scrolled.png')});
     await page.evaluate(()=>window.scrollTo(0,0));
-    await page.locator('#fpMore').click();
+    await openFilters(page);
     await page.waitForTimeout(350);
     await page.screenshot({path:path.join(out,'app-filters-mobile.png')});
     await page.locator('#sheetClose').click();
-    await page.locator('#q').fill('MEMO library');
+    await search(page,'MEMO library');
     await page.locator('#list .row[data-id="memo-library"]').click();
     await page.waitForTimeout(350);
     await page.screenshot({path:path.join(out,'app-card-mobile.png')});

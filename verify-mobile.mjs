@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,showScreen,panelControl} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,showScreen,panelControl,openFilters,search} from './scripts/browser-support.mjs';
 const engine=engineName(),playwright=loadPlaywright();
 const screenshots=artifactDirectory('mobile');
 const fixture=await serveSite(),url=fixture.url;
@@ -37,13 +37,13 @@ try{
   assert.equal(await page.locator('nav.tabs').evaluate(el=>Math.round(el.getBoundingClientRect().bottom)===innerHeight),true,'The bar of views sits on the bottom edge');
   await page.screenshot({path:path.join(screenshots,'iphone15-list.png')});
   await page.evaluate(()=>window.scrollTo(0,1400));
-  assert.equal(await page.locator('#fbar').evaluate(el=>el.getBoundingClientRect().bottom<0),true,'The filter row scrolls away with the page');
+  assert.equal(await page.locator('#fsum').evaluate(el=>el.getBoundingClientRect().bottom<0),true,'The filter row scrolls away with the page');
   await page.evaluate(()=>window.scrollTo(0,0));
   assert.equal(await page.locator('#search').count()+await page.locator('#q').count(),1);
   assert.equal(await page.locator('#q').evaluate(el=>getComputedStyle(el).fontSize),'16px');
 
   // Tap targets of at least 44 px for everything pressed with a thumb on the first screen.
-  for(const selector of ['#langSeg button','.tab','.fp','#moreBtn']){
+  for(const selector of ['#langSeg button','.tab','#searchOpen','#fsumEdit','#moreBtn']){
     for(const el of await page.locator(selector).all()){
       const box=await el.boundingBox();assert(box.width>=44&&box.height>=44,'Tap target below 44px: '+selector);assert(box.x>=0&&box.x+box.width<=393,'Off screen: '+selector);
     }
@@ -58,11 +58,11 @@ try{
   await page.locator('#toFilters').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#toFilters').evaluate(el=>getComputedStyle(el.closest('#endnav')).position),'static','Back to filters is a plain block, never floating');
   await page.locator('#toFilters').click();
-  await expectFocus(page,'#fpAge','Back to the filters moves focus to the age control');
-  assert.equal(await page.locator('#q').evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<400),true,'The search field is back in view');
+  await expectFocus(page,'#fsumEdit','Back to the filters moves focus to the way into the filters');
+  assert.equal(await page.locator('#searchOpen').evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<400),true,'The search is back in view');
 
   // Filter sheet: district, then the count and the reset.
-  await page.locator('#fpMore').click();
+  await openFilters(page);
   assert.equal(await page.locator('#sheet').evaluate(el=>el.open),true);
   // The List's sheet opens on its first screen; its controls and those of every screen behind it are large enough to tap.
   const tappable=async where=>{
@@ -131,7 +131,8 @@ try{
   assert.match(await page.locator('#fpPlaceV').textContent(),/Gruy/);
   assert.match(await page.locator('#fcount').textContent(),/1 filter active/);
   await page.locator('[data-open="fritime-piccolo-bulle"]').first().waitFor().catch(()=>{});
-  await page.locator('#q').fill('Fritime Piccolo');
+  assert.match(await page.locator('#fchips [data-remove="place"]').textContent(),/Gruy/,'The district is named in the summary');
+  await search(page,'Fritime Piccolo');
   await page.locator('#list .row[data-id="fritime-piccolo-bulle"]').click();
   assert.equal(await page.locator('#detail').evaluate(el=>el.open),true);
   assert.equal(await page.locator('#detail a.go').count(),1,'One primary action: open the organiser\'s page');
@@ -144,9 +145,9 @@ try{
   await page.locator('#q').fill('');
   await page.reload();await page.waitForSelector('#list .row');
   assert.equal(await page.locator('#place').inputValue(),'d:gruyere','District filter must survive reload');
-  await page.locator('#q').fill('Hostellerie');
+  await search(page,'Hostellerie');
   assert.equal(await page.locator('#list .row[data-id="hostellerie"]').count(),0,'The Sense card is outside the Gruyère filter');
-  await page.locator('#fpMore').click();await (await panelControl(page,'#place','place')).selectOption('d:sense');await page.locator('#sheetDone').click();
+  await openFilters(page);await (await panelControl(page,'#place','place')).selectOption('d:sense');await page.locator('#sheetDone').click();
   await page.locator('#list .row[data-id="hostellerie"]').click();
   assert.equal(await page.locator('#detail').evaluate(el=>el.open),true);
   await page.goBack();
@@ -161,7 +162,7 @@ try{
   assert.equal(await page.locator('#place').inputValue(),'');
 
   // Notes, status, favourites and the calendar entry on a card; a stale second tab must not erase them.
-  await page.locator('#q').fill('krabbel');
+  await search(page,'krabbel');
   await page.locator('#list .row[data-id="krabbel-plaffeien"]').click();
   await page.locator('#personal-status').selectOption('contact');
   await page.locator('#personal-note').fill('Check: ask the organiser a question.');
@@ -187,7 +188,7 @@ try{
   await stale.goto(url+'#view=catalog');await stale.waitForSelector('#list .row');
   await page.locator('#list .row[data-id="krabbel-plaffeien"]').click();
   await page.locator('#personal-note').fill('New note from tab A.');
-  await stale.locator('#q').fill('hostellerie');
+  await search(stale,'hostellerie');
   await stale.locator('#list .row[data-id="hostellerie"]').click();
   await stale.locator('#detail-save [data-save]').click();
   const stored=await stale.evaluate(key=>JSON.parse(localStorage.getItem(key)),FAMILY);
@@ -196,7 +197,7 @@ try{
   await stale.close();
   await page.locator('#detail [data-close]').click();
   await page.waitForFunction(()=>!document.querySelector('#detail').open);
-  await page.locator('#q').fill('');
+  await search(page,'');
   await page.locator('.tab[data-view="saved"]').click();
   assert.equal(await rows(),2);
   assert.match(await page.locator('.tab[data-view="saved"]').textContent(),/2/);
@@ -204,7 +205,7 @@ try{
   await page.locator('.tab[data-view="catalog"]').click();
 
   // Visit planning from a card, and the plan in the saved view.
-  await page.locator('#q').fill('krabbel');
+  await search(page,'krabbel');
   await page.locator('#list .row[data-id="krabbel-plaffeien"]').click();
   await openDates();
   await page.locator('#detail [data-plan]').first().click();
@@ -216,27 +217,27 @@ try{
   await page.locator('#detail [data-close]').click();
   await page.waitForFunction(()=>!document.querySelector('#detail').open);
   assert.equal(JSON.parse(await page.evaluate(key=>localStorage.getItem(key),FAMILY)).visits&&Object.keys(JSON.parse(await page.evaluate(key=>localStorage.getItem(key),FAMILY)).visits).length,1);
-  await page.locator('#q').fill('');
+  await search(page,'');
 
   // Age: set from the filter sheet; cards for older ages and unknown ages.
-  await page.locator('#fpMore').click();
+  await openFilters(page);
   await (await panelControl(page,'#age','age')).fill('8');
   assert.match(await page.locator('#ageHint').textContent(),/whole number/);
   await page.locator('#age').fill('6');
   await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#fpAgeV').textContent(),'6 years');
-  await page.locator('#q').fill('museum');
+  await search(page,'museum');
   assert.equal(await page.locator('#list .row[data-id="museum"]').count(),1,'The museum age is a recommendation, not a limit');
-  await page.locator('#q').fill('Snowli');
+  await search(page,'Snowli');
   assert.equal(await page.locator('#list .row[data-id="snowli"]').count(),0,'An over-age child does not grow into Snowli');
-  await page.locator('#q').fill('ElKi Plaffeien');
+  await search(page,'ElKi Plaffeien');
   assert.equal(await page.locator('#list .row[data-id="elki-plaffeien"]').count(),1,'An uncertain upper bound stays visible while unknown ages are included');
-  await page.locator('#fpMore').click();await (await panelControl(page,'#unk','age')).click();await page.locator('#sheetDone').click();
+  await openFilters(page);await (await panelControl(page,'#unk','age')).click();await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="elki-plaffeien"]').count(),0,'...and leaves when only confirmed ages are wanted');
   assert.equal(await page.locator('#empty').isVisible(),true);
   await page.locator('#empty [data-action="include-unknown"]').click();
   assert.equal(await page.locator('#list .row[data-id="elki-plaffeien"]').count(),1);
-  await page.locator('#q').fill('no-matches-xyz');
+  await search(page,'no-matches-xyz');
   assert.equal(await page.locator('#empty').isVisible(),true);
   await page.locator('#empty [data-reset]').click();
   assert.equal(await page.locator('#fpAgeV').textContent(),'Any');
@@ -252,6 +253,8 @@ try{
   // Languages: switch, remember, default from the browser; card texts in the chosen language where a current translation exists.
   // In every language the search placeholder and the two filter pills must be readable in full on the first screen.
   const labelsFit=async label=>{
+    // The placeholder is measured on the open field.
+    if(!await page.locator('#q').isVisible())await page.locator('#searchOpen').click();
     const result=await page.evaluate(()=>{
       const input=document.querySelector('#q'),style=getComputedStyle(input),context=document.createElement('canvas').getContext('2d');context.font=style.font;
       const placeholder=context.measureText(input.placeholder).width<=input.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);

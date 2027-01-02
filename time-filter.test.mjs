@@ -118,6 +118,41 @@ test('the row and the map name the matching day and time, not an earlier session
   assert.ok(V.rows([two]).includes('09:00'),'outside the List and the Map the row is as usual');
 });
 
+test('by date: real matching days in order of start, places among them, no date said twice and no card lost',()=>{
+  const cards=[session('later day',THU,'15:00'),session('late',WED,'18:00'),session('early',WED,'15:00'),
+    weekly('group','16:00–17:00'),weekly('place','14:00–17:30',{format:'self'})];
+  const C=at(cards,WED),state={view:'catalog',f:filters({time:'from:15:00'}),near:null,weekOpen:new Set()},{V,F}=views(C,state);
+  const list=C.filter(state.f,{view:'catalog'}),entries=V.timedOrder(list);
+  assert.deepEqual(plain(entries.map(e=>[e.a.id,e.group])),[['place',WED],['early',WED],['group',WED],['late',WED],['later day',THU]]);
+  assert.equal(entries.length,list.length,'14:00–17:30 overlaps and stays');
+  const html=V.groupedRows(entries);
+  assert.equal(html.split('class="dgroup"').length-1,2);
+  assert.equal(html.split(V.esc(F.capital(F.dayLong(WED)))).length,2,'one heading for the four on that day');
+  assert.ok(!html.includes(V.esc(t('day.places'))),'a place with a date has no group of its own');
+  assert.ok(html.includes('14:00–17:30')&&html.includes(V.esc(t('week.hoursMark')))&&html.includes(V.esc(t('week.regularMark'))),'hours and meetings stay told apart');
+  assert.equal(html.split(V.esc(F.dayDate(THU))).length,1,'a dated row does not repeat its heading');
+  assert.equal(html.split(V.esc(F.dayDate(WED))).length,1,'nor does the place');
+});
+
+test('by date: a place open on an earlier day stands above a later session',()=>{
+  // 2027-01-02 is a Saturday, the 4th a Monday, the 6th a Wednesday.
+  const C=at([session('wednesday','2027-01-06','15:00'),card('monday place',{format:'self',days:[1],schedule:'Mon 14:00–17:30',checked:'2026-12-20',reviewAfter:'2027-02-01'})],'2027-01-02','10:00');
+  const state={view:'catalog',f:filters({time:'from:15:00'}),near:null,weekOpen:new Set()},{V}=views(C,state);
+  assert.deepEqual(plain(V.timedOrder(C.filter(state.f,{view:'catalog'})).map(e=>[e.a.id,e.group])),[['monday place','2027-01-04'],['wednesday','2027-01-06']]);
+});
+
+test('cards with an unconfirmed time are listed apart, their rows only once opened',()=>{
+  const C=at([session('known',WED,'15:00'),session('no start',WED,'')],WED),f=filters({time:'afternoon'});
+  const cards=C.timeUnknownCards(f,{view:'catalog'});
+  assert.deepEqual(ids(cards),['no start']);
+  assert.equal(C.timeUnknown(f,{view:'catalog'}),cards.length);
+  assert.deepEqual(ids(C.filter(f,{view:'catalog'})),['known'],'never counted as a match');
+  assert.deepEqual(ids(C.timeUnknownCards(filters({}),{view:'catalog'})),[]);
+  const {V}=views(C,{view:'catalog',f,near:null,weekOpen:new Set()});
+  assert.ok(!V.unconfirmed(cards,false).includes('data-id='));
+  assert.ok(V.unconfirmed(cards,true).includes('data-id="no start"'));
+});
+
 test('a holiday keeps its mark beside the matching hours',()=>{
   const friday=card('holiday place',{format:'self',days:[5],schedule:'Fri 09:00–18:00',checked:'2026-12-20',reviewAfter:'2027-02-01'});
   const own=K.create({activities:[friday],regions:{sense:'Sense'},towns:{},planning:P,clock:{today:()=>'2027-01-01',nowHm:()=>'08:00'},holidays:W.MINITANDEM_HOLIDAYS});

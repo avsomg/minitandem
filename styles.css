@@ -1016,6 +1016,48 @@ body[data-view="catalog"] .note { margin-block: 3px; }
 .day-missing .day-link { margin-block: -6px; }
 .day-missing + .day-link { margin-block: -5px; }
 
+/* The List on a phone and tablet (app.js arrange, body[data-list="compact"]): the count as the heading with the days under it, a magnifier
+   that opens the search, one mint row of the filters that are on, the quick conditions under it. */
+.fsum, .fquick { display: contents; }
+.fsum-ico, .fsum-edit, .search-close { display: none; }
+body[data-list="compact"] .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 8px; margin-top: 0; }
+body[data-list="compact"] .count, body[data-list="compact"] .period { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+body[data-list="compact"] .count, body[data-list="compact"] .count b { color: var(--brand); font-size: 32px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.period { margin: 0; color: var(--d); font-size: 17px; line-height: 1.35; }
+.search-open { grid-column: 2; grid-row: 1; width: 48px; height: 48px; }
+body[data-list="compact"] .search { display: flex; align-items: center; gap: 4px; }
+body[data-list="compact"] #q { flex: 1; min-width: 0; }
+body[data-list="compact"] .clear { right: 52px; top: 50%; margin-top: -22px; }
+body[data-list="compact"] .search-close { display: grid; flex: none; }
+body[data-list="compact"] .fchips { margin: 6px 0 2px; gap: 6px 8px; }
+body[data-list="compact"] .fsum { display: flex; flex: 1 0 100%; align-items: center; gap: 2px; min-width: 0; min-height: 58px; padding: 6px 2px; border-radius: 18px; background: var(--mint); color: var(--brand); }
+body[data-list="compact"] .fsum-ico { display: grid; flex: none; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-right: 1px solid #9dbdaa; background: transparent; color: var(--brand); }
+body[data-list="compact"] .fsum.bare { padding-block: 0; }
+body[data-list="compact"] .fchip-list { display: flex; flex: 1; flex-wrap: wrap; column-gap: 4px; min-width: 0; }
+body[data-list="compact"] .fsum.bare .fchip-list { display: none; }
+body[data-list="compact"] .chip.fchip { min-width: 44px; max-width: 100%; gap: 4px; padding: 0 2px; border-radius: 12px; background: transparent; color: var(--brand); font-size: 15px; font-weight: 600; line-height: 1.25; text-align: left; overflow-wrap: anywhere; }
+/* The × that removes a choice: heavy, on its own round ground. */
+body[data-list="compact"] .chip.fchip svg:last-child { box-sizing: border-box; flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #fff; opacity: 1; stroke-width: 2.8; }
+/* The offer's title stands well above its category. */
+body[data-list="compact"] .list .r-name { font-size: 19px; line-height: 1.28; }
+body[data-list="compact"] .list .row:not(.has-summary) .r-cat { font-size: 12.5px; }
+.fnear { justify-content: center; gap: 6px; min-height: 44px; margin-top: 8px; }
+.fnear[hidden] { display: none; }
+body[data-list="compact"] .fsum-edit { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: transparent; color: var(--brand); font-size: 16px; font-weight: 600; text-align: left; }
+body[data-list="compact"] .fsum.bare .fsum-edit { flex: 1; justify-content: space-between; min-width: 0; min-height: 58px; overflow-wrap: anywhere; }
+body[data-list="compact"] .chip.fchip-quick { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+body[data-list="compact"] #nearOpen { margin: 0; font-size: 14px; }
+body[data-list="compact"] #resetTop { margin-left: auto; }
+/* Results by date: a green heading with a thin line to the edge. */
+.list > li.dgroup, .list > li.dgroup + li { border-top: 0; }
+.dgroup h2 { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; color: var(--brand); font-size: 23px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.dgroup h2::after { content: ""; flex: 1 0 24px; height: 1px; background: var(--line); }
+/* Times still to be confirmed: one quiet line after the results. */
+.unconfirmed { border-top: 1px solid var(--line); }
+.unconfirmed > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; color: var(--d); font-size: 16px; cursor: pointer; list-style: none; }
+.unconfirmed > summary::-webkit-details-marker { display: none; }
+.unconfirmed[open] > summary svg { transform: rotate(90deg); }
+
 .day-map summary { display:flex; gap:6px; align-items:center; min-height:44px; color:var(--brand); font-size:15px; font-weight:600; cursor:pointer; }
 .day-map summary::after { content:'+'; margin-left:auto; }
 .day-map[open] summary::after { content:'−'; }

@@ -4,7 +4,7 @@
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,clippedLabels,spacingStyle,showScreen,panelControl} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,clippedLabels,spacingStyle,showScreen,panelControl,openFilters} from './scripts/browser-support.mjs';
 const engine=engineName(),playwright=loadPlaywright();
 const screenshots=artifactDirectory('text-spacing');
 const fixture=await serveSite(),url=fixture.url;
@@ -36,7 +36,8 @@ try{
     await check('list');
     // Filters: a sheet on a phone, a column beside the list on a desktop (read with the list). A long district name is the longest pill text.
     if(phone){
-      await page.locator('#fpMore').click();await page.waitForFunction(()=>document.querySelector('#sheet').open);
+      await page.locator('#searchOpen').click();await check('search');await page.locator('#searchClose').click();
+      await openFilters(page);await page.waitForFunction(()=>document.querySelector('#sheet').open);
       await check('filters');
       // The List's filters open on a first screen; every screen behind it is read too.
       for(const screen of ['age','things','language','extra']){await showScreen(page,screen);await check('filters-'+screen);}

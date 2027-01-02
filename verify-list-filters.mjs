@@ -2,7 +2,7 @@
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels,panelChip,showScreen} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,clippedLabels,panelChip,panelControl,showScreen,openFilters,search} from './scripts/browser-support.mjs';
 const engine=engineName(),screenshots=artifactDirectory('list-filters'),fixture=await serveSite(),url=fixture.url;
 const quick=key=>`#fchips [data-quick="${key}"]`,remove=key=>`#fchips [data-remove="${key}"]`;
 let browser;
@@ -12,7 +12,7 @@ try{
     const context=await browser.newContext(contextOptions(target)),errors=await prepareContext(context,url),page=await context.newPage();
     page.setDefaultTimeout(5000);
     await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
-    const phone=target.name==='phone',open=async()=>{if(phone)await page.locator('#fpMore').click();},close=async()=>{if(phone)await page.locator('#sheetDone').click();};
+    const phone=target.name==='phone',open=async()=>{if(phone)await openFilters(page);},close=async()=>{if(phone)await page.locator('#sheetDone').click();};
     const count=async()=>Number(await page.locator('#count b').first().textContent());
     const number=(kind,val)=>page.locator(`.chip[data-kind="${kind}"][data-val="${val}"] .num`).textContent().then(Number);
     const pressed=(kind,val)=>page.locator(`.chip[data-kind="${kind}"][data-val="${val}"]`).getAttribute('aria-pressed');
@@ -39,7 +39,7 @@ try{
     await open();await (await panelChip(page,'fmt','self')).click();await (await panelChip(page,'preset','short')).click();await close();
     assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);
     // Zeros, then reset.
-    await page.locator('#q').fill('zebra platypus');await page.waitForFunction(()=>document.querySelector('#count b')?.textContent==='0');
+    await search(page,'zebra platypus');await page.waitForFunction(()=>document.querySelector('#count b')?.textContent==='0');
     assert.equal(await page.locator('.chip[data-kind="cat"] .num').evaluateAll(list=>list.every(el=>el.textContent==='0')),true);
     await page.locator('#resetTop').click();await page.waitForFunction(n=>document.querySelector('#count b')?.textContent===String(n),all);
     assert.equal(await number('fmt','meet'),groups);assert.equal(await page.locator('#fchips [data-remove]').count(),0);assert.equal(await page.locator('#fchips [data-quick]').count(),3);
@@ -58,7 +58,8 @@ try{
     assert.equal(await count(),both,label+': the same list as the quick buttons');
     assert.match(await page.locator('#sheetDone').textContent(),new RegExp(`\\b${both}\\b`),'the button says how many');
     assert.equal(await page.locator('#sheetDone').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(53, 101, 84)');
-    assert.equal(await page.locator('#fpMore').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(237, 245, 240)','the Filters button of the joined row');
+    assert.equal(await page.locator('#fsum').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(223, 245, 232)','the mint summary row');
+    assert.equal(await page.locator('#fbar').isVisible(),false,'no second set of filter controls beside the summary');
     await page.locator('#fhome [data-fscreen="things"]').focus();await page.keyboard.press('Enter');
     assert.equal(await page.locator('#fhome').isVisible(),false);assert.equal(await page.locator('#g-fmt').isVisible(),true);assert.equal(await page.locator('#g-age').isVisible(),false);
     await expectFocus(page,'#fBack',label+': the screen starts at its way back');
@@ -101,7 +102,7 @@ try{
     await page.locator('#empty [data-remove="animal:ride"]').focus();await page.keyboard.press('Enter');
     assert.equal(await count(),playgrounds);assert.equal(await pressed('kind','playground'),'true');assert.equal(await page.evaluate(()=>document.activeElement!==document.body),true,'the focus is kept');
     await page.locator('#resetTop').click();
-    await page.locator('#q').fill('museum');await page.waitForSelector('#themeNote:not([hidden])');const mentions=await count();
+    await search(page,'museum');await page.waitForSelector('#themeNote:not([hidden])');const mentions=await count();
     await page.locator('#themeNote [data-action="theme-only"]').focus();await page.keyboard.press('Enter');await expectFocus(page,remove('kind:museum'),label+': the chip of the kind');
     assert.ok(await count()<mentions);assert.equal(await page.locator('#q').inputValue(),'');assert.equal(await page.locator('#themeNote').isHidden(),true);
     await page.locator('#resetTop').click();
@@ -109,7 +110,7 @@ try{
     if(phone)await page.setViewportSize({width:320,height:640});
     await numberOf('animal','contact');await numberOf('fmt','group');
     for(const [query,on,off] of [['Ponyreiten','ride','contact'],['Streichelzoo','contact','ride']]){
-      await page.locator('#q').fill(query);await page.waitForFunction(()=>document.querySelector('#themeNote [data-action="theme-only"]'));
+      await search(page,query);await page.waitForFunction(()=>document.querySelector('#themeNote [data-action="theme-only"]'));
       const note=await page.locator('#themeNote').textContent(),promised=Number(note.match(/: (\d+)\./)[1]);assert.match(note,/instead of/);
       await page.screenshot({path:path.join(screenshots,`${label}-topic-${on}.png`)});
       await page.locator('#themeNote [data-action="theme-only"]').focus();await page.keyboard.press('Enter');await expectFocus(page,remove('animal:'+on),label+': the chip of the topic');
@@ -119,7 +120,7 @@ try{
     }
     await page.locator('#resetTop').click();if(phone)await page.setViewportSize(target.viewport);
     // Other views keep their one switch and the numbers of the whole catalogue.
-    await page.locator('#q').fill('piscine');await page.waitForFunction(n=>document.querySelector('#count b')?.textContent!==String(n),all);
+    await search(page,'piscine');await page.waitForFunction(n=>document.querySelector('#count b')?.textContent!==String(n),all);
     await page.goto(url+'#view=week');await page.waitForFunction(()=>document.body.dataset.view==='week');
     assert.deepEqual(await page.locator('#fchips [data-quick]').evaluateAll(list=>list.map(el=>el.dataset.quick)),['indoor']);assert.equal(await number('fmt','meet'),groups);
     await open();assert.equal(await page.locator('#fhome').isVisible(),false,'other views show the groups at once');assert.equal(await page.locator('#g-fmt').isVisible(),true);await close();
@@ -147,6 +148,90 @@ try{
       assert.ok(new Set(shown.map(box=>box.top)).size<=2,`${lang} ${width}: at most two rows`);
       assert.deepEqual((await clippedLabels(page)).filter(x=>x.includes('chip')||x.startsWith('the page')),[],`${lang} ${width}`);
       await page.screenshot({path:path.join(screenshots,`${label}-${width}-${lang}.png`)});
+    }
+    // The phone's head, as a visitor uses it: the magnifier, the words kept while the field is closed, one chip per choice, the days and
+    // times under a time of day, by keyboard and in three languages.
+    if(phone){
+      await page.setViewportSize(target.viewport);await page.locator('#langSeg button[data-lang="en"]').click();await page.locator('#resetTop:visible').click({timeout:1000}).catch(()=>{});
+      // A visit that starts here has the field closed. The searches above left it open in this one: it is closed as a visitor does.
+      const fresh=await context.newPage();await fresh.goto(url+'#view=catalog');await fresh.waitForSelector('#list .row');
+      assert.equal(await fresh.locator('#q').isVisible(),false,'a fresh load keeps the field behind the magnifier');
+      assert.equal(await fresh.locator('#searchOpen').isVisible(),true);await fresh.close();
+      if(await page.locator('#q').isVisible())await page.locator('#searchClose').click();
+      assert.equal(await page.locator('#q').isVisible(),false,'the field waits behind the magnifier');
+      assert.equal(await page.locator('#fsumText').isVisible(),true,'an empty summary still says what it opens');
+      await page.locator('#searchOpen').focus();await page.keyboard.press('Enter');await expectFocus(page,'#q','the magnifier focuses the field');
+      await page.keyboard.type('museum');const found=await count();
+      await page.keyboard.press('Escape');await expectFocus(page,'#searchOpen','closing returns to the magnifier');
+      assert.equal(await page.locator('#q').isVisible(),false);assert.equal(await count(),found,'closing keeps the words');
+      assert.match(await page.locator(remove('query')).textContent(),/museum/);
+      await page.locator('#searchOpen').click();assert.equal(await page.locator('#q').inputValue(),'museum');assert.equal(await page.locator(remove('query')).count(),0,'said once');
+      await page.locator('#searchClose').click();await page.locator(remove('query')).focus();await page.keyboard.press('Enter');
+      assert.equal(await count(),all);await expectFocus(page,'#fsumEdit','the focus goes to the way into the filters');
+
+      await openFilters(page);await page.locator('#timeSel').selectOption('from');await page.locator('#fhome [data-fkind="preset"][data-fval="walkin"]').click();await page.locator('#sheetDone').click();
+      await expectFocus(page,'#fsumEdit','the sheet returns the focus to the pencil');
+      assert.equal(await page.locator('#period').textContent(),'Next 7 days');assert.equal(await page.locator('#fchips [data-remove]').count(),2);
+      for(const el of await page.locator('#fchips [data-remove], #fsumIco, #fsumEdit, #searchOpen').all()){const box=await el.boundingBox();assert.ok(box.width>=44&&box.height>=44,'below 44px');}
+      // Under a time of day the summary is the only row above the results: both choices on one line, the time first.
+      const bare=async where=>{for(const selector of ['#fchips [data-quick]','#resetTop','#nearOpen'])assert.equal(await page.locator(selector+':visible').count(),0,`${where}: ${selector}`);};
+      await page.setViewportSize({...target.viewport,width:390});await page.locator('#langSeg button[data-lang="fr"]').click();await page.waitForFunction(()=>document.documentElement.lang==='fr');
+      await page.evaluate(()=>window.scrollTo(0,0));await bare('fr 390');
+      const line=await page.locator('#fchipList [data-remove]').evaluateAll(list=>list.map(el=>({key:el.dataset.remove,top:Math.round(el.getBoundingClientRect().top),label:el.getAttribute('aria-label')})));
+      assert.deepEqual(line.map(x=>x.key),['time','preset']);assert.equal(line[0].top,line[1].top,'one line at 390 px in French');
+      assert.ok(line.every(x=>x.label.startsWith('Retirer le filtre')),'each × says what it removes');
+      const first=await page.locator('#list .dgroup h2').first().boundingBox();assert.ok(first.y<=290,'the first day starts at '+first.y);
+      await page.screenshot({path:path.join(screenshots,label+'-timed-390.png')});
+      await page.setViewportSize(target.viewport);await page.locator('#langSeg button[data-lang="en"]').click();await page.waitForFunction(()=>document.documentElement.lang==='en');
+      // The slider picture opens the sheet too; "Near me", meet-ups and Reset are in it, and closing returns to the pencil.
+      await page.locator('#fsumIco').click();assert.equal(await page.locator('#sheet').evaluate(el=>el.open),true);
+      for(const selector of ['#fNear','#fhome [data-fkind="fmt"][data-fval="meet"]','#sheet [data-reset]'])assert.equal(await page.locator(selector).isVisible(),true,selector);
+      await page.locator('#fNear').focus();await page.keyboard.press('Enter');await expectFocus(page,'#nearGeo','"Near me" leads to the distance controls');
+      await page.keyboard.press('Escape');assert.equal(await page.locator('#fhome').isVisible(),true);
+      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#sheet').open);
+      await expectFocus(page,'#fsumEdit','back on the pencil');
+      // Dated headings run forward in time, places with a date among them, and the count is that of the rows.
+      const timed=await count();while(await page.locator('#more').isVisible())await page.locator('#moreBtn').click();
+      assert.equal(await page.locator('#list .row').count(),timed,'headings add no result and take none away');
+      const order=await page.evaluate(()=>[...document.querySelectorAll('#list > li')].map(li=>li.classList.contains('dgroup')?'# '+li.textContent:li.querySelector('.row').dataset.id));
+      const headings=order.filter(x=>x.startsWith('# ')).map(x=>x.slice(2));
+      assert.ok(headings.length>0&&order[0].startsWith('# '),'rows stand under headings');assert.equal(new Set(headings).size,headings.length,'each heading once');
+      const days=headings.map(x=>Date.parse(x.replace(/^\D+?(?=\d)/,'')+' 2026'));
+      assert.ok(days.every(Number.isFinite),'every heading is a day: '+headings.join(', '));assert.deepEqual(days,[...days].sort((a,b)=>a-b));
+      // Cards without a confirmed time stand apart, are reachable and are not counted.
+      const unsure=page.locator('#unconfirmed summary');
+      if(await unsure.count()){
+        const n=Number((await unsure.textContent()).match(/\d+/)[0]);assert.equal(await page.locator('#unconfirmed .row').count(),0);
+        await unsure.focus();await page.keyboard.press('Enter');await page.waitForFunction(n=>document.querySelectorAll('#unconfirmed .row').length===n,n);
+        assert.equal(await count(),timed);
+        const id=await page.locator('#unconfirmed .row').first().getAttribute('data-id');
+        await page.locator('#unconfirmed .row').first().click();await page.waitForFunction(()=>document.querySelector('#detail').open);
+        await page.locator('#detail [data-close]').click();await expectFocus(page,`#unconfirmed [data-id="${id}"]`,'back to the row it was opened from');
+      }
+      for(const lang of ['de','fr','en'])for(const width of [320,393]){
+        await page.setViewportSize({...target.viewport,width});await page.locator(`#langSeg button[data-lang="${lang}"]`).click();await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
+        await page.evaluate(()=>window.scrollTo(0,0));await bare(`${lang} ${width}`);
+        assert.deepEqual((await clippedLabels(page)).filter(x=>/chip|fsum|period|count|dgroup|the page/.test(x)),[],`${lang} ${width}`);
+        await page.screenshot({path:path.join(screenshots,`${label}-timed-${width}-${lang}.png`)});
+      }
+      // Each chip removes its own choice only.
+      await page.locator(remove('preset')).click();assert.equal(await page.locator(remove('time')).count(),1);
+      await page.locator(remove('time')).click();assert.equal(await count(),all);
+      assert.equal(await page.locator('#period').isHidden(),true);assert.equal(await page.locator('#list .dgroup').count(),0);assert.equal(await page.locator('#unconfirmed').isHidden(),true);
+      assert.equal(await page.locator('#fchips [data-quick]:visible').count(),2,'the quick choices return with no filter on');
+      // With a time on: search, map, place and age, each removed by one tap, and the sheet's Reset.
+      await openFilters(page);await page.locator('#timeSel').selectOption('from');await page.locator('#sheetDone').click();
+      const evening=await count();
+      await search(page,'museum');await page.locator('#searchClose').click();
+      await page.locator(remove('query')).click();assert.equal(await count(),evening);
+      await page.goto(url+'#view=map');await page.waitForFunction(()=>document.body.dataset.view==='map');assert.equal(await count(),evening,'the map has the same activities');
+      await page.goto(url+'#view=catalog');await page.waitForFunction(()=>document.body.dataset.view==='catalog');
+      await openFilters(page);await (await panelControl(page,'#place','place')).selectOption('d:sense');await page.locator('#sheetDone').click();
+      await page.locator(remove('place')).click();assert.equal(await count(),evening);
+      await openFilters(page);await showScreen(page,'age');await page.locator('#sheet .chip[data-age="3"]').click();await page.locator('#sheetDone').click();
+      await page.locator(remove('age')).click();assert.equal(await count(),evening);
+      await openFilters(page);await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();
+      assert.equal(await count(),all);assert.equal(await page.locator('#fchips [data-remove]').count(),0);await expectFocus(page,'#fsumEdit','back on the pencil after Reset');
     }
     assert.deepEqual(errors,[],label);
     await context.close();console.log(`${engine} ${label}: ${all} cards, meet-ups ${groups}, without booking ${both}`);

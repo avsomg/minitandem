@@ -76,7 +76,9 @@
     dayMeet: false, dayFree: false, dayRadius: 0, dayStrict: false, dayOpen: {},
     advice: '', adviceTop: 0, stay: null, travel: null, noticeOpen: '', returnPick: null,
     // The List's filters (filterScreen): the screen shown ('home' or one of SCREENS) and whether the choices that list nothing are unfolded.
-    fscreen: 'home', fempty: false};
+    fscreen: 'home', fempty: false,
+    // The phone's List: whether the search field is open, and the block of cards whose time cannot be told.
+    searchOpen: false, unknownOpen: false};
   const V = W.MinitandemViews.create({t, C, P, X, F, store, state: () => state, shown, inEnglish, lang: I.lang, origin: location.origin, syncConnected: () => Boolean(sync?.config), advice: () => W.MINITANDEM_FEATURES?.advice === true});
   const CV = W.MinitandemChildcareViews.create({t, F, V, K, CH: () => CH, store, state: () => state, lang: I.lang});
   const EX = W.MinitandemExports.create({t, lang: I.lang, P, byId: C.byId, regions: W.CATALOG_REGIONS, today: C.today, format: F});
@@ -93,7 +95,7 @@
   const els = {};
   for (const id of ['q', 'qClear', 'fbar', 'fpAge', 'fpAgeV', 'fpPlace', 'fpPlaceV', 'fpMore', 'count', 'countNote', 'themeNote', 'meetNote', 'whenNote', 'timeNote', 'timeDetail', 'barR', 'fcount', 'list', 'listhead', 'empty', 'endnav', 'endNote', 'toFilters', 'more', 'moreBtn', 'fchips', 'fchipList',
     'sheet', 'sheetBody', 'sheetDone', 'sheetNote', 'sheetClose', 'colBody', 'detail', 'utility', 'utilityTitle', 'utilityBody', 'panel', 'toast', 'viewTitle', 'viewTools', 'savedBox', 'mapBox', 'updates',
-    'syncState', 'contentNote', 'importFile', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
+    'syncState', 'contentNote', 'importFile', 'searchOpen', 'searchClose', 'period', 'fsum', 'fsumEdit', 'fsumText', 'fquick', 'unconfirmed', 'filterNotes', 'planImportFile', 'results', 'tabSaved', 'nearNote', 'nearText', 'nearOpen', 'resetTop', 'weekBox', 'viewLead', 'viewGuides', 'viewParts', 'childcareBox', 'todayBox', 'colTitle'])
     els[id] = document.getElementById(id);
   const toast = W.MinitandemToast.create({node: els.toast, document});
   const wide = W.matchMedia('(min-width: 1000px)');
@@ -204,8 +206,29 @@
   const filterContext = () => ({age: age(), view: state.view, personal: store.personal, venueId: state.venueId, sharedIds: state.sharedIds, near: state.near});
   function items() { return C.filter(state.f, filterContext()); }
   const publicView = () => ['shared', 'venue'].includes(state.view);
+  // The List on a phone or tablet has its own head: the count, the search behind a magnifier, one row of the filters that are on.
+  const compactList = () => state.view === 'catalog' && !wide.matches;
+  // The controls move with it, so that the reading and Tab order is the order shown; they move back on leaving. A focus inside moves along.
+  function arrange() {
+    const compact = compactList();
+    if ((document.body.dataset.list === 'compact') === compact) return;
+    const search = $('.search'), held = document.activeElement;
+    if (compact) {
+      document.body.dataset.list = 'compact';
+      $('.bar').after(search); $('#resetTop').before(els.nearOpen); els.unconfirmed.after(els.filterNotes);
+    } else {
+      delete document.body.dataset.list;
+      els.fbar.before(search); els.barR.append(els.nearOpen); els.timeNote.before(els.filterNotes);
+    }
+    if (held?.isConnected && held !== document.activeElement && held.getClientRects().length) held.focus({preventScroll: true});
+  }
+  function showSearch(open) {
+    state.searchOpen = open; render();
+    (open ? els.q : els.searchOpen).focus();
+  }
   function render() {
-    $('#filterNotes').hidden = true;
+    arrange();
+    els.filterNotes.hidden = true;
     if (disposeMap) { disposeMap(); disposeMap = null; }
     renderToken++;
     try { session.setItem(SESSION_FILTERS, JSON.stringify(C.serializeFilters(state.f))); } catch {}
@@ -235,21 +258,39 @@
     els.q.value !== state.f.query && (els.q.value = state.f.query);
     els.qClear.hidden = !state.f.query;
     const plansOnly = view === 'saved' && !store.personal.favorites.length && Object.keys(store.personal.visits).length > 0;
-    $('.search').hidden = publicView() || plansOnly; els.fbar.hidden = publicView() || plansOnly;
+    const compact = compactList();
+    $('.search').hidden = publicView() || plansOnly || compact && !state.searchOpen; els.fbar.hidden = publicView() || plansOnly || compact;
+    els.searchOpen.hidden = !compact || state.searchOpen;
     els.fpAgeV.textContent = F.ageLabel(a0); els.fpPlaceV.textContent = placeName();
     els.fpAge.classList.toggle('on', Number.isFinite(a0)); els.fpPlace.classList.toggle('on', !!state.f.place); els.fpMore.classList.toggle('on', af > 0);
     els.fpMore.setAttribute('aria-label', af ? t('filters.buttonActive', {n: af}) : t('filters.button'));
     // The number on Filters: the conditions that the age and place beside it do not already show (the label says all of them).
     const beyond = activeFilters().filter(f => !['age', 'place'].includes(f.key)).length;
     els.fpMore.dataset.n = beyond ? String(beyond) : '';
-    els.count.innerHTML = (n === total && !C.anyFilter(viewFilters(), a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
+    els.count.innerHTML = compact ? `<b>${n}</b> <span>${esc(t('count.label', {n}))}</span>`
+      : (n === total && !C.anyFilter(viewFilters(), a0) && view === 'catalog') || view !== 'catalog' ? `<b>${n}</b> ${esc(t('count.label', {n}))}` : `<b>${n}</b> ${esc(t('count.of', {n: total, total}))}`;
+    // Under a time of day the days it is looked for on, unless a chip already names them.
+    const period = !compact || !timed() ? '' : state.f.when === 'upcoming' ? t('daytime.periodDated') : state.f.when ? '' : t('daytime.periodDefault');
+    els.period.textContent = period; els.period.hidden = !period;
     // The count bar holds the count and the way to distances (until a point is set). Below it, in the page flow: how many filters are on,
     // each of them as a chip that removes it, the rainy-day switch while it is off, and Reset.
     if (plansOnly) els.count.textContent = '';
-    els.barR.hidden = publicView() || plansOnly; els.nearOpen.hidden = !!state.near || isMap;
-    els.fchips.hidden = publicView() || plansOnly; els.resetTop.hidden = !C.anyFilter(viewFilters(), a0);
+    // Under a time of day the phone's List keeps only the summary above its results: the quick conditions, "Near me" and Reset are in the
+    // sheet the summary opens.
+    const tidy = compact && timed();
+    els.barR.hidden = publicView() || plansOnly || compact; els.nearOpen.hidden = !!state.near || isMap || tidy;
+    els.fchips.hidden = publicView() || plansOnly; els.resetTop.hidden = tidy || !C.anyFilter(viewFilters(), a0);
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
-    els.fchipList.innerHTML = view === 'catalog' ? V.filterChips(activeFilters(), C.quickFilters(state.f)) : V.filterChips(activeFilters());
+    // While the phone's search is closed its words are one more chip of the summary, so that no choice is out of sight.
+    const query = compact && !state.searchOpen ? state.f.query.trim() : '';
+    const chosen = [...(query ? [{key: 'query', label: t('empty.search', {q: query})}] : []), ...activeFilters()];
+    // The phone's summary reads time first, booking second, then the rest in their usual order.
+    const rank = filter => filter.key === 'time' ? 0 : filter.key === 'preset' ? 1 : 2;
+    if (compact) chosen.sort((x, y) => rank(x) - rank(y));
+    els.fchipList.innerHTML = V.filterChips(chosen, []);
+    els.fquick.innerHTML = tidy ? '' : V.filterChips([], view === 'catalog' ? C.quickFilters(state.f) : state.f.indoor ? [] : ['indoor']);
+    els.fsum.classList.toggle('bare', !chosen.length); els.fsumText.hidden = Boolean(chosen.length);
+    els.fsumEdit.setAttribute('aria-label', chosen.length ? t('filters.edit') : t('filters.button'));
     // Nothing for today, this weekend or the next 7 days, but something without the day: the sheet's button takes off the day alone and says
     // how many that lists; the other filters stay. Without the day there is nothing either: the button says so as before.
     const dropDay = view === 'catalog' && !n ? C.withoutDay(state.f, filterContext()) : 0;
@@ -285,13 +326,20 @@
     // explained in "About these results".
     const unknownTime = timed() ? C.timeUnknown(state.f, filterContext()) : 0;
     els.timeNote.hidden = els.timeDetail.hidden = !timed();
+    // The phone's List says the days under the count and lists the unconfirmed times below the results instead of this line.
+    if (compact) els.timeNote.hidden = true;
     els.timeNote.innerHTML = timed() ? V.timeNote(state.f, unknownTime) : '';
     els.timeDetail.innerHTML = timed() ? V.timeDetail(unknownTime) : '';
-    $('#filterNotes').hidden = els.countNote.hidden && els.whenNote.hidden && els.timeDetail.hidden;
+    els.filterNotes.hidden = els.countNote.hidden && els.whenNote.hidden && els.timeDetail.hidden;
     // body of the results
-    const shown = list.slice(0, state.limit);
+    // By date on the phone only, and only in the orders that are not about distance, name or town.
+    const grouped = compact && timed() && ['default', 'date'].includes(state.f.sort);
+    const shown = (grouped ? V.timedOrder(list) : list).slice(0, state.limit);
     els.listhead.hidden = isMap || isWeek || !n;
-    els.list.innerHTML = isMap || isWeek ? '' : V.rows(shown);
+    els.list.innerHTML = isMap || isWeek ? '' : grouped ? V.groupedRows(shown) : V.rows(shown);
+    const unsure = compact && unknownTime ? C.timeUnknownCards(state.f, filterContext()) : [];
+    els.unconfirmed.hidden = !unsure.length;
+    els.unconfirmed.innerHTML = unsure.length ? V.unconfirmed(unsure, state.unknownOpen) : '';
     els.list.hidden = isMap || isWeek || !n;
     els.mapBox.hidden = !isMap; els.mapBox.innerHTML = isMap ? V.mapBox(list) : '';
     lastDays = days || [];
@@ -348,8 +396,8 @@
     retryCardText();
     els.viewTitle.hidden = true; els.childcareBox.hidden = true; els.childcareBox.innerHTML = '';
     for (const el of [els.viewLead, els.viewGuides, els.viewParts, $('.search'), els.fbar, els.barR, els.fchips, els.countNote, els.themeNote, els.meetNote, els.whenNote, els.timeNote, els.contentNote, els.nearNote,
-      els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
-    for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty]) el.innerHTML = '';
+      els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.endnav, els.viewTools, els.savedBox, els.updates, els.searchOpen, els.period, els.unconfirmed]) el.hidden = true;
+    for (const el of [els.viewParts, els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.empty, els.unconfirmed]) el.innerHTML = '';
     els.count.textContent = '';
     els.sheetDone.textContent = t('today.sheetDone'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
     askWeather();
@@ -536,7 +584,7 @@
     // The line of chips shows only while a filter is on: this tab has no rainy-day switch to offer.
     els.fchips.hidden = !filtering || !(af || CH.anyFilter(state.cf)); els.resetTop.hidden = !(af || CH.anyFilter(state.cf));
     els.fcount.textContent = af ? t('filters.active', {n: af}) : ''; els.fcount.hidden = !af;
-    els.fchipList.innerHTML = CV.filterChips(chips);
+    els.fchipList.innerHTML = CV.filterChips(chips); els.fquick.innerHTML = '';
     els.sheetDone.textContent = n ? t('childcare.filters.show', {n}) : t('childcare.filters.none'); els.sheetDone.dataset.undo = ''; els.sheetNote.hidden = true;
     els.countNote.hidden = true; els.themeNote.hidden = true; els.meetNote.hidden = true; els.whenNote.hidden = true; els.timeNote.hidden = true;
     // In German or French: said once at the top while some texts of the places are English (all of them until translations exist).
@@ -545,8 +593,8 @@
     els.contentNote.textContent = els.contentNote.hidden ? '' : t(covered.translated ? 'childcare.englishSome' : 'childcare.english');
     els.nearNote.hidden = !state.near || !filtering || !n;
     els.nearText.textContent = !state.near ? '' : state.near.kind === 'town' ? t('near.listFromTown', {town: state.near.name}) : t('near.listFromLocation');
-    for (const el of [els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.viewTools, els.savedBox, els.updates]) el.hidden = true;
-    for (const el of [els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates]) el.innerHTML = '';
+    for (const el of [els.listhead, els.list, els.mapBox, els.weekBox, els.empty, els.more, els.viewTools, els.savedBox, els.updates, els.searchOpen, els.period, els.unconfirmed]) el.hidden = true;
+    for (const el of [els.list, els.mapBox, els.weekBox, els.savedBox, els.viewTools, els.updates, els.unconfirmed]) el.innerHTML = '';
     els.endnav.hidden = view !== 'list' || !n || Boolean(status); els.endNote.hidden = false; els.endNote.textContent = t('childcare.end', {shown: Math.min(state.cLimit, n), n});
     els.childcareBox.hidden = false; setHtml(els.childcareBox, CV.box(list, {view, limit: state.cLimit, status}));
     syncPanel();
@@ -687,6 +735,7 @@
     for (const small of $$('[data-sum]', home)) small.textContent = sums[small.dataset.sum].join(' · ');
     for (const b of $$('[data-fkind]', home)) b.setAttribute('aria-pressed', String(homePressed(b.dataset.fkind, b.dataset.fval)));
     $('#fDayNote', home).hidden = !K.DAY_WHEN.includes(state.f.when);
+    $('#fNear', home).hidden = !(compactList() && timed() && !state.near);
     // A choice with a button on the first screen is not offered twice. A day, booking or price that is on stays among its alternatives,
     // which would replace it; "indoors" has none. The meet-ups chip stays with its numbers.
     for (const b of $$('[data-fkind]', home)) {
@@ -786,6 +835,7 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.fscreen) filterScreen(b.dataset.fscreen);
       else if (b.id === 'fBack') filterScreen('home');
+      else if (b.id === 'fNear') { filterScreen('place'); $('#nearGeo', panel).focus(); }
       else if (b.dataset.fkind) togglePanelValue(b.dataset.fkind, b.dataset.fval);
       else if (b.id === 'fEmpty') { state.fempty = !state.fempty; syncPanel(); }
       else if (b.dataset.age !== undefined) { const n = Number(b.dataset.age); $('#ageHint', panel).classList.remove('err'); setAge(P.ageYear(age()) === n ? null : n); }
@@ -836,6 +886,8 @@
     placePanel();
     state.fscreen = 'home'; state.fempty = false;
     if (state.view === 'catalog' && els.panel.dataset.kind === 'activities') { panelTitles(false); syncPanel(); }
+    // The List's head differs between the widths.
+    if (state.view === 'catalog') render();
   }
   function openSheet(which) {
     if (wide.matches) return;
@@ -853,9 +905,9 @@
     $('#nearGeo', els.panel).focus();
   }
   function toFilters() {
-    const reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    W.scrollTo({top: Math.max(0, $('.search').getBoundingClientRect().top + W.pageYOffset - 12), behavior: reduce ? 'auto' : 'smooth'});
-    els.fpAge.focus({preventScroll: true});
+    const reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches, compact = compactList();
+    W.scrollTo({top: Math.max(0, $(compact ? '.bar' : '.search').getBoundingClientRect().top + W.pageYOffset - 12), behavior: reduce ? 'auto' : 'smooth'});
+    (compact ? els.fsumEdit : els.fpAge).focus({preventScroll: true});
   }
   // Reset in the Daycare tab clears its own filters and the distance limit; in the lists, every filter. Both forget the child's age.
   function reset() {
@@ -891,7 +943,7 @@
   let closedAt = 0;
   function restoreFocus() {
     const restored = (state.returnPick && state.view === 'today' && $(`#todayBox [data-pick="${CSS.escape(state.returnPick)}"]`)) ||
-      (state.returnId && $(`#list [data-id="${CSS.escape(state.returnId)}"]`)) ||
+      (state.returnId && $(`#list [data-id="${CSS.escape(state.returnId)}"], #unconfirmed [data-id="${CSS.escape(state.returnId)}"]`)) ||
       (state.returnPlace && $$(`#childcareBox [data-place="${CSS.escape(state.returnPlace)}"]`).find(el => el.getClientRects().length));
     (restored || (state.opener?.isConnected ? state.opener : els.results)).focus({preventScroll: true});
   }
@@ -1035,7 +1087,7 @@
   /* ---------- events ---------- */
   function switchView(view) {
     if (state.view === view) return;
-    state.view = view; state.limit = PAGE; state.fscreen = 'home'; state.fempty = false; setHash(null, true); render(); W.scrollTo(0, 0);
+    state.view = view; state.limit = PAGE; state.fscreen = 'home'; state.fempty = false; state.searchOpen = state.unknownOpen = false; setHash(null, true); render(); W.scrollTo(0, 0);
   }
   const actions = {
     'copy-link': () => copy(location.href),
@@ -1139,7 +1191,7 @@
       // A reset from the results starts the List over. Inside a group keep the open controls in reach.
       if (el === els.resetTop && screened()) { state.fscreen = 'home'; state.fempty = false; }
       reset();
-      if (el === els.resetTop && state.view === 'catalog') (wide.matches ? els.q : els.fpAge).focus({preventScroll: true});
+      if (el === els.resetTop && state.view === 'catalog') (wide.matches ? els.q : els.fsumEdit).focus({preventScroll: true});
       return;
     }
     // A place of the Daycare tab (a row, a map popup, the list of applications); a row opened in a new tab keeps its link.
@@ -1164,7 +1216,8 @@
     if (d.remove !== undefined) {
       const key = d.remove === 'preset' ? 'preset:' + state.f.preset : d.remove; removeFilter(d.remove);
       const back = state.view === 'catalog' && $(`[data-quick="${key}"]`, els.fchips);
-      (back || $('button', els.fchips) || els.results).focus({preventScroll: true}); return;
+      // The first of these that is on the screen: a button of the other layout cannot take the focus.
+      ([back, ...$$('#fchipList button', els.fchips), els.fsumEdit, ...$$('button', els.fchips)].find(node => node && node.getClientRects().length) || els.results).focus({preventScroll: true}); return;
     }
     if (d.quick) { quickFilter(d.quick); return; }
     if (d.jump) { const h = document.getElementById('wd-' + d.jump); if (h) { h.scrollIntoView({block: 'start', behavior: W.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); h.focus({preventScroll: true}); } return; }
@@ -1173,7 +1226,12 @@
     if (el.id === 'openData') { utility(dataDialog(), () => utility(dataDialog())); return; }
   });
   const dataDialog = () => V.data(sync.config, store.personal.favorites.length > 0, store.storageAvailable);
-  for (const box of [els.list, els.weekBox]) box.addEventListener('click', e => {
+  els.unconfirmed.addEventListener('toggle', e => {
+    const box = e.target, body = $('.list', box); if (!box.isConnected || !body) return;
+    state.unknownOpen = box.open;
+    if (box.open && !body.innerHTML) body.innerHTML = V.unconfirmedRows(C.timeUnknownCards(state.f, filterContext()));
+  }, true);
+  for (const box of [els.list, els.weekBox, els.unconfirmed]) box.addEventListener('click', e => {
     const a = e.target.closest('a.row'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); openDetail(a.dataset.id, true, a.closest('.wday')?.querySelector('h3')?.id.slice(3) || '');
   });
@@ -1260,6 +1318,12 @@
   // The search field serves the Daycare tab too, with its own words.
   els.q.addEventListener('input', e => { if (state.view === 'childcare') { state.cf.query = e.target.value; state.cLimit = PAGE; } else { state.f.query = e.target.value; state.limit = PAGE; } render(); });
   els.qClear.addEventListener('click', () => { els.q.value = ''; if (state.view === 'childcare') state.cf.query = ''; else state.f.query = ''; state.limit = PAGE; render(); els.q.focus(); });
+  els.searchOpen.addEventListener('click', () => showSearch(true));
+  els.searchClose.addEventListener('click', () => showSearch(false));
+  els.q.addEventListener('keydown', e => { if (e.key === 'Escape' && compactList()) { e.preventDefault(); showSearch(false); } });
+  // WebKit does not focus a pressed button: focused here, so that closing the sheet returns to it.
+  // The slider picture opens the same sheet for a tap; for the keyboard and a screen reader the pencil is the one button.
+  for (const b of [els.fsumEdit, $('#fsumIco')]) b.addEventListener('click', () => { els.fsumEdit.focus({preventScroll: true}); openSheet('more'); });
   els.moreBtn.addEventListener('click', actions.more);
   els.toFilters.addEventListener('click', toFilters);
   for (const b of [els.nearOpen, $('#nearChange')]) b.addEventListener('click', openNear);
@@ -1308,6 +1372,7 @@
   W.addEventListener('hashchange', () => {
     goingBack = false;
     const h = readHash();
+    if (h.view && h.view !== state.view) state.searchOpen = state.unknownOpen = false;
     state.view = h.view || state.view; state.venueId = h.venueId; state.sharedIds = h.sharedIds; state.cview = h.cview;
     if (h.place && h.view === 'childcare') openPlace(h.place, false); else if (h.activity) openDetail(h.activity, false); else if (els.detail.open) els.detail.close();
     render();

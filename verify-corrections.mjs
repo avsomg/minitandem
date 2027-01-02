@@ -6,7 +6,7 @@ import {readPipelineInputs} from './editorial/external-pipeline.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 import {loadPlaywright} from './playwright-loader.mjs';
-import {panelChip} from './scripts/browser-support.mjs';
+import {panelChip,openFilters,search} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const url=process.env.APP_URL||pathToFileURL(path.join(root,'.publish/index.html')).href;
 const corrections=[...readPipelineInputs().corrections.values()].filter(c=>c.appliedOn==='2026-10-02');
@@ -43,18 +43,18 @@ try{
       await page.screenshot({path:path.join(screenshots,correction.id+'.png')});
   }
   await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
-  await page.locator('#q').fill('Fritime Piccolo');
-  await page.locator('#fpMore').click();
+  await search(page,'Fritime Piccolo');
+  await openFilters(page);
   await (await panelChip(page,'day','6')).click();
   await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="fritime-piccolo-bulle"]').count(),0,'Piccolo runs on Thursdays only');
-  await page.locator('#fpMore').click();
+  await openFilters(page);
   await (await panelChip(page,'day','6')).click();
   await (await panelChip(page,'day','4')).click();
   await page.locator('#sheetDone').click();
   assert.equal(await page.locator('#list .row[data-id="fritime-piccolo-bulle"]').count(),1);
-  await page.locator('#fpMore').click();await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();
-  await page.locator('#q').fill('Familienkonzert');
+  await openFilters(page);await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();
+  await search(page,'Familienkonzert');
   await page.locator('#list .row[data-id="familienkonzert-kerzers-2026"]').click();
   assert.ok((await page.locator('#detail').textContent()).includes('16:00–17:00'));
   assert.deepEqual(errors,[]);

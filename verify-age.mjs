@@ -5,7 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,openFilters,showScreen,search} from './scripts/browser-support.mjs';
 const engine=engineName(),playwright=loadPlaywright();
 const screenshots=artifactDirectory('age');
 const fixture=await serveSite(),url=fixture.url;
@@ -20,7 +20,7 @@ try{
     await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
     const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+': horizontal overflow');
     // On a phone the age lives in the filter sheet, on a wide screen in the left column.
-    const filters=async open=>{if(mobile){if(open)await page.locator('#fpAge').click();else await page.locator('#sheetDone').click();}};
+    const filters=async open=>{if(mobile){if(open){await openFilters(page);await showScreen(page,'age');}else await page.locator('#sheetDone').click();}};
     const age=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null')?.age??null,familyKey);
     const count=async()=>Number((await page.locator('#count b').textContent()));
     const total=await page.evaluate(()=>ACTIVITIES.filter(a=>!['closed','excluded'].includes(a.status)).length);
@@ -62,12 +62,12 @@ try{
     await page.locator('.chip.age[data-age="0"]').click();
     await filters(false);
     assert.equal(await page.locator('#fpAgeV').textContent(),'Under 1 year');
-    await page.locator('#q').fill('Maison de la Petite Enfance');
+    await search(page,'Maison de la Petite Enfance');
     assert.equal(await page.locator('#list .row[data-id="mpe"]').count(),1,'A card for 0-4 fits under 1');
     assert.equal(await page.locator('#list .row[data-id="mpe"] .tick').count(),1,'...and shows the tick');
-    await page.locator('#q').fill('Heim Linde');
+    await search(page,'Heim Linde');
     assert.equal(await page.locator('#list .row[data-id="swim-tentlingen"]').count(),0,'A card for 18-36 months does not fit under 1');
-    await page.locator('#q').fill('');
+    await search(page,'');
 
     // Under 3 years an exact age can be chosen: the closed filter says the months, the list follows, a reload keeps it, and the field never
     // cuts the choice off. A year chosen again is the whole year.

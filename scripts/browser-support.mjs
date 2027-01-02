@@ -44,6 +44,13 @@ export async function panelChip(page,kind,val){
   if(!await chip.isVisible()&&await page.locator('#fEmpty').isVisible()&&await page.locator('#fEmpty').getAttribute('aria-expanded')!=='true')await page.locator('#fEmpty').click();
   return chip;
 }
+// The way into the filter sheet: the pencil of the summary row in the phone's List, the Filters button elsewhere.
+export async function openFilters(page){await page.locator('#fsumEdit:visible, #fpMore:visible').first().click();}
+// Type into the search. In the phone's List the field is behind the magnifier, which is pressed first when the field is closed.
+export async function search(page,text){
+  if(!await page.locator('#q').isVisible())await page.locator('#searchOpen').click();
+  await page.locator('#q').fill(text);
+}
 // A control of the panel by its selector (#place, #age, #unk, #sort ...), on the screen of its group.
 export async function panelControl(page,selector,screen){
   const control=page.locator(selector).first();

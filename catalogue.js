@@ -781,13 +781,14 @@
       }
       return {state: unknown ? 'unknown' : 'no'};
     }
-    // How many cards the other filters would list whose time cannot be told: said beside the results, never counted as matches.
-    function timeUnknown(f, context = {}) {
-      if (!timeWindow(f.time) || !TIME_VIEWS.includes(context.view || 'catalog')) return 0;
+    // The cards the other filters would list whose time cannot be told: said beside the results, never counted as matches.
+    function timeUnknownCards(f, context = {}) {
+      if (!timeWindow(f.time) || !TIME_VIEWS.includes(context.view || 'catalog')) return [];
       // Every other filter applies, the day too: a card the day alone leaves out is not left out for want of a time.
       const other = {...f, time: ''};
-      return activities.filter(a => matches(a, other, context) && timeMatch(a, f).state === 'unknown').length;
+      return sortItems(activities.filter(a => matches(a, other, context) && timeMatch(a, f).state === 'unknown'), other, context);
     }
+    const timeUnknown = (f, context = {}) => timeUnknownCards(f, context).length;
     // The end belongs to this visit, regardless of admission. The weekday and the general catalogue still show the offer.
     const listedOn = (a, date) => repeatsOn(a, date) && (date !== today() || !doneToday(a));
     function distanceOf(a, from) {
@@ -1167,7 +1168,7 @@
     // Towns a visitor can measure from: those with a centre, by name.
     const centreTowns = () => [...new Set(localities.map(place => place.name))].filter(townCentre).sort((a, b) => a.localeCompare(b, 'de-CH'));
     return {PERSONAL: PERSONAL_KEYS, norm, isArchive, byId, localities, localityByKey, today, inFuture, upcoming, past, venueFor, ageFit, ageSure, ageRank, bounded, tooLate, sessionRules, deadlinePassed, dayTooLate, doneToday,isOver, needsReview, statusOf, searchText, setLocalText, matchesSearch, matches, filter, quickFilters, withoutDay, facetCounts, meets, is,
-      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, timeDates, timeMatch, timeUnknown, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
+      sortItems, activeCount, anyFilter, ageSummary, restoreFilters, serializeFilters, placeOptions, townCentre, centreTowns, distanceOf, week, weekCards, dayPicks, walkUpPlaces, whenDates, whenInfo, timeDates, timeMatch, timeUnknown, timeUnknownCards, sessionsOn, repeatsOn, requiresSessionDate, hoursOn, accessOn, forecastPoint, startPoint, nowMs, closedToday, seasonHours, holidaysOn, dayMarks, holidayMark, holidaysKnown, regions, coverage, venues, activities};
   }
   window.MinitandemCatalogue = {create, TIME_VIEWS, timeWindow, holidayCalendar, defaultFilters, swissNow, norm, canonicalId, isArchive, placeNames, placeKey, bounded, onMap, addDays, weekdayOf, distanceKm, roundKm, scheduleSlot, moreTimes, restrictedOn,
     slotRanges, timing, weekendAhead, hoursCertain, scheduleOn, dayHours, closedByNotice, ownWords, RADIUS_KEYS, DAY_WHEN, ALIASES, MAX_AGE,

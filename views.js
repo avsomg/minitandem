@@ -280,16 +280,17 @@
     // its next such day, so that "until" and "from" in the text are checked) when the text gives it plainly; otherwise the row is as usual.
     // Under a time of day (List and Map): the row options that name the very day and time that matched, never an earlier session that
     // does not. null while the filter is off or does not apply to the view.
-    function timeLine(a) {
+    // grouped: the date stands in the heading above the row and is not said again.
+    function timeLine(a, grouped = false) {
       const {f, view} = state(), K = window.MinitandemCatalogue, m = K.TIME_VIEWS.includes(view) ? C.timeMatch(a, f) : null;
       if (m?.state !== 'match') return null;
-      const day = F.dayDate(m.date);
+      const day = grouped ? '' : F.dayDate(m.date);
       if (m.kind === 'session') {
         const s = shown(a), e = s.events[m.eventIndex];
         return {when: [day, F.clockLabel(e), e.title, P.samePlace(s, e) && !P.addressByDate(s) ? '' : P.eventAddress(s, e)].filter(Boolean).join(' · '), date: m.date, start: e.start, wrap: true};
       }
       // Hours that are only the usual ones (a notice, dates outside the holiday data) are marked to be checked.
-      return {lead: t(m.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: `${day} · ${m.ranges.map(r => `${r.start}–${r.end}`).join(', ')}`,
+      return {lead: t(m.kind === 'place' ? 'week.hoursMark' : 'week.regularMark'), when: [day, m.ranges.map(r => `${r.start}–${r.end}`).join(', ')].filter(Boolean).join(' · '),
         holiday: dayMark(a, m.date) || (C.hoursOn(a, m.date).state === 'usual' ? 'unsure' : ''), date: m.date};
     }
     // The same in one line, for the map's popups and address lists.
@@ -313,6 +314,22 @@
     // What a day's line has to add: a holiday, or a text that does not say for certain which hours hold on that day.
     const dayMark = (a, date) => C.holidayMark?.(a, date) || (C.hoursOn(a, date).state === 'unsure' ? 'unsure' : '');
     const rows = items => items.map(dayRow).join('');
+    /* The phone's List under a time of day: every match (sessions, regular meetings and places alike) by the date its match names, then by
+       start; cards with the same start keep the chosen order. A row's own line still says whether its times are hours. Only matches come here. */
+    function timedOrder(items) {
+      return items.map(a => {
+        const m = C.timeMatch(a, state().f);
+        return {a, group: m.date, start: m.kind === 'session' ? a.events[m.eventIndex].start : m.ranges[0].start};
+      }).sort((x, y) => x.group.localeCompare(y.group) || x.start.localeCompare(y.start));
+    }
+    const groupedRows = entries => entries.map(({a, group}, i) => {
+      const heading = group === entries[i - 1]?.group ? '' : `<li class="dgroup"><h2>${esc(F.capital(F.dayLong(group)))}</h2></li>`;
+      return heading + row(a, timeLine(a, true));
+    }).join('');
+    // Cards whose time cannot be told, apart from the results and from their count. The rows are built once the block is opened.
+    const unconfirmedRows = cards => cards.map(a => row(a)).join('');
+    const unconfirmed = (cards, open) => `<details class="unconfirmed"${open ? ' open' : ''}><summary><span>${esc(t('daytime.confirm', {n: cards.length}))}</span>${ICON.chev(18)}</summary>` +
+      `<p class="hint">${esc(t('daytime.unknown', {n: cards.length}))}</p><ul class="list">${open ? unconfirmedRows(cards) : ''}</ul></details>`;
     // Holidays (catalogue.js holidaysOn, data-holidays.js). The mark at the end of a row's date line: plain words, no colour of its own.
     const holidayMark = kind => ` · <span class="r-hol">${esc(t('row.holiday.' + kind))}</span>`;
     // The lines under a day's heading: each public holiday, then the school holidays, with where in the canton they hold.
@@ -758,6 +775,8 @@
       return `<button type="button" class="fback" id="fBack" aria-label="${esc(t('fscreen.back'))}" hidden>${ICON.back(18)}<span>${esc(t('filters.title'))}</span></button>` +
         `<div class="fhome" id="fhome" hidden>` +
         `<div class="ffields">${go('age', ICON.face(20), t('fhome.age'))}${go('place', ICON.pin(20), t('fhome.place'))}</div>` +
+        // Shown while the phone's List has a time of day, which has no "Near me" above its results (app.js syncScreens).
+        `<button type="button" class="ghost fnear" id="fNear" hidden>${ICON.pin(18)}${esc(t('near.open'))}</button>` +
         `<h3 class="fh" id="fhWhen">${esc(t('fhome.when'))}</h3><div class="fdays" role="group" aria-labelledby="fhWhen">${day('today', t('when.today'))}${day('weekend', t('when.weekend'))}${day('week', t('fhome.week'))}</div>` +
         `<p class="hint fdaynote" id="fDayNote" hidden>${esc(t('fhome.dayNote'))}</p>` +
         `<h3 class="fh" id="fhPrefs">${esc(t('fhome.prefs'))}</h3><div class="fprefs" role="group" aria-labelledby="fhPrefs">${HOME_PREFS.map(([kind, val, key]) => `<button type="button" class="fpref" data-fkind="${kind}" data-fval="${val}" aria-pressed="false">${esc(t(key))}</button>`).join('')}</div>` +
@@ -1344,7 +1363,7 @@
       return {title: t('conflict.title'), body: `<p>${esc(t('conflict.text'))}</p><p class="notice">${esc(t('conflict.counts', {lf: personal().favorites.length, lv: Object.keys(personal().visits).length, rf: remote.profile?.favorites?.length || 0, rv: Object.keys(remote.profile?.visits || {}).length}))}</p><div class="rowbtns"><button type="button" class="ghost" data-action="backup-export">${ICON.download(18)}${esc(t('conflict.backup'))}</button><button type="button" class="ghost" data-action="sync-use-remote">${esc(t('conflict.useService'))}</button><button type="button" class="go" data-action="sync-use-local">${esc(t('conflict.keepHere'))}</button></div><p class="hint">${esc(t('conflict.note'))}</p>`};
     }
     const copyFallback = text => ({title: t('copy.title'), body: `<p>${esc(t('copy.denied'))}</p><textarea class="field area copy-fallback" readonly>${esc(text)}</textarea>`});
-    return {esc, ICON, categoryIcon, nm, shown, timeLabel, timeNote, timeDetail, mapItem, hoursLine, row, dayRow, rows, planEventButton, weeklyPlanButton, filterChips, meetNote, themeNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
+    return {esc, ICON, categoryIcon, nm, shown, timeLabel, timeNote, timeDetail, mapItem, hoursLine, row, dayRow, rows, timedOrder, groupedRows, unconfirmed, unconfirmedRows, planEventButton, weeklyPlanButton, filterChips, meetNote, themeNote, distanceText, week, weekGroup, today, visitDate, reportMail, panel, ageGroup, nearGroup, detail, saveButton, visitPlans, visitRows, visitLabel, saved, changesBox, outing, viewTools, venueBox, mapBox, empty, about, data, shareList, calendarDialog, calendarIds, feedOn, planExchange, pilot, visitForm,
       importConfirm, planImportConfirm, report, conflict, copyFallback, warningText, hashFor, organiserURL, liveURL, goneSince, mapURL, routeURL, placeOptionsHtml, cost, ageFitNote, statusClass, phoneHref};
   }
   window.MinitandemViews = {create, esc, ICON, PRACTICAL_ORDER, fieldLabel};

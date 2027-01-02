@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 import {loadPlaywright} from './playwright-loader.mjs';
+import {openFilters,panelControl} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const root=path.dirname(fileURLToPath(import.meta.url));
 const url=process.env.APP_URL||pathToFileURL(path.join(root,'index.html')).href;
@@ -141,14 +142,14 @@ try{
   await page.locator('#empty [data-reset]').click();
   assert.equal(await rows(),24);
 
-  // Narrow layouts: the phone filter row appears, nothing overflows.
+  // Narrow layouts: the phone filter summary appears, nothing overflows.
   await page.evaluate(()=>localStorage.clear());
   await page.reload();
   const noOverflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label);
   await page.setViewportSize({width:390,height:844});
-  assert.equal(await page.locator('#fbar').isVisible(),true);
-  await page.locator('#fpPlace').click();
-  await page.locator('#place').selectOption('d:sense');
+  assert.equal(await page.locator('#fsum').isVisible(),true);
+  await openFilters(page);
+  await (await panelControl(page,'#place','place')).selectOption('d:sense');
   await page.locator('#sheetDone').click();
   assert(await rows()>0);
   await noOverflow('390px');

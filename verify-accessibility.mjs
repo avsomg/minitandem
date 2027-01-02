@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadPlaywright} from './playwright-loader.mjs';
-import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,panelChip,panelControl,showScreen} from './scripts/browser-support.mjs';
+import {engineName,artifactDirectory,serveSite,prepareContext,contextOptions,targets,expectFocus,panelChip,panelControl,showScreen,openFilters,search} from './scripts/browser-support.mjs';
 import {scanPage,assertAccessible,blockingViolations} from './scripts/axe-checks.mjs';
 import {regressionFixtures} from './scripts/browser-fixtures.mjs';
 
@@ -21,7 +21,7 @@ try{
         reports.push(await scanPage(page,name));
         await page.screenshot({path:path.join(directory,name+'.png')});
       };
-      const filters=async open=>{if(target.isMobile)await page.locator(open?'#fpMore':'#sheetDone').click();};
+      const filters=async open=>{if(target.isMobile){if(open)await openFilters(page);else await page.locator('#sheetDone').click();}};
       const closeDetail=async()=>{await page.locator('#detail [data-close]').click();await page.waitForFunction(()=>!document.querySelector('#detail').open);};
       await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
       await audit('catalogue');
@@ -37,6 +37,8 @@ try{
       await audit('filters');
       await showScreen(page,'things');await audit('filters-things');
       await filters(false);
+      if(target.isMobile)await page.locator('#searchOpen').click();
+      await audit('search');
       await page.locator('#q').fill('Fritime Piccolo');
       const row=page.locator('#list .row[data-id="fritime-piccolo-bulle"]');
       assert.equal(await row.count(),1);
@@ -50,7 +52,7 @@ try{
       await page.keyboard.press('Escape');
       await page.waitForFunction(()=>!document.querySelector('#detail').open);
       await expectFocus(page,'#list .row[data-id="fritime-piccolo-bulle"]','Detail returns focus to its row');
-      await page.locator('#q').fill('');
+      await search(page,'');
       await page.locator('.tab[data-view="saved"]').click();
       assert.equal(await page.locator('#list .row').count(),1);
       await page.reload();await row.waitFor();
@@ -113,10 +115,10 @@ try{
       });
       const page=await regression.newPage();
       const audit=async state=>{reports.push(await scanPage(page,target.name+'-'+state));};
-      const filters=async open=>{if(target.isMobile)await page.locator(open?'#fpMore':'#sheetDone').click();};
+      const filters=async open=>{if(target.isMobile){if(open)await openFilters(page);else await page.locator('#sheetDone').click();}};
       const ids=()=>page.locator('#list .row').evaluateAll(rows=>rows.map(row=>row.dataset.id).sort());
       await page.goto(url+'#view=catalog');await page.waitForSelector('#list .row');
-      await page.locator('#q').fill('Browser age');
+      await search(page,'Browser age');
       await filters(true);await (await panelControl(page,'#age','age')).fill('3');await page.locator('#unk').click();await filters(false);
       assert.deepEqual(await ids(),['browser-age-absent','browser-age-null','browser-age-positive','browser-age-undefined']);
       assert.equal(await page.locator('#list .row .tick').count(),4);
@@ -133,7 +135,7 @@ try{
       await audit('F04-unknown-included');
       await page.locator('#resetTop').click();
       const name=await page.evaluate(()=>ACTIVITIES.find(a=>a.id==='ludo-plaffeien').name);
-      await page.locator('#q').fill(name);
+      await search(page,name);
       await filters(true);await (await panelChip(page,'day','2')).click();await filters(false);
       assert.deepEqual(await ids(),['ludo-plaffeien'],'The ordinary Tuesday facet keeps the card');
       await audit('F05-weekday-facet');
@@ -146,7 +148,7 @@ try{
       }
       assert.deepEqual(await ids(),[],'First Tuesday must not become a weekly opening on 20 October');
       await audit('F05-third-Tuesday-empty');
-      await page.locator('#q').fill('Browser date');
+      await search(page,'Browser date');
       assert.deepEqual(await ids(),['browser-date-event','browser-date-weekly'],'Explicit events and weekly schedules remain; restricted recurrence stays out');
       await audit('F05-weekly-and-event');
       assert.deepEqual(errors,[]);

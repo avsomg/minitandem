@@ -47,7 +47,7 @@ for(const id of ['sellenhof-private','sellenhof-group','sellenhof-wednesday','sk
 for(const a of records.filter(a=>a.id==='snowli'||a.id.startsWith('snowli-')||a.id==='ski-private'))assert.equal(a.events.length,0);
 
 import {loadPlaywright} from './playwright-loader.mjs';
-import {panelChip,panelControl} from './scripts/browser-support.mjs';
+import {panelChip,panelControl,openFilters,search} from './scripts/browser-support.mjs';
 const {webkit}=loadPlaywright();
 const browser=await webkit.launch({headless:true});
 const url=process.env.APP_URL||pathToFileURL(path.join(root,'index.html')).href;
@@ -65,15 +65,15 @@ try{
   const row=id=>page.locator(`#list .row[data-id="${id}"]`).count();
   const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.deepEqual(await page.locator('#g-fmt .chip').evaluateAll(els=>els.map(el=>el.dataset.val)),['group','individual','event','self']);
-  const reset=async()=>{await page.locator('#resetTop').click().catch(async()=>{await page.locator('#fpMore').click();await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();});};
-  const sheet=async fn=>{await page.locator('#fpMore').click();await fn();await page.locator('#sheetDone').click();};
+  const reset=async()=>{await page.locator('#resetTop').click().catch(async()=>{await openFilters(page);await page.locator('#sheet [data-reset]').click();await page.locator('#sheetDone').click();});};
+  const sheet=async fn=>{await openFilters(page);await fn();await page.locator('#sheetDone').click();};
   // The List's filters open on their first screen; each control is reached on the screen of its group.
   const chip=async(kind,val)=>(await panelChip(page,kind,val)).click();
   const age=async n=>(await panelControl(page,`.chip.age[data-age="${n}"]`,'age')).click();
   const control=async(selector,screen)=>(await panelControl(page,selector,screen)).click();
 
   // Swimming for a two-year-old with an adult, German-speaking.
-  await page.locator('#q').fill('swimming');
+  await search(page,'swimming');
   await sheet(async()=>{
     await age(2);
     await control('#adult','extra');
@@ -133,18 +133,18 @@ try{
   await page.reload();await page.waitForSelector('#list .row');
   assert.equal(await rows(),3,'The format filter must survive a reload');
   await sheet(async()=>{await chip('fmt','individual');await chip('fmt','group');});
-  await page.locator('#q').fill('private');
+  await search(page,'private');
   assert.equal(await row('ski-private'),0,'An individual session is not a group');
-  await page.locator('#q').fill('Heim Linde');
+  await search(page,'Heim Linde');
   assert.equal(await row('swim-tentlingen'),1);
   await reset();
 
   // Search by the other-language name of a place and by an organiser.
-  await page.locator('#q').fill('Guin');
+  await search(page,'Guin');
   assert.equal(await row('swim-duedingen'),1,'Düdingen is also found as Guin');
-  await page.locator('#q').fill('Sellenhof');
+  await search(page,'Sellenhof');
   assert.equal(await rows(),3);
-  await page.locator('#q').fill('');
+  await search(page,'');
 
   // Saved records and the date filter.
   await page.locator('.tab[data-view="saved"]').click();
@@ -153,7 +153,7 @@ try{
   assert.match(await page.locator('#personal-note').inputValue(),/disposable/);
   await page.locator('#detail [data-close]').click();
   await page.locator('.tab[data-view="catalog"]').click();
-  await page.locator('#q').fill('Heim Linde');
+  await search(page,'Heim Linde');
   await sheet(()=>chip('when','upcoming'));
   assert.equal(await row('swim-tentlingen'),1,'A card with published upcoming dates passes the date filter');
   assert.match(await page.locator('#list .row[data-id="swim-tentlingen"] .r-when').textContent(),/^Next: /);
