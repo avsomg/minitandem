@@ -21,7 +21,9 @@ const UNRELATED=/parking|parkplatz|parkieren|stationnement|newsletter|ticket|bil
 
 // trial, booking and commitment have no evidence rule in visit-conditions.mjs; these accept direct statements only.
 const NEGATION=/\b(?:nicht|nie|kein\w*|ohne|weder|unmoglich|not|no|never|without|cannot|impossible|ne|pas|non|jamais|aucune?|sans)\b|n't\b|\bn'/;
-const HEDGE=/\b(?:usually|normally|in der regel|normalerweise|en principe|recommended|empfohlen|recommandee?|if|wenn|falls|si|ausser|sauf|except|unless|manche[nr]?|some|certaine?s?)\b/;
+const HEDGE=/\b(?:usually|normally|in der regel|normalerweise|en principe|recommended|empfohlen|recommandee?|if|wenn|falls|si|ausser|ausgenommen|mit ausnahme|sauf|excepte|hormis|a l'exception|except|excluding|apart from|other than|unless|manche[nr]?|some|certaine?s?)\b/;
+// A rule for schools or groups, or "only" for some audience, is not a rule for every visit.
+const AUDIENCE=/\b(?:pour|fur|for) (?:les |die |the )?(?:ecoles|classes|groupes|schulen|klassen|gruppen|schools|groups)\b|\bnur fur\b|\b(?:uniquement|seulement|only) (?:pour|for)\b|\b(?:pour|for) [^.!?;]{1,40}? (?:uniquement|seulement|only)\b/;
 // It depends on the event, the day or the attendance: not a statement about every visit.
 const DEPENDS=/\b(?:je nach(?:dem)?|abhangig|selon|en fonction d\w*|suivant (?:le|la|les|l')|depend(?:s|ing)|varies|(?:einzelne|einige|gewisse|bestimmte|besondere|spezielle)[nrs]?|special|speciale?s?|speciaux|sometimes|manchmal|teilweise|parfois|erstmal\w*|erste[nrs]? (?:besuch|teilnahme)|premiere (?:visite|fois|participation)|first (?:visit|time)|regelmassig\w*|regulier\w*|regulierement|regular(?:ly)?|teilnehmerzahl|number of (?:participants|children)|nombre de participants)\b/;
 // A sign-up for a season or year, or for the sessions held in one language, says nothing about booking a single visit.
@@ -40,25 +42,104 @@ const AFTER_TRIAL=/\binscription (?:seulement |uniquement )?apres (?:le|la|les|u
 const SIGN_UP=/anmeld|angemeldet|einschreib|reservier|reservation|reserver|reservez|inscri|regist|booking|\bbook\b|sign[- ]?up/;
 // The heading "Anmeldung / Kosten:" directly before a denial of sign-up is its label, not a second sign-up.
 const BOOKING_HEADING=/\banmeldung ?\/ ?kosten ?:(?= ?(?:eine )?(?:anmeldung (?:ist )?nicht|(?:keine|ohne) (?:vor)?anmeldung)\b)/g;
+// "A free trial, without obligation": what is denied is an obligation, not the trial. Only after a comma, "and" or the word "free", so that
+// "no trial without commitment" is left alone.
+const NO_STRINGS=/(?:,| et| und| and|(?<=gratuit|gratuite|gratis|kostenlos|free)) (?:sans (?:aucun )?(?:engagement|obligation)(?: d'achat)?|ohne (?:jede )?verpflichtung|with no (?:obligation|commitment)|without (?:any )?(?:obligation|commitment)|no (?:obligation|commitment))\b/g;
+// Free admission beside a sign-up statement is not about tickets. It lifts UNRELATED for booking only.
+const FREE_ENTRY=/\b(?:entree (?:libre|gratuite)|freier eintritt|eintritt frei|free (?:entry|admission))\b/g;
+// A second denial, of an appointment, agrees with a denial of booking.
+const NO_APPOINTMENT=/\b(?:sans rendez-vous|ohne (?:terminvereinbarung|termin)|no appointment (?:needed|required|necessary))\b/g;
+// A payment owed for a whole term or year. A price per term, an offered subscription, a registration that is for, valid or binding for a term
+// or year and a promise to attend are not read as one.
+const OWED=/\b(?:(?:tout|chaque) (?:trimestre|semestre) (?:commence|entame) est (?:du|facture|a payer)|(?:l'ecolage|la cotisation) (?:annuel(?:le)?|semestriel(?:le)?|du (?:trimestre|semestre)) (?:est|reste) due? en (?:entier|totalite|integralite)|l'inscription (?:vous )?engage (?:au paiement de|a payer) (?:toute l'annee|tout le (?:semestre|trimestre))|angebrochene (?:semester|quartale) werden (?:voll|ganz|vollstandig) (?:verrechnet|berechnet)|(?:der |das )?(?:ganze|gesamte) (?:semester|quartals)(?:geld|beitrag) (?:ist|bleibt) (?:geschuldet|zu bezahlen)|anmeldung verpflichtet zur (?:be)?zahlung des (?:ganzen|gesamten) (?:semesters|quartals|schuljahre?s)|(?:registration|enrol+ment) commits you to pay(?:ing)? for the (?:whole|full|entire) (?:term|semester|year)|(?:full|whole|entire) (?:term|semester)(?:'s)? fees? (?:is|are) (?:payable|due)|(?:each|every) (?:term|semester) (?:started|begun) is (?:payable|charged) in full|anmeldung\b[^.!?]{0,60}\bverpflicht(?:et|en) sich (?:der|die) \w+,? das kursgeld fur die (?:gesamte|ganze) kursdauer zu (?:bezahlen|entrichten))\b/;
+// Whole-line or whole-sentence labels, tariffs and walk-in statements. Lists and price tables have no full stops, so their passage runs into
+// unrelated entries; these anchored forms are checked against the neighbouring lines instead. A price alone is none of them.
+const WALK_IN=/^(?:chacun peut venir quand (?:il|elle) (?:le )?(?:desire|souhaite|veut), sans s'annoncer(?:, et peut rester le temps qu'(?:il|elle) veut)?)[.!]?$/;
+const FREE_LABEL=/^(?:gratuit|gratis|kostenlos|free) ?(?:\||,|-|–|et|und|and)? ?(?:sans inscription|ohne (?:anmeldung|einschreibung)|no registration(?: (?:required|needed))?)[.!]?$/;
+const FREE_ACTIVITY=/^(?:la participation est gratuite|toutes les activites sont gratuites|die teilnahme ist (?:gratis|kostenlos)|alle (?:aktivitaten|angebote) sind (?:gratis|kostenlos)|participation is free(?: of charge)?|all activities are free(?: of charge)?)(?: (?:et|und|and) (?:sans inscription|ohne (?:anmeldung|einschreibung)))?[.!]?$/;
+const AMOUNT='(?:(?:chf|fr\\.) ?)?\\d+(?:\\.-|\\.–|[.,]\\d{2})?(?: ?chf)?';
+// The alternative to a pass or subscription: a price for each use, or a formula that says it is paid by use.
+const PAY_PER_USE=new RegExp('^(?:(?:location |tarif )?(?:sans abonnement|ohne abo(?:nnement)?|without (?:a )?(?:subscription|pass))'+
+  ` ?(?::|de )? ?${AMOUNT}(?: ?(?:a|bis|to|-|–) ?${AMOUNT})? ?(?:\\/ ?|par |pro |per )(?:cours|seance|lecon|jeu|lektion|stunde|spiel|class|lesson|session|game)`+
+  "|formule sans abonnement ?[-–—:] ?(?:credit (?:de )?location|paiement (?:au jeu|a la seance|a l'unite)))[.!]?$");
+const OTHER_OFFER=/probe|schnupper|\bessai|\btrial|taster|\bfirst\b|\berste[nr]?\b|\bpremiere?\b|assurance|versicherung|insurance/;
+// The line before breaks off in the middle of a sentence that the statement completes.
+const DANGLING=/(?:\b(?:que|dass|that|not|ne|pas|nicht|if|si|wenn|falls)|\bqu'|,)$/;
+const QUALIFIES=/^\(?(?:pour|fur|for|si|wenn|if|puis|ensuite|danach|then|n'est pas|ist nicht|is not|nicht|not|pas|impossible|unmoglich)\b/;
+// An exception or restriction on the next line, which also qualifies a finished sentence.
+const EXCEPTS=/^\(?(?:sauf|excepte|hormis|a l'exception|ausser|ausgenommen|mit ausnahme|except|excluding|apart from|mais|aber|but|uniquement|seulement|nur|only)\b|^\(?(?:pour|fur|for) [^.!?;]{1,40}? (?:uniquement|seulement|nur|only)\b/;
+// Other things a page gives away or rents out beside the offer.
+const EXTRA=/equipement|equipment|materiel|\bmaterial|ausrustung|parking|parkplatz|vestiaire|garderobe|\bentrees?\b|eintritt|admission|gouter|collation|znuni|zvieri|snack|boisson|getrank|transport|verleih|rental/;
+// A label without a subject of its own: what stands before it says what is free or needs no sign-up.
+const ELLIPTICAL=/^(?:gratuite?s?|gratis|kostenlos|free|sans|ohne|no|without|sur|formule|tarif|location)\b/;
+// A finished sentence about insurance or equipment does not govern a complete statement after it, unless it is about a trial or first visit.
+const ASIDE=/[^.!?\n]*\b(?:assurance|versicherung|insurance|materiel|material|equipement|ausrustung|equipment)\b[^.!?\n]*[.!](?=\s|$)/g;
+const TRIAL_OR_FIRST=/probe|schnupper|\bessai|\btrial|taster|\bfirst\b|\berste[nr]?\b|\bpremiere?\b/;
+// A line that only offers a choice of languages is the page's language switcher, not a condition of the sentence after it.
+const SWITCHER=/^[ \t]*(?:Deutsch|Français|English|Italiano)(?:[ \t|\/·]+(?:Deutsch|Français|English|Italiano))+[ \t\r]*$/gm;
+// A binding written or online sign-up that is how one joins a course.
+const BINDING_SIGN_UP=/\bdie anmeldung zu (?:einem|jedem) kurs erfolgt (?:schriftlich|online|per \w+)(?: oder (?:schriftlich|online|per \w+))? und ist verbindlich\b/;
+// The same switcher with one language to a line, only at the start of the page. One language alone may be a heading.
+const LEADING_SWITCHER=/^\s*(?:(?:Deutsch|Français|English|Italiano)[ \t\r]*(?:\n\s*|$)){2,}/;
+// A finished sentence that says who provides the snack does not govern a label that the page also sets under its price heading.
+const SNACK=/\b(?:zvieri|znuni|gouter|collation|snack)\b/;
+const PROVIDER=/\b(?:vom|von|durch|par|by|from)\b/;
+const PRICE_HEADING=/^(?:preise?|kosten|prix|tarifs?|price|cost) ?:?$/;
+const unmarked=text=>normalizeQuote(text.replace(/\u200b/g,''));
+const direct=x=>WALK_IN.test(x)?[['booking',false]]:FREE_LABEL.test(x)?[['booking',false],['commitment',false]]:
+  FREE_ACTIVITY.test(x)||PAY_PER_USE.test(x)?[['commitment',false]]:[];
+// The fields a quote must not answer because of the lines around it. Lists have no full stops, so the sentence passage cannot show this.
+// A quote repeated on a page is read as one: a qualified occurrence anywhere withholds all of them.
+function withheld(quote,text){
+  const needle=unmarked(quote),x=fold(needle),whole=direct(x).length>0,elliptical=ELLIPTICAL.test(x),keys=new Set();
+  const lines=text.normalize('NFC').split(/\n+/).map(unmarked).filter(Boolean);
+  const priced=lines.some((line,index)=>line===needle&&PRICE_HEADING.test(fold(lines[index-1]??'').trim()));
+  const walkIn=WALK_IN.test(x);
+  for(const [index,line] of lines.entries()){
+    const at=line.indexOf(needle);
+    if(at<0)continue;
+    let before=[...lines.slice(Math.max(0,index-2),index),line.slice(0,at)].map(part=>fold(part).trim()).filter(Boolean).join('\n');
+    if(!elliptical)before=before.replace(ASIDE,sentence=>TRIAL_OR_FIRST.test(sentence)?sentence:'').trim();
+    if(priced)before=before.replace(/[^.!?\n]*[.!](?=\s|$)/g,sentence=>
+      SNACK.test(sentence)&&PROVIDER.test(sentence)&&!OTHER_OFFER.test(sentence)&&!SIGN_UP.test(sentence)?'':sentence).trim();
+    const after=fold(line.slice(at+needle.length).trim()||lines[index+1]||'').trim();
+    const last=before.split('\n').at(-1),heading=/[.!?]$/.test(last)?'':last;
+    // A label is governed by what stands before it; another sentence only by an unfinished heading directly above.
+    const context=(whole||elliptical?before:heading).replace(FREE_ENTRY,' ');
+    // A walk-in statement has its own subject: an entry or a venue term mentioned earlier is not what it is about. A heading still is:
+    // the unfinished fragment after the last sentence of the line. A full stop after a short abbreviation does not end a sentence.
+    const fragment=heading.split(/(?<=(?:\p{L}{3}|\d{4}|\d[:h]\d{2})[.!?])\s+/u).at(-1);
+    if(OTHER_OFFER.test(context)||EXTRA.test(walkIn?fragment:context)||AUDIENCE.test(heading)||EXCEPTS.test(after)||
+      whole&&(DANGLING.test(before)||QUALIFIES.test(after)))return new Set(['booking','commitment']);
+    if(whole&&PERIOD.test(before))keys.add('booking');
+  }
+  return keys;
+}
 const RULES={
   trial:{
     no:/\b(?:keine (?:probe(?:lektion|stunde|training)|schnupper\w*)\w*|no (?:trial|taster) (?:lessons?|class(?:es)?|sessions?|visits?)|pas de (?:cours|seances?|lecons?) d'essai|(?:trial|taster) (?:lessons?|class(?:es)?|sessions?|visits?) (?:is|are) not (?:available|offered|possible))\b/,
-    yes:x=>AFTER_TRIAL.test(x)||TRIAL.test(x)&&/moglich|angeboten|gratis|kostenlos|willkommen|vereinbar|possible|offert|propose|gratuit|bienvenu|available|offered|\bfree\b|welcome|\bcan\b|\bkann\b|\bkonnen\b|\bpeut\b|\bpouvez\b|\bchf\b/.test(x)},
+    // "Just come by and try" offers a trial; it says nothing about booking the regular offer.
+    yes:x=>AFTER_TRIAL.test(x)||/\bkomm(?:t)? einfach vorbei und schnupper/.test(x)||TRIAL.test(x)&&/moglich|angeboten|gratis|kostenlos|willkommen|vereinbar|possible|offert|propose|gratuit|bienvenu|available|offered|\bfree\b|welcome|\bcan\b|\bkann\b|\bkonnen\b|\bpeut\b|\bpouvez\b|\bchf\b/.test(x)},
   booking:{
     skip:[TRIAL,PERIOD,LANGUAGE],no:NO_BOOKING,
-    yes:x=>/\b(?:(?:anmeldung|voranmeldung|reservation|reservierung) (?:ist )?(?:zwingend )?(?:erforderlich|notwendig|notig|obligatorisch|zwingend)|(?:anmelde|reservations|reservierungs)pflichtig|(?:mit|auf) voranmeldung|(?:inscriptions?|reservations?) (?:prealables? )?(?:(?:est|sont) )?(?:obligatoires?|requises?|necessaires?|indispensables?)|(?:obligatoire|necessaire|indispensable) de (?:s'inscrire|reserver)|(?:uniquement|seulement) sur (?:inscription|reservation)|sur (?:inscription|reservation) (?:uniquement|obligatoire)|(?:(?:pre-?)?registration|booking|reservation) (?:is )?(?:required|mandatory|compulsory|essential|necessary)|must (?:book|register|be booked) in advance)\b/.test(x)},
+    yes:x=>/\b(?:(?:anmeldung|voranmeldung|reservation|reservierung) (?:ist )?(?:zwingend )?(?:erforderlich|notwendig|notig|obligatorisch|zwingend)|(?:anmelde|reservations|reservierungs)pflichtig|(?:mit|auf) voranmeldung|(?:inscriptions?|reservations?) (?:prealables? )?(?:(?:est|sont) )?(?:obligatoires?|requises?|necessaires?|indispensables?)|(?:obligatoire|necessaire|indispensable) de (?:s'inscrire|reserver)|(?:uniquement|seulement) sur (?:inscription|reservation)|sur (?:inscription|reservation) (?:uniquement|obligatoire)|(?:(?:pre-?)?registration|booking|reservation) (?:is )?(?:required|mandatory|compulsory|essential|necessary)|must (?:book|register|be booked) in advance|nur mit (?:vor)?anmeldung|teilnahme nur (?:nach|mit) (?:vorheriger )?(?:vor)?anmeldung|(?:by|with) (?:prior )?(?:registration|booking|reservation|appointment) only)\b/.test(x)
+      // "Sur inscription" only where the line begins with it or with "gratuit": "pushchairs on reservation" is about something else.
+      ||BINDING_SIGN_UP.test(x)
+      ||/(?:^|\bgratuite?s?[ ,|]+)sur (?:inscription|reservation)(?: prealable)?(?=$|[.!]$|,? \+?\d{3})/.test(x)},
   commitment:{
     no:/\b(?:keine abo-?pflicht|ohne abo-?(?:pflicht|zwang)|keine verpflichtung|sans (?:abonnement obligatoire|engagement)|no (?:subscription (?:is )?(?:required|needed)|commitment))\b/,
-    yes:x=>/\b(?:nur als (?:ganzer|gesamter|kompletter) (?:kurs|block) buchbar|(?:anmeldung|buchung) (?:gilt|ist verbindlich) fur (?:das |den )?(?:ganze|gesamte)[ns]? (?:semester|quartal|kurs|schuljahr)|inscription (?:est )?(?:valable )?pour (?:toute l'annee|tout le (?:semestre|trimestre|cours))|(?:registration|booking|enrolment) is for the (?:whole|full|entire) (?:course|term|semester|year)|(?:whole|full|entire) (?:course|term|semester) (?:must|has to) be (?:booked|paid)|nur (?:semester|quartals)weise (?:buchbar|zahlbar)|(?:das )?(?:ganze|gesamte) (?:semester|quartal) muss bezahlt werden|muss das (?:ganze|gesamte) (?:semester|quartal) bezahlt werden|tout le (?:semestre|trimestre) doit etre (?:paye|regle)|payable (?:uniquement|seulement) (?:au|par) (?:semestre|trimestre))\b/.test(x)}
+    yes:x=>OWED.test(x)||/\b(?:nur als (?:ganzer|gesamter|kompletter) (?:kurs|block) buchbar|(?:whole|full|entire) (?:course|term|semester) (?:must|has to) be (?:booked|paid)|nur (?:semester|quartals)weise (?:buchbar|zahlbar)|(?:das )?(?:ganze|gesamte) (?:semester|quartal) muss bezahlt werden|muss das (?:ganze|gesamte) (?:semester|quartal) bezahlt werden|tout le (?:semestre|trimestre) doit etre (?:paye|regle)|payable (?:uniquement|seulement) (?:au|par) (?:semestre|trimestre))\b/.test(x)}
 };
 function stated(key,text){
   const {skip=[],no,yes}=RULES[key],raw=fold(text).replace(/\b(?:no|not) later than\b/g,'').replace(NO_FEE,' ');
   // "Trial lessons, no registration needed": the booking phrase does not deny the trial.
-  const x=key==='trial'?raw.replace(NO_BOOKING,' '):raw;
-  if([HEDGE,DEPENDS,...skip].some(pattern=>pattern.test(x)))return null;
+  const x=key==='trial'?raw.replace(NO_BOOKING,' ').replace(NO_STRINGS,' '):raw;
+  if([HEDGE,DEPENDS,AUDIENCE,...skip].some(pattern=>pattern.test(x)))return null;
   if(no.test(x)){
     if(key==='trial'&&PRICE.test(x))return null;
-    const rest=(key==='booking'?x.replace(BOOKING_HEADING,' '):x).replace(no,' ');
+    // "A trial lesson without commitment" says nothing about what the offer itself requires.
+    if(key==='commitment'&&TRIAL.test(x))return null;
+    const rest=(key==='booking'?x.replace(BOOKING_HEADING,' ').replace(NO_APPOINTMENT,' '):x).replace(no,' ');
     return NEGATION.test(rest)||yes(rest)||key==='booking'&&SIGN_UP.test(rest)||/\b(?:nur|only|uniquement|seulement)\b/.test(rest)?null:false;
   }
   return yes(x)&&!NEGATION.test(x)?true:null;
@@ -87,21 +168,32 @@ function deadlineValues(quote,events){
 
 // Every [field key, value] a quote writes. The three condition fields must also pass their evidence rule with the surrounding sentence.
 function findings(quote,text,events){
-  if(UNRELATED.test(fold(quote)))return [];
+  const folded=fold(quote),unrelated=UNRELATED.test(folded);
+  if(unrelated&&UNRELATED.test(folded.replace(FREE_ENTRY,' ')))return [];
   let around;
-  const passage=()=>around??=quotePassage(text,quote);
+  const passage=()=>{
+    if(around!==undefined)return around;
+    let page=text.normalize('NFC').replace(SWITCHER,'');
+    if(BINDING_SIGN_UP.test(folded))page=page.replace(LEADING_SWITCHER,'');
+    return around=quotePassage(page,quote);
+  };
   const proven=(key,value)=>!conditionEvidenceProblem(key,value,[quote])&&!conditionEvidenceProblem(key,value,[quote],[passage()]);
   const found=[];
-  for(const key of ['singleVisit','checkPlaces'])for(const value of [true,false])if(proven(key,value))found.push([key,value]);
-  const {sessions,plain}=deadlineValues(quote,events),mapped=sessions.filter(value=>proven('deadline',value));
-  // A quote that maps a session to its deadline does not also state a deadline for the whole card.
-  for(const value of mapped.length?mapped:plain.filter(value=>proven('deadline',value)))found.push(['deadline',value]);
-  for(const key of Object.keys(RULES)){
+  if(!unrelated){
+    for(const key of ['singleVisit','checkPlaces'])for(const value of [true,false])if(proven(key,value))found.push([key,value]);
+    const {sessions,plain}=deadlineValues(quote,events),mapped=sessions.filter(value=>proven('deadline',value));
+    // A quote that maps a session to its deadline does not also state a deadline for the whole card.
+    for(const value of mapped.length?mapped:plain.filter(value=>proven('deadline',value)))found.push(['deadline',value]);
+  }
+  for(const key of unrelated?['booking']:Object.keys(RULES)){
     const value=stated(key,quote);
     // The whole sentence has to say the same, so that a denial on the line before is still seen.
     if(value!==null&&passage().split(' \n ').every(sentence=>stated(key,sentence)===value))found.push([key,value]);
   }
-  return found;
+  if(!unrelated)found.push(...direct(fold(unmarked(quote))));
+  if(!found.some(([key])=>key==='booking'||key==='commitment'))return found;
+  const not=withheld(quote,text);
+  return found.filter(([key])=>!not.has(key));
 }
 
 // Two values of one field can both hold. Session deadlines disagree only where they give one session different deadlines.

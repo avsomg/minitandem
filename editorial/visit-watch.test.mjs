@@ -50,7 +50,10 @@ for(const [language,key,before,after,from,to] of [
   ['DE','commitment','Hallo zusammen.','Nur semesterweise buchbar.',[],[true]],
   ['FR','trial','Pas de cours d’essai pour ce groupe.','Un cours d’essai gratuit est possible.',[false],[true]],
   ['DE','singleVisit','Willkommen bei uns.','Einzellektionen sind möglich.',[],[true]],
-  ['EN','checkPlaces','Welcome to our group.','Please check availability before your visit.',[],[true]]
+  ['EN','checkPlaces','Welcome to our group.','Please check availability before your visit.',[],[true]],
+  ['FR','booking','Pas besoin de s’inscrire, entrée libre.','Gratuit, sur inscription.',[false],[true]],
+  ['FR','commitment','Nous proposons des abonnements par trimestre.','Tout trimestre commencé est dû.',[],[true]],
+  ['EN','trial','No trial lessons.','Free trial lesson, no obligation.',[false],[true]]
 ])test(`${language} ${key}: a recognised change is one review signal`,async()=>{
   const world=site();
   await world.run(html(before));await world.run(html(after));

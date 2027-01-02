@@ -6,7 +6,9 @@ import {locateQuote,snapshot} from './evidence.mjs';
 import {screenVisitSources} from './visit-screen.mjs';
 
 const url='https://example.org/course',other='https://example.org/other';
-const page=(text,address=url,fetchedAt='2099-01-01T10:00:00Z')=>snapshot({url:address,fetchedAt,text});
+// A snapshot needs 20 characters: a shorter statement gets a neutral sentence of its own before it.
+const page=(text,address=url,fetchedAt='2099-01-01T10:00:00Z')=>
+  snapshot({url:address,fetchedAt,text:text.length<20?'Invented neutral page.\n'+text:text});
 const card=(more={})=>({id:'made',format:'group',languages:[],events:[],sources:[{url}],practical:{},...more});
 const screen=(text,more)=>screenVisitSources([card(more)],[page(text)])[0].candidates;
 const read=(text,more)=>screen(text,more).map(x=>[x.field.slice(10),x.value]);
@@ -27,7 +29,11 @@ test('French and English wordings, hours and a commitment',()=>{
   assert.deepEqual(read('Inscription jusqu’au 3 mars 2099.'),[['deadline',{date:'2099-03-03'}]]);
   assert.deepEqual(read('No registration is required.'),[['booking',false]]);
   assert.deepEqual(read('Pas de cours d’essai pour ce groupe.'),[['trial',false]]);
-  assert.deepEqual(read('Registration is for the whole term.'),[['commitment',true]]);
+  assert.deepEqual(read('The whole term must be paid.'),[['commitment',true]]);
+  // A sign-up for a term, without a stated payment, is not a purchase.
+  for(const text of ['Registration is for the whole term.','L’inscription est valable pour tout le semestre.',
+    'Die Anmeldung gilt für das ganze Semester.'])
+    assert.deepEqual(read(text),[],text);
 });
 
 test('a session deadline is tied to the event of the card',()=>{
@@ -82,8 +88,55 @@ test('wishes, conditions, periods and plain prices stay without a candidate unde
   assert.deepEqual(read('Il n’est pas vrai que les\ninscriptions obligatoires.'),[]);
 });
 
+test('a payment owed for a whole term or year, in DE, FR and EN',()=>{
+  for(const text of ['Tout trimestre commencé est dû.','Chaque semestre entamé est facturé.','La cotisation annuelle est due en entier.',
+    'L’inscription engage à payer toute l’année.','Angebrochene Semester werden voll verrechnet.','Der gesamte Semesterbeitrag ist geschuldet.',
+    'Die Anmeldung verpflichtet zur Zahlung des ganzen Quartals.','Enrolment commits you to paying for the whole term.',
+    'The full term fee is payable.','Every term started is charged in full.',
+    'Mit der Anmeldung verpflichten sich die Eltern, das Kursgeld für die ganze Kursdauer zu entrichten.'])
+    assert.deepEqual(read(text),[['commitment',true]],text);
+});
+
+test('prices, subscriptions, attendance, validity and discounts are not a payment obligation',()=>{
+  for(const text of ['Nous proposons des abonnements par trimestre.','Der Preis pro Kind und Quartal beträgt CHF 245.',
+    'L’inscription est valable pour une année scolaire.','Vous vous engagez à venir toute l’année.',
+    'En inscrivant votre enfant, vous vous engagez à aider aux lotos.','La cotisation la plus élevée est due en entier.',
+    'Registration commits you to attending the whole term.','La cotisation annuelle n’est pas due en entier.',
+    'Angebrochene Semester werden nicht voll verrechnet.','If you cancel late, the full term fee is due.',
+    'Cancellations are possible until one week before term.'])
+    assert.deepEqual(read(text),[],text);
+});
+
+test('a trial without obligation is a trial, and says nothing about the offer itself',()=>{
+  for(const text of ['Nous proposons un cours d’essai gratuit et sans aucun engagement.','Cours d’essai gratuit sans engagement.',
+    'Free trial lesson, no obligation.','Gratis Probelektion und ohne Verpflichtung.'])
+    assert.deepEqual(read(text),[['trial',true]],text);
+  for(const text of ['Cours d’essai impossible sans engagement.','No trial lesson without commitment.','Probetraining ohne Verpflichtung.',
+    'Je réserve un cours d’essai.','Free trial equipment.'])
+    assert.deepEqual(read(text),[],text);
+});
+
+test('further required booking, and optional links or other things on reservation are left unknown',()=>{
+  for(const text of ['Nur mit Anmeldung.','Teilnahme nur nach vorheriger Anmeldung.','Visits are by appointment only.','With prior booking only.',
+    'Sur inscription.','Gratuit, sur inscription.','Sur inscription 000 000 00 00'])
+    assert.deepEqual(read(text),[['booking',true]],text);
+  for(const text of ['Anmeldung','Online registration here.','Je m’inscris.','Poussettes disponibles sur réservation.','Tarif réduit sur inscription.',
+    'Sur inscription, les membres reçoivent un rabais.','Nicht nur mit Anmeldung.','Offener Treff ohne Anmeldung, Kurse nur mit Anmeldung.',
+    'Sans rendez-vous.'])
+    assert.deepEqual(read(text),[],text);
+});
+
+test('free admission and no appointment beside a sign-up statement',()=>{
+  for(const text of ['Pas besoin de s’inscrire, entrée libre.','Sans inscription, sans rendez-vous.','Eintritt frei, keine Anmeldung erforderlich.'])
+    assert.deepEqual(read(text),[['booking',false]],text);
+  assert.deepEqual(read('Free admission, booking is required.'),[['booking',true]]);
+  // Tickets stay another subject, and free admission lifts nothing for the other fields.
+  for(const text of ['Free admission ticket, no booking required.','Entrée libre, des séances individuelles sont possibles.'])
+    assert.deepEqual(read(text),[],text);
+});
+
 test('no enrolment, sign-up after trials and annual registration',()=>{
-  assert.deepEqual(read('Gratis und ohne Einschreibung!'),[['booking',false]]);
+  assert.deepEqual(read('Gratis und ohne Einschreibung!'),[['booking',false],['commitment',false]]);
   assert.deepEqual(read('Inscription seulement après trois cours d’essais.'),[['trial',true]]);
   assert.deepEqual(read('Inscription obligatoire avant chaque cours.'),[['booking',true]]);
   for(const text of ['Sans inscription annuelle. Vous choisissez vos dates.','Sans inscription à l’année. Vous choisissez vos dates.',
@@ -110,6 +163,120 @@ test('an "Anmeldung / Kosten:" heading beside a denial is not a second sign-up',
     assert.ok(!read(text).some(([key,value])=>key==='booking'&&value===false),text);
   const mixed=screen('Anmeldung / Kosten: Eine Anmeldung ist nicht erforderlich.\nKurse: Anmeldung ist erforderlich.');
   assert.deepEqual(mixed.map(x=>[x.value,x.conflict]),[[false,true],[true,true]]);
+});
+
+const commitment=text=>read(text).filter(([key])=>key==='commitment');
+
+test('a binding course sign-up is booking, and the payment clause is a purchase',()=>{
+  const signUp='1.1. Die Anmeldung zu einem Kurs erfolgt schriftlich oder per Onlineformular und ist verbindlich.';
+  const pay='3.2. Bei der Anmeldung zu einem Kurs verpflichtet sich die Teilnehmerin, das Kursgeld für die gesamte Kursdauer zu bezahlen.';
+  assert.deepEqual(read('1. Anmeldung\n'+signUp),[['booking',true]]);
+  assert.deepEqual(read('3. Kursdauer\n'+pay),[['commitment',true]]);
+  for(const text of ['Die Anmeldung zu einem Kurs erfolgt online und ist nicht verbindlich.',
+    'Die Anmeldung zu einem Probetraining erfolgt online und ist verbindlich.','Bei der Anmeldung verpflichtet sich das Kind, jede Woche teilzunehmen.',
+    'Bei Rücktritt nach Kursbeginn ist das gesamte Kursgeld geschuldet.','Das Kursgeld für die gesamte Kursdauer kann im Voraus bezahlt werden.'])
+    assert.deepEqual(read(text),[],text);
+});
+
+test('free participation and a pay-per-use alternative are no financial commitment',()=>{
+  for(const text of ['La participation est gratuite.','Toutes les activités sont GRATUITES!','TOUT AU LONG DU SEMESTRE\nToutes les activités sont GRATUITES!',
+    'Sans abonnement : 18.-/cours','Location sans abonnement de 2.- à 9.- par jeu','Formule sans abonnement – crédit location.',
+    'Ohne Abo: CHF 15.- pro Lektion','Adultes : CHF 99.-\nSans abonnement : 18.-/cours\nAbonnement annuel pour tous'])
+    assert.deepEqual(read(text),[['commitment',false]],text);
+  assert.deepEqual(read('L’assurance est à votre charge. La participation est gratuite et sans inscription.'),
+    [['booking',false],['commitment',false]]);
+  // The languages of the sessions on the line above do not qualify the label.
+  assert.deepEqual(read('Quand : contes en allemand à 10h et en français à 11h\nGratuit | Sans inscription'),
+    [['booking',false],['commitment',false]]);
+});
+
+test('a trial, extra, waiver, bare price or qualified statement is not read as free of commitment',()=>{
+  for(const text of ['Cours d’essai gratuit et sans inscription.','Premier cours gratuit et sans inscription.','Assurance gratuite.',
+    'L’assurance est gratuite.','Entrée gratuite pour tous.','Le matériel est gratuit.','Pas de frais d’inscription.',
+    'La participation est gratuite pour les membres.','La participation est gratuite.\nPour les membres uniquement.',
+    'Cours d’essai\nGratuit | Sans inscription','Cours d’essai\nSans abonnement : 18.-/cours','18.-/cours','Sans abonnement',
+    'Sans abonnement : supplément de 5 CHF','Sans abonnement : 18.-','Il n’est pas vrai que\nla participation est gratuite.'])
+    assert.deepEqual(commitment(text),[],text);
+});
+
+const blanket=text=>read(text).filter(([key])=>key==='booking'||key==='commitment');
+
+test('a label about an extra, a first lesson or an exception answers neither booking nor commitment',()=>{
+  for(const text of ['Équipement\nGratuit | Sans inscription','Matériel de jeu\nGratuit | Sans inscription','Goûter\nGratuit et sans inscription.',
+    'Parking\nSans inscription','Cours d’essai\nSans inscription.','La première leçon est offerte. Gratuit et sans inscription.',
+    'Le matériel est fourni. Gratuit et sans inscription.','Gratuit | Sans inscription\nexcepté le mercredi','Gratuit | Sans inscription\nhormis en juillet',
+    'Gratuit | Sans inscription\nmais pas le mercredi','Gratuit | Sans inscription\npour les membres','Gratuit | Sans inscription\nimpossible',
+    'La participation est gratuite.\nSauf le mercredi.','Aucune inscription n’est nécessaire.\nExcepté pour les ateliers.'])
+    assert.deepEqual(blanket(text),[],text);
+});
+
+test('a rule for schools or groups, or an exception on the next line, is not a rule for every visit',()=>{
+  for(const text of ['Sur inscription obligatoire pour les écoles uniquement.','Sur inscription obligatoire\npour les écoles uniquement.',
+    'Inscription obligatoire.\nPour les écoles uniquement.','Pour les écoles uniquement\nInscription obligatoire.',
+    'Anmeldung erforderlich nur für Schulen.','Registration is required for groups only.',
+    'Anmeldung erforderlich.\nAusgenommen am Mittwoch.','Booking is required\nexcluding Mondays.'])
+    assert.deepEqual(blanket(text),[],text);
+});
+
+test('one qualified occurrence of a repeated label withholds it for the whole page',()=>{
+  const label='Gratuit | Sans inscription';
+  for(const text of ['Accueil\n'+label+'\nÉquipement\n'+label,'Équipement\n'+label+'\nAccueil\nLe lundi\n'+label,
+    label+'\nAccueil\n'+label+'\nexcepté le mercredi'])
+    assert.deepEqual(blanket(text),[],text);
+});
+
+test('complete statements of an ordinary rule are still read after an aside',()=>{
+  for(const aside of ['L’assurance est à votre charge. ','Le matériel est fourni.\n','Versicherung ist Sache der Teilnehmenden.\n']){
+    assert.deepEqual(blanket(aside+'La participation est gratuite et sans inscription.'),[['booking',false],['commitment',false]],aside);
+    assert.deepEqual(blanket(aside+'Anmeldung erforderlich.'),[['booking',true]],aside);
+  }
+  assert.deepEqual(blanket('Gratuit | Sans inscription\nChaque mercredi à 9h'),[['booking',false],['commitment',false]]);
+});
+
+test('a language switcher before a sentence does not hide a booking rule',()=>{
+  const signUp='1.1. Die Anmeldung zu einem Kurs erfolgt schriftlich oder per Onlineformular und ist verbindlich.';
+  assert.deepEqual(read('Deutsch Français\n1. Anmeldung\n'+signUp),[['booking',true]]);
+  assert.deepEqual(read('Deutsch | Français\n'+signUp),[['booking',true]]);
+  // One language alone may be the heading of the courses held in it.
+  assert.deepEqual(read('Français\n'+signUp),[]);
+  // A switcher with one language to a line, at the start of the page only.
+  assert.deepEqual(read('Deutsch\nFrançais\n1. Anmeldung\n'+signUp),[['booking',true]]);
+  assert.deepEqual(read('Invented course page\nDeutsch\nFrançais\n'+signUp),[]);
+});
+
+test('a sentence about who brings the snack does not hide a label also set under the price',()=>{
+  const label='Gratis und ohne Einschreibung!',snack='Mit einem Zvieri vom Quartierverein klingt der Nachmittag aus.';
+  const priced='Preis\n'+label+'\nAblauf\nWir spielen gemeinsam.\n';
+  assert.deepEqual(blanket(priced+snack+'\n'+label),[['booking',false],['commitment',false]]);
+  for(const text of [snack+'\n'+label,priced+'Zvieri\n'+label,priced+'Der Zvieri ist im Angebot inbegriffen.\n'+label,
+    priced+snack+'\n'+label+'\nausser am Mittwoch','Preis\n'+label+'\nCours d’essai\n'+label])
+    assert.deepEqual(blanket(text),[],text);
+});
+
+test('a full walk-in statement does not depend on an entry mentioned earlier',()=>{
+  const open='chacun peut venir quand il le désire, sans s’annoncer.';
+  const rules='Les horaires figurent au tableau de l’entrée.\nLes enfants restent sous la garde des adultes.\n';
+  assert.deepEqual(read(rules+open),[['booking',false]]);
+  for(const text of ['Entrée\n'+open,rules+'Cours d’essai\n'+open,rules+'Il n’est pas vrai que\n'+open,rules+open+'\nsauf le lundi.'])
+    assert.deepEqual(read(text),[],text);
+});
+
+test('only the unfinished fragment of a line of several sentences heads a walk-in statement',()=>{
+  const open='chacun peut venir quand il le désire, sans s’annoncer.';
+  const sentences='Les horaires sont affichés à l’entrée. Les enfants restent sous la garde des adultes. ';
+  assert.deepEqual(read(sentences+'Chaque famille range les jeux\n'+open),[['booking',false]]);
+  for(const last of ['Entrée','Il n’est pas vrai que'])
+    assert.deepEqual(read(sentences+last+'\n'+open),[],last);
+});
+
+test('an open walk-in in a list, and an invitation to come and try',()=>{
+  const open='chacun peut venir quand il le désire, sans s’annoncer, et peut rester le temps qu’il veut.';
+  assert.deepEqual(read('aucune information n’est transmise à des tiers\n'+open),[['booking',false]]);
+  assert.deepEqual(read('Komm einfach vorbei und schnuppere unverbindlich in unser Angebot.'),[['trial',true]]);
+  for(const text of ['Personne ne peut partir sans s’annoncer.','Chacun peut venir quand il le désire, sans s’annoncer, sauf le lundi.',
+    'Il n’est pas vrai que\n'+open,'Cours d’essai\n'+open,'Komm einfach vorbei und schau dich unverbindlich um.',
+    'Komm einfach vorbei und schnuppere, wenn Plätze frei sind.'])
+    assert.deepEqual(read(text),[],text);
 });
 
 test('a negative or conditional statement is never a trial',()=>{
