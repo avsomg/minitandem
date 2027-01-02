@@ -9,7 +9,7 @@ import {newAlarms,significance,ALARM_PARSER} from './alarm.mjs';
 import {pageState,notFoundLine} from './page-state.mjs';
 import {writeRecord,hasRecord as hasPageRecord} from './page-record.mjs';
 import {toolCommand,requireSourceTools,localToolFailure} from './local-tools.mjs';
-import {visitContext,needsVisitBaseline,watchVisit,pendingVisitSignals} from './visit-watch.mjs';
+import {visitContext,needsVisitBaseline,previousVisitVersion,watchVisit,pendingVisitSignals} from './visit-watch.mjs';
 import {compact,htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostOf,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes,pageAlarms,fullView} from './page-text.mjs';
 // The text functions moved to page-text.mjs (the controller's capture uses them too); the names stay importable from here.
 export {htmlTextV1,htmlTextV2,fullPageText,sourceAnchors,hostRules,validateHostIgnore,dropIgnored,normalize,decodeBytes};
@@ -168,9 +168,10 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
     const visitParser=rebuild?'v2':source.type==='pdf'?entry.visit?.baseline?.parser??parser:parser;
     const visit=visitContext(source,records,visitParser,rules);
     // Visit conditions of a page that was read and parsed (see visit-watch.mjs). It only adds to the entry and the result row.
-    const watch=page=>{
+    const watch=async page=>{
       if(!visit)return {};
-      const seen=watchVisit({context:visit,visit:entry.visit,sourceId:source.id,type:source.type,redirect:entry.redirect?.class,now,...page,parser:visitParser});
+      const version=previousVisitVersion(visit,entry.visit,page.hash),previousText=version?await readOld(readVersion,source.id,version):null;
+      const seen=watchVisit({context:visit,visit:entry.visit,sourceId:source.id,type:source.type,redirect:entry.redirect?.class,now,...page,parser:visitParser,previousText});
       if(seen.visit)entry.visit=seen.visit;
       return {visit:seen.row};
     };
@@ -263,7 +264,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
         if(entry.redirect&&HIGH_REDIRECT.includes(entry.redirect.class)&&!state.queue.some(q=>q.sourceId===source.id&&q.kind==='redirect-changed'&&q.status==='open'))
           issue(state.queue,source,'redirect-changed',now,{from:source.url,to:finalUrl,class:entry.redirect.class,httpStatus:response.status});
         entry.etag=response.headers.get('etag')??null;entry.lastModified=response.headers.get('last-modified')??null;
-        succeed();results.push({...row,...watch({text:textV2,raw,contentType:type,status:response.status,hash:hashV2,parser:'v2'})});continue;
+        succeed();results.push({...row,...await watch({text:textV2,raw,contentType:type,status:response.status,hash:hashV2,parser:'v2'})});continue;
       }
       if(current){
         const compared=newAlarms(prior.alarm?.keys,current,prior.alarmHistory,now);
@@ -296,7 +297,7 @@ export async function runMonitor({sources,state,fetchImpl=fetch,pdfImpl=pdfText,
       const recordError=await keep(hash,parser);
       succeed();
       results.push({id:source.id,result:!previousHash?'baseline':hash===previousHash||ignoredOnly?'unchanged':'changed',chars:text.length,...(alarmNote?{alarm:alarmNote}:{}),...(recordError?{recordError}:{}),
-        ...watch({text,raw,contentType:type,status:response.status,hash,parser})});
+        ...await watch({text,raw,contentType:type,status:response.status,hash,parser})});
     }catch(error){
       // The reader of this Mac did not start: that is no answer about the source, so the run stops instead of filing an outage.
       if(localToolFailure(error))throw Object.assign(Error(`${source.id} was not read: ${String(error.message??error)}. Nothing was recorded for this run.`),{code:'LOCAL_TOOL_MISSING'});
